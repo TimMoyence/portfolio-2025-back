@@ -102,18 +102,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'exposant-qui-saute.webp',
       imageAlt:
         'Un grand x debout sur un plongeoir : le petit 2 de son exposant saute et atterrit devant lui, on lit 2x. À côté, un caillou marqué 7 sur un sol plat, avec l’étiquette pente 0.',
-      scene:
-        'Le petit 2 en haut du x saute du plongeoir et atterrit devant lui. Le caillou 7, posé sur un sol plat, ne monte jamais.',
       regle:
         '(xⁿ)′ = n xⁿ⁻¹ ; (k)′ = 0 ; (k × u)′ = k × u′ ; (u + v)′ = u′ + v′. Ce sont les briques de toutes les dérivées de ce cours.',
-      correspondances: [
-        [
-          'Le 2 qui saute devant le x',
-          'l’exposant, qui descend en coefficient',
-        ],
-        ['Le x resté seul sur le plongeoir', 'l’exposant diminué de un'],
-        ['Le caillou 7 sur le sol plat', 'une constante, de dérivée nulle'],
-      ],
     },
     'Question : « Que vaut la dérivée de x³ ? » 3x² : le 3 saute devant, l’exposant perd un.',
   ),
@@ -127,18 +117,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'boule-de-neige.webp',
       imageAlt:
         'Une pente enneigée : on pousse une boule de neige qui roule en grossissant, petite, moyenne, puis très grosse. Derrière chaque boule, des traits de vitesse de plus en plus longs.',
-      scene:
-        'La boule de neige roule dans la pente : plus elle est grosse, plus elle ramasse de neige à chaque tour.',
       regle:
         '(a e^(kx))′ = a k e^(kx) : on multiplie par k, l’exposant reste. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k.',
-      correspondances: [
-        ['La taille de la boule', 'la valeur a e^(kx)'],
-        ['La neige ramassée à chaque tour', 'la dérivée a k e^(kx)'],
-        [
-          'Les traits de vitesse, plus longs derrière la plus grosse',
-          'la dérivée, proportionnelle à la valeur',
-        ],
-      ],
     },
     'Question : « Quel est le signe de la dérivée de 40e^(−0,5x) ? » Négatif : 40 × (−0,5) < 0.',
   ),
@@ -151,6 +131,7 @@ const ACTE_1: moteur.Acte = [
       notes: moteur.puces(
         'Avant la révélation, faire dériver 5x³ − 2x + 7 au tableau à main levée : 15x² − 2, le 3 saute devant.',
         'À la révélation, revenir sur l’écran d’image de chaque erreur : la boule de neige, puis le sommet.',
+        'Correction de « Non » : il faut que f′ change de signe en 4.',
       ),
     },
     [
@@ -160,14 +141,14 @@ const ACTE_1: moteur.Acte = [
         false,
         'Quelle est la dérivée de 300e^(−0,5x) ?',
         '−150e^(−0,5x)',
-        [['300e^(−0,5x), l’exponentielle reste la même', SANS_K]],
+        [['300e^(−0,5x)', SANS_K]],
       ),
       moteur.vote(
         'b2-08-a1-vote-extremum',
         'optimisation',
         false,
         'f′(4) = 0. La fonction f a-t-elle forcément un maximum ou un minimum en 4 ?',
-        'Non : il faut que f′ change de signe en 4',
+        'Non',
         [['Oui, dès que f′ s’annule', SANS_CHANGEMENT_DE_SIGNE]],
       ),
     ],
@@ -182,15 +163,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'panneaux-de-la-route.webp',
       imageAlt:
         'Une route de montagne et une voiture. Au bord de la route, un panneau vert marqué + annonce la montée, un panneau rouge marqué − annonce la descente. Un petit repère d’altitude suit la voiture.',
-      scene:
-        'Au bord de la route de montagne, un panneau vert annonce la montée, un panneau rouge la descente.',
       regle:
         'f′ > 0 sur un intervalle : f y est croissante ; f′ < 0 : f y est décroissante. C’est le signe de f′ qu’on lit, pas celui de f.',
-      correspondances: [
-        ['Le panneau vert +', 'f′ > 0, f croissante'],
-        ['Le panneau rouge −', 'f′ < 0, f décroissante'],
-        ['L’altitude de la voiture', 'f(x), que le signe de f′ ne donne pas'],
-      ],
     },
     'Question : « Une fonction positive peut-elle décroître ? » Oui : c’est le signe de f′ qui compte.',
   ),
@@ -204,15 +178,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'sommet-de-la-colline.webp',
       imageAlt:
         'Le cycliste au sommet de la colline, entre la montée et la descente, à côté d’un drapeau marqué sommet. Plus loin, un replat barré où la route continue de monter.',
-      scene:
-        'Le vélo s’arrête au sommet, entre la montée et la descente. Plus loin, sur un replat, la route reprend sa montée.',
       regle:
         'f′ s’annule en a en passant de + à − : f(a) est un maximum ; de − à + : un minimum. Le x du sommet n’est pas sa hauteur f(a).',
-      correspondances: [
-        ['Le drapeau « sommet »', 'un maximum, f′ passe de + à −'],
-        ['Le replat barré', 'f′ = 0 sans changement de signe : pas d’extremum'],
-        ['La hauteur du drapeau', 'la valeur du maximum, f(a)'],
-      ],
     },
     'Transition : « La dérivée du cours 7 est en place. Place au dossier du jour. »',
   ),
@@ -226,10 +193,7 @@ const ACTE_2: moteur.Acte = [
       diffusion: 'catalogue',
       dureeMinutes: 2,
       concepts: ['fonctions-economiques', 'resolution-approchee'],
-      notes: moteur.puces(
-        '1 min de lecture silencieuse ; ne rien calculer.',
-        'Faire dire les trois questions d’Hélène : combien produire, à quel prix vendre, quand atteindre l’objectif d’abonnés.',
-      ),
+      notes: moteur.puces('1 min de lecture silencieuse ; ne rien calculer.'),
     },
     'table',
     {
@@ -252,11 +216,6 @@ const ACTE_2: moteur.Acte = [
           rubrique: 'La lettre de l’atelier',
           contenu:
             'Une lettre d’information mensuelle. Les abonnés arrivent vite, puis de moins en moins vite : leur nombre ne dépassera pas 3 000.',
-        },
-        {
-          rubrique: 'Les questions d’Hélène',
-          contenu:
-            'Combien de voiles produire pour que chacune coûte le moins cher ? À quel prix vendre le sac ? Quand la lettre atteindra-t-elle 2 500 abonnés ?',
         },
       ],
       note: moteur.DONNEES_FICTIVES_DU_B2,
@@ -317,16 +276,8 @@ const ACTE_2: moteur.Acte = [
       fichier: 'potager-qui-s-agrandit.webp',
       imageAlt:
         'Un potager rectangulaire vu de dessus. Une jardinière recule la clôture du côté long d’un pas, un jardinier celle du côté court. La surface gagnée est faite de deux bandes colorées, l’une verte le long du côté court, l’autre orange le long du côté long, et d’un minuscule coin gris.',
-      scene:
-        'Le potager s’allonge et s’élargit en même temps : la surface gagnée est faite de deux bandes, et d’un coin si petit qu’on le néglige.',
       regle:
         '(uv)′ = u′v + uv′ : la longueur u qui grandit, fois la largeur v, plus la longueur u, fois la largeur qui grandit. Pas u′ × v′, le petit coin.',
-      correspondances: [
-        ['La longueur du potager', 'u'],
-        ['La largeur du potager', 'v'],
-        ['La bande verte et la bande orange', 'u′v et uv′, à ajouter'],
-        ['Le minuscule coin gris', 'u′ × v′, qui n’est pas la dérivée'],
-      ],
     },
     'Question : « Que gagne-t-on en surface, si seule la longueur grandit ? » Une bande : u′v.',
   ),
@@ -522,7 +473,7 @@ const ACTE_2: moteur.Acte = [
       titre: 'Vote : dériver e^u et ln u',
       dureeMinutes: 4,
       concepts: ['derivees-composees'],
-      notes: '',
+      notes: moteur.puces('Correction de « 1/x » : 3/(3x).'),
     },
     [
       moteur.vote(
@@ -531,14 +482,14 @@ const ACTE_2: moteur.Acte = [
         false,
         'Quelle est la dérivée de e^(x²) ?',
         '2x e^(x²)',
-        [['e^(x²), l’exponentielle reste la même', SANS_U_PRIME]],
+        [['e^(x²)', SANS_U_PRIME]],
       ),
       moteur.vote(
         'b2-08-a2-vote-ln',
         'derivees-composees',
         false,
         'Quelle est la dérivée de ln(3x), pour x > 0 ?',
-        '3/(3x), soit 1/x',
+        '1/x',
         [['1/(3x)', SANS_U_PRIME]],
       ),
     ],
@@ -553,15 +504,8 @@ const ACTE_2: moteur.Acte = [
       fichier: 'deux-engrenages.webp',
       imageAlt:
         'Une manivelle fait tourner une petite roue dentée marquée u, qui entraîne une grande roue dentée marquée e. Un petit drapeau sur chaque roue montre combien elle a tourné.',
-      scene:
-        'La manivelle fait tourner la petite roue, qui fait tourner la grande : pour savoir à quelle vitesse tourne la grande roue, il faut aussi la vitesse de la petite.',
       regle:
         '(e^u)′ = u′e^u et (ln u)′ = u′/u, pour u > 0. On dérive la grande roue, puis on multiplie par u′, la vitesse de la petite.',
-      correspondances: [
-        ['La petite roue marquée u', 'la fonction u, à l’intérieur'],
-        ['La grande roue marquée e', 'e^u ou ln u, à l’extérieur'],
-        ['La vitesse de la petite roue', 'u′, le facteur à ne pas oublier'],
-      ],
     },
     'Question : « Si la petite roue ne tourne pas, que fait la grande ? » Rien : sans u′, pas de dérivée.',
   ),
@@ -656,7 +600,7 @@ const ACTE_2: moteur.Acte = [
             'variations-d-une-fonction',
             true,
             'Avec la sortie du logiciel, que peut-on dire du sens de f sur [0 ; 5] ?',
-            'f est décroissante : f′(x) ≤ 0, nulle seulement en 1',
+            'f est décroissante',
             [['f a un maximum en 1, où f′ s’annule', SANS_CHANGEMENT_DE_SIGNE]],
           ),
           moteur.numerique(
@@ -714,7 +658,9 @@ const ACTE_3: moteur.Acte = [
       titre: 'Vote : que coûte une unité de plus ?',
       dureeMinutes: 4,
       concepts: ['fonctions-economiques'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « 30 € » : l’écart entre les deux coûts totaux.',
+      ),
     },
     [
       moteur.vote(
@@ -722,8 +668,8 @@ const ACTE_3: moteur.Acte = [
         'fonctions-economiques',
         false,
         'Produire 40 voiles coûte 9 200 €, en produire 41 coûte 9 230 €. Que coûte la 41e voile ?',
-        '30 €, l’écart entre les deux coûts totaux',
-        [['9 230 € ÷ 41, environ 225 €', MOYEN_POUR_MARGINAL]],
+        '30 €',
+        [['Environ 225 €', MOYEN_POUR_MARGINAL]],
       ),
       moteur.vote(
         'b2-08-a3-vote-derivee',
@@ -959,13 +905,8 @@ const ACTE_3: moteur.Acte = [
             'fonctions-economiques',
             true,
             'Pour quelle production le coût moyen est-il minimal ?',
-            'q = 5 dizaines : CM′ s’annule en 5 en passant de − à +',
-            [
-              [
-                'q = 2 dizaines, où le coût marginal est le plus bas',
-                MOYEN_POUR_MARGINAL,
-              ],
-            ],
+            'q = 5 dizaines',
+            [['q = 2 dizaines', MOYEN_POUR_MARGINAL]],
           ),
           moteur.numerique(
             'b2-08-a3-cout-moyen-minimal',
@@ -1016,7 +957,7 @@ const ACTE_3: moteur.Acte = [
         false,
         'Au prix de p euros, l’atelier vend D(p) sacs. Que vaut sa recette ?',
         'p × D(p) euros',
-        [['D(p), le nombre de sacs vendus', RECETTE_SANS_PRIX]],
+        [['D(p) euros', RECETTE_SANS_PRIX]],
       ),
       moteur.vote(
         'b2-08-a3-vote-equilibre',
@@ -1310,16 +1251,8 @@ const ACTE_4: moteur.Acte = [
       fichier: 'nombre-secret.webp',
       imageAlt:
         'Deux amis jouent au nombre secret. Une ficelle graduée de 1 à 100 est tendue entre deux poteaux ; l’une coupe la ficelle en son milieu, à 50, avec des ciseaux ; l’autre répond « plus grand ! ». La moitié gauche est grisée, la moitié droite reste colorée.',
-      scene:
-        'On cherche un nombre caché entre 1 et 100. À chaque essai, on coupe la plage en deux et on garde la moitié où il se cache.',
       regle:
         'la dichotomie coupe [a ; b] en son milieu m, puis garde la moitié aux bornes de laquelle f(x) − k change de signe. Chaque coupe divise l’encadrement par deux.',
-      correspondances: [
-        ['La ficelle de 1 à 100', 'l’intervalle de départ [a ; b]'],
-        ['Les ciseaux au milieu', 'le milieu m = (a + b)/2'],
-        ['La réponse « plus grand ! »', 'le signe de f(m) − k'],
-        ['La moitié restée colorée', 'le nouvel encadrement'],
-      ],
     },
     'Question : « Combien de coupes pour passer de 100 nombres à un seul ? » Sept, car 2⁷ = 128.',
   ),
@@ -1454,7 +1387,7 @@ const ACTE_4: moteur.Acte = [
             'resolution-approchee',
             true,
             'Combien de solutions a l’équation N(t) = 2 500 sur [0 ; 20] ?',
-            'Un seul mois t : N est strictement croissante et 2 500 est entre N(0) et N(20)',
+            'Un seul mois t',
             [['Deux, une à la montée et une à la descente', SANS_VARIATIONS]],
           ),
           moteur.vote(
@@ -1462,7 +1395,7 @@ const ACTE_4: moteur.Acte = [
             'resolution-approchee',
             true,
             'Dichotomie sur [0 ; 20] : N(10) ≈ 2 509,62. Quelle moitié garder ?',
-            '[0 ; 10], car N(10) dépasse déjà 2 500',
+            '[0 ; 10]',
             [['[10 ; 20], la moitié qui suit', MAUVAISE_MOITIE]],
           ),
           moteur.numerique(

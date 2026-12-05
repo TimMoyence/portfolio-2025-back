@@ -344,7 +344,10 @@ const ACTE_1: moteur.Acte = [
       titre: 'Vote : « ou » et « plus de »',
       dureeMinutes: 5,
       concepts: ['connecteur', 'proposition'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « Oui » : il remplit au moins une des deux conditions.',
+        'Correction de « Non » : « plus de trois ans » exclut trois ans tout juste.',
+      ),
     },
     [
       moteur.vote(
@@ -352,21 +355,16 @@ const ACTE_1: moteur.Acte = [
         'connecteur',
         false,
         'Règle d’une boutique : « remise si le client est fidèle ou si la commande atteint 1 000 € ». Un client fidèle commande pour 1 500 €. A-t-il la remise ?',
-        'Oui : il remplit au moins une des deux conditions',
-        [
-          [
-            'Non : il remplit les deux conditions, il faut en choisir une',
-            'ou-lu-exclusif',
-          ],
-        ],
+        'Oui',
+        [['Non', 'ou-lu-exclusif']],
       ),
       moteur.vote(
         'b2-03-a1-plus-de',
         'proposition',
         false,
         'Règle de paie : « prime pour plus de trois ans d’ancienneté ». Léo a exactement trois ans d’ancienneté. Touche-t-il la prime ?',
-        'Non : « plus de trois ans » exclut trois ans tout juste',
-        [['Oui : trois ans suffisent', 'borne-stricte-large']],
+        'Non',
+        [['Oui', 'borne-stricte-large']],
       ),
     ],
   ),
@@ -559,21 +557,16 @@ const ACTE_1: moteur.Acte = [
             'connecteur',
             true,
             'Samir conclut : « une facture visée fait toujours au moins 5 000 € ». Que lui répondre ?',
-            'Il se trompe : F203, hors de France, est visée avec 3 100 € HT',
-            [
-              [
-                'Il a raison : c’est la règle du visa',
-                'implication-lue-comme-equivalence',
-              ],
-            ],
+            'Il se trompe',
+            [['Il a raison', 'implication-lue-comme-equivalence']],
           ),
           moteur.vote(
             'b2-03-a1-f205',
             'connecteur',
             true,
             'F205 part en Espagne pour 5 200 € HT. Faut-il la viser ?',
-            'Oui : deux conditions vraies, « ou » l’accepte',
-            [['Non : deux conditions au lieu d’une', 'ou-lu-exclusif']],
+            'Oui',
+            [['Non', 'ou-lu-exclusif']],
           ),
         ],
       },
@@ -1434,7 +1427,10 @@ const ACTE_4: moteur.Acte = [
   ),
   moteur.ecranDeRappel(
     { screenId: 'B2-03-A4-04-RAPPEL', concepts: [...CONCEPTS_DU_COURS] },
-    'Tous reçoivent les deux questions obligatoires (Morgan, négation de « tous »), en plus de leurs points faibles.',
+    [
+      'Tous reçoivent les deux questions obligatoires (Morgan, négation de « tous »), en plus de leurs points faibles.',
+      'Correction de « Vrai » : « ou » accepte les deux conditions vraies.',
+    ],
     'b2-03-a4-rappel',
     {
       questions: [
@@ -1442,8 +1438,8 @@ const ACTE_4: moteur.Acte = [
           'b2-03-r-ou',
           'connecteur',
           'P est vraie et Q est vraie. Que vaut « P ou Q » ?',
-          'Vrai : « ou » accepte les deux conditions vraies',
-          [['Faux : il faut une seule condition vraie', 'ou-lu-exclusif']],
+          'Vrai',
+          [['Faux', 'ou-lu-exclusif']],
         ),
         moteur.rappel(
           'b2-03-r-implication',

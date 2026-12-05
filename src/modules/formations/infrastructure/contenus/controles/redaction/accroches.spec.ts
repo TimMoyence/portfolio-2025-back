@@ -1,5 +1,5 @@
-import { CONTENUS } from '..';
-import { presentationDe } from '../../../domain/cours/structure/Cours';
+import { CONTENUS } from '../..';
+import { presentationDe } from '../../../../domain/cours/structure/Cours';
 
 function champDeLAccroche(
   contenu: (typeof CONTENUS)[number],

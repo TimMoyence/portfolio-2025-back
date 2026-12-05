@@ -111,6 +111,7 @@ const ACTE_1: moteur.Acte = [
       'Rappel du collège : dans y = ax + b, a multiplie x, b s’ajoute.',
       'Annoncer « seule la participation compte ». Sans calculatrice.',
       'Papier : la question est en tête du livret ; vote à main levée.',
+      'Correction de « 11 » : 2 × 4 + 3.',
     ),
     proprietes: {
       modalite: 'solo',
@@ -120,8 +121,8 @@ const ACTE_1: moteur.Acte = [
           'ajustement-affine',
           true,
           'Sur la droite y = 2x + 3, que vaut y pour x = 4 ?',
-          '2 × 4 + 3 = 11',
-          [['3 × 4 + 2 = 14', PENTE_INVERSEE]],
+          '11',
+          [['14', PENTE_INVERSEE]],
         ),
       ],
       delaiMs: 0,
@@ -155,7 +156,9 @@ const ACTE_1: moteur.Acte = [
       titre: 'Vote : un point au centre, une droite qui monte',
       dureeMinutes: 4,
       concepts: ['nuage-de-points', 'ajustement-affine'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « (200 ; 8) » : la moyenne des budgets et la moyenne des chiffres d’affaires.',
+      ),
     },
     [
       moteur.vote(
@@ -163,8 +166,8 @@ const ACTE_1: moteur.Acte = [
         'nuage-de-points',
         false,
         'Trois mois : budgets de publicité 100, 200 et 300 € ; chiffres d’affaires 5, 9 et 10 k€. Quel point résume les trois mois ?',
-        '(200 ; 8), la moyenne des budgets et la moyenne des chiffres d’affaires',
-        [['(600 ; 24), les sommes', POINT_MOYEN_CONFONDU]],
+        '(200 ; 8)',
+        [['(600 ; 24)', POINT_MOYEN_CONFONDU]],
       ),
       moteur.vote(
         'b1-04-a1-vote-pente',
@@ -207,11 +210,6 @@ const ACTE_1: moteur.Acte = [
         {
           rubrique: 'Le premier mois',
           contenu: `Janvier : ${BUDGETS_DU_SITE[0]} € de publicité, ${nombreFrancais(CA_DU_SITE[0], 0)} € de chiffre d’affaires.`,
-        },
-        {
-          rubrique: 'La question d’Inès',
-          contenu:
-            '« En décembre, je mettrais 1 500 € de publicité. Quel chiffre d’affaires attendre, et peut-on s’y fier ? »',
         },
       ],
       note: DONNEES_FICTIVES,
@@ -270,17 +268,10 @@ const ACTE_1: moteur.Acte = [
     },
     {
       fichier: 'plateau-equilibre.webp',
-      scene:
-        'Les biscuits sont éparpillés sur le plateau ; il tient à plat sur un seul doigt, glissé là où ils pèsent le plus.',
       imageAlt:
         'Dessin : un enfant tient un grand plateau sur un seul doigt ; une douzaine de biscuits éparpillés dessus, plus serrés vers un coin ; le plateau reste à plat, un autre enfant s’en étonne.',
       regle:
         'chaque mois devient un point (x ; y) du nuage de points ; le point moyen G(x̄ ; ȳ) est le centre d’équilibre du nuage.',
-      correspondances: [
-        ['Le plateau', 'le repère, x en abscisse, y en ordonnée'],
-        ['Un biscuit', 'un point (xᵢ ; yᵢ), un mois'],
-        ['Le doigt sous le plateau', 'le point moyen G(x̄ ; ȳ)'],
-      ],
     },
     'Question : « Le doigt est-il au milieu du plateau ? » Non : là où les biscuits sont nombreux, comme G est la moyenne des points.',
   ),
@@ -336,18 +327,10 @@ const ACTE_1: moteur.Acte = [
     },
     {
       fichier: 'baton-ficelles.webp',
-      scene:
-        'Un bâton est posé entre les cailloux ; une ficelle tendue relie chaque caillou au bâton, et on le pousse pour que les ficelles soient, ensemble, les plus courtes.',
       imageAlt:
         'Dessin : une dizaine de cailloux qui montent de gauche à droite ; un long bâton posé en travers ; de chaque caillou, une petite ficelle verticale tendue jusqu’au bâton ; un enfant ajuste le bâton.',
       regle:
         'la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible.',
-      correspondances: [
-        ['Les cailloux', 'les points du nuage'],
-        ['Le bâton', 'la droite d’ajustement y = ax + b'],
-        ['Une ficelle verticale', 'l’écart entre yᵢ et axᵢ + b'],
-        ['Le bâton le plus près de tous', 'la droite des moindres carrés'],
-      ],
     },
     'Question : « Peut-on rendre une ficelle nulle sans allonger les autres ? » Rarement : on cherche le meilleur compromis.',
   ),
@@ -580,17 +563,10 @@ const ACTE_2: moteur.Acte = [
     },
     {
       fichier: 'oiseaux-vols.webp',
-      scene:
-        'Trois vols d’oiseaux dans le ciel : une file qui monte, une file qui descend, et une volée éparpillée sans direction.',
       imageAlt:
         'Dessin : un ciel clair ; à gauche, des oiseaux en file presque parfaite qui monte vers la droite ; au centre, une file presque parfaite qui descend ; à droite, des oiseaux éparpillés en tous sens ; deux enfants les regardent.',
       regle:
         'le coefficient de corrélation r, entre −1 et 1, dit si les points sont bien alignés : proche de 1 ou de −1, oui ; proche de 0, non.',
-      correspondances: [
-        ['La file qui monte', 'r proche de 1'],
-        ['La file qui descend', 'r proche de −1, un aussi bon alignement'],
-        ['La volée éparpillée', 'r proche de 0 : pas d’ajustement affine'],
-      ],
     },
     'Question : « La file qui descend est-elle moins bien rangée que celle qui monte ? » Non : le signe dit le sens, pas la qualité.',
   ),
@@ -647,17 +623,10 @@ const ACTE_2: moteur.Acte = [
     },
     {
       fichier: 'pluie-parapluies.webp',
-      scene:
-        'Sous l’averse, tous sortent bottes et parapluie ; les parapluies ne font pas pousser les bottes : c’est la pluie qui fait sortir les deux.',
       imageAlt:
         'Dessin : une rue sous un gros nuage qui pleut ; quatre enfants en bottes de pluie tiennent un parapluie ouvert ; un cinquième, à l’abri, tient un parapluie fermé et porte des baskets.',
       regle:
         'une corrélation forte dit que deux séries varient ensemble ; elle ne prouve pas que l’une est la cause de l’autre. Souvent, un facteur caché fait varier les deux.',
-      correspondances: [
-        ['Les parapluies ouverts', 'une première série'],
-        ['Les bottes', 'une seconde série, liée à la première'],
-        ['La pluie', 'le facteur caché, cause commune des deux'],
-      ],
     },
     'Question : « Interdire les parapluies ferait-il disparaître les bottes ? » Non : agir sur l’une ne change pas l’autre.',
   ),
@@ -841,24 +810,24 @@ const ACTE_2: moteur.Acte = [
             'lecture-graphique',
             true,
             'Théo propose d’offrir un chocolat chaud à chaque client pour vendre plus de jeux. Que lui répondre ?',
-            'La liaison ne prouve pas une cause : l’hiver fait monter les deux',
-            [['Bonne idée : r est proche de 1', CAUSALITE]],
+            'La liaison ne prouve pas une cause',
+            [['Bonne idée', CAUSALITE]],
           ),
           moteur.vote(
             'b1-04-a2-signe',
             'correlation',
             true,
             'Entre la température et les chocolats servis, r = −0,97. Un ajustement affine est-il justifié ?',
-            'Oui : r est proche de −1',
-            [['Non : r est négatif', SIGNE]],
+            'Oui',
+            [['Non', SIGNE]],
           ),
           moteur.vote(
             'b1-04-a2-pente',
             'correlation',
             true,
             'Inès lit le coefficient de corrélation comme le nombre de jeux vendus en plus par chocolat servi. A-t-elle raison ?',
-            'Non : r mesure l’alignement, le nombre par chocolat est la pente a',
-            [['Oui : r est le coefficient de x', R_POUR_PENTE]],
+            'Non',
+            [['Oui', R_POUR_PENTE]],
           ),
         ],
       },
@@ -908,7 +877,10 @@ const ACTE_3: moteur.Acte = [
       titre: 'Vote : prévoir, oui, mais jusqu’où ?',
       dureeMinutes: 5,
       concepts: ['prevision'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « Une prévision très fragile » : 5 000 € est loin des données.',
+        'Correction de « x = 7 » : le rang de 2027.',
+      ),
     },
     [
       moteur.vote(
@@ -916,15 +888,15 @@ const ACTE_3: moteur.Acte = [
         'prevision',
         false,
         'Les budgets de publicité observés vont de 400 € à 1 300 €. Que vaut la prévision du CA pour 5 000 € de publicité ?',
-        'Une prévision très fragile : 5 000 € est loin des données',
-        [['Une prévision sûre : la droite est bien ajustée', EXTRAPOLATION]],
+        'Une prévision très fragile',
+        [['Une prévision sûre', EXTRAPOLATION]],
       ),
       moteur.vote(
         'b1-04-a3-vote-rang',
         'prevision',
         false,
         'Le rang 0 est l’année 2020 et y = 2x + 50. Quel x pour prévoir 2027 ?',
-        'x = 7, le rang de 2027',
+        'x = 7',
         [['x = 2027', RANG_POUR_ANNEE]],
       ),
     ],
@@ -937,17 +909,10 @@ const ACTE_3: moteur.Acte = [
     },
     {
       fichier: 'pierres-brouillard.webp',
-      scene:
-        'On saute sans crainte d’une pierre à l’autre là où on les voit ; plus loin, le chemin entre dans le brouillard et chaque pas devient un pari.',
       imageAlt:
         'Dessin : une rivière traversée par un chemin de grosses pierres plates ; au soleil, un enfant saute d’une pierre à l’autre ; plus loin, les pierres disparaissent dans un épais brouillard ; un autre enfant y tend prudemment le pied.',
       regle:
         'prévoir entre les données observées, c’est interpoler ; prévoir au-delà, c’est extrapoler, avec d’autant plus de réserve qu’on s’éloigne.',
-      correspondances: [
-        ['Les pierres au soleil', 'les données observées'],
-        ['Sauter entre deux pierres visibles', 'interpoler'],
-        ['Avancer dans le brouillard', 'extrapoler, avec réserve'],
-      ],
     },
     'Question : « Où le pas est-il le plus sûr ? » Entre les pierres qu’on voit.',
   ),
@@ -1003,21 +968,10 @@ const ACTE_3: moteur.Acte = [
     },
     {
       fichier: 'chambranle-traits.webp',
-      scene:
-        'Un trait au crayon à chaque anniversaire, qui monte régulièrement ; plus haut, un ruban rouge marque la taille du grand manège.',
       imageAlt:
         'Dessin : l’encadrement d’une porte en bois ; une colonne de petits traits au crayon qui montent ; un enfant dos au montant, la main sur la tête ; plus haut, un ruban adhésif rouge et un petit dessin de manège punaisé.',
       regle:
         'pour savoir quand la droite atteint un seuil, on résout ax + b > seuil, puis on retient le premier rang entier qui convient.',
-      correspondances: [
-        ['Les traits au crayon', 'les valeurs observées'],
-        ['La montée régulière', 'la droite y = ax + b'],
-        ['Le ruban rouge', 'le seuil à dépasser'],
-        [
-          'Le premier anniversaire au-dessus du ruban',
-          'le premier rang entier solution',
-        ],
-      ],
     },
     'Question : « Pile à la hauteur du ruban, le dépasse-t-on ? » Non : il faut être au-dessus.',
   ),
@@ -1223,13 +1177,8 @@ const ACTE_3: moteur.Acte = [
             'prevision',
             true,
             `Proposition P : « L’espérance de vie des femmes nées après ${PREMIERE_ANNEE_DE_L_ANNALE} restera inférieure ou égale à ${SEUIL_DE_L_ANNALE} ans. » Selon D, P est-elle vraie ?`,
-            `Fausse : D dépasse ${SEUIL_DE_L_ANNALE} ans pour les femmes nées à partir de ${PREMIERE_ANNEE_DE_L_ANNALE + RANG_DU_DEPASSEMENT}`,
-            [
-              [
-                `Vraie : ${avecVirgule(DROITE_D.pente)}x + ${avecVirgule(DROITE_D.ordonnee)} = ${SEUIL_DE_L_ANNALE} donne x = ${RANG_DE_L_EGALITE}, on reste à ${SEUIL_DE_L_ANNALE} ans`,
-                SEUIL,
-              ],
-            ],
+            'Fausse',
+            [['Vraie', SEUIL]],
           ),
         ],
       },

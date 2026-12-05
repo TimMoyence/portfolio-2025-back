@@ -706,10 +706,7 @@ const ACTE_2: moteur.Acte = [
                 'Environ sept fois plus de marge qu’en 2022',
                 'axe-tronque-lu-comme-ecart',
               ],
-              [
-                '+6 000 € : une forte croissance',
-                'ecart-absolu-au-lieu-du-taux',
-              ],
+              ['+6 000 €', 'ecart-absolu-au-lieu-du-taux'],
             ],
             ['+2,1 %', 'trois ans'],
           ),
@@ -731,16 +728,10 @@ const ACTE_2: moteur.Acte = [
             'proportion',
             true,
             'La marketplace traite 4 200 des 5 000 commandes de 2025, soit 84 %. Samir en conclut qu’elle réalise « l’essentiel du chiffre d’affaires ». Que lui répondez-vous ?',
-            'Rien ne le prouve : 84 % des commandes ne disent rien de la part du CA.',
+            'Rien ne le prouve',
             [
-              [
-                'Il a raison : 84 % des commandes, c’est environ 84 % du CA.',
-                'population-reference-ignoree',
-              ],
-              [
-                'Il a tort : il fallait diviser 5 000 par 4 200.',
-                'base-inversee',
-              ],
+              ['Il a raison', 'population-reference-ignoree'],
+              ['Il a tort', 'base-inversee'],
             ],
             ['commandes', 'part du CA'],
           ),
@@ -2113,10 +2104,7 @@ const ACTE_4: moteur.Acte = [
                 'À 49 000 €, la plus petite valeur du tableau',
                 'axe-tronque-lu-comme-ecart',
               ],
-              [
-                'Nulle part : sans graduation, seules les courbes comptent',
-                'axe-tronque-lu-comme-ecart',
-              ],
+              ['Nulle part', 'axe-tronque-lu-comme-ecart'],
             ],
             ['À 0', 'graduation'],
           ),
@@ -2385,10 +2373,7 @@ const ACTE_5: moteur.Acte = [
         'Entre 2024 et 2025, chaque canal d’Atelier Rivage garde exactement le même taux de marge brute (36 %, 28 % et 16 %). Pourtant, le taux global passe de 27,6 % à 25,3 %. Comment l’expliquez-vous ?',
         'Le poids des canaux dans le CA a changé.',
         [
-          [
-            'Taux locaux stables, taux global stable : c’est une erreur.',
-            'moyenne-simple-des-taux',
-          ],
+          ['C’est une erreur de calcul.', 'moyenne-simple-des-taux'],
           [
             'Plus de CA fait toujours baisser un taux.',
             'hausse-base-baisse-taux',
@@ -2402,10 +2387,7 @@ const ACTE_5: moteur.Acte = [
         'Dans un lycée qui ne prépare que deux BTS, le taux de réussite reste de 90 % en CG et de 70 % en MCO d’une session à l’autre. Pourtant, le taux de réussite global du lycée baisse. Comment l’expliquez-vous ?',
         'Les candidats de MCO pèsent davantage dans l’ensemble des candidats.',
         [
-          [
-            'C’est impossible : le taux global est la moyenne de 90 % et 70 %.',
-            'moyenne-simple-des-taux',
-          ],
+          ['C’est impossible', 'moyenne-simple-des-taux'],
           ['Il y a eu plus de candidats au total.', 'hausse-base-baisse-taux'],
         ],
       ),
@@ -2583,14 +2565,8 @@ const ACTE_5: moteur.Acte = [
             'Samir écrit : « La marketplace détourne nos clients du sur-mesure : son CA monte pendant que celui du sur-mesure baisse. » Que lui répondez-vous ?',
             'Hypothèse plausible, à vérifier avec les données par client.',
             [
-              [
-                'C’est prouvé : les deux évolutions sont simultanées.',
-                'correlation-prise-pour-causalite',
-              ],
-              [
-                'C’est exclu : les deux canaux n’ont pas les mêmes clients.',
-                'correlation-prise-pour-causalite',
-              ],
+              ['C’est prouvé', 'correlation-prise-pour-causalite'],
+              ['C’est exclu', 'correlation-prise-pour-causalite'],
             ],
             ['Hypothèse', 'par client'],
           ),
@@ -2652,7 +2628,7 @@ const ACTE_5: moteur.Acte = [
                 'points-confondus-avec-pourcentage',
               ],
               [
-                'En 2025, la rentabilité progresse, puisque la marge brute gagne 1 200 €.',
+                'En 2025, la rentabilité progresse',
                 'valeur-confondue-avec-taux',
               ],
             ],
@@ -2662,17 +2638,14 @@ const ACTE_5: moteur.Acte = [
             'b2-01-a5-tcd',
             'moyenne-ponderee',
             true,
-            'Le tableau croisé dynamique du 3e trimestre affiche deux totaux de taux, 26,7 % et 24,3 %. Lequel portez-vous au dossier du comité ?',
-            '24,3 % : il pondère chaque canal par son CA',
+            'Le tableau croisé dynamique du 3e trimestre affiche deux totaux de taux. Lequel portez-vous au dossier du comité ?',
+            'Le total de la colonne Taux (champ calculé)',
             [
               [
-                '26,7 % : il traite les trois canaux à égalité',
+                'Le total de la colonne Moyenne de Taux',
                 'moyenne-simple-des-taux',
               ],
-              [
-                'L’un ou l’autre : ils mesurent le même taux',
-                'moyenne-simple-des-taux',
-              ],
+              ['L’un ou l’autre', 'moyenne-simple-des-taux'],
             ],
             ['pondère', '24,3 %'],
           ),
@@ -3183,6 +3156,7 @@ const ACTE_6: moteur.Acte = [
       '2 min 30 individuelles, puis projeter la carte de maîtrise.',
       'Tous reçoivent les deux questions obligatoires (compensation, multiple de 9), en plus de leurs points faibles.',
       'Annoncer que les concepts restés en boîte 1 pour plus de 30 % de la classe ouvriront B2-02.',
+      'Correction de « +1 point » : +25 % en valeur relative.',
     ),
     proprietes: {
       rappel: {
@@ -3205,7 +3179,7 @@ const ACTE_6: moteur.Acte = [
             'b2-01-r-points',
             'point-de-pourcentage',
             'Le taux de retour des colis passe de 4 % à 5 %. Quelle phrase est exacte ?',
-            '+1 point, soit +25 % en valeur relative',
+            '+1 point',
             [
               ['+1 %', 'points-confondus-avec-pourcentage'],
               ['+25 points', 'points-confondus-avec-pourcentage'],
@@ -3217,7 +3191,7 @@ const ACTE_6: moteur.Acte = [
             'Un prix augmente de 20 %, puis baisse de 20 %. Quelle est son évolution globale ?',
             'Une baisse de 4 %',
             [
-              ['Aucune évolution : 0 %', 'hausse-baisse-symetriques'],
+              ['Aucune évolution', 'hausse-baisse-symetriques'],
               ['Une hausse de 4 %', 'coefficient-global-mal-interprete'],
             ],
           ),
@@ -3264,15 +3238,15 @@ const ACTE_6: moteur.Acte = [
           moteur.rappel(
             'b2-01-r-population',
             'proportion',
-            'Un canal réalise 45 % des commandes mais 20 % du CA. Est-ce contradictoire ?',
-            'Non : les deux parts n’ont pas la même population de référence',
+            'Un canal réalise 45 % des commandes mais 20 % du CA. Comment l’expliquer ?',
+            'Les deux parts n’ont pas la même population de référence',
             [
               [
-                'Oui : l’un des deux chiffres est faux',
+                'L’un des deux chiffres est faux',
                 'population-reference-ignoree',
               ],
               [
-                'Oui : les deux parts devraient être égales',
+                'Les deux parts devraient être égales',
                 'population-reference-ignoree',
               ],
             ],
@@ -3290,12 +3264,15 @@ const ACTE_6: moteur.Acte = [
           moteur.rappel(
             'b2-01-r-compensation',
             'controle-coherence',
-            'Contrôle de février : le total du grand livre égale celui des pièces, mais F002 est à +100 € et F003 à −100 €. Peut-on valider chaque écriture ?',
-            'Non : deux erreurs de sens contraire se compensent',
+            'Contrôle de février : le total du grand livre égale celui des pièces, mais F002 est à +100 € et F003 à −100 €. Que conclure ?',
+            'Deux erreurs de sens contraire se compensent',
             [
-              ['Oui : le total concorde', 'total-concordant-vaut-preuve'],
               [
-                'Oui : un écart de 100 € est négligeable',
+                'Le total concorde, chaque écriture est juste',
+                'total-concordant-vaut-preuve',
+              ],
+              [
+                'Un écart de 100 € est négligeable',
                 'controle-non-discriminant',
               ],
             ],

@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "9d54b11fd552fbf8e024e3f00d7303b318f1106fe67f1a3d5375e1c807109665",
+  "empreinte": "9314a8799ba05ba8cb44fd8bfbeb2599b0b5b42eb2fd731356e278b30aa33751",
   "sujet": {
     "id": "b2-08-derivees-composees-fonctions-economiques",
     "titre": "Dérivées composées et fonctions économiques",
@@ -67,15 +67,8 @@
                 "image": "/assets/cours/b2-07/v1/velo-sur-la-colline.webp",
                 "imageAlt": "Une colline vue de côté et trois fois le même enfant à vélo : il monte en pédalant fort, flèche verte +, roule à plat au sommet, trait bleu 0, puis descend, flèche rouge −. Sous chaque roue, un petit segment suit la pente.",
                 "paragraphs": [
-                  "Le vélo monte la colline, roule à plat tout en haut, puis redescend."
-                ],
-                "items": [
-                  "Le segment sous la roue → la tangente au point d’abscisse a",
-                  "La montée, flèche verte + → f′(a) > 0",
-                  "Le plat du sommet, trait bleu 0 → f′(a) = 0",
-                  "La descente, flèche rouge − → f′(a) < 0"
-                ],
-                "conclusion": "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente. f(a) dit où l’on est ; f′(a) dit de combien on monte, juste là."
+                  "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente. f(a) dit où l’on est ; f′(a) dit de combien on monte, juste là."
+                ]
               }
             },
             "metadonnees": {
@@ -106,14 +99,8 @@
                 "image": "/assets/cours/b2-07/v1/exposant-qui-saute.webp",
                 "imageAlt": "Un grand x debout sur un plongeoir : le petit 2 de son exposant saute et atterrit devant lui, on lit 2x. À côté, un caillou marqué 7 sur un sol plat, avec l’étiquette pente 0.",
                 "paragraphs": [
-                  "Le petit 2 en haut du x saute du plongeoir et atterrit devant lui. Le caillou 7, posé sur un sol plat, ne monte jamais."
-                ],
-                "items": [
-                  "Le 2 qui saute devant le x → l’exposant, qui descend en coefficient",
-                  "Le x resté seul sur le plongeoir → l’exposant diminué de un",
-                  "Le caillou 7 sur le sol plat → une constante, de dérivée nulle"
-                ],
-                "conclusion": "En maths, on écrit : (xⁿ)′ = n xⁿ⁻¹ ; (k)′ = 0 ; (k × u)′ = k × u′ ; (u + v)′ = u′ + v′. Ce sont les briques de toutes les dérivées de ce cours."
+                  "En maths, on écrit : (xⁿ)′ = n xⁿ⁻¹ ; (k)′ = 0 ; (k × u)′ = k × u′ ; (u + v)′ = u′ + v′. Ce sont les briques de toutes les dérivées de ce cours."
+                ]
               }
             },
             "metadonnees": {
@@ -144,14 +131,8 @@
                 "image": "/assets/cours/b2-07/v1/boule-de-neige.webp",
                 "imageAlt": "Une pente enneigée : on pousse une boule de neige qui roule en grossissant, petite, moyenne, puis très grosse. Derrière chaque boule, des traits de vitesse de plus en plus longs.",
                 "paragraphs": [
-                  "La boule de neige roule dans la pente : plus elle est grosse, plus elle ramasse de neige à chaque tour."
-                ],
-                "items": [
-                  "La taille de la boule → la valeur a e^(kx)",
-                  "La neige ramassée à chaque tour → la dérivée a k e^(kx)",
-                  "Les traits de vitesse, plus longs derrière la plus grosse → la dérivée, proportionnelle à la valeur"
-                ],
-                "conclusion": "En maths, on écrit : (a e^(kx))′ = a k e^(kx) : on multiplie par k, l’exposant reste. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                  "En maths, on écrit : (a e^(kx))′ = a k e^(kx) : on multiplie par k, l’exposant reste. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                ]
               }
             },
             "metadonnees": {
@@ -176,8 +157,8 @@
             "enonce": "Quelle est la dérivée de 300e^(−0,5x) ?",
             "options": [
               {
-                "id": "300e-moins-0-5x-l-exponentielle-reste-la-7b322df9",
-                "libelle": "300e^(−0,5x), l’exponentielle reste la même"
+                "id": "300e-moins-0-5x-051d6b19",
+                "libelle": "300e^(−0,5x)"
               },
               {
                 "id": "moins-150e-moins-0-5x-e55fc476",
@@ -194,8 +175,8 @@
                 "libelle": "Oui, dès que f′ s’annule"
               },
               {
-                "id": "non-il-faut-que-f-change-de-signe-en-4-2a2c4b2a",
-                "libelle": "Non : il faut que f′ change de signe en 4"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -219,14 +200,8 @@
                 "image": "/assets/cours/b2-07/v1/panneaux-de-la-route.webp",
                 "imageAlt": "Une route de montagne et une voiture. Au bord de la route, un panneau vert marqué + annonce la montée, un panneau rouge marqué − annonce la descente. Un petit repère d’altitude suit la voiture.",
                 "paragraphs": [
-                  "Au bord de la route de montagne, un panneau vert annonce la montée, un panneau rouge la descente."
-                ],
-                "items": [
-                  "Le panneau vert + → f′ > 0, f croissante",
-                  "Le panneau rouge − → f′ < 0, f décroissante",
-                  "L’altitude de la voiture → f(x), que le signe de f′ ne donne pas"
-                ],
-                "conclusion": "En maths, on écrit : f′ > 0 sur un intervalle : f y est croissante ; f′ < 0 : f y est décroissante. C’est le signe de f′ qu’on lit, pas celui de f."
+                  "En maths, on écrit : f′ > 0 sur un intervalle : f y est croissante ; f′ < 0 : f y est décroissante. C’est le signe de f′ qu’on lit, pas celui de f."
+                ]
               }
             },
             "metadonnees": {
@@ -257,14 +232,8 @@
                 "image": "/assets/cours/b2-07/v1/sommet-de-la-colline.webp",
                 "imageAlt": "Le cycliste au sommet de la colline, entre la montée et la descente, à côté d’un drapeau marqué sommet. Plus loin, un replat barré où la route continue de monter.",
                 "paragraphs": [
-                  "Le vélo s’arrête au sommet, entre la montée et la descente. Plus loin, sur un replat, la route reprend sa montée."
-                ],
-                "items": [
-                  "Le drapeau « sommet » → un maximum, f′ passe de + à −",
-                  "Le replat barré → f′ = 0 sans changement de signe : pas d’extremum",
-                  "La hauteur du drapeau → la valeur du maximum, f(a)"
-                ],
-                "conclusion": "En maths, on écrit : f′ s’annule en a en passant de + à − : f(a) est un maximum ; de − à + : un minimum. Le x du sommet n’est pas sa hauteur f(a)."
+                  "En maths, on écrit : f′ s’annule en a en passant de + à − : f(a) est un maximum ; de − à + : un minimum. Le x du sommet n’est pas sa hauteur f(a)."
+                ]
               }
             },
             "metadonnees": {
@@ -316,10 +285,6 @@
                   {
                     "rubrique": "La lettre de l’atelier",
                     "contenu": "Une lettre d’information mensuelle. Les abonnés arrivent vite, puis de moins en moins vite : leur nombre ne dépassera pas 3 000."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "Combien de voiles produire pour que chacune coûte le moins cher ? À quel prix vendre le sac ? Quand la lettre atteindra-t-elle 2 500 abonnés ?"
                   }
                 ]
               }
@@ -392,15 +357,8 @@
                 "image": "/assets/cours/b2-08/v1/potager-qui-s-agrandit.webp",
                 "imageAlt": "Un potager rectangulaire vu de dessus. Une jardinière recule la clôture du côté long d’un pas, un jardinier celle du côté court. La surface gagnée est faite de deux bandes colorées, l’une verte le long du côté court, l’autre orange le long du côté long, et d’un minuscule coin gris.",
                 "paragraphs": [
-                  "Le potager s’allonge et s’élargit en même temps : la surface gagnée est faite de deux bandes, et d’un coin si petit qu’on le néglige."
-                ],
-                "items": [
-                  "La longueur du potager → u",
-                  "La largeur du potager → v",
-                  "La bande verte et la bande orange → u′v et uv′, à ajouter",
-                  "Le minuscule coin gris → u′ × v′, qui n’est pas la dérivée"
-                ],
-                "conclusion": "En maths, on écrit : (uv)′ = u′v + uv′ : la longueur u qui grandit, fois la largeur v, plus la longueur u, fois la largeur qui grandit. Pas u′ × v′, le petit coin."
+                  "En maths, on écrit : (uv)′ = u′v + uv′ : la longueur u qui grandit, fois la largeur v, plus la longueur u, fois la largeur qui grandit. Pas u′ × v′, le petit coin."
+                ]
               }
             },
             "metadonnees": {
@@ -622,8 +580,8 @@
                 "libelle": "2x e^(x²)"
               },
               {
-                "id": "e-x-l-exponentielle-reste-la-meme-2493d34f",
-                "libelle": "e^(x²), l’exponentielle reste la même"
+                "id": "e-x-b7bd7ca8",
+                "libelle": "e^(x²)"
               }
             ]
           },
@@ -632,8 +590,8 @@
             "enonce": "Quelle est la dérivée de ln(3x), pour x > 0 ?",
             "options": [
               {
-                "id": "3-3x-soit-1-x-fef00d2e",
-                "libelle": "3/(3x), soit 1/x"
+                "id": "1-x-cf2ae21a",
+                "libelle": "1/x"
               },
               {
                 "id": "1-3x-6e15a49f",
@@ -661,14 +619,8 @@
                 "image": "/assets/cours/b2-08/v1/deux-engrenages.webp",
                 "imageAlt": "Une manivelle fait tourner une petite roue dentée marquée u, qui entraîne une grande roue dentée marquée e. Un petit drapeau sur chaque roue montre combien elle a tourné.",
                 "paragraphs": [
-                  "La manivelle fait tourner la petite roue, qui fait tourner la grande : pour savoir à quelle vitesse tourne la grande roue, il faut aussi la vitesse de la petite."
-                ],
-                "items": [
-                  "La petite roue marquée u → la fonction u, à l’intérieur",
-                  "La grande roue marquée e → e^u ou ln u, à l’extérieur",
-                  "La vitesse de la petite roue → u′, le facteur à ne pas oublier"
-                ],
-                "conclusion": "En maths, on écrit : (e^u)′ = u′e^u et (ln u)′ = u′/u, pour u > 0. On dérive la grande roue, puis on multiplie par u′, la vitesse de la petite."
+                  "En maths, on écrit : (e^u)′ = u′e^u et (ln u)′ = u′/u, pour u > 0. On dérive la grande roue, puis on multiplie par u′, la vitesse de la petite."
+                ]
               }
             },
             "metadonnees": {
@@ -803,8 +755,8 @@
                       "libelle": "f a un maximum en 1, où f′ s’annule"
                     },
                     {
-                      "id": "f-est-decroissante-f-x-0-nulle-seulement-a74e156f",
-                      "libelle": "f est décroissante : f′(x) ≤ 0, nulle seulement en 1"
+                      "id": "f-est-decroissante-3c8b9038",
+                      "libelle": "f est décroissante"
                     }
                   ]
                 }
@@ -865,12 +817,12 @@
             "enonce": "Produire 40 voiles coûte 9 200 €, en produire 41 coûte 9 230 €. Que coûte la 41ᵉ voile ?",
             "options": [
               {
-                "id": "30-eur-l-ecart-entre-les-deux-couts-tota-3c7d3334",
-                "libelle": "30 €, l’écart entre les deux coûts totaux"
+                "id": "30-eur-f8721423",
+                "libelle": "30 €"
               },
               {
-                "id": "9-230-eur-41-environ-225-eur-c93f8930",
-                "libelle": "9 230 € ÷ 41, environ 225 €"
+                "id": "environ-225-eur-7d368b0a",
+                "libelle": "Environ 225 €"
               }
             ]
           },
@@ -1676,12 +1628,12 @@
                   "enonce": "Pour quelle production le coût moyen est-il minimal ?",
                   "options": [
                     {
-                      "id": "q-2-dizaines-ou-le-cout-marginal-est-le-378bafea",
-                      "libelle": "q = 2 dizaines, où le coût marginal est le plus bas"
+                      "id": "q-2-dizaines-b8435693",
+                      "libelle": "q = 2 dizaines"
                     },
                     {
-                      "id": "q-5-dizaines-cm-s-annule-en-5-en-passant-e59287aa",
-                      "libelle": "q = 5 dizaines : CM′ s’annule en 5 en passant de − à +"
+                      "id": "q-5-dizaines-408e7fd3",
+                      "libelle": "q = 5 dizaines"
                     }
                   ]
                 }
@@ -1724,8 +1676,8 @@
                 "libelle": "p × D(p) euros"
               },
               {
-                "id": "d-p-le-nombre-de-sacs-vendus-53c3a3fc",
-                "libelle": "D(p), le nombre de sacs vendus"
+                "id": "d-p-euros-e7b52f15",
+                "libelle": "D(p) euros"
               }
             ]
           },
@@ -2758,15 +2710,8 @@
                 "image": "/assets/cours/b2-08/v1/nombre-secret.webp",
                 "imageAlt": "Deux amis jouent au nombre secret. Une ficelle graduée de 1 à 100 est tendue entre deux poteaux ; l’une coupe la ficelle en son milieu, à 50, avec des ciseaux ; l’autre répond « plus grand ! ». La moitié gauche est grisée, la moitié droite reste colorée.",
                 "paragraphs": [
-                  "On cherche un nombre caché entre 1 et 100. À chaque essai, on coupe la plage en deux et on garde la moitié où il se cache."
-                ],
-                "items": [
-                  "La ficelle de 1 à 100 → l’intervalle de départ [a ; b]",
-                  "Les ciseaux au milieu → le milieu m = (a + b)/2",
-                  "La réponse « plus grand ! » → le signe de f(m) − k",
-                  "La moitié restée colorée → le nouvel encadrement"
-                ],
-                "conclusion": "En maths, on écrit : la dichotomie coupe [a ; b] en son milieu m, puis garde la moitié aux bornes de laquelle f(x) − k change de signe. Chaque coupe divise l’encadrement par deux."
+                  "En maths, on écrit : la dichotomie coupe [a ; b] en son milieu m, puis garde la moitié aux bornes de laquelle f(x) − k change de signe. Chaque coupe divise l’encadrement par deux."
+                ]
               }
             },
             "metadonnees": {
@@ -2905,8 +2850,8 @@
                   "enonce": "Combien de solutions a l’équation N(t) = 2 500 sur [0 ; 20] ?",
                   "options": [
                     {
-                      "id": "un-seul-mois-t-n-est-strictement-croissa-adf78de5",
-                      "libelle": "Un seul mois t : N est strictement croissante et 2 500 est entre N(0) et N(20)"
+                      "id": "un-seul-mois-t-505de940",
+                      "libelle": "Un seul mois t"
                     },
                     {
                       "id": "deux-une-a-la-montee-et-une-a-la-descent-62a4ed37",
@@ -2924,8 +2869,8 @@
                   "enonce": "Dichotomie sur [0 ; 20] : N(10) ≈ 2 509,62. Quelle moitié garder ?",
                   "options": [
                     {
-                      "id": "0-10-car-n-10-depasse-deja-2-500-97b9f941",
-                      "libelle": "[0 ; 10], car N(10) dépasse déjà 2 500"
+                      "id": "0-10-7b49918e",
+                      "libelle": "[0 ; 10]"
                     },
                     {
                       "id": "10-20-la-moitie-qui-suit-a730e6f1",
@@ -3286,15 +3231,8 @@
                 "image": "/assets/cours/b2-07/v1/velo-sur-la-colline.webp",
                 "imageAlt": "Une colline vue de côté et trois fois le même enfant à vélo : il monte en pédalant fort, flèche verte +, roule à plat au sommet, trait bleu 0, puis descend, flèche rouge −. Sous chaque roue, un petit segment suit la pente.",
                 "paragraphs": [
-                  "Le vélo monte la colline, roule à plat tout en haut, puis redescend."
-                ],
-                "items": [
-                  "Le segment sous la roue → la tangente au point d’abscisse a",
-                  "La montée, flèche verte + → f′(a) > 0",
-                  "Le plat du sommet, trait bleu 0 → f′(a) = 0",
-                  "La descente, flèche rouge − → f′(a) < 0"
-                ],
-                "conclusion": "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente. f(a) dit où l’on est ; f′(a) dit de combien on monte, juste là."
+                  "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente. f(a) dit où l’on est ; f′(a) dit de combien on monte, juste là."
+                ]
               }
             },
             "metadonnees": {
@@ -3332,14 +3270,8 @@
                 "image": "/assets/cours/b2-07/v1/exposant-qui-saute.webp",
                 "imageAlt": "Un grand x debout sur un plongeoir : le petit 2 de son exposant saute et atterrit devant lui, on lit 2x. À côté, un caillou marqué 7 sur un sol plat, avec l’étiquette pente 0.",
                 "paragraphs": [
-                  "Le petit 2 en haut du x saute du plongeoir et atterrit devant lui. Le caillou 7, posé sur un sol plat, ne monte jamais."
-                ],
-                "items": [
-                  "Le 2 qui saute devant le x → l’exposant, qui descend en coefficient",
-                  "Le x resté seul sur le plongeoir → l’exposant diminué de un",
-                  "Le caillou 7 sur le sol plat → une constante, de dérivée nulle"
-                ],
-                "conclusion": "En maths, on écrit : (xⁿ)′ = n xⁿ⁻¹ ; (k)′ = 0 ; (k × u)′ = k × u′ ; (u + v)′ = u′ + v′. Ce sont les briques de toutes les dérivées de ce cours."
+                  "En maths, on écrit : (xⁿ)′ = n xⁿ⁻¹ ; (k)′ = 0 ; (k × u)′ = k × u′ ; (u + v)′ = u′ + v′. Ce sont les briques de toutes les dérivées de ce cours."
+                ]
               }
             },
             "metadonnees": {
@@ -3377,14 +3309,8 @@
                 "image": "/assets/cours/b2-07/v1/boule-de-neige.webp",
                 "imageAlt": "Une pente enneigée : on pousse une boule de neige qui roule en grossissant, petite, moyenne, puis très grosse. Derrière chaque boule, des traits de vitesse de plus en plus longs.",
                 "paragraphs": [
-                  "La boule de neige roule dans la pente : plus elle est grosse, plus elle ramasse de neige à chaque tour."
-                ],
-                "items": [
-                  "La taille de la boule → la valeur a e^(kx)",
-                  "La neige ramassée à chaque tour → la dérivée a k e^(kx)",
-                  "Les traits de vitesse, plus longs derrière la plus grosse → la dérivée, proportionnelle à la valeur"
-                ],
-                "conclusion": "En maths, on écrit : (a e^(kx))′ = a k e^(kx) : on multiplie par k, l’exposant reste. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                  "En maths, on écrit : (a e^(kx))′ = a k e^(kx) : on multiplie par k, l’exposant reste. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                ]
               }
             },
             "metadonnees": {
@@ -3416,8 +3342,8 @@
             "enonce": "Quelle est la dérivée de 300e^(−0,5x) ?",
             "options": [
               {
-                "id": "300e-moins-0-5x-l-exponentielle-reste-la-7b322df9",
-                "libelle": "300e^(−0,5x), l’exponentielle reste la même"
+                "id": "300e-moins-0-5x-051d6b19",
+                "libelle": "300e^(−0,5x)"
               },
               {
                 "id": "moins-150e-moins-0-5x-e55fc476",
@@ -3434,13 +3360,13 @@
                 "libelle": "Oui, dès que f′ s’annule"
               },
               {
-                "id": "non-il-faut-que-f-change-de-signe-en-4-2a2c4b2a",
-                "libelle": "Non : il faut que f′ change de signe en 4"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
         },
-        "notes": "• Avant la révélation, faire dériver 5x³ − 2x + 7 au tableau à main levée : 15x² − 2, le 3 saute devant.\n• À la révélation, revenir sur l’écran d’image de chaque erreur : la boule de neige, puis le sommet.",
+        "notes": "• Avant la révélation, faire dériver 5x³ − 2x + 7 au tableau à main levée : 15x² − 2, le 3 saute devant.\n• À la révélation, revenir sur l’écran d’image de chaque erreur : la boule de neige, puis le sommet.\n• Correction de « Non » : il faut que f′ change de signe en 4.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3457,8 +3383,8 @@
           },
           {
             "questionId": "b2-08-a1-vote-extremum",
-            "bonneReponse": "Non : il faut que f′ change de signe en 4",
-            "optionId": "non-il-faut-que-f-change-de-signe-en-4-2a2c4b2a",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "extremum-sans-changement-de-signe",
@@ -3473,8 +3399,8 @@
             "enonce": "Quelle est la dérivée de 300e^(−0,5x) ?",
             "options": [
               {
-                "id": "300e-moins-0-5x-l-exponentielle-reste-la-7b322df9",
-                "libelle": "300e^(−0,5x), l’exponentielle reste la même"
+                "id": "300e-moins-0-5x-051d6b19",
+                "libelle": "300e^(−0,5x)"
               },
               {
                 "id": "moins-150e-moins-0-5x-e55fc476",
@@ -3491,8 +3417,8 @@
                 "libelle": "Oui, dès que f′ s’annule"
               },
               {
-                "id": "non-il-faut-que-f-change-de-signe-en-4-2a2c4b2a",
-                "libelle": "Non : il faut que f′ change de signe en 4"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -3518,14 +3444,8 @@
                 "image": "/assets/cours/b2-07/v1/panneaux-de-la-route.webp",
                 "imageAlt": "Une route de montagne et une voiture. Au bord de la route, un panneau vert marqué + annonce la montée, un panneau rouge marqué − annonce la descente. Un petit repère d’altitude suit la voiture.",
                 "paragraphs": [
-                  "Au bord de la route de montagne, un panneau vert annonce la montée, un panneau rouge la descente."
-                ],
-                "items": [
-                  "Le panneau vert + → f′ > 0, f croissante",
-                  "Le panneau rouge − → f′ < 0, f décroissante",
-                  "L’altitude de la voiture → f(x), que le signe de f′ ne donne pas"
-                ],
-                "conclusion": "En maths, on écrit : f′ > 0 sur un intervalle : f y est croissante ; f′ < 0 : f y est décroissante. C’est le signe de f′ qu’on lit, pas celui de f."
+                  "En maths, on écrit : f′ > 0 sur un intervalle : f y est croissante ; f′ < 0 : f y est décroissante. C’est le signe de f′ qu’on lit, pas celui de f."
+                ]
               }
             },
             "metadonnees": {
@@ -3563,14 +3483,8 @@
                 "image": "/assets/cours/b2-07/v1/sommet-de-la-colline.webp",
                 "imageAlt": "Le cycliste au sommet de la colline, entre la montée et la descente, à côté d’un drapeau marqué sommet. Plus loin, un replat barré où la route continue de monter.",
                 "paragraphs": [
-                  "Le vélo s’arrête au sommet, entre la montée et la descente. Plus loin, sur un replat, la route reprend sa montée."
-                ],
-                "items": [
-                  "Le drapeau « sommet » → un maximum, f′ passe de + à −",
-                  "Le replat barré → f′ = 0 sans changement de signe : pas d’extremum",
-                  "La hauteur du drapeau → la valeur du maximum, f(a)"
-                ],
-                "conclusion": "En maths, on écrit : f′ s’annule en a en passant de + à − : f(a) est un maximum ; de − à + : un minimum. Le x du sommet n’est pas sa hauteur f(a)."
+                  "En maths, on écrit : f′ s’annule en a en passant de + à − : f(a) est un maximum ; de − à + : un minimum. Le x du sommet n’est pas sa hauteur f(a)."
+                ]
               }
             },
             "metadonnees": {
@@ -3629,10 +3543,6 @@
                   {
                     "rubrique": "La lettre de l’atelier",
                     "contenu": "Une lettre d’information mensuelle. Les abonnés arrivent vite, puis de moins en moins vite : leur nombre ne dépassera pas 3 000."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "Combien de voiles produire pour que chacune coûte le moins cher ? À quel prix vendre le sac ? Quand la lettre atteindra-t-elle 2 500 abonnés ?"
                   }
                 ]
               }
@@ -3646,7 +3556,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire les trois questions d’Hélène : combien produire, à quel prix vendre, quand atteindre l’objectif d’abonnés.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3719,15 +3629,8 @@
                 "image": "/assets/cours/b2-08/v1/potager-qui-s-agrandit.webp",
                 "imageAlt": "Un potager rectangulaire vu de dessus. Une jardinière recule la clôture du côté long d’un pas, un jardinier celle du côté court. La surface gagnée est faite de deux bandes colorées, l’une verte le long du côté court, l’autre orange le long du côté long, et d’un minuscule coin gris.",
                 "paragraphs": [
-                  "Le potager s’allonge et s’élargit en même temps : la surface gagnée est faite de deux bandes, et d’un coin si petit qu’on le néglige."
-                ],
-                "items": [
-                  "La longueur du potager → u",
-                  "La largeur du potager → v",
-                  "La bande verte et la bande orange → u′v et uv′, à ajouter",
-                  "Le minuscule coin gris → u′ × v′, qui n’est pas la dérivée"
-                ],
-                "conclusion": "En maths, on écrit : (uv)′ = u′v + uv′ : la longueur u qui grandit, fois la largeur v, plus la longueur u, fois la largeur qui grandit. Pas u′ × v′, le petit coin."
+                  "En maths, on écrit : (uv)′ = u′v + uv′ : la longueur u qui grandit, fois la largeur v, plus la longueur u, fois la largeur qui grandit. Pas u′ × v′, le petit coin."
+                ]
               }
             },
             "metadonnees": {
@@ -4099,8 +4002,8 @@
                 "libelle": "2x e^(x²)"
               },
               {
-                "id": "e-x-l-exponentielle-reste-la-meme-2493d34f",
-                "libelle": "e^(x²), l’exponentielle reste la même"
+                "id": "e-x-b7bd7ca8",
+                "libelle": "e^(x²)"
               }
             ]
           },
@@ -4109,8 +4012,8 @@
             "enonce": "Quelle est la dérivée de ln(3x), pour x > 0 ?",
             "options": [
               {
-                "id": "3-3x-soit-1-x-fef00d2e",
-                "libelle": "3/(3x), soit 1/x"
+                "id": "1-x-cf2ae21a",
+                "libelle": "1/x"
               },
               {
                 "id": "1-3x-6e15a49f",
@@ -4119,7 +4022,7 @@
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « 1/x » : 3/(3x).",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -4136,8 +4039,8 @@
           },
           {
             "questionId": "b2-08-a2-vote-ln",
-            "bonneReponse": "3/(3x), soit 1/x",
-            "optionId": "3-3x-soit-1-x-fef00d2e",
+            "bonneReponse": "1/x",
+            "optionId": "1-x-cf2ae21a",
             "confusions": [
               {
                 "id": "u-prime-oublie",
@@ -4156,8 +4059,8 @@
                 "libelle": "2x e^(x²)"
               },
               {
-                "id": "e-x-l-exponentielle-reste-la-meme-2493d34f",
-                "libelle": "e^(x²), l’exponentielle reste la même"
+                "id": "e-x-b7bd7ca8",
+                "libelle": "e^(x²)"
               }
             ]
           },
@@ -4166,8 +4069,8 @@
             "enonce": "Quelle est la dérivée de ln(3x), pour x > 0 ?",
             "options": [
               {
-                "id": "3-3x-soit-1-x-fef00d2e",
-                "libelle": "3/(3x), soit 1/x"
+                "id": "1-x-cf2ae21a",
+                "libelle": "1/x"
               },
               {
                 "id": "1-3x-6e15a49f",
@@ -4197,14 +4100,8 @@
                 "image": "/assets/cours/b2-08/v1/deux-engrenages.webp",
                 "imageAlt": "Une manivelle fait tourner une petite roue dentée marquée u, qui entraîne une grande roue dentée marquée e. Un petit drapeau sur chaque roue montre combien elle a tourné.",
                 "paragraphs": [
-                  "La manivelle fait tourner la petite roue, qui fait tourner la grande : pour savoir à quelle vitesse tourne la grande roue, il faut aussi la vitesse de la petite."
-                ],
-                "items": [
-                  "La petite roue marquée u → la fonction u, à l’intérieur",
-                  "La grande roue marquée e → e^u ou ln u, à l’extérieur",
-                  "La vitesse de la petite roue → u′, le facteur à ne pas oublier"
-                ],
-                "conclusion": "En maths, on écrit : (e^u)′ = u′e^u et (ln u)′ = u′/u, pour u > 0. On dérive la grande roue, puis on multiplie par u′, la vitesse de la petite."
+                  "En maths, on écrit : (e^u)′ = u′e^u et (ln u)′ = u′/u, pour u > 0. On dérive la grande roue, puis on multiplie par u′, la vitesse de la petite."
+                ]
               }
             },
             "metadonnees": {
@@ -4353,8 +4250,8 @@
                       "libelle": "f a un maximum en 1, où f′ s’annule"
                     },
                     {
-                      "id": "f-est-decroissante-f-x-0-nulle-seulement-a74e156f",
-                      "libelle": "f est décroissante : f′(x) ≤ 0, nulle seulement en 1"
+                      "id": "f-est-decroissante-3c8b9038",
+                      "libelle": "f est décroissante"
                     }
                   ]
                 }
@@ -4414,8 +4311,8 @@
           },
           {
             "questionId": "b2-08-a2-calcul-formel",
-            "bonneReponse": "f est décroissante : f′(x) ≤ 0, nulle seulement en 1",
-            "optionId": "f-est-decroissante-f-x-0-nulle-seulement-a74e156f",
+            "bonneReponse": "f est décroissante",
+            "optionId": "f-est-decroissante-3c8b9038",
             "confusions": [
               {
                 "id": "extremum-sans-changement-de-signe",
@@ -4464,8 +4361,8 @@
                 "libelle": "f a un maximum en 1, où f′ s’annule"
               },
               {
-                "id": "f-est-decroissante-f-x-0-nulle-seulement-a74e156f",
-                "libelle": "f est décroissante : f′(x) ≤ 0, nulle seulement en 1"
+                "id": "f-est-decroissante-3c8b9038",
+                "libelle": "f est décroissante"
               }
             ]
           },
@@ -4535,12 +4432,12 @@
             "enonce": "Produire 40 voiles coûte 9 200 €, en produire 41 coûte 9 230 €. Que coûte la 41ᵉ voile ?",
             "options": [
               {
-                "id": "30-eur-l-ecart-entre-les-deux-couts-tota-3c7d3334",
-                "libelle": "30 €, l’écart entre les deux coûts totaux"
+                "id": "30-eur-f8721423",
+                "libelle": "30 €"
               },
               {
-                "id": "9-230-eur-41-environ-225-eur-c93f8930",
-                "libelle": "9 230 € ÷ 41, environ 225 €"
+                "id": "environ-225-eur-7d368b0a",
+                "libelle": "Environ 225 €"
               }
             ]
           },
@@ -4559,14 +4456,14 @@
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « 30 € » : l’écart entre les deux coûts totaux.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-08-a3-vote-unite",
-            "bonneReponse": "30 €, l’écart entre les deux coûts totaux",
-            "optionId": "30-eur-l-ecart-entre-les-deux-couts-tota-3c7d3334",
+            "bonneReponse": "30 €",
+            "optionId": "30-eur-f8721423",
             "confusions": [
               {
                 "id": "cout-moyen-et-marginal-confondus",
@@ -4592,12 +4489,12 @@
             "enonce": "Produire 40 voiles coûte 9 200 €, en produire 41 coûte 9 230 €. Que coûte la 41ᵉ voile ?",
             "options": [
               {
-                "id": "30-eur-l-ecart-entre-les-deux-couts-tota-3c7d3334",
-                "libelle": "30 €, l’écart entre les deux coûts totaux"
+                "id": "30-eur-f8721423",
+                "libelle": "30 €"
               },
               {
-                "id": "9-230-eur-41-environ-225-eur-c93f8930",
-                "libelle": "9 230 € ÷ 41, environ 225 €"
+                "id": "environ-225-eur-7d368b0a",
+                "libelle": "Environ 225 €"
               }
             ]
           },
@@ -5433,12 +5330,12 @@
                   "enonce": "Pour quelle production le coût moyen est-il minimal ?",
                   "options": [
                     {
-                      "id": "q-2-dizaines-ou-le-cout-marginal-est-le-378bafea",
-                      "libelle": "q = 2 dizaines, où le coût marginal est le plus bas"
+                      "id": "q-2-dizaines-b8435693",
+                      "libelle": "q = 2 dizaines"
                     },
                     {
-                      "id": "q-5-dizaines-cm-s-annule-en-5-en-passant-e59287aa",
-                      "libelle": "q = 5 dizaines : CM′ s’annule en 5 en passant de − à +"
+                      "id": "q-5-dizaines-408e7fd3",
+                      "libelle": "q = 5 dizaines"
                     }
                   ]
                 }
@@ -5481,8 +5378,8 @@
           },
           {
             "questionId": "b2-08-a3-minimum-cout-moyen",
-            "bonneReponse": "q = 5 dizaines : CM′ s’annule en 5 en passant de − à +",
-            "optionId": "q-5-dizaines-cm-s-annule-en-5-en-passant-e59287aa",
+            "bonneReponse": "q = 5 dizaines",
+            "optionId": "q-5-dizaines-408e7fd3",
             "confusions": [
               {
                 "id": "cout-moyen-et-marginal-confondus",
@@ -5517,12 +5414,12 @@
             "enonce": "Pour quelle production le coût moyen est-il minimal ?",
             "options": [
               {
-                "id": "q-2-dizaines-ou-le-cout-marginal-est-le-378bafea",
-                "libelle": "q = 2 dizaines, où le coût marginal est le plus bas"
+                "id": "q-2-dizaines-b8435693",
+                "libelle": "q = 2 dizaines"
               },
               {
-                "id": "q-5-dizaines-cm-s-annule-en-5-en-passant-e59287aa",
-                "libelle": "q = 5 dizaines : CM′ s’annule en 5 en passant de − à +"
+                "id": "q-5-dizaines-408e7fd3",
+                "libelle": "q = 5 dizaines"
               }
             ]
           },
@@ -5565,8 +5462,8 @@
                 "libelle": "p × D(p) euros"
               },
               {
-                "id": "d-p-le-nombre-de-sacs-vendus-53c3a3fc",
-                "libelle": "D(p), le nombre de sacs vendus"
+                "id": "d-p-euros-e7b52f15",
+                "libelle": "D(p) euros"
               }
             ]
           },
@@ -5622,8 +5519,8 @@
                 "libelle": "p × D(p) euros"
               },
               {
-                "id": "d-p-le-nombre-de-sacs-vendus-53c3a3fc",
-                "libelle": "D(p), le nombre de sacs vendus"
+                "id": "d-p-euros-e7b52f15",
+                "libelle": "D(p) euros"
               }
             ]
           },
@@ -6836,15 +6733,8 @@
                 "image": "/assets/cours/b2-08/v1/nombre-secret.webp",
                 "imageAlt": "Deux amis jouent au nombre secret. Une ficelle graduée de 1 à 100 est tendue entre deux poteaux ; l’une coupe la ficelle en son milieu, à 50, avec des ciseaux ; l’autre répond « plus grand ! ». La moitié gauche est grisée, la moitié droite reste colorée.",
                 "paragraphs": [
-                  "On cherche un nombre caché entre 1 et 100. À chaque essai, on coupe la plage en deux et on garde la moitié où il se cache."
-                ],
-                "items": [
-                  "La ficelle de 1 à 100 → l’intervalle de départ [a ; b]",
-                  "Les ciseaux au milieu → le milieu m = (a + b)/2",
-                  "La réponse « plus grand ! » → le signe de f(m) − k",
-                  "La moitié restée colorée → le nouvel encadrement"
-                ],
-                "conclusion": "En maths, on écrit : la dichotomie coupe [a ; b] en son milieu m, puis garde la moitié aux bornes de laquelle f(x) − k change de signe. Chaque coupe divise l’encadrement par deux."
+                  "En maths, on écrit : la dichotomie coupe [a ; b] en son milieu m, puis garde la moitié aux bornes de laquelle f(x) − k change de signe. Chaque coupe divise l’encadrement par deux."
+                ]
               }
             },
             "metadonnees": {
@@ -7004,8 +6894,8 @@
                   "enonce": "Combien de solutions a l’équation N(t) = 2 500 sur [0 ; 20] ?",
                   "options": [
                     {
-                      "id": "un-seul-mois-t-n-est-strictement-croissa-adf78de5",
-                      "libelle": "Un seul mois t : N est strictement croissante et 2 500 est entre N(0) et N(20)"
+                      "id": "un-seul-mois-t-505de940",
+                      "libelle": "Un seul mois t"
                     },
                     {
                       "id": "deux-une-a-la-montee-et-une-a-la-descent-62a4ed37",
@@ -7023,8 +6913,8 @@
                   "enonce": "Dichotomie sur [0 ; 20] : N(10) ≈ 2 509,62. Quelle moitié garder ?",
                   "options": [
                     {
-                      "id": "0-10-car-n-10-depasse-deja-2-500-97b9f941",
-                      "libelle": "[0 ; 10], car N(10) dépasse déjà 2 500"
+                      "id": "0-10-7b49918e",
+                      "libelle": "[0 ; 10]"
                     },
                     {
                       "id": "10-20-la-moitie-qui-suit-a730e6f1",
@@ -7077,8 +6967,8 @@
         "corriges": [
           {
             "questionId": "b2-08-a4-nombre-solutions",
-            "bonneReponse": "Un seul mois t : N est strictement croissante et 2 500 est entre N(0) et N(20)",
-            "optionId": "un-seul-mois-t-n-est-strictement-croissa-adf78de5",
+            "bonneReponse": "Un seul mois t",
+            "optionId": "un-seul-mois-t-505de940",
             "confusions": [
               {
                 "id": "nombre-de-solutions-sans-variations",
@@ -7088,8 +6978,8 @@
           },
           {
             "questionId": "b2-08-a4-moitie",
-            "bonneReponse": "[0 ; 10], car N(10) dépasse déjà 2 500",
-            "optionId": "0-10-car-n-10-depasse-deja-2-500-97b9f941",
+            "bonneReponse": "[0 ; 10]",
+            "optionId": "0-10-7b49918e",
             "confusions": [
               {
                 "id": "dichotomie-mauvaise-moitie",
@@ -7126,8 +7016,8 @@
             "enonce": "Combien de solutions a l’équation N(t) = 2 500 sur [0 ; 20] ?",
             "options": [
               {
-                "id": "un-seul-mois-t-n-est-strictement-croissa-adf78de5",
-                "libelle": "Un seul mois t : N est strictement croissante et 2 500 est entre N(0) et N(20)"
+                "id": "un-seul-mois-t-505de940",
+                "libelle": "Un seul mois t"
               },
               {
                 "id": "deux-une-a-la-montee-et-une-a-la-descent-62a4ed37",
@@ -7140,8 +7030,8 @@
             "enonce": "Dichotomie sur [0 ; 20] : N(10) ≈ 2 509,62. Quelle moitié garder ?",
             "options": [
               {
-                "id": "0-10-car-n-10-depasse-deja-2-500-97b9f941",
-                "libelle": "[0 ; 10], car N(10) dépasse déjà 2 500"
+                "id": "0-10-7b49918e",
+                "libelle": "[0 ; 10]"
               },
               {
                 "id": "10-20-la-moitie-qui-suit-a730e6f1",
@@ -7502,14 +7392,14 @@
             }
           }
         },
-        "notes": "• Tous reçoivent les deux questions obligatoires (dérivée d’un produit, nombre de solutions de f(x) = k), en plus de leurs points faibles.",
+        "notes": "• Tous reçoivent les deux questions obligatoires (dérivée d’un produit, nombre de solutions de f(x) = k), en plus de leurs points faibles.\n• Correction de « u′v + uv′ » : on dérive l’un en gardant l’autre, puis l’inverse.\n• Correction de « u′v − uv′ » : on commence par la dérivée du haut.\n• Correction de « v² » : le dénominateur au carré.\n• Correction de « 6x e^(3x²) » : on multiplie par u′ = 6x.\n• Correction de « 5/(5x + 1) » : u′ sur u.\n• Correction de « 3,4 » : la borne de gauche.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-08-r-produit",
-            "bonneReponse": "u′v + uv′ : on dérive l’un en gardant l’autre, puis l’inverse",
-            "optionId": "u-v-plus-uv-on-derive-l-un-en-gardant-l-53814dff",
+            "bonneReponse": "u′v + uv′",
+            "optionId": "u-v-plus-uv-6d97f0dd",
             "confusions": [
               {
                 "id": "produit-derive-terme-a-terme",
@@ -7519,8 +7409,8 @@
           },
           {
             "questionId": "b2-08-r-quotient",
-            "bonneReponse": "u′v − uv′, en commençant par la dérivée du haut",
-            "optionId": "u-v-moins-uv-en-commencant-par-la-derive-d1956e8a",
+            "bonneReponse": "u′v − uv′",
+            "optionId": "u-v-moins-uv-3a681b45",
             "confusions": [
               {
                 "id": "quotient-signe-inverse",
@@ -7530,8 +7420,8 @@
           },
           {
             "questionId": "b2-08-r-quotient-carre",
-            "bonneReponse": "v², le dénominateur au carré",
-            "optionId": "v-le-denominateur-au-carre-4af905f9",
+            "bonneReponse": "v²",
+            "optionId": "v-bcc7fd1b",
             "confusions": [
               {
                 "id": "quotient-sans-carre",
@@ -7541,8 +7431,8 @@
           },
           {
             "questionId": "b2-08-r-exp-u",
-            "bonneReponse": "6x e^(3x²) : on multiplie par u′ = 6x",
-            "optionId": "6x-e-3x-on-multiplie-par-u-6x-4fbd6e8d",
+            "bonneReponse": "6x e^(3x²)",
+            "optionId": "6x-e-3x-a57ceeab",
             "confusions": [
               {
                 "id": "u-prime-oublie",
@@ -7552,8 +7442,8 @@
           },
           {
             "questionId": "b2-08-r-ln-u",
-            "bonneReponse": "5/(5x + 1) : u′ sur u",
-            "optionId": "5-5x-plus-1-u-sur-u-3963adc1",
+            "bonneReponse": "5/(5x + 1)",
+            "optionId": "5-5x-plus-1-58c53d2a",
             "confusions": [
               {
                 "id": "u-prime-oublie",
@@ -7618,8 +7508,8 @@
           },
           {
             "questionId": "b2-08-r-balayage",
-            "bonneReponse": "3,4, la borne de gauche",
-            "optionId": "3-4-la-borne-de-gauche-8888cde6",
+            "bonneReponse": "3,4",
+            "optionId": "3-4-5cc3ec01",
             "confusions": [
               {
                 "id": "balayage-mal-encadre",
@@ -7645,12 +7535,12 @@
             "enonce": "Quelle est la dérivée de u × v ?",
             "options": [
               {
-                "id": "u-v-plus-uv-on-derive-l-un-en-gardant-l-53814dff",
-                "libelle": "u′v + uv′ : on dérive l’un en gardant l’autre, puis l’inverse"
+                "id": "u-v-plus-uv-6d97f0dd",
+                "libelle": "u′v + uv′"
               },
               {
-                "id": "u-v-le-produit-des-derivees-e7255340",
-                "libelle": "u′ × v′ : le produit des dérivées"
+                "id": "u-v-2f71bec5",
+                "libelle": "u′ × v′"
               }
             ]
           },
@@ -7659,8 +7549,8 @@
             "enonce": "Quel est le numérateur de la dérivée de u/v ?",
             "options": [
               {
-                "id": "u-v-moins-uv-en-commencant-par-la-derive-d1956e8a",
-                "libelle": "u′v − uv′, en commençant par la dérivée du haut"
+                "id": "u-v-moins-uv-3a681b45",
+                "libelle": "u′v − uv′"
               },
               {
                 "id": "uv-moins-u-v-634a5cf8",
@@ -7673,12 +7563,12 @@
             "enonce": "Quel est le dénominateur de la dérivée de u/v ?",
             "options": [
               {
-                "id": "v-le-denominateur-au-carre-4af905f9",
-                "libelle": "v², le dénominateur au carré"
+                "id": "v-bcc7fd1b",
+                "libelle": "v²"
               },
               {
-                "id": "v-le-denominateur-tel-quel-3043b616",
-                "libelle": "v, le dénominateur tel quel"
+                "id": "v-4c94485e",
+                "libelle": "v"
               }
             ]
           },
@@ -7687,12 +7577,12 @@
             "enonce": "Quelle est la dérivée de e^(3x²) ?",
             "options": [
               {
-                "id": "e-3x-l-exponentielle-reste-la-meme-42160c98",
-                "libelle": "e^(3x²) : l’exponentielle reste la même"
+                "id": "e-3x-003e53c3",
+                "libelle": "e^(3x²)"
               },
               {
-                "id": "6x-e-3x-on-multiplie-par-u-6x-4fbd6e8d",
-                "libelle": "6x e^(3x²) : on multiplie par u′ = 6x"
+                "id": "6x-e-3x-a57ceeab",
+                "libelle": "6x e^(3x²)"
               }
             ]
           },
@@ -7701,12 +7591,12 @@
             "enonce": "Quelle est la dérivée de ln(5x + 1), pour x ≥ 0 ?",
             "options": [
               {
-                "id": "1-5x-plus-1-un-sur-u-96a40de7",
-                "libelle": "1/(5x + 1) : un sur u"
+                "id": "1-5x-plus-1-e963bb13",
+                "libelle": "1/(5x + 1)"
               },
               {
-                "id": "5-5x-plus-1-u-sur-u-3963adc1",
-                "libelle": "5/(5x + 1) : u′ sur u"
+                "id": "5-5x-plus-1-58c53d2a",
+                "libelle": "5/(5x + 1)"
               }
             ]
           },
@@ -7785,12 +7675,12 @@
             "enonce": "f est croissante, f(3,4) < k < f(3,5). Quelle est la valeur approchée par défaut, au dixième, de la solution ?",
             "options": [
               {
-                "id": "3-5-la-borne-de-droite-2efcec8e",
-                "libelle": "3,5, la borne de droite"
+                "id": "3-5-f129ab65",
+                "libelle": "3,5"
               },
               {
-                "id": "3-4-la-borne-de-gauche-8888cde6",
-                "libelle": "3,4, la borne de gauche"
+                "id": "3-4-5cc3ec01",
+                "libelle": "3,4"
               }
             ]
           },
@@ -7974,15 +7864,8 @@
                 "image": "/assets/cours/b2-07/v1/velo-sur-la-colline.webp",
                 "imageAlt": "Une colline vue de côté et trois fois le même enfant à vélo : il monte en pédalant fort, flèche verte +, roule à plat au sommet, trait bleu 0, puis descend, flèche rouge −. Sous chaque roue, un petit segment suit la pente.",
                 "paragraphs": [
-                  "Le vélo monte la colline, roule à plat tout en haut, puis redescend."
-                ],
-                "items": [
-                  "Le segment sous la roue → la tangente au point d’abscisse a",
-                  "La montée, flèche verte + → f′(a) > 0",
-                  "Le plat du sommet, trait bleu 0 → f′(a) = 0",
-                  "La descente, flèche rouge − → f′(a) < 0"
-                ],
-                "conclusion": "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente. f(a) dit où l’on est ; f′(a) dit de combien on monte, juste là."
+                  "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente. f(a) dit où l’on est ; f′(a) dit de combien on monte, juste là."
+                ]
               }
             },
             "metadonnees": {
@@ -8013,14 +7896,8 @@
                 "image": "/assets/cours/b2-07/v1/exposant-qui-saute.webp",
                 "imageAlt": "Un grand x debout sur un plongeoir : le petit 2 de son exposant saute et atterrit devant lui, on lit 2x. À côté, un caillou marqué 7 sur un sol plat, avec l’étiquette pente 0.",
                 "paragraphs": [
-                  "Le petit 2 en haut du x saute du plongeoir et atterrit devant lui. Le caillou 7, posé sur un sol plat, ne monte jamais."
-                ],
-                "items": [
-                  "Le 2 qui saute devant le x → l’exposant, qui descend en coefficient",
-                  "Le x resté seul sur le plongeoir → l’exposant diminué de un",
-                  "Le caillou 7 sur le sol plat → une constante, de dérivée nulle"
-                ],
-                "conclusion": "En maths, on écrit : (xⁿ)′ = n xⁿ⁻¹ ; (k)′ = 0 ; (k × u)′ = k × u′ ; (u + v)′ = u′ + v′. Ce sont les briques de toutes les dérivées de ce cours."
+                  "En maths, on écrit : (xⁿ)′ = n xⁿ⁻¹ ; (k)′ = 0 ; (k × u)′ = k × u′ ; (u + v)′ = u′ + v′. Ce sont les briques de toutes les dérivées de ce cours."
+                ]
               }
             },
             "metadonnees": {
@@ -8051,14 +7928,8 @@
                 "image": "/assets/cours/b2-07/v1/boule-de-neige.webp",
                 "imageAlt": "Une pente enneigée : on pousse une boule de neige qui roule en grossissant, petite, moyenne, puis très grosse. Derrière chaque boule, des traits de vitesse de plus en plus longs.",
                 "paragraphs": [
-                  "La boule de neige roule dans la pente : plus elle est grosse, plus elle ramasse de neige à chaque tour."
-                ],
-                "items": [
-                  "La taille de la boule → la valeur a e^(kx)",
-                  "La neige ramassée à chaque tour → la dérivée a k e^(kx)",
-                  "Les traits de vitesse, plus longs derrière la plus grosse → la dérivée, proportionnelle à la valeur"
-                ],
-                "conclusion": "En maths, on écrit : (a e^(kx))′ = a k e^(kx) : on multiplie par k, l’exposant reste. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                  "En maths, on écrit : (a e^(kx))′ = a k e^(kx) : on multiplie par k, l’exposant reste. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                ]
               }
             },
             "metadonnees": {
@@ -8097,14 +7968,8 @@
                 "image": "/assets/cours/b2-07/v1/panneaux-de-la-route.webp",
                 "imageAlt": "Une route de montagne et une voiture. Au bord de la route, un panneau vert marqué + annonce la montée, un panneau rouge marqué − annonce la descente. Un petit repère d’altitude suit la voiture.",
                 "paragraphs": [
-                  "Au bord de la route de montagne, un panneau vert annonce la montée, un panneau rouge la descente."
-                ],
-                "items": [
-                  "Le panneau vert + → f′ > 0, f croissante",
-                  "Le panneau rouge − → f′ < 0, f décroissante",
-                  "L’altitude de la voiture → f(x), que le signe de f′ ne donne pas"
-                ],
-                "conclusion": "En maths, on écrit : f′ > 0 sur un intervalle : f y est croissante ; f′ < 0 : f y est décroissante. C’est le signe de f′ qu’on lit, pas celui de f."
+                  "En maths, on écrit : f′ > 0 sur un intervalle : f y est croissante ; f′ < 0 : f y est décroissante. C’est le signe de f′ qu’on lit, pas celui de f."
+                ]
               }
             },
             "metadonnees": {
@@ -8135,14 +8000,8 @@
                 "image": "/assets/cours/b2-07/v1/sommet-de-la-colline.webp",
                 "imageAlt": "Le cycliste au sommet de la colline, entre la montée et la descente, à côté d’un drapeau marqué sommet. Plus loin, un replat barré où la route continue de monter.",
                 "paragraphs": [
-                  "Le vélo s’arrête au sommet, entre la montée et la descente. Plus loin, sur un replat, la route reprend sa montée."
-                ],
-                "items": [
-                  "Le drapeau « sommet » → un maximum, f′ passe de + à −",
-                  "Le replat barré → f′ = 0 sans changement de signe : pas d’extremum",
-                  "La hauteur du drapeau → la valeur du maximum, f(a)"
-                ],
-                "conclusion": "En maths, on écrit : f′ s’annule en a en passant de + à − : f(a) est un maximum ; de − à + : un minimum. Le x du sommet n’est pas sa hauteur f(a)."
+                  "En maths, on écrit : f′ s’annule en a en passant de + à − : f(a) est un maximum ; de − à + : un minimum. Le x du sommet n’est pas sa hauteur f(a)."
+                ]
               }
             },
             "metadonnees": {
@@ -8194,10 +8053,6 @@
                   {
                     "rubrique": "La lettre de l’atelier",
                     "contenu": "Une lettre d’information mensuelle. Les abonnés arrivent vite, puis de moins en moins vite : leur nombre ne dépassera pas 3 000."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "Combien de voiles produire pour que chacune coûte le moins cher ? À quel prix vendre le sac ? Quand la lettre atteindra-t-elle 2 500 abonnés ?"
                   }
                 ]
               }
@@ -8238,15 +8093,8 @@
                 "image": "/assets/cours/b2-08/v1/potager-qui-s-agrandit.webp",
                 "imageAlt": "Un potager rectangulaire vu de dessus. Une jardinière recule la clôture du côté long d’un pas, un jardinier celle du côté court. La surface gagnée est faite de deux bandes colorées, l’une verte le long du côté court, l’autre orange le long du côté long, et d’un minuscule coin gris.",
                 "paragraphs": [
-                  "Le potager s’allonge et s’élargit en même temps : la surface gagnée est faite de deux bandes, et d’un coin si petit qu’on le néglige."
-                ],
-                "items": [
-                  "La longueur du potager → u",
-                  "La largeur du potager → v",
-                  "La bande verte et la bande orange → u′v et uv′, à ajouter",
-                  "Le minuscule coin gris → u′ × v′, qui n’est pas la dérivée"
-                ],
-                "conclusion": "En maths, on écrit : (uv)′ = u′v + uv′ : la longueur u qui grandit, fois la largeur v, plus la longueur u, fois la largeur qui grandit. Pas u′ × v′, le petit coin."
+                  "En maths, on écrit : (uv)′ = u′v + uv′ : la longueur u qui grandit, fois la largeur v, plus la longueur u, fois la largeur qui grandit. Pas u′ × v′, le petit coin."
+                ]
               }
             },
             "metadonnees": {
@@ -8356,14 +8204,8 @@
                 "image": "/assets/cours/b2-08/v1/deux-engrenages.webp",
                 "imageAlt": "Une manivelle fait tourner une petite roue dentée marquée u, qui entraîne une grande roue dentée marquée e. Un petit drapeau sur chaque roue montre combien elle a tourné.",
                 "paragraphs": [
-                  "La manivelle fait tourner la petite roue, qui fait tourner la grande : pour savoir à quelle vitesse tourne la grande roue, il faut aussi la vitesse de la petite."
-                ],
-                "items": [
-                  "La petite roue marquée u → la fonction u, à l’intérieur",
-                  "La grande roue marquée e → e^u ou ln u, à l’extérieur",
-                  "La vitesse de la petite roue → u′, le facteur à ne pas oublier"
-                ],
-                "conclusion": "En maths, on écrit : (e^u)′ = u′e^u et (ln u)′ = u′/u, pour u > 0. On dérive la grande roue, puis on multiplie par u′, la vitesse de la petite."
+                  "En maths, on écrit : (e^u)′ = u′e^u et (ln u)′ = u′/u, pour u > 0. On dérive la grande roue, puis on multiplie par u′, la vitesse de la petite."
+                ]
               }
             },
             "metadonnees": {
@@ -10096,15 +9938,8 @@
                 "image": "/assets/cours/b2-08/v1/nombre-secret.webp",
                 "imageAlt": "Deux amis jouent au nombre secret. Une ficelle graduée de 1 à 100 est tendue entre deux poteaux ; l’une coupe la ficelle en son milieu, à 50, avec des ciseaux ; l’autre répond « plus grand ! ». La moitié gauche est grisée, la moitié droite reste colorée.",
                 "paragraphs": [
-                  "On cherche un nombre caché entre 1 et 100. À chaque essai, on coupe la plage en deux et on garde la moitié où il se cache."
-                ],
-                "items": [
-                  "La ficelle de 1 à 100 → l’intervalle de départ [a ; b]",
-                  "Les ciseaux au milieu → le milieu m = (a + b)/2",
-                  "La réponse « plus grand ! » → le signe de f(m) − k",
-                  "La moitié restée colorée → le nouvel encadrement"
-                ],
-                "conclusion": "En maths, on écrit : la dichotomie coupe [a ; b] en son milieu m, puis garde la moitié aux bornes de laquelle f(x) − k change de signe. Chaque coupe divise l’encadrement par deux."
+                  "En maths, on écrit : la dichotomie coupe [a ; b] en son milieu m, puis garde la moitié aux bornes de laquelle f(x) − k change de signe. Chaque coupe divise l’encadrement par deux."
+                ]
               }
             },
             "metadonnees": {

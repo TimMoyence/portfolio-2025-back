@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "0834a0d124d9a9859e2fcfb537efa7d38489c7a07a05ff384460467d8c74205f",
+  "empreinte": "e7d531d43a40fd3e37d7068ee599e4c440ad8e07f41d2aa13a0f460013e2c101",
   "sujet": {
     "id": "b3-04-publipostage",
     "titre": "Publipostage et e-mailing",
@@ -647,8 +647,8 @@
                       "libelle": "Dans chaque lettre fusionnée, en retapant le montant"
                     },
                     {
-                      "id": "nulle-part-le-montant-est-juste-son-allu-e83f93e3",
-                      "libelle": "Nulle part : le montant est juste, son allure importe peu"
+                      "id": "nulle-part-08c85e85",
+                      "libelle": "Nulle part"
                     }
                   ]
                 }
@@ -987,8 +987,8 @@
             "enonce": "Les cinquante lettres de Rennes sont prêtes à fusionner. Que faites-vous d’abord ?",
             "options": [
               {
-                "id": "je-fusionne-vers-l-imprimante-j-ai-verif-d6fb389d",
-                "libelle": "Je fusionne vers l’imprimante : j’ai vérifié la lettre type"
+                "id": "je-fusionne-vers-l-imprimante-14b98b14",
+                "libelle": "Je fusionne vers l’imprimante"
               },
               {
                 "id": "je-parcours-l-apercu-et-je-lance-la-veri-fce3795e",
@@ -1302,8 +1302,8 @@
                       "libelle": "Lettre_CL001.pdf, sa seule lettre fusionnée par Enregistrement en cours"
                     },
                     {
-                      "id": "lettres-rennes-pdf-il-y-trouvera-la-sien-7395218e",
-                      "libelle": "Lettres_Rennes.pdf : il y trouvera la sienne"
+                      "id": "lettres-rennes-pdf-797b1701",
+                      "libelle": "Lettres_Rennes.pdf"
                     }
                   ]
                 }
@@ -2837,8 +2837,8 @@
                       "libelle": "Dans chaque lettre fusionnée, en retapant le montant"
                     },
                     {
-                      "id": "nulle-part-le-montant-est-juste-son-allu-e83f93e3",
-                      "libelle": "Nulle part : le montant est juste, son allure importe peu"
+                      "id": "nulle-part-08c85e85",
+                      "libelle": "Nulle part"
                     }
                   ]
                 }
@@ -2905,8 +2905,8 @@
                 "libelle": "Dans chaque lettre fusionnée, en retapant le montant"
               },
               {
-                "id": "nulle-part-le-montant-est-juste-son-allu-e83f93e3",
-                "libelle": "Nulle part : le montant est juste, son allure importe peu"
+                "id": "nulle-part-08c85e85",
+                "libelle": "Nulle part"
               }
             ]
           }
@@ -3437,8 +3437,8 @@
             "enonce": "Les cinquante lettres de Rennes sont prêtes à fusionner. Que faites-vous d’abord ?",
             "options": [
               {
-                "id": "je-fusionne-vers-l-imprimante-j-ai-verif-d6fb389d",
-                "libelle": "Je fusionne vers l’imprimante : j’ai vérifié la lettre type"
+                "id": "je-fusionne-vers-l-imprimante-14b98b14",
+                "libelle": "Je fusionne vers l’imprimante"
               },
               {
                 "id": "je-parcours-l-apercu-et-je-lance-la-veri-fce3795e",
@@ -3469,8 +3469,8 @@
             "enonce": "Les cinquante lettres de Rennes sont prêtes à fusionner. Que faites-vous d’abord ?",
             "options": [
               {
-                "id": "je-fusionne-vers-l-imprimante-j-ai-verif-d6fb389d",
-                "libelle": "Je fusionne vers l’imprimante : j’ai vérifié la lettre type"
+                "id": "je-fusionne-vers-l-imprimante-14b98b14",
+                "libelle": "Je fusionne vers l’imprimante"
               },
               {
                 "id": "je-parcours-l-apercu-et-je-lance-la-veri-fce3795e",
@@ -3807,8 +3807,8 @@
                       "libelle": "Lettre_CL001.pdf, sa seule lettre fusionnée par Enregistrement en cours"
                     },
                     {
-                      "id": "lettres-rennes-pdf-il-y-trouvera-la-sien-7395218e",
-                      "libelle": "Lettres_Rennes.pdf : il y trouvera la sienne"
+                      "id": "lettres-rennes-pdf-797b1701",
+                      "libelle": "Lettres_Rennes.pdf"
                     }
                   ]
                 }
@@ -3867,8 +3867,8 @@
                 "libelle": "Lettre_CL001.pdf, sa seule lettre fusionnée par Enregistrement en cours"
               },
               {
-                "id": "lettres-rennes-pdf-il-y-trouvera-la-sien-7395218e",
-                "libelle": "Lettres_Rennes.pdf : il y trouvera la sienne"
+                "id": "lettres-rennes-pdf-797b1701",
+                "libelle": "Lettres_Rennes.pdf"
               }
             ]
           }

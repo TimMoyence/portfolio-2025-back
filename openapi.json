@@ -2220,7 +2220,7 @@
             "description": "Seance ou cours introuvable, ou ecran non encore projete : code ECRAN_NON_SERVI"
           },
           "409": {
-            "description": "Reponse refusee, cause dans le champ code du corps : SEANCE_NON_DEMARREE ou SEANCE_TERMINEE"
+            "description": "Reponse refusee, cause dans le champ code du corps : SEANCE_NON_DEMARREE, SEANCE_TERMINEE ou PHASE_FERMEE (correction de l ecran revelee)"
           },
           "429": {
             "description": "Trop de requetes"

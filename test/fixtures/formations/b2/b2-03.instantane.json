@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "7930ba7eddc147f168263f759310b5407dfb09f978a152bb0d07459a18bc2999",
+  "empreinte": "6239df3532d62f579338576b398ff9b0e81c3e6dfe5fdb6945cefdf0f9919339",
   "sujet": {
     "id": "b2-03-logique",
     "titre": "Logique : écrire et contrôler une règle",
@@ -296,12 +296,12 @@
             "enonce": "Règle d’une boutique : « remise si le client est fidèle ou si la commande atteint 1 000 € ». Un client fidèle commande pour 1 500 €. A-t-il la remise ?",
             "options": [
               {
-                "id": "non-il-remplit-les-deux-conditions-il-fa-8854e438",
-                "libelle": "Non : il remplit les deux conditions, il faut en choisir une"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-il-remplit-au-moins-une-des-deux-con-cf4e7009",
-                "libelle": "Oui : il remplit au moins une des deux conditions"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -310,12 +310,12 @@
             "enonce": "Règle de paie : « prime pour plus de trois ans d’ancienneté ». Léo a exactement trois ans d’ancienneté. Touche-t-il la prime ?",
             "options": [
               {
-                "id": "oui-trois-ans-suffisent-daf35332",
-                "libelle": "Oui : trois ans suffisent"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-plus-de-trois-ans-exclut-trois-ans-t-602464c0",
-                "libelle": "Non : « plus de trois ans » exclut trois ans tout juste"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -695,12 +695,12 @@
                   "enonce": "Samir conclut : « une facture visée fait toujours au moins 5 000 € ». Que lui répondre ?",
                   "options": [
                     {
-                      "id": "il-a-raison-c-est-la-regle-du-visa-48ce916d",
-                      "libelle": "Il a raison : c’est la règle du visa"
+                      "id": "il-a-raison-2172317e",
+                      "libelle": "Il a raison"
                     },
                     {
-                      "id": "il-se-trompe-f203-hors-de-france-est-vis-f3aec408",
-                      "libelle": "Il se trompe : F203, hors de France, est visée avec 3 100 € HT"
+                      "id": "il-se-trompe-41c8b286",
+                      "libelle": "Il se trompe"
                     }
                   ]
                 }
@@ -714,12 +714,12 @@
                   "enonce": "F205 part en Espagne pour 5 200 € HT. Faut-il la viser ?",
                   "options": [
                     {
-                      "id": "non-deux-conditions-au-lieu-d-une-ee827256",
-                      "libelle": "Non : deux conditions au lieu d’une"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-deux-conditions-vraies-ou-l-accepte-d81583a4",
-                      "libelle": "Oui : deux conditions vraies, « ou » l’accepte"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -2879,12 +2879,12 @@
             "enonce": "Règle d’une boutique : « remise si le client est fidèle ou si la commande atteint 1 000 € ». Un client fidèle commande pour 1 500 €. A-t-il la remise ?",
             "options": [
               {
-                "id": "non-il-remplit-les-deux-conditions-il-fa-8854e438",
-                "libelle": "Non : il remplit les deux conditions, il faut en choisir une"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-il-remplit-au-moins-une-des-deux-con-cf4e7009",
-                "libelle": "Oui : il remplit au moins une des deux conditions"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -2893,24 +2893,24 @@
             "enonce": "Règle de paie : « prime pour plus de trois ans d’ancienneté ». Léo a exactement trois ans d’ancienneté. Touche-t-il la prime ?",
             "options": [
               {
-                "id": "oui-trois-ans-suffisent-daf35332",
-                "libelle": "Oui : trois ans suffisent"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-plus-de-trois-ans-exclut-trois-ans-t-602464c0",
-                "libelle": "Non : « plus de trois ans » exclut trois ans tout juste"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Oui » : il remplit au moins une des deux conditions.\n• Correction de « Non » : « plus de trois ans » exclut trois ans tout juste.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-03-a1-ou-inclusif",
-            "bonneReponse": "Oui : il remplit au moins une des deux conditions",
-            "optionId": "oui-il-remplit-au-moins-une-des-deux-con-cf4e7009",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "ou-lu-exclusif",
@@ -2920,8 +2920,8 @@
           },
           {
             "questionId": "b2-03-a1-plus-de",
-            "bonneReponse": "Non : « plus de trois ans » exclut trois ans tout juste",
-            "optionId": "non-plus-de-trois-ans-exclut-trois-ans-t-602464c0",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "borne-stricte-large",
@@ -2936,12 +2936,12 @@
             "enonce": "Règle d’une boutique : « remise si le client est fidèle ou si la commande atteint 1 000 € ». Un client fidèle commande pour 1 500 €. A-t-il la remise ?",
             "options": [
               {
-                "id": "non-il-remplit-les-deux-conditions-il-fa-8854e438",
-                "libelle": "Non : il remplit les deux conditions, il faut en choisir une"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-il-remplit-au-moins-une-des-deux-con-cf4e7009",
-                "libelle": "Oui : il remplit au moins une des deux conditions"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -2950,12 +2950,12 @@
             "enonce": "Règle de paie : « prime pour plus de trois ans d’ancienneté ». Léo a exactement trois ans d’ancienneté. Touche-t-il la prime ?",
             "options": [
               {
-                "id": "oui-trois-ans-suffisent-daf35332",
-                "libelle": "Oui : trois ans suffisent"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-plus-de-trois-ans-exclut-trois-ans-t-602464c0",
-                "libelle": "Non : « plus de trois ans » exclut trois ans tout juste"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -3595,12 +3595,12 @@
                   "enonce": "Samir conclut : « une facture visée fait toujours au moins 5 000 € ». Que lui répondre ?",
                   "options": [
                     {
-                      "id": "il-a-raison-c-est-la-regle-du-visa-48ce916d",
-                      "libelle": "Il a raison : c’est la règle du visa"
+                      "id": "il-a-raison-2172317e",
+                      "libelle": "Il a raison"
                     },
                     {
-                      "id": "il-se-trompe-f203-hors-de-france-est-vis-f3aec408",
-                      "libelle": "Il se trompe : F203, hors de France, est visée avec 3 100 € HT"
+                      "id": "il-se-trompe-41c8b286",
+                      "libelle": "Il se trompe"
                     }
                   ]
                 }
@@ -3614,12 +3614,12 @@
                   "enonce": "F205 part en Espagne pour 5 200 € HT. Faut-il la viser ?",
                   "options": [
                     {
-                      "id": "non-deux-conditions-au-lieu-d-une-ee827256",
-                      "libelle": "Non : deux conditions au lieu d’une"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-deux-conditions-vraies-ou-l-accepte-d81583a4",
-                      "libelle": "Oui : deux conditions vraies, « ou » l’accepte"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -3634,8 +3634,8 @@
         "corriges": [
           {
             "questionId": "b2-03-a1-implication",
-            "bonneReponse": "Il se trompe : F203, hors de France, est visée avec 3 100 € HT",
-            "optionId": "il-se-trompe-f203-hors-de-france-est-vis-f3aec408",
+            "bonneReponse": "Il se trompe",
+            "optionId": "il-se-trompe-41c8b286",
             "confusions": [
               {
                 "id": "implication-lue-comme-equivalence",
@@ -3645,8 +3645,8 @@
           },
           {
             "questionId": "b2-03-a1-f205",
-            "bonneReponse": "Oui : deux conditions vraies, « ou » l’accepte",
-            "optionId": "oui-deux-conditions-vraies-ou-l-accepte-d81583a4",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "ou-lu-exclusif",
@@ -3661,12 +3661,12 @@
             "enonce": "Samir conclut : « une facture visée fait toujours au moins 5 000 € ». Que lui répondre ?",
             "options": [
               {
-                "id": "il-a-raison-c-est-la-regle-du-visa-48ce916d",
-                "libelle": "Il a raison : c’est la règle du visa"
+                "id": "il-a-raison-2172317e",
+                "libelle": "Il a raison"
               },
               {
-                "id": "il-se-trompe-f203-hors-de-france-est-vis-f3aec408",
-                "libelle": "Il se trompe : F203, hors de France, est visée avec 3 100 € HT"
+                "id": "il-se-trompe-41c8b286",
+                "libelle": "Il se trompe"
               }
             ]
           },
@@ -3675,12 +3675,12 @@
             "enonce": "F205 part en Espagne pour 5 200 € HT. Faut-il la viser ?",
             "options": [
               {
-                "id": "non-deux-conditions-au-lieu-d-une-ee827256",
-                "libelle": "Non : deux conditions au lieu d’une"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-deux-conditions-vraies-ou-l-accepte-d81583a4",
-                "libelle": "Oui : deux conditions vraies, « ou » l’accepte"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           }
@@ -6476,14 +6476,14 @@
             }
           }
         },
-        "notes": "• Tous reçoivent les deux questions obligatoires (Morgan, négation de « tous »), en plus de leurs points faibles.",
+        "notes": "• Tous reçoivent les deux questions obligatoires (Morgan, négation de « tous »), en plus de leurs points faibles.\n• Correction de « Vrai » : « ou » accepte les deux conditions vraies.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-03-r-ou",
-            "bonneReponse": "Vrai : « ou » accepte les deux conditions vraies",
-            "optionId": "vrai-ou-accepte-les-deux-conditions-vrai-a90158be",
+            "bonneReponse": "Vrai",
+            "optionId": "vrai-134a33c1",
             "confusions": [
               {
                 "id": "ou-lu-exclusif",
@@ -6586,12 +6586,12 @@
             "enonce": "P est vraie et Q est vraie. Que vaut « P ou Q » ?",
             "options": [
               {
-                "id": "vrai-ou-accepte-les-deux-conditions-vrai-a90158be",
-                "libelle": "Vrai : « ou » accepte les deux conditions vraies"
+                "id": "vrai-134a33c1",
+                "libelle": "Vrai"
               },
               {
-                "id": "faux-il-faut-une-seule-condition-vraie-91409fa9",
-                "libelle": "Faux : il faut une seule condition vraie"
+                "id": "faux-d075ed96",
+                "libelle": "Faux"
               }
             ]
           },

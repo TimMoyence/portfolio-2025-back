@@ -113,6 +113,8 @@ const ACTE_1: moteur.Acte = [
       concepts: ['evolution-reciproque', 'somme-de-termes'],
       notes: moteur.puces(
         'Dire où chaque acquis resservira : la réciproque pour actualiser, le nombre de termes pour les annuités.',
+        'Correction de « Par 0,8 » : 1 ÷ 1,25.',
+        'Correction de « Cinq termes » : 4 − 0 + 1.',
       ),
     },
     [
@@ -121,16 +123,16 @@ const ACTE_1: moteur.Acte = [
         'evolution-reciproque',
         false,
         'Rappel du B2-01. Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?',
-        'Par 1 ÷ 1,25 = 0,8',
-        [['Par 0,75, soit une baisse de 25 %', 'reciproque-meme-taux']],
+        'Par 0,8',
+        [['Par 0,75', 'reciproque-meme-taux']],
       ),
       moteur.vote(
         'b2-05-a1-rappel-termes',
         'somme-de-termes',
         false,
         'Rappel du B2-04. Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?',
-        'Cinq termes : 4 − 0 + 1',
-        [['Quatre termes : 4 − 0', 'nombre-de-termes-decale']],
+        'Cinq termes',
+        [['Quatre termes', 'nombre-de-termes-decale']],
       ),
     ],
   ),
@@ -227,11 +229,6 @@ const ACTE_1: moteur.Acte = [
           rubrique: 'L’emprunt d’équipement',
           contenu:
             '60 000 € empruntés sur 5 ans au taux annuel de 4 %, remboursés par annuités constantes.',
-        },
-        {
-          rubrique: 'La question de la banque',
-          contenu:
-            'Combien le placement et l’épargne rapporteront-ils, et combien l’emprunt coûtera-t-il ?',
         },
       ],
       note: moteur.DONNEES_FICTIVES_DU_B2,
@@ -495,9 +492,9 @@ const ACTE_1: moteur.Acte = [
             'b2-05-a1-coefficient',
             'interets-composes',
             true,
-            'Par quel nombre la valeur du placement est-elle multipliée chaque année ?',
-            '1,025 : on multiplie par 1 + 0,025',
-            [['0,025 : le taux écrit en décimal', TAUX_POUR_COEFFICIENT]],
+            'Quel calcul donne le nombre par lequel la valeur du placement est multipliée chaque année ?',
+            '1 + 2,5 ÷ 100',
+            [['2,5 ÷ 100', TAUX_POUR_COEFFICIENT]],
           ),
           moteur.numerique(
             'b2-05-a1-valeur-acquise',
@@ -807,8 +804,8 @@ const ACTE_2: moteur.Acte = [
             'annuites',
             true,
             'Le versement de fin 2026 : pendant combien d’années rapporte-t-il des intérêts jusqu’à fin 2030 ?',
-            'Quatre ans : de fin 2026 à fin 2030',
-            [['Cinq ans : la durée du plan', TOUTE_LA_DUREE]],
+            'Quatre ans',
+            [['Cinq ans', TOUTE_LA_DUREE]],
           ),
           moteur.numerique(
             'b2-05-a2-premier',
@@ -986,7 +983,10 @@ const ACTE_3: moteur.Acte = [
       titre: 'Vote : rembourser et payer les intérêts',
       dureeMinutes: 4,
       concepts: ['tableau-d-amortissement', 'cout-du-credit'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « 11 000 € » : l’annuité moins les intérêts.',
+        'Correction de « 1 200 € » : le total remboursé moins le capital.',
+      ),
     },
     [
       moteur.vote(
@@ -994,16 +994,16 @@ const ACTE_3: moteur.Acte = [
         'tableau-d-amortissement',
         false,
         'Une annuité de 13 000 € contient 2 000 € d’intérêts. Quelle part du capital emprunté rembourse-t-elle ?',
-        '11 000 € : l’annuité moins les intérêts',
-        [['13 000 € : toute l’annuité', ANNUITE_POUR_AMORTISSEMENT]],
+        '11 000 €',
+        [['13 000 €', ANNUITE_POUR_AMORTISSEMENT]],
       ),
       moteur.vote(
         'b2-05-a3-cout-vote',
         'cout-du-credit',
         false,
         'On emprunte 10 000 € et l’on rembourse 11 200 € en tout. Combien le crédit a-t-il coûté ?',
-        '1 200 € : le total remboursé moins le capital',
-        [['11 200 € : le total remboursé', TOTAL_REMBOURSE]],
+        '1 200 €',
+        [['11 200 €', TOTAL_REMBOURSE]],
       ),
     ],
   ),

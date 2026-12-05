@@ -111,7 +111,10 @@ const ACTE_1: moteur.Acte = [
       titre: 'Vote : « ou » et « si… alors »',
       dureeMinutes: 4,
       concepts: ['connecteur'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « Oui » : elle remplit les deux conditions, « ou » l’accepte.',
+        'Correction de « Non » : il peut être annulé pour une autre raison.',
+      ),
     },
     [
       moteur.vote(
@@ -119,16 +122,16 @@ const ACTE_1: moteur.Acte = [
         'connecteur',
         false,
         '« Le stage est ouvert aux étudiants de BTS ou aux alternants. » Inès est en BTS et en alternance. Peut-elle s’inscrire ?',
-        'Oui : elle remplit les deux conditions, « ou » l’accepte',
-        [['Non : il faut remplir une seule des deux', OU_EXCLUSIF]],
+        'Oui',
+        [['Non', OU_EXCLUSIF]],
       ),
       moteur.vote(
         'b1-05-a1-vote-si-alors',
         'connecteur',
         false,
         '« S’il pleut, le tournoi en plein air est annulé. » Le tournoi est annulé. Pleut-il forcément ?',
-        'Non : il peut être annulé pour une autre raison',
-        [['Oui : la règle le dit', RECIPROQUE]],
+        'Non',
+        [['Oui', RECIPROQUE]],
       ),
     ],
   ),
@@ -158,11 +161,6 @@ const ACTE_1: moteur.Acte = [
         { rubrique: 'La remise de fidélité', contenu: REGLE_DE_LA_REMISE },
         { rubrique: 'La livraison', contenu: REGLE_DE_LA_LIVRAISON },
         { rubrique: 'Le contrôle', contenu: REGLE_DU_CONTROLE },
-        {
-          rubrique: 'La question d’Inès',
-          contenu:
-            '« Le site accorde des remises à des clients qui n’y ont pas droit. Qui a écrit les règles, et comment les vérifier ? »',
-        },
       ],
       note: DONNEES_FICTIVES,
     },
@@ -220,20 +218,10 @@ const ACTE_1: moteur.Acte = [
     },
     {
       fichier: 'serrures-portes.webp',
-      scene:
-        'À gauche, une porte fermée par deux cadenas : il faut les deux clés pour entrer. À droite, une salle à deux portes ouvertes : on entre par l’une, par l’autre, ou en passant la tête par les deux.',
       imageAlt:
         'Dessin : à gauche, une porte fermée par un cadenas rouge et un cadenas bleu, un enfant tient une clé de chaque couleur ; à droite, une salle de jeux à deux portes ouvertes, une rouge et une bleue, trois enfants y entrent.',
       regle:
         'les connecteurs « et », « ou » et « non » relient des conditions. « P et Q » est vraie si les deux le sont ; « P ou Q » si au moins une l’est, les deux comprises ; « non P » est le contraire de P. La table de vérité donne toutes les combinaisons.',
-      correspondances: [
-        ['Les deux cadenas', '« P et Q » : les deux conditions sont exigées'],
-        ['Les deux portes ouvertes', '« P ou Q » : une seule suffit'],
-        [
-          'Celui qui passe par les deux portes',
-          '« ou » reste vrai quand les deux sont vraies',
-        ],
-      ],
     },
     'Question : « Celui qui passe la tête par les deux portes est-il entré ? » Oui : le « ou » de la logique l’accepte.',
   ),
@@ -290,21 +278,10 @@ const ACTE_1: moteur.Acte = [
     },
     {
       fichier: 'pluie-arrosoir.webp',
-      scene:
-        'Quand il pleut, le chemin est mouillé. Mais un chemin mouillé sous le soleil peut venir d’un tuyau d’arrosage : la pluie n’est pas la seule raison.',
       imageAlt:
         'Dessin : à gauche, il pleut sur un jardin, le chemin est mouillé, un enfant sous un parapluie ; à droite, grand soleil sur le même jardin, le chemin est mouillé aussi, un enfant l’arrose avec un tuyau.',
       regle:
         'l’implication « si P alors Q », P ⇒ Q, n’est fausse que si P est vraie et Q fausse. L’équivalence P ⇔ Q, « P si et seulement si Q », est vraie quand P et Q ont la même valeur : elle affirme aussi la réciproque.',
-      correspondances: [
-        ['La pluie', 'la condition P'],
-        ['Le chemin mouillé', 'la conséquence Q'],
-        [
-          'Le chemin mouillé au soleil',
-          'P fausse, Q vraie : l’implication reste vraie',
-        ],
-        ['Le tuyau d’arrosage', 'la réciproque Q ⇒ P n’est pas affirmée'],
-      ],
     },
     'Question : « Le chemin est mouillé : a-t-il plu ? » Pas forcément : le tuyau.',
   ),
@@ -479,42 +456,32 @@ const ACTE_1: moteur.Acte = [
             'proposition',
             true,
             `Chloé est fidèle et son panier fait ${SEUIL_DE_LA_REMISE} € pile. A-t-elle la remise ?`,
-            `Oui : elle est fidèle et ${SEUIL_DE_LA_REMISE} ≥ ${SEUIL_DE_LA_REMISE}`,
-            [[`Non : il faut dépasser ${SEUIL_DE_LA_REMISE} €`, BORNE]],
+            'Oui',
+            [['Non', BORNE]],
           ),
           moteur.vote(
             'b1-05-a1-livraison-farid',
             'connecteur',
             true,
             'Farid est abonné et son panier fait 64 €. Sa livraison est-elle offerte ?',
-            'Oui : les deux conditions sont vraies, « ou » l’est aussi',
-            [
-              [
-                'Non : « ou » exclut le cas où les deux sont vraies',
-                OU_EXCLUSIF,
-              ],
-            ],
+            'Oui',
+            [['Non', OU_EXCLUSIF]],
           ),
           moteur.vote(
             'b1-05-a1-implication-hugo',
             'connecteur',
             true,
             'Hugo n’est pas abonné, son panier fait 49 € et il paie sa livraison. Contredit-il la règle du contrôle ?',
-            'Non : sa condition est fausse, l’implication reste vraie',
-            [
-              [
-                'Oui : sa condition est fausse, donc la règle aussi',
-                PREMISSE_FAUSSE,
-              ],
-            ],
+            'Non',
+            [['Oui', PREMISSE_FAUSSE]],
           ),
           moteur.vote(
             'b1-05-a1-reciproque-ana',
             'connecteur',
             true,
             'Ana n’est pas abonnée, son panier fait 72 € et sa livraison est offerte. Contredit-elle la règle du contrôle ?',
-            'Non : la règle ne dit rien des clients non abonnés',
-            [['Oui : seuls les abonnés devraient en profiter', RECIPROQUE]],
+            'Non',
+            [['Oui', RECIPROQUE]],
           ),
         ],
       },
@@ -599,20 +566,10 @@ const ACTE_2: moteur.Acte = [
     },
     {
       fichier: 'portillon-casque.webp',
-      scene:
-        'Au karting, on entre avec un billet et un casque. Restent dehors celui qui n’a pas de billet, celui qui n’a pas de casque, et celui qui n’a ni l’un ni l’autre.',
       imageAlt:
         'Dessin : l’entrée d’un karting pour enfants fermée par un portillon ; un enfant avec billet et casque entre ; trois enfants refusés attendent : un avec billet sans casque, un avec casque sans billet, un sans rien.',
       regle:
         'les lois de Morgan nient deux conditions. Le contraire de « P et Q » est « non P ou non Q » ; le contraire de « P ou Q » est « non P et non Q ». On nie chaque condition et on échange le connecteur.',
-      correspondances: [
-        ['Entrer', '« billet et casque »'],
-        ['Rester dehors', '« pas de billet ou pas de casque »'],
-        [
-          'Les trois refusés',
-          'les trois cas du « ou », dont celui des deux manques',
-        ],
-      ],
     },
     'Question : « Faut-il n’avoir ni billet ni casque pour rester dehors ? » Non : un seul manque suffit.',
   ),
@@ -669,18 +626,10 @@ const ACTE_2: moteur.Acte = [
     },
     {
       fichier: 'toise-manege.webp',
-      scene:
-        'À l’entrée du manège, une girafe en bois porte une barre : on passe si on la touche ou si on la dépasse. Celui qui la touche tout juste du haut de la tête entre aussi ; seul le plus petit reste dehors.',
       imageAlt:
         'Dessin : l’entrée d’un manège avec une toise en forme de girafe et une barre horizontale ; un enfant dépasse la barre, un autre la touche pile du haut de la tête, un troisième est trop petit et regarde le manège.',
       regle:
         'un prédicat P(x), comme « x ≥ 120 », devient vrai ou faux quand on remplace x par une valeur. Sa négation non P(x) est « x < 120 » : la valeur de la borne change de camp.',
-      correspondances: [
-        ['La barre', 'la borne 120 cm'],
-        ['Toucher ou dépasser la barre', 'le prédicat « x ≥ 120 »'],
-        ['Celui qui touche pile la barre', 'x = 120 vérifie P(x)'],
-        ['Le plus petit', 'la négation « x < 120 »'],
-      ],
     },
     'Question : « Celui qui touche pile la barre est-il du côté des refusés ? » Non : la négation de « ≥ » est « < ».',
   ),
@@ -945,7 +894,9 @@ const ACTE_3: moteur.Acte = [
       titre: 'Vote : tous, au moins un',
       dureeMinutes: 5,
       concepts: ['quantificateur'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « Non » : la seconde affirme un seul animateur pour toutes les tables.',
+      ),
     },
     [
       moteur.vote(
@@ -961,8 +912,8 @@ const ACTE_3: moteur.Acte = [
         'quantificateur',
         false,
         '« Chaque table a un animateur » et « un animateur s’occupe de toutes les tables » : même sens ?',
-        'Non : la seconde affirme un seul animateur pour toutes les tables',
-        [['Oui : ce sont les mêmes mots', ORDRE]],
+        'Non',
+        [['Oui', ORDRE]],
       ),
     ],
   ),
@@ -974,17 +925,10 @@ const ACTE_3: moteur.Acte = [
     },
     {
       fichier: 'panier-pommes.webp',
-      scene:
-        'Pour dire que les pommes du panier ne sont pas toutes belles, il suffit de montrer la pomme abîmée. Inutile qu’elles soient toutes gâtées.',
       imageAlt:
         'Dessin : un grand panier d’osier plein de pommes rouges sur une table de marché ; au milieu, une seule pomme brune avec un petit ver ; un enfant la montre du doigt, un autre tient une belle pomme.',
       regle:
         '« pour tout x, P(x) » se nie en « il existe x tel que non P(x) » : un seul contre-exemple suffit. « Il existe x tel que P(x) » se nie en « pour tout x, non P(x) ».',
-      correspondances: [
-        ['« Toutes les pommes sont belles »', 'pour tout x, P(x)'],
-        ['La pomme abîmée', 'un contre-exemple'],
-        ['Une pomme suffit', 'il existe x tel que non P(x)'],
-      ],
     },
     'Question : « Faut-il que toutes les pommes soient gâtées pour dire que le panier n’est pas parfait ? » Non : une seule suffit.',
   ),
@@ -1041,17 +985,10 @@ const ACTE_3: moteur.Acte = [
     },
     {
       fichier: 'cles-cadenas.webp',
-      scene:
-        'À gauche, devant quatre casiers, quatre amis tiennent chacun leur clé, toutes différentes. À droite, devant les mêmes casiers, un seul tient une clé dorée qui les ouvre tous.',
       imageAlt:
         'Dessin : à gauche, quatre casiers colorés, devant chacun un enfant avec une clé de la même couleur ; à droite, les mêmes casiers ouverts et un seul enfant qui tient une grosse clé dorée.',
       regle:
         'l’ordre des quantificateurs compte. « Pour tout casier, il existe une clé qui l’ouvre » permet une clé par casier ; « il existe une clé qui ouvre tous les casiers » exige un passe-partout.',
-      correspondances: [
-        ['Une clé par casier', 'pour tout casier, il existe une clé'],
-        ['La clé dorée', 'il existe une clé pour tous les casiers'],
-        ['Les deux scènes', 'les mêmes mots, dans un autre ordre'],
-      ],
     },
     'Question : « Quatre clés différentes font-elles un passe-partout ? » Non : la seconde phrase est plus exigeante.',
   ),
@@ -1269,7 +1206,7 @@ const ACTE_3: moteur.Acte = [
             true,
             'A : « pour tout client fidèle, il existe un client au panier plus grand ». B : « il existe un client fidèle dont le panier dépasse celui de tous les autres ». Laquelle est vraie dans le fichier ?',
             'A seulement',
-            [['Les deux : ce sont les mêmes mots', ORDRE]],
+            [['Les deux', ORDRE]],
           ),
         ],
       },

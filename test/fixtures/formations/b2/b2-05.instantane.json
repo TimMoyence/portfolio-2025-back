@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "2a1e848c50f70366cdcd45c75be41757b9de6d75ba79b251ccf680a831642543",
+  "empreinte": "e7c507c400460a2232e6a117f86590f40287dca64bd3ddf5694ae26c724d8a57",
   "sujet": {
     "id": "b2-05-mathematiques-financieres",
     "titre": "Mathématiques financières : placer, emprunter",
@@ -100,12 +100,12 @@
             "enonce": "Rappel du B2-01. Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?",
             "options": [
               {
-                "id": "par-0-75-soit-une-baisse-de-25-pct-3f809a4a",
-                "libelle": "Par 0,75, soit une baisse de 25 %"
+                "id": "par-0-75-e574f8e9",
+                "libelle": "Par 0,75"
               },
               {
-                "id": "par-1-1-25-0-8-fac8c7a9",
-                "libelle": "Par 1 ÷ 1,25 = 0,8"
+                "id": "par-0-8-967e84f9",
+                "libelle": "Par 0,8"
               }
             ]
           },
@@ -114,12 +114,12 @@
             "enonce": "Rappel du B2-04. Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?",
             "options": [
               {
-                "id": "quatre-termes-4-moins-0-6df242a2",
-                "libelle": "Quatre termes : 4 − 0"
+                "id": "quatre-termes-f090e5bf",
+                "libelle": "Quatre termes"
               },
               {
-                "id": "cinq-termes-4-moins-0-plus-1-1b0b427b",
-                "libelle": "Cinq termes : 4 − 0 + 1"
+                "id": "cinq-termes-11527161",
+                "libelle": "Cinq termes"
               }
             ]
           }
@@ -231,10 +231,6 @@
                   {
                     "rubrique": "L’emprunt d’équipement",
                     "contenu": "60 000 € empruntés sur 5 ans au taux annuel de 4 %, remboursés par annuités constantes."
-                  },
-                  {
-                    "rubrique": "La question de la banque",
-                    "contenu": "Combien le placement et l’épargne rapporteront-ils, et combien l’emprunt coûtera-t-il ?"
                   }
                 ]
               }
@@ -530,15 +526,15 @@
               "donnees": {
                 "question": {
                   "id": "b2-05-a1-coefficient",
-                  "enonce": "Par quel nombre la valeur du placement est-elle multipliée chaque année ?",
+                  "enonce": "Quel calcul donne le nombre par lequel la valeur du placement est multipliée chaque année ?",
                   "options": [
                     {
-                      "id": "0-025-le-taux-ecrit-en-decimal-e9ce7062",
-                      "libelle": "0,025 : le taux écrit en décimal"
+                      "id": "2-5-100-ade33f63",
+                      "libelle": "2,5 ÷ 100"
                     },
                     {
-                      "id": "1-025-on-multiplie-par-1-plus-0-025-768772c6",
-                      "libelle": "1,025 : on multiplie par 1 + 0,025"
+                      "id": "1-plus-2-5-100-c6f38c0f",
+                      "libelle": "1 + 2,5 ÷ 100"
                     }
                   ]
                 }
@@ -942,12 +938,12 @@
                   "enonce": "Le versement de fin 2026 : pendant combien d’années rapporte-t-il des intérêts jusqu’à fin 2030 ?",
                   "options": [
                     {
-                      "id": "quatre-ans-de-fin-2026-a-fin-2030-a3601264",
-                      "libelle": "Quatre ans : de fin 2026 à fin 2030"
+                      "id": "quatre-ans-8de1d96d",
+                      "libelle": "Quatre ans"
                     },
                     {
-                      "id": "cinq-ans-la-duree-du-plan-b7930e2e",
-                      "libelle": "Cinq ans : la durée du plan"
+                      "id": "cinq-ans-cf5d5797",
+                      "libelle": "Cinq ans"
                     }
                   ]
                 }
@@ -1216,12 +1212,12 @@
             "enonce": "Une annuité de 13 000 € contient 2 000 € d’intérêts. Quelle part du capital emprunté rembourse-t-elle ?",
             "options": [
               {
-                "id": "13-000-eur-toute-l-annuite-5c472c0c",
-                "libelle": "13 000 € : toute l’annuité"
+                "id": "13-000-eur-b5a21ea9",
+                "libelle": "13 000 €"
               },
               {
-                "id": "11-000-eur-l-annuite-moins-les-interets-de572ef1",
-                "libelle": "11 000 € : l’annuité moins les intérêts"
+                "id": "11-000-eur-e16b0268",
+                "libelle": "11 000 €"
               }
             ]
           },
@@ -1230,12 +1226,12 @@
             "enonce": "On emprunte 10 000 € et l’on rembourse 11 200 € en tout. Combien le crédit a-t-il coûté ?",
             "options": [
               {
-                "id": "11-200-eur-le-total-rembourse-a7b8d1f8",
-                "libelle": "11 200 € : le total remboursé"
+                "id": "11-200-eur-e6608d7f",
+                "libelle": "11 200 €"
               },
               {
-                "id": "1-200-eur-le-total-rembourse-moins-le-ca-5a48e536",
-                "libelle": "1 200 € : le total remboursé moins le capital"
+                "id": "1-200-eur-20e27363",
+                "libelle": "1 200 €"
               }
             ]
           }
@@ -2033,12 +2029,12 @@
             "enonce": "Rappel du B2-01. Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?",
             "options": [
               {
-                "id": "par-0-75-soit-une-baisse-de-25-pct-3f809a4a",
-                "libelle": "Par 0,75, soit une baisse de 25 %"
+                "id": "par-0-75-e574f8e9",
+                "libelle": "Par 0,75"
               },
               {
-                "id": "par-1-1-25-0-8-fac8c7a9",
-                "libelle": "Par 1 ÷ 1,25 = 0,8"
+                "id": "par-0-8-967e84f9",
+                "libelle": "Par 0,8"
               }
             ]
           },
@@ -2047,24 +2043,24 @@
             "enonce": "Rappel du B2-04. Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?",
             "options": [
               {
-                "id": "quatre-termes-4-moins-0-6df242a2",
-                "libelle": "Quatre termes : 4 − 0"
+                "id": "quatre-termes-f090e5bf",
+                "libelle": "Quatre termes"
               },
               {
-                "id": "cinq-termes-4-moins-0-plus-1-1b0b427b",
-                "libelle": "Cinq termes : 4 − 0 + 1"
+                "id": "cinq-termes-11527161",
+                "libelle": "Cinq termes"
               }
             ]
           }
         },
-        "notes": "• Dire où chaque acquis resservira : la réciproque pour actualiser, le nombre de termes pour les annuités.",
+        "notes": "• Dire où chaque acquis resservira : la réciproque pour actualiser, le nombre de termes pour les annuités.\n• Correction de « Par 0,8 » : 1 ÷ 1,25.\n• Correction de « Cinq termes » : 4 − 0 + 1.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-05-a1-rappel-reciproque",
-            "bonneReponse": "Par 1 ÷ 1,25 = 0,8",
-            "optionId": "par-1-1-25-0-8-fac8c7a9",
+            "bonneReponse": "Par 0,8",
+            "optionId": "par-0-8-967e84f9",
             "confusions": [
               {
                 "id": "reciproque-meme-taux",
@@ -2074,8 +2070,8 @@
           },
           {
             "questionId": "b2-05-a1-rappel-termes",
-            "bonneReponse": "Cinq termes : 4 − 0 + 1",
-            "optionId": "cinq-termes-4-moins-0-plus-1-1b0b427b",
+            "bonneReponse": "Cinq termes",
+            "optionId": "cinq-termes-11527161",
             "confusions": [
               {
                 "id": "nombre-de-termes-decale",
@@ -2090,12 +2086,12 @@
             "enonce": "Rappel du B2-01. Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?",
             "options": [
               {
-                "id": "par-0-75-soit-une-baisse-de-25-pct-3f809a4a",
-                "libelle": "Par 0,75, soit une baisse de 25 %"
+                "id": "par-0-75-e574f8e9",
+                "libelle": "Par 0,75"
               },
               {
-                "id": "par-1-1-25-0-8-fac8c7a9",
-                "libelle": "Par 1 ÷ 1,25 = 0,8"
+                "id": "par-0-8-967e84f9",
+                "libelle": "Par 0,8"
               }
             ]
           },
@@ -2104,12 +2100,12 @@
             "enonce": "Rappel du B2-04. Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?",
             "options": [
               {
-                "id": "quatre-termes-4-moins-0-6df242a2",
-                "libelle": "Quatre termes : 4 − 0"
+                "id": "quatre-termes-f090e5bf",
+                "libelle": "Quatre termes"
               },
               {
-                "id": "cinq-termes-4-moins-0-plus-1-1b0b427b",
-                "libelle": "Cinq termes : 4 − 0 + 1"
+                "id": "cinq-termes-11527161",
+                "libelle": "Cinq termes"
               }
             ]
           }
@@ -2230,10 +2226,6 @@
                   {
                     "rubrique": "L’emprunt d’équipement",
                     "contenu": "60 000 € empruntés sur 5 ans au taux annuel de 4 %, remboursés par annuités constantes."
-                  },
-                  {
-                    "rubrique": "La question de la banque",
-                    "contenu": "Combien le placement et l’épargne rapporteront-ils, et combien l’emprunt coûtera-t-il ?"
                   }
                 ]
               }
@@ -2578,15 +2570,15 @@
               "donnees": {
                 "question": {
                   "id": "b2-05-a1-coefficient",
-                  "enonce": "Par quel nombre la valeur du placement est-elle multipliée chaque année ?",
+                  "enonce": "Quel calcul donne le nombre par lequel la valeur du placement est multipliée chaque année ?",
                   "options": [
                     {
-                      "id": "0-025-le-taux-ecrit-en-decimal-e9ce7062",
-                      "libelle": "0,025 : le taux écrit en décimal"
+                      "id": "2-5-100-ade33f63",
+                      "libelle": "2,5 ÷ 100"
                     },
                     {
-                      "id": "1-025-on-multiplie-par-1-plus-0-025-768772c6",
-                      "libelle": "1,025 : on multiplie par 1 + 0,025"
+                      "id": "1-plus-2-5-100-c6f38c0f",
+                      "libelle": "1 + 2,5 ÷ 100"
                     }
                   ]
                 }
@@ -2658,8 +2650,8 @@
         "corriges": [
           {
             "questionId": "b2-05-a1-coefficient",
-            "bonneReponse": "1,025 : on multiplie par 1 + 0,025",
-            "optionId": "1-025-on-multiplie-par-1-plus-0-025-768772c6",
+            "bonneReponse": "1 + 2,5 ÷ 100",
+            "optionId": "1-plus-2-5-100-c6f38c0f",
             "confusions": [
               {
                 "id": "coefficient-confondu-avec-taux",
@@ -2716,15 +2708,15 @@
         "questions": [
           {
             "id": "b2-05-a1-coefficient",
-            "enonce": "Par quel nombre la valeur du placement est-elle multipliée chaque année ?",
+            "enonce": "Quel calcul donne le nombre par lequel la valeur du placement est multipliée chaque année ?",
             "options": [
               {
-                "id": "0-025-le-taux-ecrit-en-decimal-e9ce7062",
-                "libelle": "0,025 : le taux écrit en décimal"
+                "id": "2-5-100-ade33f63",
+                "libelle": "2,5 ÷ 100"
               },
               {
-                "id": "1-025-on-multiplie-par-1-plus-0-025-768772c6",
-                "libelle": "1,025 : on multiplie par 1 + 0,025"
+                "id": "1-plus-2-5-100-c6f38c0f",
+                "libelle": "1 + 2,5 ÷ 100"
               }
             ]
           },
@@ -3310,12 +3302,12 @@
                   "enonce": "Le versement de fin 2026 : pendant combien d’années rapporte-t-il des intérêts jusqu’à fin 2030 ?",
                   "options": [
                     {
-                      "id": "quatre-ans-de-fin-2026-a-fin-2030-a3601264",
-                      "libelle": "Quatre ans : de fin 2026 à fin 2030"
+                      "id": "quatre-ans-8de1d96d",
+                      "libelle": "Quatre ans"
                     },
                     {
-                      "id": "cinq-ans-la-duree-du-plan-b7930e2e",
-                      "libelle": "Cinq ans : la durée du plan"
+                      "id": "cinq-ans-cf5d5797",
+                      "libelle": "Cinq ans"
                     }
                   ]
                 }
@@ -3387,8 +3379,8 @@
         "corriges": [
           {
             "questionId": "b2-05-a2-duree",
-            "bonneReponse": "Quatre ans : de fin 2026 à fin 2030",
-            "optionId": "quatre-ans-de-fin-2026-a-fin-2030-a3601264",
+            "bonneReponse": "Quatre ans",
+            "optionId": "quatre-ans-8de1d96d",
             "confusions": [
               {
                 "id": "versements-places-toute-la-duree",
@@ -3452,12 +3444,12 @@
             "enonce": "Le versement de fin 2026 : pendant combien d’années rapporte-t-il des intérêts jusqu’à fin 2030 ?",
             "options": [
               {
-                "id": "quatre-ans-de-fin-2026-a-fin-2030-a3601264",
-                "libelle": "Quatre ans : de fin 2026 à fin 2030"
+                "id": "quatre-ans-8de1d96d",
+                "libelle": "Quatre ans"
               },
               {
-                "id": "cinq-ans-la-duree-du-plan-b7930e2e",
-                "libelle": "Cinq ans : la durée du plan"
+                "id": "cinq-ans-cf5d5797",
+                "libelle": "Cinq ans"
               }
             ]
           },
@@ -3869,12 +3861,12 @@
             "enonce": "Une annuité de 13 000 € contient 2 000 € d’intérêts. Quelle part du capital emprunté rembourse-t-elle ?",
             "options": [
               {
-                "id": "13-000-eur-toute-l-annuite-5c472c0c",
-                "libelle": "13 000 € : toute l’annuité"
+                "id": "13-000-eur-b5a21ea9",
+                "libelle": "13 000 €"
               },
               {
-                "id": "11-000-eur-l-annuite-moins-les-interets-de572ef1",
-                "libelle": "11 000 € : l’annuité moins les intérêts"
+                "id": "11-000-eur-e16b0268",
+                "libelle": "11 000 €"
               }
             ]
           },
@@ -3883,24 +3875,24 @@
             "enonce": "On emprunte 10 000 € et l’on rembourse 11 200 € en tout. Combien le crédit a-t-il coûté ?",
             "options": [
               {
-                "id": "11-200-eur-le-total-rembourse-a7b8d1f8",
-                "libelle": "11 200 € : le total remboursé"
+                "id": "11-200-eur-e6608d7f",
+                "libelle": "11 200 €"
               },
               {
-                "id": "1-200-eur-le-total-rembourse-moins-le-ca-5a48e536",
-                "libelle": "1 200 € : le total remboursé moins le capital"
+                "id": "1-200-eur-20e27363",
+                "libelle": "1 200 €"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « 11 000 € » : l’annuité moins les intérêts.\n• Correction de « 1 200 € » : le total remboursé moins le capital.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-05-a3-rembourse",
-            "bonneReponse": "11 000 € : l’annuité moins les intérêts",
-            "optionId": "11-000-eur-l-annuite-moins-les-interets-de572ef1",
+            "bonneReponse": "11 000 €",
+            "optionId": "11-000-eur-e16b0268",
             "confusions": [
               {
                 "id": "annuite-confondue-avec-amortissement",
@@ -3910,8 +3902,8 @@
           },
           {
             "questionId": "b2-05-a3-cout-vote",
-            "bonneReponse": "1 200 € : le total remboursé moins le capital",
-            "optionId": "1-200-eur-le-total-rembourse-moins-le-ca-5a48e536",
+            "bonneReponse": "1 200 €",
+            "optionId": "1-200-eur-20e27363",
             "confusions": [
               {
                 "id": "cout-credit-confondu-avec-total-rembourse",
@@ -3926,12 +3918,12 @@
             "enonce": "Une annuité de 13 000 € contient 2 000 € d’intérêts. Quelle part du capital emprunté rembourse-t-elle ?",
             "options": [
               {
-                "id": "13-000-eur-toute-l-annuite-5c472c0c",
-                "libelle": "13 000 € : toute l’annuité"
+                "id": "13-000-eur-b5a21ea9",
+                "libelle": "13 000 €"
               },
               {
-                "id": "11-000-eur-l-annuite-moins-les-interets-de572ef1",
-                "libelle": "11 000 € : l’annuité moins les intérêts"
+                "id": "11-000-eur-e16b0268",
+                "libelle": "11 000 €"
               }
             ]
           },
@@ -3940,12 +3932,12 @@
             "enonce": "On emprunte 10 000 € et l’on rembourse 11 200 € en tout. Combien le crédit a-t-il coûté ?",
             "options": [
               {
-                "id": "11-200-eur-le-total-rembourse-a7b8d1f8",
-                "libelle": "11 200 € : le total remboursé"
+                "id": "11-200-eur-e6608d7f",
+                "libelle": "11 200 €"
               },
               {
-                "id": "1-200-eur-le-total-rembourse-moins-le-ca-5a48e536",
-                "libelle": "1 200 € : le total remboursé moins le capital"
+                "id": "1-200-eur-20e27363",
+                "libelle": "1 200 €"
               }
             ]
           }
@@ -4883,7 +4875,7 @@
             }
           }
         },
-        "notes": "",
+        "notes": "• Correction de « 1 102,50 € » : 1 000 × 1,05².\n• Correction de « 1 000 € » : 1 210 ÷ 1,1².\n• Correction de « Non » : 3 060,40 €, intérêts compris.\n• Correction de « Ils baissent » : le capital restant dû diminue.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -4900,8 +4892,8 @@
           },
           {
             "questionId": "b2-05-r-deux-ans",
-            "bonneReponse": "1 102,50 €, soit 1 000 × 1,05²",
-            "optionId": "1-102-50-eur-soit-1-000-1-05-6a757919",
+            "bonneReponse": "1 102,50 €",
+            "optionId": "1-102-50-eur-fb0fdb51",
             "confusions": [
               {
                 "id": "interets-simples-au-lieu-de-composes",
@@ -4911,8 +4903,8 @@
           },
           {
             "questionId": "b2-05-r-valeur-actuelle",
-            "bonneReponse": "1 000 €, soit 1 210 ÷ 1,1²",
-            "optionId": "1-000-eur-soit-1-210-1-1-9e2b033b",
+            "bonneReponse": "1 000 €",
+            "optionId": "1-000-eur-9c7dae46",
             "confusions": [
               {
                 "id": "actualisation-inversee",
@@ -4944,8 +4936,8 @@
           },
           {
             "questionId": "b2-05-r-versements",
-            "bonneReponse": "Non : 3 060,40 €, intérêts compris",
-            "optionId": "non-3-060-40-eur-interets-compris-619e70fa",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "versements-sans-interets",
@@ -4977,8 +4969,8 @@
           },
           {
             "questionId": "b2-05-r-evolution-interets",
-            "bonneReponse": "Ils baissent : le capital restant dû diminue",
-            "optionId": "ils-baissent-le-capital-restant-du-dimin-9fdeedca",
+            "bonneReponse": "Ils baissent",
+            "optionId": "ils-baissent-4567e4ac",
             "confusions": [
               {
                 "id": "interets-sur-capital-initial",
@@ -5040,12 +5032,12 @@
             "enonce": "1 000 € sont placés à 5 % par an, à intérêts composés. Que valent-ils après deux ans ?",
             "options": [
               {
-                "id": "1-102-50-eur-soit-1-000-1-05-6a757919",
-                "libelle": "1 102,50 €, soit 1 000 × 1,05²"
+                "id": "1-102-50-eur-fb0fdb51",
+                "libelle": "1 102,50 €"
               },
               {
-                "id": "1-100-eur-soit-1-000-plus-2-50-a18e1dea",
-                "libelle": "1 100 €, soit 1 000 + 2 × 50"
+                "id": "1-100-eur-ef554e73",
+                "libelle": "1 100 €"
               }
             ]
           },
@@ -5054,12 +5046,12 @@
             "enonce": "Quelle somme placer aujourd’hui à 10 % par an pour disposer de 1 210 € dans deux ans ?",
             "options": [
               {
-                "id": "1-000-eur-soit-1-210-1-1-9e2b033b",
-                "libelle": "1 000 €, soit 1 210 ÷ 1,1²"
+                "id": "1-000-eur-9c7dae46",
+                "libelle": "1 000 €"
               },
               {
-                "id": "1-464-10-eur-soit-1-210-1-1-ef56483d",
-                "libelle": "1 464,10 €, soit 1 210 × 1,1²"
+                "id": "1-464-10-eur-bb4ad775",
+                "libelle": "1 464,10 €"
               }
             ]
           },
@@ -5082,8 +5074,8 @@
             "enonce": "Versements en fin d’année, de 2026 à 2030. Combien d’années le versement de fin 2027 rapporte-t-il jusqu’à fin 2030 ?",
             "options": [
               {
-                "id": "cinq-ans-toute-la-duree-du-plan-75802888",
-                "libelle": "Cinq ans : toute la durée du plan"
+                "id": "cinq-ans-cf5d5797",
+                "libelle": "Cinq ans"
               },
               {
                 "id": "trois-ans-c6d764ba",
@@ -5096,12 +5088,12 @@
             "enonce": "Trois versements de 1 000 € en fin d’année, à 2 %. L’épargne au troisième versement vaut-elle 3 000 € ?",
             "options": [
               {
-                "id": "non-3-060-40-eur-interets-compris-619e70fa",
-                "libelle": "Non : 3 060,40 €, intérêts compris"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-trois-fois-1-000-eur-91ddcca9",
-                "libelle": "Oui : trois fois 1 000 €"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -5138,12 +5130,12 @@
             "enonce": "Emprunt à annuités constantes : comment évoluent les intérêts d’une année à l’autre ?",
             "options": [
               {
-                "id": "ils-baissent-le-capital-restant-du-dimin-9fdeedca",
-                "libelle": "Ils baissent : le capital restant dû diminue"
+                "id": "ils-baissent-4567e4ac",
+                "libelle": "Ils baissent"
               },
               {
-                "id": "ils-restent-egaux-le-taux-ne-change-pas-c7d9a7dd",
-                "libelle": "Ils restent égaux : le taux ne change pas"
+                "id": "ils-restent-egaux-283ce0b0",
+                "libelle": "Ils restent égaux"
               }
             ]
           },
@@ -5459,10 +5451,6 @@
                   {
                     "rubrique": "L’emprunt d’équipement",
                     "contenu": "60 000 € empruntés sur 5 ans au taux annuel de 4 %, remboursés par annuités constantes."
-                  },
-                  {
-                    "rubrique": "La question de la banque",
-                    "contenu": "Combien le placement et l’épargne rapporteront-ils, et combien l’emprunt coûtera-t-il ?"
                   }
                 ]
               }

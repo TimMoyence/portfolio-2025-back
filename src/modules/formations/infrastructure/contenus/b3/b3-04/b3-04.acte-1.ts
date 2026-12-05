@@ -459,10 +459,7 @@ export const ACTE_1: moteur.Acte = [
             'Étape 4 : sans format, la lettre affiche « 1058.1 ». Où réglez-vous « 1 058,10 € » ?',
             'Dans le code du champ ca_2026, par \\# "# ##0,00 €"',
             [
-              [
-                'Nulle part : le montant est juste, son allure importe peu',
-                'format-du-nombre-ignore',
-              ],
+              ['Nulle part', 'format-du-nombre-ignore'],
               [
                 'Dans chaque lettre fusionnée, en retapant le montant',
                 'format-du-nombre-ignore',

@@ -177,10 +177,6 @@ const ACTE_1: moteur.Acte = [
           rubrique: 'Le fournisseur',
           contenu: 'Une hausse de 8 % annoncée au 1er janvier 2027.',
         },
-        {
-          rubrique: 'La question d’Inès',
-          contenu: '« Quels coefficients pour la grille 2027 ? »',
-        },
       ],
       note: DONNEES_FICTIVES,
     },

@@ -414,6 +414,24 @@ describe('OpenAPI de l écran pas encore servi', () => {
   });
 });
 
+describe('OpenAPI des réponses libres refusées', () => {
+  it('OUV-4 · le refus d’une réponse libre sur un écran révélé est documenté', () => {
+    const [, operations] =
+      Object.entries(document.paths).find(([chemin]) =>
+        chemin.endsWith('/sessions/{id}/free-responses'),
+      ) ?? [];
+    const conflit = operations?.post?.responses?.['409'] as
+      | { readonly description?: string }
+      | undefined;
+
+    expect(
+      ['SEANCE_NON_DEMARREE', 'SEANCE_TERMINEE', 'PHASE_FERMEE'].filter(
+        (code) => !(conflit?.description ?? '').includes(code),
+      ),
+    ).toEqual([]);
+  });
+});
+
 describe('OpenAPI des données de chaque brique', () => {
   const ecransServis = [
     ...CONTENUS.map(buildCoursDuContenu),

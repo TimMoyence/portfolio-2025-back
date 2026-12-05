@@ -6,6 +6,8 @@ interface OptionDeVote {
   readonly confusion: string | null;
 }
 
+const EXPONENTIELLE_RECOPIEE = /^\d*e\^\([^()]*\)$/u;
+
 const estUneOption = (noeud: unknown): noeud is OptionDeVote =>
   typeof noeud === 'object' &&
   noeud !== null &&
@@ -21,15 +23,16 @@ describe('B2-08 — l’exponentielle recopiée sans dériver', () => {
   it('B208-06 · nomme le k oublié pour e^(kx), et u′ oublié pour toute autre e^u recopiée', () => {
     expect(
       options(COURS_B2_08.ecrans)
-        .filter(({ libelle }) => libelle.includes('l’exponentielle reste'))
+        .filter(
+          ({ libelle, confusion }) =>
+            confusion !== null && EXPONENTIELLE_RECOPIEE.test(libelle),
+        )
         .map(({ libelle, confusion }) => [libelle, confusion]),
     ).toEqual([
-      [
-        '300e^(−0,5x), l’exponentielle reste la même',
-        'derivee-de-l-exponentielle-sans-k',
-      ],
-      ['e^(x²), l’exponentielle reste la même', 'u-prime-oublie'],
-      ['e^(3x²) : l’exponentielle reste la même', 'u-prime-oublie'],
+      ['300e^(−0,5x)', 'derivee-de-l-exponentielle-sans-k'],
+      ['e^(x²)', 'u-prime-oublie'],
+      ['e^(x² − 3x)', 'u-prime-oublie'],
+      ['e^(3x²)', 'u-prime-oublie'],
     ]);
   });
 });

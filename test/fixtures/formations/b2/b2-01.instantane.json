@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "59d74de5bafc22173355f39312b5c569925fe43fcd8b6bd9e619df0674690a6a",
+  "empreinte": "8a0cd1ff8bb53956cad4734c99045c28d4199c8154d3412962ca81dbd44f0515",
   "sujet": {
     "id": "b2-01-traitement-information-chiffree",
     "titre": "Lire, contrôler et décider avec l’information chiffrée",
@@ -818,8 +818,8 @@
                       "libelle": "Environ sept fois plus de marge qu’en 2022"
                     },
                     {
-                      "id": "plus-6-000-eur-une-forte-croissance-03e8018e",
-                      "libelle": "+6 000 € : une forte croissance"
+                      "id": "plus-6-000-eur-db07767d",
+                      "libelle": "+6 000 €"
                     },
                     {
                       "id": "plus-2-1-pct-en-trois-ans-fedf4a82",
@@ -854,16 +854,16 @@
                   "enonce": "La marketplace traite 4 200 des 5 000 commandes de 2025, soit 84 %. Samir en conclut qu’elle réalise « l’essentiel du chiffre d’affaires ». Que lui répondez-vous ?",
                   "options": [
                     {
-                      "id": "rien-ne-le-prouve-84-pct-des-commandes-n-233ce064",
-                      "libelle": "Rien ne le prouve : 84 % des commandes ne disent rien de la part du CA."
+                      "id": "rien-ne-le-prouve-b35f5825",
+                      "libelle": "Rien ne le prouve"
                     },
                     {
-                      "id": "il-a-tort-il-fallait-diviser-5-000-par-4-42bf18fa",
-                      "libelle": "Il a tort : il fallait diviser 5 000 par 4 200."
+                      "id": "il-a-tort-6139b733",
+                      "libelle": "Il a tort"
                     },
                     {
-                      "id": "il-a-raison-84-pct-des-commandes-c-est-e-c9486241",
-                      "libelle": "Il a raison : 84 % des commandes, c’est environ 84 % du CA."
+                      "id": "il-a-raison-2172317e",
+                      "libelle": "Il a raison"
                     }
                   ]
                 }
@@ -5730,8 +5730,8 @@
                   "enonce": "Où placez-vous l’origine de l’axe vertical ?",
                   "options": [
                     {
-                      "id": "nulle-part-sans-graduation-seules-les-co-bcc2a33b",
-                      "libelle": "Nulle part : sans graduation, seules les courbes comptent"
+                      "id": "nulle-part-08c85e85",
+                      "libelle": "Nulle part"
                     },
                     {
                       "id": "a-49-000-eur-la-plus-petite-valeur-du-ta-8f1acd9d",
@@ -6172,8 +6172,8 @@
                 "libelle": "Le poids des canaux dans le CA a changé."
               },
               {
-                "id": "taux-locaux-stables-taux-global-stable-c-749856b8",
-                "libelle": "Taux locaux stables, taux global stable : c’est une erreur."
+                "id": "c-est-une-erreur-de-calcul-a971e548",
+                "libelle": "C’est une erreur de calcul."
               }
             ]
           },
@@ -6186,8 +6186,8 @@
                 "libelle": "Il y a eu plus de candidats au total."
               },
               {
-                "id": "c-est-impossible-le-taux-global-est-la-m-903baf10",
-                "libelle": "C’est impossible : le taux global est la moyenne de 90 % et 70 %."
+                "id": "c-est-impossible-2e73f8b6",
+                "libelle": "C’est impossible"
               },
               {
                 "id": "les-candidats-de-mco-pesent-davantage-da-333e1344",
@@ -6799,16 +6799,16 @@
                   "enonce": "Samir écrit : « La marketplace détourne nos clients du sur-mesure : son CA monte pendant que celui du sur-mesure baisse. » Que lui répondez-vous ?",
                   "options": [
                     {
-                      "id": "c-est-exclu-les-deux-canaux-n-ont-pas-le-21ac466e",
-                      "libelle": "C’est exclu : les deux canaux n’ont pas les mêmes clients."
+                      "id": "c-est-exclu-ae3ddcf6",
+                      "libelle": "C’est exclu"
                     },
                     {
                       "id": "hypothese-plausible-a-verifier-avec-les-fc60feec",
                       "libelle": "Hypothèse plausible, à vérifier avec les données par client."
                     },
                     {
-                      "id": "c-est-prouve-les-deux-evolutions-sont-si-e8e9423a",
-                      "libelle": "C’est prouvé : les deux évolutions sont simultanées."
+                      "id": "c-est-prouve-61cd6aa9",
+                      "libelle": "C’est prouvé"
                     }
                   ]
                 }
@@ -6841,8 +6841,8 @@
                       "libelle": "En 2025, la marge brute progresse de 1 200 € et son taux recule de 2,3 %."
                     },
                     {
-                      "id": "en-2025-la-rentabilite-progresse-puisque-43caf352",
-                      "libelle": "En 2025, la rentabilité progresse, puisque la marge brute gagne 1 200 €."
+                      "id": "en-2025-la-rentabilite-progresse-3072fe07",
+                      "libelle": "En 2025, la rentabilité progresse"
                     },
                     {
                       "id": "en-2025-la-marge-brute-progresse-de-1-20-b1bfb2f4",
@@ -6857,19 +6857,19 @@
               "donnees": {
                 "question": {
                   "id": "b2-01-a5-tcd",
-                  "enonce": "Le tableau croisé dynamique du 3ᵉ trimestre affiche deux totaux de taux, 26,7 % et 24,3 %. Lequel portez-vous au dossier du comité ?",
+                  "enonce": "Le tableau croisé dynamique du 3ᵉ trimestre affiche deux totaux de taux. Lequel portez-vous au dossier du comité ?",
                   "options": [
                     {
-                      "id": "26-7-pct-il-traite-les-trois-canaux-a-eg-a0e53f25",
-                      "libelle": "26,7 % : il traite les trois canaux à égalité"
+                      "id": "le-total-de-la-colonne-moyenne-de-taux-d93cb7e8",
+                      "libelle": "Le total de la colonne Moyenne de Taux"
                     },
                     {
-                      "id": "l-un-ou-l-autre-ils-mesurent-le-meme-tau-39ed3858",
-                      "libelle": "L’un ou l’autre : ils mesurent le même taux"
+                      "id": "l-un-ou-l-autre-d931cfb0",
+                      "libelle": "L’un ou l’autre"
                     },
                     {
-                      "id": "24-3-pct-il-pondere-chaque-canal-par-son-80ae0cc5",
-                      "libelle": "24,3 % : il pondère chaque canal par son CA"
+                      "id": "le-total-de-la-colonne-taux-champ-calcul-ff538742",
+                      "libelle": "Le total de la colonne Taux (champ calculé)"
                     }
                   ]
                 }
@@ -8540,8 +8540,8 @@
                       "libelle": "Environ sept fois plus de marge qu’en 2022"
                     },
                     {
-                      "id": "plus-6-000-eur-une-forte-croissance-03e8018e",
-                      "libelle": "+6 000 € : une forte croissance"
+                      "id": "plus-6-000-eur-db07767d",
+                      "libelle": "+6 000 €"
                     },
                     {
                       "id": "plus-2-1-pct-en-trois-ans-fedf4a82",
@@ -8576,16 +8576,16 @@
                   "enonce": "La marketplace traite 4 200 des 5 000 commandes de 2025, soit 84 %. Samir en conclut qu’elle réalise « l’essentiel du chiffre d’affaires ». Que lui répondez-vous ?",
                   "options": [
                     {
-                      "id": "rien-ne-le-prouve-84-pct-des-commandes-n-233ce064",
-                      "libelle": "Rien ne le prouve : 84 % des commandes ne disent rien de la part du CA."
+                      "id": "rien-ne-le-prouve-b35f5825",
+                      "libelle": "Rien ne le prouve"
                     },
                     {
-                      "id": "il-a-tort-il-fallait-diviser-5-000-par-4-42bf18fa",
-                      "libelle": "Il a tort : il fallait diviser 5 000 par 4 200."
+                      "id": "il-a-tort-6139b733",
+                      "libelle": "Il a tort"
                     },
                     {
-                      "id": "il-a-raison-84-pct-des-commandes-c-est-e-c9486241",
-                      "libelle": "Il a raison : 84 % des commandes, c’est environ 84 % du CA."
+                      "id": "il-a-raison-2172317e",
+                      "libelle": "Il a raison"
                     }
                   ]
                 }
@@ -8630,8 +8630,8 @@
           },
           {
             "questionId": "b2-01-a2-population-reference",
-            "bonneReponse": "Rien ne le prouve : 84 % des commandes ne disent rien de la part du CA.",
-            "optionId": "rien-ne-le-prouve-84-pct-des-commandes-n-233ce064",
+            "bonneReponse": "Rien ne le prouve",
+            "optionId": "rien-ne-le-prouve-b35f5825",
             "confusions": [
               {
                 "id": "population-reference-ignoree",
@@ -8654,8 +8654,8 @@
                 "libelle": "Environ sept fois plus de marge qu’en 2022"
               },
               {
-                "id": "plus-6-000-eur-une-forte-croissance-03e8018e",
-                "libelle": "+6 000 € : une forte croissance"
+                "id": "plus-6-000-eur-db07767d",
+                "libelle": "+6 000 €"
               },
               {
                 "id": "plus-2-1-pct-en-trois-ans-fedf4a82",
@@ -8673,16 +8673,16 @@
             "enonce": "La marketplace traite 4 200 des 5 000 commandes de 2025, soit 84 %. Samir en conclut qu’elle réalise « l’essentiel du chiffre d’affaires ». Que lui répondez-vous ?",
             "options": [
               {
-                "id": "rien-ne-le-prouve-84-pct-des-commandes-n-233ce064",
-                "libelle": "Rien ne le prouve : 84 % des commandes ne disent rien de la part du CA."
+                "id": "rien-ne-le-prouve-b35f5825",
+                "libelle": "Rien ne le prouve"
               },
               {
-                "id": "il-a-tort-il-fallait-diviser-5-000-par-4-42bf18fa",
-                "libelle": "Il a tort : il fallait diviser 5 000 par 4 200."
+                "id": "il-a-tort-6139b733",
+                "libelle": "Il a tort"
               },
               {
-                "id": "il-a-raison-84-pct-des-commandes-c-est-e-c9486241",
-                "libelle": "Il a raison : 84 % des commandes, c’est environ 84 % du CA."
+                "id": "il-a-raison-2172317e",
+                "libelle": "Il a raison"
               }
             ]
           }
@@ -14374,8 +14374,8 @@
                   "enonce": "Où placez-vous l’origine de l’axe vertical ?",
                   "options": [
                     {
-                      "id": "nulle-part-sans-graduation-seules-les-co-bcc2a33b",
-                      "libelle": "Nulle part : sans graduation, seules les courbes comptent"
+                      "id": "nulle-part-08c85e85",
+                      "libelle": "Nulle part"
                     },
                     {
                       "id": "a-49-000-eur-la-plus-petite-valeur-du-ta-8f1acd9d",
@@ -14451,8 +14451,8 @@
             "enonce": "Où placez-vous l’origine de l’axe vertical ?",
             "options": [
               {
-                "id": "nulle-part-sans-graduation-seules-les-co-bcc2a33b",
-                "libelle": "Nulle part : sans graduation, seules les courbes comptent"
+                "id": "nulle-part-08c85e85",
+                "libelle": "Nulle part"
               },
               {
                 "id": "a-49-000-eur-la-plus-petite-valeur-du-ta-8f1acd9d",
@@ -15113,8 +15113,8 @@
                 "libelle": "Le poids des canaux dans le CA a changé."
               },
               {
-                "id": "taux-locaux-stables-taux-global-stable-c-749856b8",
-                "libelle": "Taux locaux stables, taux global stable : c’est une erreur."
+                "id": "c-est-une-erreur-de-calcul-a971e548",
+                "libelle": "C’est une erreur de calcul."
               }
             ]
           },
@@ -15127,8 +15127,8 @@
                 "libelle": "Il y a eu plus de candidats au total."
               },
               {
-                "id": "c-est-impossible-le-taux-global-est-la-m-903baf10",
-                "libelle": "C’est impossible : le taux global est la moyenne de 90 % et 70 %."
+                "id": "c-est-impossible-2e73f8b6",
+                "libelle": "C’est impossible"
               },
               {
                 "id": "les-candidats-de-mco-pesent-davantage-da-333e1344",
@@ -15186,8 +15186,8 @@
                 "libelle": "Le poids des canaux dans le CA a changé."
               },
               {
-                "id": "taux-locaux-stables-taux-global-stable-c-749856b8",
-                "libelle": "Taux locaux stables, taux global stable : c’est une erreur."
+                "id": "c-est-une-erreur-de-calcul-a971e548",
+                "libelle": "C’est une erreur de calcul."
               }
             ]
           },
@@ -15200,8 +15200,8 @@
                 "libelle": "Il y a eu plus de candidats au total."
               },
               {
-                "id": "c-est-impossible-le-taux-global-est-la-m-903baf10",
-                "libelle": "C’est impossible : le taux global est la moyenne de 90 % et 70 %."
+                "id": "c-est-impossible-2e73f8b6",
+                "libelle": "C’est impossible"
               },
               {
                 "id": "les-candidats-de-mco-pesent-davantage-da-333e1344",
@@ -15829,16 +15829,16 @@
                   "enonce": "Samir écrit : « La marketplace détourne nos clients du sur-mesure : son CA monte pendant que celui du sur-mesure baisse. » Que lui répondez-vous ?",
                   "options": [
                     {
-                      "id": "c-est-exclu-les-deux-canaux-n-ont-pas-le-21ac466e",
-                      "libelle": "C’est exclu : les deux canaux n’ont pas les mêmes clients."
+                      "id": "c-est-exclu-ae3ddcf6",
+                      "libelle": "C’est exclu"
                     },
                     {
                       "id": "hypothese-plausible-a-verifier-avec-les-fc60feec",
                       "libelle": "Hypothèse plausible, à vérifier avec les données par client."
                     },
                     {
-                      "id": "c-est-prouve-les-deux-evolutions-sont-si-e8e9423a",
-                      "libelle": "C’est prouvé : les deux évolutions sont simultanées."
+                      "id": "c-est-prouve-61cd6aa9",
+                      "libelle": "C’est prouvé"
                     }
                   ]
                 }
@@ -15912,16 +15912,16 @@
             "enonce": "Samir écrit : « La marketplace détourne nos clients du sur-mesure : son CA monte pendant que celui du sur-mesure baisse. » Que lui répondez-vous ?",
             "options": [
               {
-                "id": "c-est-exclu-les-deux-canaux-n-ont-pas-le-21ac466e",
-                "libelle": "C’est exclu : les deux canaux n’ont pas les mêmes clients."
+                "id": "c-est-exclu-ae3ddcf6",
+                "libelle": "C’est exclu"
               },
               {
                 "id": "hypothese-plausible-a-verifier-avec-les-fc60feec",
                 "libelle": "Hypothèse plausible, à vérifier avec les données par client."
               },
               {
-                "id": "c-est-prouve-les-deux-evolutions-sont-si-e8e9423a",
-                "libelle": "C’est prouvé : les deux évolutions sont simultanées."
+                "id": "c-est-prouve-61cd6aa9",
+                "libelle": "C’est prouvé"
               }
             ]
           }
@@ -15967,8 +15967,8 @@
                       "libelle": "En 2025, la marge brute progresse de 1 200 € et son taux recule de 2,3 %."
                     },
                     {
-                      "id": "en-2025-la-rentabilite-progresse-puisque-43caf352",
-                      "libelle": "En 2025, la rentabilité progresse, puisque la marge brute gagne 1 200 €."
+                      "id": "en-2025-la-rentabilite-progresse-3072fe07",
+                      "libelle": "En 2025, la rentabilité progresse"
                     },
                     {
                       "id": "en-2025-la-marge-brute-progresse-de-1-20-b1bfb2f4",
@@ -15983,19 +15983,19 @@
               "donnees": {
                 "question": {
                   "id": "b2-01-a5-tcd",
-                  "enonce": "Le tableau croisé dynamique du 3ᵉ trimestre affiche deux totaux de taux, 26,7 % et 24,3 %. Lequel portez-vous au dossier du comité ?",
+                  "enonce": "Le tableau croisé dynamique du 3ᵉ trimestre affiche deux totaux de taux. Lequel portez-vous au dossier du comité ?",
                   "options": [
                     {
-                      "id": "26-7-pct-il-traite-les-trois-canaux-a-eg-a0e53f25",
-                      "libelle": "26,7 % : il traite les trois canaux à égalité"
+                      "id": "le-total-de-la-colonne-moyenne-de-taux-d93cb7e8",
+                      "libelle": "Le total de la colonne Moyenne de Taux"
                     },
                     {
-                      "id": "l-un-ou-l-autre-ils-mesurent-le-meme-tau-39ed3858",
-                      "libelle": "L’un ou l’autre : ils mesurent le même taux"
+                      "id": "l-un-ou-l-autre-d931cfb0",
+                      "libelle": "L’un ou l’autre"
                     },
                     {
-                      "id": "24-3-pct-il-pondere-chaque-canal-par-son-80ae0cc5",
-                      "libelle": "24,3 % : il pondère chaque canal par son CA"
+                      "id": "le-total-de-la-colonne-taux-champ-calcul-ff538742",
+                      "libelle": "Le total de la colonne Taux (champ calculé)"
                     }
                   ]
                 }
@@ -16025,8 +16025,8 @@
           },
           {
             "questionId": "b2-01-a5-tcd",
-            "bonneReponse": "24,3 % : il pondère chaque canal par son CA",
-            "optionId": "24-3-pct-il-pondere-chaque-canal-par-son-80ae0cc5",
+            "bonneReponse": "Le total de la colonne Taux (champ calculé)",
+            "optionId": "le-total-de-la-colonne-taux-champ-calcul-ff538742",
             "confusions": [
               {
                 "id": "moyenne-simple-des-taux",
@@ -16045,8 +16045,8 @@
                 "libelle": "En 2025, la marge brute progresse de 1 200 € et son taux recule de 2,3 %."
               },
               {
-                "id": "en-2025-la-rentabilite-progresse-puisque-43caf352",
-                "libelle": "En 2025, la rentabilité progresse, puisque la marge brute gagne 1 200 €."
+                "id": "en-2025-la-rentabilite-progresse-3072fe07",
+                "libelle": "En 2025, la rentabilité progresse"
               },
               {
                 "id": "en-2025-la-marge-brute-progresse-de-1-20-b1bfb2f4",
@@ -16056,19 +16056,19 @@
           },
           {
             "id": "b2-01-a5-tcd",
-            "enonce": "Le tableau croisé dynamique du 3ᵉ trimestre affiche deux totaux de taux, 26,7 % et 24,3 %. Lequel portez-vous au dossier du comité ?",
+            "enonce": "Le tableau croisé dynamique du 3ᵉ trimestre affiche deux totaux de taux. Lequel portez-vous au dossier du comité ?",
             "options": [
               {
-                "id": "26-7-pct-il-traite-les-trois-canaux-a-eg-a0e53f25",
-                "libelle": "26,7 % : il traite les trois canaux à égalité"
+                "id": "le-total-de-la-colonne-moyenne-de-taux-d93cb7e8",
+                "libelle": "Le total de la colonne Moyenne de Taux"
               },
               {
-                "id": "l-un-ou-l-autre-ils-mesurent-le-meme-tau-39ed3858",
-                "libelle": "L’un ou l’autre : ils mesurent le même taux"
+                "id": "l-un-ou-l-autre-d931cfb0",
+                "libelle": "L’un ou l’autre"
               },
               {
-                "id": "24-3-pct-il-pondere-chaque-canal-par-son-80ae0cc5",
-                "libelle": "24,3 % : il pondère chaque canal par son CA"
+                "id": "le-total-de-la-colonne-taux-champ-calcul-ff538742",
+                "libelle": "Le total de la colonne Taux (champ calculé)"
               }
             ]
           }
@@ -16699,7 +16699,7 @@
             }
           }
         },
-        "notes": "• 2 min 30 individuelles, puis projeter la carte de maîtrise.\n• Tous reçoivent les deux questions obligatoires (compensation, multiple de 9), en plus de leurs points faibles.\n• Annoncer que les concepts restés en boîte 1 pour plus de 30 % de la classe ouvriront B2-02.",
+        "notes": "• 2 min 30 individuelles, puis projeter la carte de maîtrise.\n• Tous reçoivent les deux questions obligatoires (compensation, multiple de 9), en plus de leurs points faibles.\n• Annoncer que les concepts restés en boîte 1 pour plus de 30 % de la classe ouvriront B2-02.\n• Correction de « +1 point » : +25 % en valeur relative.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -16720,8 +16720,8 @@
           },
           {
             "questionId": "b2-01-r-points",
-            "bonneReponse": "+1 point, soit +25 % en valeur relative",
-            "optionId": "plus-1-point-soit-plus-25-pct-en-valeur-1ead1749",
+            "bonneReponse": "+1 point",
+            "optionId": "plus-1-point-a7a56eb4",
             "confusions": [
               {
                 "id": "points-confondus-avec-pourcentage",
@@ -16806,8 +16806,8 @@
           },
           {
             "questionId": "b2-01-r-population",
-            "bonneReponse": "Non : les deux parts n’ont pas la même population de référence",
-            "optionId": "non-les-deux-parts-n-ont-pas-la-meme-pop-5cedee2a",
+            "bonneReponse": "Les deux parts n’ont pas la même population de référence",
+            "optionId": "les-deux-parts-n-ont-pas-la-meme-populat-02529921",
             "confusions": [
               {
                 "id": "population-reference-ignoree",
@@ -16828,8 +16828,8 @@
           },
           {
             "questionId": "b2-01-r-compensation",
-            "bonneReponse": "Non : deux erreurs de sens contraire se compensent",
-            "optionId": "non-deux-erreurs-de-sens-contraire-se-co-eaed520b",
+            "bonneReponse": "Deux erreurs de sens contraire se compensent",
+            "optionId": "deux-erreurs-de-sens-contraire-se-compen-28331fc5",
             "confusions": [
               {
                 "id": "total-concordant-vaut-preuve",
@@ -16915,8 +16915,8 @@
                 "libelle": "+25 points"
               },
               {
-                "id": "plus-1-point-soit-plus-25-pct-en-valeur-1ead1749",
-                "libelle": "+1 point, soit +25 % en valeur relative"
+                "id": "plus-1-point-a7a56eb4",
+                "libelle": "+1 point"
               },
               {
                 "id": "plus-1-pct-28ee9c79",
@@ -16937,8 +16937,8 @@
                 "libelle": "Une hausse de 4 %"
               },
               {
-                "id": "aucune-evolution-0-pct-b2b59a46",
-                "libelle": "Aucune évolution : 0 %"
+                "id": "aucune-evolution-e990c569",
+                "libelle": "Aucune évolution"
               }
             ]
           },
@@ -17016,19 +17016,19 @@
           },
           {
             "id": "b2-01-r-population",
-            "enonce": "Un canal réalise 45 % des commandes mais 20 % du CA. Est-ce contradictoire ?",
+            "enonce": "Un canal réalise 45 % des commandes mais 20 % du CA. Comment l’expliquer ?",
             "options": [
               {
-                "id": "non-les-deux-parts-n-ont-pas-la-meme-pop-5cedee2a",
-                "libelle": "Non : les deux parts n’ont pas la même population de référence"
+                "id": "les-deux-parts-n-ont-pas-la-meme-populat-02529921",
+                "libelle": "Les deux parts n’ont pas la même population de référence"
               },
               {
-                "id": "oui-l-un-des-deux-chiffres-est-faux-ba3985ae",
-                "libelle": "Oui : l’un des deux chiffres est faux"
+                "id": "l-un-des-deux-chiffres-est-faux-95d07be6",
+                "libelle": "L’un des deux chiffres est faux"
               },
               {
-                "id": "oui-les-deux-parts-devraient-etre-egales-42012559",
-                "libelle": "Oui : les deux parts devraient être égales"
+                "id": "les-deux-parts-devraient-etre-egales-386998af",
+                "libelle": "Les deux parts devraient être égales"
               }
             ]
           },
@@ -17052,19 +17052,19 @@
           },
           {
             "id": "b2-01-r-compensation",
-            "enonce": "Contrôle de février : le total du grand livre égale celui des pièces, mais F002 est à +100 € et F003 à −100 €. Peut-on valider chaque écriture ?",
+            "enonce": "Contrôle de février : le total du grand livre égale celui des pièces, mais F002 est à +100 € et F003 à −100 €. Que conclure ?",
             "options": [
               {
-                "id": "non-deux-erreurs-de-sens-contraire-se-co-eaed520b",
-                "libelle": "Non : deux erreurs de sens contraire se compensent"
+                "id": "deux-erreurs-de-sens-contraire-se-compen-28331fc5",
+                "libelle": "Deux erreurs de sens contraire se compensent"
               },
               {
-                "id": "oui-le-total-concorde-c6b80d57",
-                "libelle": "Oui : le total concorde"
+                "id": "le-total-concorde-chaque-ecriture-est-ju-c7217638",
+                "libelle": "Le total concorde, chaque écriture est juste"
               },
               {
-                "id": "oui-un-ecart-de-100-eur-est-negligeable-efd6afa7",
-                "libelle": "Oui : un écart de 100 € est négligeable"
+                "id": "un-ecart-de-100-eur-est-negligeable-1f67eb96",
+                "libelle": "Un écart de 100 € est négligeable"
               }
             ]
           },

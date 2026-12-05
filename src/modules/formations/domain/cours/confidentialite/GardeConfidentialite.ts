@@ -30,6 +30,8 @@ const DECIMALES_DES_ATTENDUS: readonly number[] = [2, 4, 6];
 const DECIMALES_D_UNE_FEUILLE: readonly number[] = [4, 6];
 const FACTEUR_DE_POURCENTAGE = 100;
 const CHIFFRES_SIGNIFICATIFS_MINIMUM = 3;
+const MOTS_DISTINCTIFS_MINIMUM = 3;
+const MOT = /\p{L}{2,}/gu;
 const LONGUEUR_D_EXTRAIT = 80;
 const CHIFFRE = /\d/;
 const SUITE_D_UN_ENTIER = /^(?:\d|,\d| \d{3}(?!\d))/u;
@@ -397,6 +399,16 @@ function fuitesDeSegments(
   );
 }
 
+function estDistinctif(libelle: string): boolean {
+  const nombre = nombreDeLaReponse(libelle);
+  const valeur = nombre === undefined ? null : lireNombreSaisi(nombre);
+  return (
+    (libelle.match(MOT) ?? []).length >= MOTS_DISTINCTIFS_MINIMUM ||
+    (valeur !== null &&
+      chiffresSignificatifs(valeur) >= CHIFFRES_SIGNIFICATIFS_MINIMUM)
+  );
+}
+
 function fuitesDuVote(
   contexte: Contexte,
   cible: QuestionPlacee,
@@ -406,12 +418,9 @@ function fuitesDuVote(
     cible.question.noteCompte &&
     cible.ecran.brique !== 'fp-spaced' &&
     segments.length > 0;
+  const libelle = libelleDeLaBonne(contexte, cible.question.id);
   return [
-    ...fuitesDeForme(
-      contexte,
-      cible,
-      libelleDeLaBonne(contexte, cible.question.id),
-    ),
+    ...(estDistinctif(libelle) ? fuitesDeForme(contexte, cible, libelle) : []),
     ...(avecSegments ? fuitesDeSegments(contexte, cible, segments) : []),
   ];
 }

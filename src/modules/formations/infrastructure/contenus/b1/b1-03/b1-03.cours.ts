@@ -139,6 +139,7 @@ const ACTE_1: moteur.Acte = [
       'Rappel du B1-01 : le taux de marge se rapporte au coût d’achat HT.',
       'Annoncer « seule la participation compte ». Sans calculatrice.',
       'Papier : la question est en tête du livret ; vote à main levée.',
+      'Correction de « 25 % » : 10 ÷ 40.',
     ),
     proprietes: {
       modalite: 'solo',
@@ -148,10 +149,10 @@ const ACTE_1: moteur.Acte = [
           'pourcentage',
           true,
           'Un jeu s’achète 40 € HT et se vend 50 € HT. Quel est son taux de marge ?',
-          '10 ÷ 40 = 25 %',
+          '25 %',
           [
-            ['10 ÷ 50 = 20 %', MARQUE_POUR_MARGE],
-            ['50 − 40 = 10 %', ECART],
+            ['20 %', MARQUE_POUR_MARGE],
+            ['10 %', ECART],
           ],
         ),
       ],
@@ -203,7 +204,7 @@ const ACTE_1: moteur.Acte = [
         false,
         'Deux ventes : l’une à 50 % de marge sur 10 € de coût, l’autre à 10 % de marge sur 100 € de coût. Quel est le taux de marge des deux ventes ensemble ?',
         'Environ 13,6 %',
-        [['30 %, la moyenne des deux taux', MOYENNE_SIMPLE]],
+        [['30 %', MOYENNE_SIMPLE]],
       ),
     ],
   ),
@@ -242,10 +243,6 @@ const ACTE_1: moteur.Acte = [
           rubrique: 'Le taux de marge',
           contenu:
             'Marge ÷ coût d’achat HT, comme au B1-01 ; la marge vaut CA HT − coût d’achat HT.',
-        },
-        {
-          rubrique: 'La question d’Inès',
-          contenu: '« Quel canal rapporte le plus, et à quel taux de marge ? »',
         },
       ],
       note: DONNEES_FICTIVES,
@@ -305,18 +302,10 @@ const ACTE_1: moteur.Acte = [
     },
     {
       fichier: 'bonbons-tas.webp',
-      scene:
-        'Le sac est vidé sur la table et les bonbons sont rangés en tas, un par couleur, de tailles différentes.',
       imageAlt:
         'Dessin : un sac de bonbons vidé sur une table ; trois tas bien séparés, rouges, jaunes et verts, de tailles différentes ; des enfants autour de la table, l’un montre le tas rouge du doigt.',
       regle:
         'regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre.',
-      correspondances: [
-        ['Le sac vidé sur la table', 'le fichier des ventes'],
-        ['Un bonbon', 'une vente, avec son montant'],
-        ['Sa couleur', 'son canal de vente'],
-        ['Un tas par couleur', 'une ligne du TCD par canal'],
-      ],
     },
     'Question : « Compte-t-on les bonbons ou additionne-t-on leurs prix ? » Les prix : la Somme, pas le Nombre.',
   ),
@@ -375,20 +364,10 @@ const ACTE_1: moteur.Acte = [
     },
     {
       fichier: 'limonade-pots.webp',
-      scene:
-        'Le soir, au stand de limonade, les deux pots sont vidés côte à côte : les pièces gagnées et les pièces dépensées pour les citrons.',
       imageAlt:
         'Dessin : un stand de limonade le soir ; deux pots en verre, l’un plein de pièces gagnées, l’autre des pièces dépensées pour les citrons ; l’enfant les vide côte à côte sur la table, un seul carnet ouvert devant lui.',
       regle:
         'le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente.',
-      correspondances: [
-        ['Le pot des pièces gagnées', 'la somme des ventes'],
-        ['Le pot des pièces dépensées', 'la somme des coûts'],
-        [
-          'Le carnet ouvert, un seul calcul',
-          'le champ calculé, posé sur les sommes',
-        ],
-      ],
     },
     'Question : « Calcule-t-on le taux vente par vente, ou sur les pots ? » Sur les pots, les sommes.',
   ),
@@ -575,8 +554,8 @@ const ACTE_1: moteur.Acte = [
             'moyenne-ponderee',
             true,
             `Théo prend la moyenne des taux de marge des ${NOMBRE_DE_VENTES} ventes pour le taux du mois. A-t-il le bon taux ?`,
-            'Non : le taux du mois se calcule sur les sommes du TCD',
-            [['Oui : chaque vente compte autant', MOYENNE_SIMPLE]],
+            'Non',
+            [['Oui', MOYENNE_SIMPLE]],
           ),
         ],
       },
@@ -675,17 +654,10 @@ const ACTE_2: moteur.Acte = [
     },
     {
       fichier: 'file-rubans.webp',
-      scene:
-        'Une file rangée de la plus petite taille à la plus grande ; un trait rouge la coupe en deux, puis deux traits bleus coupent chaque moitié en deux.',
       imageAlt:
         'Dessin : huit enfants rangés du plus petit au plus grand ; un ruban rouge au milieu de la file, deux rubans bleus au milieu de chaque moitié ; quatre petits groupes de deux enfants.',
       regle:
         'on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié.',
-      correspondances: [
-        ['La file rangée par taille', 'la série rangée dans l’ordre croissant'],
-        ['Le trait rouge', 'la médiane Me'],
-        ['Les deux traits bleus', 'les quartiles Q₁ et Q₃'],
-      ],
     },
     'Question : « Que faut-il faire avant de couper ? » Ranger.',
   ),
@@ -744,20 +716,10 @@ const ACTE_2: moteur.Acte = [
     },
     {
       fichier: 'equipes-tailles.webp',
-      scene:
-        'Deux équipes, la même ligne pointillée : en vert, tous arrivent presque à la ligne ; en violet, du très grand au tout petit.',
       imageAlt:
         'Dessin : deux équipes de cinq enfants côte à côte, une même ligne pointillée à mi-hauteur ; à gauche, tous presque à la ligne ; à droite, un géant, un tout petit et des tailles très différentes.',
       regle:
         'l’écart type σ dit de combien les valeurs s’écartent de la moyenne, en général.',
-      correspondances: [
-        ['La ligne pointillée', 'la moyenne, la même pour les deux équipes'],
-        ['L’équipe verte, tous près de la ligne', 'un petit écart type'],
-        [
-          'L’équipe violette, du très grand au tout petit',
-          'un grand écart type',
-        ],
-      ],
     },
     'Question : « Quelle équipe a le plus petit écart ? » Celle de gauche.',
   ),
@@ -924,8 +886,8 @@ const ACTE_2: moteur.Acte = [
             'choix-du-resume',
             true,
             'Quel nombre résume le mieux le panier typique de la marketplace ?',
-            `La médiane : le panier de ${RESUME_DE_LA_MARKETPLACE.maximum} € tire la moyenne vers le haut`,
-            [['La moyenne : elle compte tous les paniers', EXTREME_IGNOREE]],
+            'La médiane',
+            [['La moyenne', EXTREME_IGNOREE]],
           ),
         ],
       },
@@ -1064,7 +1026,7 @@ const ACTE_3: moteur.Acte = [
       titre: 'Vote : comparer sans tout relire',
       dureeMinutes: 5,
       concepts: ['boite-a-moustaches', 'moyenne'],
-      notes: '',
+      notes: moteur.puces('Correction de « 30 € » : le milieu de la tranche.'),
     },
     [
       moteur.vote(
@@ -1080,8 +1042,8 @@ const ACTE_3: moteur.Acte = [
         'moyenne',
         false,
         'Des paniers groupés par tranches : 30 paniers entre 20 € et 40 €. Pour calculer une moyenne, quel montant prendre pour eux ?',
-        '30 €, le milieu de la tranche',
-        [['20 €, le début de la tranche', CENTRE_OUBLIE]],
+        '30 €',
+        [['20 €', CENTRE_OUBLIE]],
       ),
     ],
   ),
@@ -1093,20 +1055,10 @@ const ACTE_3: moteur.Acte = [
     },
     {
       fichier: 'file-boite.webp',
-      scene:
-        'La file est rangée par taille ; une boîte en carton entoure la moitié du milieu, et une sangle va du plus petit au plus grand.',
       imageAlt:
         'Dessin : une file d’enfants rangés par taille ; les enfants du milieu entourés d’une grande boîte en carton ouverte ; deux bras tendus vont jusqu’au plus petit et jusqu’au plus grand.',
       regle:
         'la boîte à moustaches va de Q₁ à Q₃, les moustaches du minimum au maximum.',
-      correspondances: [
-        ['La boîte en carton', 'la boîte, de Q₁ à Q₃ : la moitié centrale'],
-        ['La sangle de part et d’autre', 'les moustaches'],
-        [
-          'Le plus petit et le plus grand de la file',
-          'le minimum et le maximum',
-        ],
-      ],
     },
     'Question : « Quelle part de la file tient dans la boîte ? » La moitié.',
   ),
@@ -1163,17 +1115,10 @@ const ACTE_3: moteur.Acte = [
     },
     {
       fichier: 'billes-boites.webp',
-      scene:
-        'Trop de billes pour les regarder une à une : on les range par grosseur dans trois boîtes, puis on compte chaque boîte.',
       imageAlt:
         'Dessin : un tapis couvert de billes de toutes tailles ; trois boîtes alignées, pour les petites, les moyennes et les grosses billes ; un enfant y range les billes.',
       regle:
         'on regroupe la série en classes [a ; b[ et on compte l’effectif de chacune ; on lit ensuite les classes, plus chaque valeur.',
-      correspondances: [
-        ['Une bille', 'une valeur de la série'],
-        ['Une boîte : petites, moyennes ou grosses', 'une classe [a ; b['],
-        ['Le nombre de billes dans une boîte', 'l’effectif de la classe'],
-      ],
     },
     'Question : « Regarde-t-on encore chaque bille ? » Non : chaque boîte.',
   ),
@@ -1339,8 +1284,8 @@ const ACTE_3: moteur.Acte = [
             'dispersion',
             true,
             'Quels paniers sont les plus réguliers ?',
-            'Nantes : la boîte la plus courte',
-            [['Autant : médianes proches', MEME_MOYENNE]],
+            'Nantes',
+            [['Autant', MEME_MOYENNE]],
           ),
           moteur.vote(
             'b1-03-a3-quart',
@@ -1348,7 +1293,7 @@ const ACTE_3: moteur.Acte = [
             true,
             'Part des paniers du site web de Q₃ au maximum ?',
             'Un quart, malgré la longueur',
-            [['La plupart : partie la plus longue', BOITE_EFFECTIF]],
+            [['La plupart', BOITE_EFFECTIF]],
           ),
           moteur.vote(
             'b1-03-a3-resume',

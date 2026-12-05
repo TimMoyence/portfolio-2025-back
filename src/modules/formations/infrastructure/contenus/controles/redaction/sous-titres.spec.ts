@@ -1,5 +1,5 @@
-import { CONTENUS } from '..';
-import { presentationDe } from '../../../domain/cours/structure/Cours';
+import { CONTENUS } from '../..';
+import { presentationDe } from '../../../../domain/cours/structure/Cours';
 
 const REPERE_RETIRE =
   /(?:^(?:Trace écrite|L’IA analyste|L’IA rédactrice|Formules pas à pas|Traitement de texte|Publipostage) ·)|(?:· page \d+ sur \d+)/u;
