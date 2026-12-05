@@ -1,10 +1,7 @@
 import { buildCoursDuContenu } from '../../../../../test/factories/formations/cours/contenus-de-cours.factory';
 import { texteDeLImage } from '../../../../../test/helpers/formations/cours/feuille-de-cours';
 import { estUnEcranDImage } from '../../../../../test/helpers/formations/cours/recit-en-images';
-import {
-  CORRESPONDANCE,
-  solutionsDansLesTextes,
-} from '../../../../../test/helpers/formations/cours/relecture-de-cours';
+import { solutionsDansLesTextes } from '../../../../../test/helpers/formations/cours/relecture-de-cours';
 import { COURS_B1_03 } from './b1/b1-03/b1-03.cours';
 import { COURS_B1_04 } from './b1/b1-04/b1-04.cours';
 import { COURS_B1_05 } from './b1/b1-05/b1-05.cours';
@@ -18,42 +15,12 @@ const PREFIXE_RETIRE = /^(?:Comme à cinq ans|Pour comprendre) : /u;
 const TITRE_EN_MAJUSCULE = /^(?:\p{Lu}|ln\b)/u;
 
 const COURS = [
-  [
-    'B2-07',
-    COURS_B2_07,
-    12,
-    /dérivée|tangente|exponentielle|logarithme|fonction|suite|boucle|algorithme|extremum|maximum|minimum|variation/iu,
-  ],
-  [
-    'B2-08',
-    COURS_B2_08,
-    8,
-    /dérivée|tangente|exponentielle|logarithme|fonction|produit|quotient|composée|coût|marginal|solution|dichotomie|balayage|extremum|maximum|minimum|variation/iu,
-  ],
-  [
-    'B2-09',
-    COURS_B2_09,
-    8,
-    /probabilit|événement|conditionnel|arbre|branche|tableau|intersection|réunion|contraire|indépendan|incompatible|partition|\d/iu,
-  ],
-  [
-    'B1-03',
-    COURS_B1_03,
-    6,
-    /moyenne|médiane|quartile|écart|tableau|champ|classe|série|valeur|effectif|taux|\d/iu,
-  ],
-  [
-    'B1-04',
-    COURS_B1_04,
-    6,
-    /nuage|point moyen|droite|moindres|corrélation|coefficient|ajustement|causalité|interpol|extrapol|seuil|série|\d/iu,
-  ],
-  [
-    'B1-05',
-    COURS_B1_05,
-    6,
-    /connecteur|vérité|implication|équivalen|négation|prédicat|quantificateur|pour tout|il existe|morgan|proposition|\d/iu,
-  ],
+  ['B2-07', COURS_B2_07, 12],
+  ['B2-08', COURS_B2_08, 8],
+  ['B2-09', COURS_B2_09, 8],
+  ['B1-03', COURS_B1_03, 6],
+  ['B1-04', COURS_B1_04, 6],
+  ['B1-05', COURS_B1_05, 6],
 ] as const;
 
 interface EcranDImage {
@@ -89,7 +56,7 @@ function textesEcrits({
 
 describe.each(COURS)(
   'Les écrans d’image du %s : une image, puis le cours en face',
-  (_cours, contenu, nombre, motsDuCours) => {
+  (_cours, contenu, nombre) => {
     const ecrans = ecransDImage(contenu);
 
     it('IMG-1 · titre chaque écran sans préfixe, avec une majuscule sauf devant une notation', () => {
@@ -104,25 +71,17 @@ describe.each(COURS)(
       ).toEqual([]);
     });
 
-    it('RET-05 · sert la phrase de l’image, puis 3 ou 4 correspondances image → cours, et la règle de la notion en dernier', () => {
+    it('PC-1 · sert le titre, l’image et un seul paragraphe « En maths, on écrit : … », ni items ni conclusion', () => {
+      expect(ecrans.length).toBeGreaterThan(0);
       expect(
         ecrans
           .filter(
             ({ paragraphes, correspondances, conclusion }) =>
               paragraphes.length !== 1 ||
-              !REGLE_DE_LA_NOTION.test(conclusion) ||
-              correspondances.length < 3 ||
-              correspondances.length > 4 ||
-              !correspondances.every((ligne) => CORRESPONDANCE.test(ligne)),
+              !REGLE_DE_LA_NOTION.test(paragraphes[0] ?? '') ||
+              correspondances.length > 0 ||
+              conclusion !== '',
           )
-          .map(({ id }) => id),
-      ).toEqual([]);
-    });
-
-    it('IMG-2 · décrit l’image par une phrase sans mot du cours', () => {
-      expect(
-        ecrans
-          .filter(({ paragraphes }) => motsDuCours.test(paragraphes[0] ?? ''))
           .map(({ id, paragraphes }) => `${id} : ${paragraphes[0]}`),
       ).toEqual([]);
     });

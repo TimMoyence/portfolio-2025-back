@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "13568c2df00e4c439736b44eae83aef08ff6741e2de236d8e8730d7f9f6d9c22",
+  "empreinte": "bc9d5adb07f477c55cfbfbd1427374dc02072efce6196ba322d71e682d0253fa",
   "sujet": {
     "id": "b3-03-traitement-de-texte",
     "titre": "Traitement de texte : mettre en forme et mettre en page",
@@ -1713,16 +1713,16 @@
             "enonce": "La partie 2 de la note revient réécrite par une IA : le style est plus fluide, mais la hausse de 8,6 % y est devenue une baisse. Que faites-vous ?",
             "options": [
               {
-                "id": "je-la-colle-telle-quelle-elle-est-mieux-8ef48ffe",
-                "libelle": "Je la colle telle quelle : elle est mieux écrite"
+                "id": "je-la-colle-telle-quelle-5b75dd70",
+                "libelle": "Je la colle telle quelle"
               },
               {
                 "id": "je-relis-chaque-phrase-contre-la-note-et-44f19387",
                 "libelle": "Je relis chaque phrase contre la note et je corrige"
               },
               {
-                "id": "je-jette-tout-une-ia-invente-toujours-37aa0509",
-                "libelle": "Je jette tout : une IA invente toujours"
+                "id": "je-jette-tout-34111487",
+                "libelle": "Je jette tout"
               }
             ]
           }
@@ -4509,16 +4509,16 @@
             "enonce": "La partie 2 de la note revient réécrite par une IA : le style est plus fluide, mais la hausse de 8,6 % y est devenue une baisse. Que faites-vous ?",
             "options": [
               {
-                "id": "je-la-colle-telle-quelle-elle-est-mieux-8ef48ffe",
-                "libelle": "Je la colle telle quelle : elle est mieux écrite"
+                "id": "je-la-colle-telle-quelle-5b75dd70",
+                "libelle": "Je la colle telle quelle"
               },
               {
                 "id": "je-relis-chaque-phrase-contre-la-note-et-44f19387",
                 "libelle": "Je relis chaque phrase contre la note et je corrige"
               },
               {
-                "id": "je-jette-tout-une-ia-invente-toujours-37aa0509",
-                "libelle": "Je jette tout : une IA invente toujours"
+                "id": "je-jette-tout-34111487",
+                "libelle": "Je jette tout"
               }
             ]
           }
@@ -4549,16 +4549,16 @@
             "enonce": "La partie 2 de la note revient réécrite par une IA : le style est plus fluide, mais la hausse de 8,6 % y est devenue une baisse. Que faites-vous ?",
             "options": [
               {
-                "id": "je-la-colle-telle-quelle-elle-est-mieux-8ef48ffe",
-                "libelle": "Je la colle telle quelle : elle est mieux écrite"
+                "id": "je-la-colle-telle-quelle-5b75dd70",
+                "libelle": "Je la colle telle quelle"
               },
               {
                 "id": "je-relis-chaque-phrase-contre-la-note-et-44f19387",
                 "libelle": "Je relis chaque phrase contre la note et je corrige"
               },
               {
-                "id": "je-jette-tout-une-ia-invente-toujours-37aa0509",
-                "libelle": "Je jette tout : une IA invente toujours"
+                "id": "je-jette-tout-34111487",
+                "libelle": "Je jette tout"
               }
             ]
           }

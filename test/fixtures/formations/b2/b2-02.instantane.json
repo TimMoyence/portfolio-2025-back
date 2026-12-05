@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "ff16382f1daf8a870757608625d6bc215305180c4a4db6f9687a1f1161508e5f",
+  "empreinte": "8a4e8c5450e6ba3e0c001400234775496c0f801a358ca927274d8f247c876f97",
   "sujet": {
     "id": "b2-02-series-statistiques",
     "titre": "Séries statistiques : résumer, relier, prévoir",
@@ -726,8 +726,8 @@
             "enonce": "Mois par mois, les ventes de voiles d’Atelier Rivage et celles du glacier voisin montent et descendent ensemble. Que peut-on conclure ?",
             "options": [
               {
-                "id": "rien-sur-une-cause-la-saison-fait-varier-7fa82ffd",
-                "libelle": "Rien sur une cause : la saison fait varier les deux ventes"
+                "id": "rien-sur-une-cause-530d873d",
+                "libelle": "Rien sur une cause"
               },
               {
                 "id": "les-voiles-font-vendre-des-glaces-aee8d6d0",
@@ -744,16 +744,16 @@
             "enonce": "De 2020 à 2025, les heures de formation des salariés d’Atelier Rivage et son chiffre d’affaires ont augmenté ensemble. Hélène conclut : « la formation fait notre chiffre d’affaires ». Que lui répondre ?",
             "options": [
               {
-                "id": "les-deux-series-suivent-le-temps-leur-li-f7571bfd",
-                "libelle": "Les deux séries suivent le temps : leur lien ne prouve pas une cause"
+                "id": "leur-lien-ne-prouve-pas-une-cause-ebf9548d",
+                "libelle": "Leur lien ne prouve pas une cause"
               },
               {
                 "id": "elle-a-raison-si-le-lien-entre-les-serie-d6393ec1",
                 "libelle": "Elle a raison si le lien entre les séries est très fort"
               },
               {
-                "id": "elle-a-raison-les-deux-series-montent-en-3f4bf2de",
-                "libelle": "Elle a raison : les deux séries montent ensemble"
+                "id": "elle-a-raison-a2a425cf",
+                "libelle": "Elle a raison"
               }
             ]
           }
@@ -1051,12 +1051,12 @@
                   "enonce": "Hélène demande : peut-on résumer la tendance du chiffre d’affaires par une droite ?",
                   "options": [
                     {
-                      "id": "oui-r-est-tres-proche-de-1-les-points-so-9279855e",
-                      "libelle": "Oui : r est très proche de 1, les points sont presque alignés"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     },
                     {
-                      "id": "non-r-devrait-etre-egal-a-la-hausse-annu-be331066",
-                      "libelle": "Non : r devrait être égal à la hausse annuelle du chiffre d’affaires"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
                       "id": "oui-et-r-prouve-que-les-hausses-de-tarif-10142dac",
@@ -3017,8 +3017,8 @@
             "enonce": "Mois par mois, les ventes de voiles d’Atelier Rivage et celles du glacier voisin montent et descendent ensemble. Que peut-on conclure ?",
             "options": [
               {
-                "id": "rien-sur-une-cause-la-saison-fait-varier-7fa82ffd",
-                "libelle": "Rien sur une cause : la saison fait varier les deux ventes"
+                "id": "rien-sur-une-cause-530d873d",
+                "libelle": "Rien sur une cause"
               },
               {
                 "id": "les-voiles-font-vendre-des-glaces-aee8d6d0",
@@ -3035,28 +3035,28 @@
             "enonce": "De 2020 à 2025, les heures de formation des salariés d’Atelier Rivage et son chiffre d’affaires ont augmenté ensemble. Hélène conclut : « la formation fait notre chiffre d’affaires ». Que lui répondre ?",
             "options": [
               {
-                "id": "les-deux-series-suivent-le-temps-leur-li-f7571bfd",
-                "libelle": "Les deux séries suivent le temps : leur lien ne prouve pas une cause"
+                "id": "leur-lien-ne-prouve-pas-une-cause-ebf9548d",
+                "libelle": "Leur lien ne prouve pas une cause"
               },
               {
                 "id": "elle-a-raison-si-le-lien-entre-les-serie-d6393ec1",
                 "libelle": "Elle a raison si le lien entre les séries est très fort"
               },
               {
-                "id": "elle-a-raison-les-deux-series-montent-en-3f4bf2de",
-                "libelle": "Elle a raison : les deux séries montent ensemble"
+                "id": "elle-a-raison-a2a425cf",
+                "libelle": "Elle a raison"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Rien sur une cause » : la saison fait varier les deux ventes.\n• Correction de « Leur lien ne prouve pas une cause » : Les deux séries suivent le temps.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-02-a2-glaces",
-            "bonneReponse": "Rien sur une cause : la saison fait varier les deux ventes",
-            "optionId": "rien-sur-une-cause-la-saison-fait-varier-7fa82ffd",
+            "bonneReponse": "Rien sur une cause",
+            "optionId": "rien-sur-une-cause-530d873d",
             "confusions": [
               {
                 "id": "correlation-prise-pour-causalite",
@@ -3066,8 +3066,8 @@
           },
           {
             "questionId": "b2-02-a2-formation",
-            "bonneReponse": "Les deux séries suivent le temps : leur lien ne prouve pas une cause",
-            "optionId": "les-deux-series-suivent-le-temps-leur-li-f7571bfd",
+            "bonneReponse": "Leur lien ne prouve pas une cause",
+            "optionId": "leur-lien-ne-prouve-pas-une-cause-ebf9548d",
             "confusions": [
               {
                 "id": "correlation-prise-pour-causalite",
@@ -3082,8 +3082,8 @@
             "enonce": "Mois par mois, les ventes de voiles d’Atelier Rivage et celles du glacier voisin montent et descendent ensemble. Que peut-on conclure ?",
             "options": [
               {
-                "id": "rien-sur-une-cause-la-saison-fait-varier-7fa82ffd",
-                "libelle": "Rien sur une cause : la saison fait varier les deux ventes"
+                "id": "rien-sur-une-cause-530d873d",
+                "libelle": "Rien sur une cause"
               },
               {
                 "id": "les-voiles-font-vendre-des-glaces-aee8d6d0",
@@ -3100,16 +3100,16 @@
             "enonce": "De 2020 à 2025, les heures de formation des salariés d’Atelier Rivage et son chiffre d’affaires ont augmenté ensemble. Hélène conclut : « la formation fait notre chiffre d’affaires ». Que lui répondre ?",
             "options": [
               {
-                "id": "les-deux-series-suivent-le-temps-leur-li-f7571bfd",
-                "libelle": "Les deux séries suivent le temps : leur lien ne prouve pas une cause"
+                "id": "leur-lien-ne-prouve-pas-une-cause-ebf9548d",
+                "libelle": "Leur lien ne prouve pas une cause"
               },
               {
                 "id": "elle-a-raison-si-le-lien-entre-les-serie-d6393ec1",
                 "libelle": "Elle a raison si le lien entre les séries est très fort"
               },
               {
-                "id": "elle-a-raison-les-deux-series-montent-en-3f4bf2de",
-                "libelle": "Elle a raison : les deux séries montent ensemble"
+                "id": "elle-a-raison-a2a425cf",
+                "libelle": "Elle a raison"
               }
             ]
           }
@@ -3444,12 +3444,12 @@
                   "enonce": "Hélène demande : peut-on résumer la tendance du chiffre d’affaires par une droite ?",
                   "options": [
                     {
-                      "id": "oui-r-est-tres-proche-de-1-les-points-so-9279855e",
-                      "libelle": "Oui : r est très proche de 1, les points sont presque alignés"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     },
                     {
-                      "id": "non-r-devrait-etre-egal-a-la-hausse-annu-be331066",
-                      "libelle": "Non : r devrait être égal à la hausse annuelle du chiffre d’affaires"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
                       "id": "oui-et-r-prouve-que-les-hausses-de-tarif-10142dac",
@@ -3500,8 +3500,8 @@
           },
           {
             "questionId": "b2-02-a2-lecture-r",
-            "bonneReponse": "Oui : r est très proche de 1, les points sont presque alignés",
-            "optionId": "oui-r-est-tres-proche-de-1-les-points-so-9279855e",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "correlation-prise-pour-causalite",
@@ -3535,12 +3535,12 @@
             "enonce": "Hélène demande : peut-on résumer la tendance du chiffre d’affaires par une droite ?",
             "options": [
               {
-                "id": "oui-r-est-tres-proche-de-1-les-points-so-9279855e",
-                "libelle": "Oui : r est très proche de 1, les points sont presque alignés"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-r-devrait-etre-egal-a-la-hausse-annu-be331066",
-                "libelle": "Non : r devrait être égal à la hausse annuelle du chiffre d’affaires"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
                 "id": "oui-et-r-prouve-que-les-hausses-de-tarif-10142dac",
@@ -5002,14 +5002,14 @@
             }
           }
         },
-        "notes": "• Tous reçoivent les deux questions obligatoires (causalité, rang), en plus de leurs points faibles.",
+        "notes": "• Tous reçoivent les deux questions obligatoires (causalité, rang), en plus de leurs points faibles.\n• Correction de « 23 » : la demi-somme des deux valeurs du milieu.\n• Correction de « 5 » : la valeur du milieu une fois la série triée.\n• Correction de « 6 jours » : la racine carrée de la variance.\n• Correction de « ECARTYPEP » : division par n.\n• Correction de « Pas forcément » : l’étendue ne regarde que les deux extrêmes.\n• Correction de « (2,5 ; 30) » : les deux moyennes.\n• Correction de « 12 » : le coefficient directeur.\n• Correction de « Rien sur une cause » : l’hiver fait varier les deux séries.\n• Correction de « 6 » : le rang de 2026.\n• Correction de « 8 » : l’entier suivant.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-02-r-mediane-paire",
-            "bonneReponse": "23, la demi-somme des deux valeurs du milieu",
-            "optionId": "23-la-demi-somme-des-deux-valeurs-du-mil-99c665ba",
+            "bonneReponse": "23",
+            "optionId": "23-535fa30d",
             "confusions": [
               {
                 "id": "mediane-rang-pair",
@@ -5023,8 +5023,8 @@
           },
           {
             "questionId": "b2-02-r-mediane-tri",
-            "bonneReponse": "5, la valeur du milieu une fois la série triée",
-            "optionId": "5-la-valeur-du-milieu-une-fois-la-serie-e6f9f725",
+            "bonneReponse": "5",
+            "optionId": "5-ef2d127d",
             "confusions": [
               {
                 "id": "mediane-sans-tri",
@@ -5053,8 +5053,8 @@
           },
           {
             "questionId": "b2-02-r-variance",
-            "bonneReponse": "6 jours, la racine carrée de la variance",
-            "optionId": "6-jours-la-racine-carree-de-la-variance-33463d50",
+            "bonneReponse": "6 jours",
+            "optionId": "6-jours-847c689e",
             "confusions": [
               {
                 "id": "variance-confondue-avec-ecart-type",
@@ -5064,8 +5064,8 @@
           },
           {
             "questionId": "b2-02-r-population",
-            "bonneReponse": "ECARTYPEP, division par n",
-            "optionId": "ecartypep-division-par-n-799f2609",
+            "bonneReponse": "ECARTYPEP",
+            "optionId": "ecartypep-8b9f91e5",
             "confusions": [
               {
                 "id": "ecart-type-population-echantillon",
@@ -5079,8 +5079,8 @@
           },
           {
             "questionId": "b2-02-r-etendue",
-            "bonneReponse": "Pas forcément : l’étendue ne regarde que les deux extrêmes",
-            "optionId": "pas-forcement-l-etendue-ne-regarde-que-l-0acf9f62",
+            "bonneReponse": "Pas forcément",
+            "optionId": "pas-forcement-d4427f42",
             "confusions": [
               {
                 "id": "etendue-prise-pour-dispersion",
@@ -5090,8 +5090,8 @@
           },
           {
             "questionId": "b2-02-r-point-moyen",
-            "bonneReponse": "(2,5 ; 30), les deux moyennes",
-            "optionId": "2-5-30-les-deux-moyennes-a11b161c",
+            "bonneReponse": "(2,5 ; 30)",
+            "optionId": "2-5-30-5ea261b2",
             "confusions": [
               {
                 "id": "point-moyen-confondu",
@@ -5101,8 +5101,8 @@
           },
           {
             "questionId": "b2-02-r-signe",
-            "bonneReponse": "Oui : les points sont proches d’une droite qui descend",
-            "optionId": "oui-les-points-sont-proches-d-une-droite-3a6eb09c",
+            "bonneReponse": "Les points sont proches d’une droite qui descend",
+            "optionId": "les-points-sont-proches-d-une-droite-qui-a788ed45",
             "confusions": [
               {
                 "id": "correlation-jugee-au-signe",
@@ -5116,8 +5116,8 @@
           },
           {
             "questionId": "b2-02-r-pente",
-            "bonneReponse": "12, le coefficient directeur",
-            "optionId": "12-le-coefficient-directeur-be82faad",
+            "bonneReponse": "12",
+            "optionId": "12-6b51d431",
             "confusions": [
               {
                 "id": "correlation-lue-comme-pente",
@@ -5131,8 +5131,8 @@
           },
           {
             "questionId": "b2-02-r-causalite",
-            "bonneReponse": "Rien sur une cause : l’hiver fait varier les deux séries",
-            "optionId": "rien-sur-une-cause-l-hiver-fait-varier-l-f9fb9f9c",
+            "bonneReponse": "Aucune cause n’est prouvée",
+            "optionId": "aucune-cause-n-est-prouvee-c9d5ce4a",
             "confusions": [
               {
                 "id": "correlation-prise-pour-causalite",
@@ -5142,8 +5142,8 @@
           },
           {
             "questionId": "b2-02-r-rang",
-            "bonneReponse": "6, le rang de 2026",
-            "optionId": "6-le-rang-de-2026-478bc17a",
+            "bonneReponse": "6",
+            "optionId": "6-e7f6c011",
             "confusions": [
               {
                 "id": "rang-pris-pour-annee",
@@ -5153,8 +5153,8 @@
           },
           {
             "questionId": "b2-02-r-seuil",
-            "bonneReponse": "8, l’entier suivant",
-            "optionId": "8-l-entier-suivant-b4205cc5",
+            "bonneReponse": "8",
+            "optionId": "8-2c624232",
             "confusions": [
               {
                 "id": "seuil-mal-arrondi",
@@ -5169,16 +5169,16 @@
             "enonce": "Quelle est la médiane de la série 12, 15, 20, 26, 31, 40 ?",
             "options": [
               {
-                "id": "23-la-demi-somme-des-deux-valeurs-du-mil-99c665ba",
-                "libelle": "23, la demi-somme des deux valeurs du milieu"
+                "id": "23-535fa30d",
+                "libelle": "23"
               },
               {
-                "id": "20-la-troisieme-valeur-seule-189b53e4",
-                "libelle": "20, la troisième valeur seule"
+                "id": "20-f5ca38f7",
+                "libelle": "20"
               },
               {
-                "id": "24-la-moyenne-des-six-valeurs-7e3a24fb",
-                "libelle": "24, la moyenne des six valeurs"
+                "id": "24-c2356069",
+                "libelle": "24"
               }
             ]
           },
@@ -5187,16 +5187,16 @@
             "enonce": "Quelle est la médiane de la série 9, 2, 7, 4, 5 ?",
             "options": [
               {
-                "id": "5-4-la-moyenne-des-cinq-valeurs-dda11de2",
-                "libelle": "5,4, la moyenne des cinq valeurs"
+                "id": "5-4-dd4a68a1",
+                "libelle": "5,4"
               },
               {
-                "id": "5-la-valeur-du-milieu-une-fois-la-serie-e6f9f725",
-                "libelle": "5, la valeur du milieu une fois la série triée"
+                "id": "5-ef2d127d",
+                "libelle": "5"
               },
               {
-                "id": "7-la-valeur-du-milieu-de-la-liste-2729519a",
-                "libelle": "7, la valeur du milieu de la liste"
+                "id": "7-7902699b",
+                "libelle": "7"
               }
             ]
           },
@@ -5223,16 +5223,16 @@
             "enonce": "La variance d’une série de délais vaut 36 jours². Quel est son écart-type ?",
             "options": [
               {
-                "id": "6-jours-la-racine-carree-de-la-variance-33463d50",
-                "libelle": "6 jours, la racine carrée de la variance"
+                "id": "6-jours-847c689e",
+                "libelle": "6 jours"
               },
               {
-                "id": "36-jours-la-variance-elle-meme-9552a874",
-                "libelle": "36 jours, la variance elle-même"
+                "id": "36-jours-6486dbf1",
+                "libelle": "36 jours"
               },
               {
-                "id": "18-jours-la-moitie-de-la-variance-c61aab10",
-                "libelle": "18 jours, la moitié de la variance"
+                "id": "18-jours-f8631885",
+                "libelle": "18 jours"
               }
             ]
           },
@@ -5241,16 +5241,16 @@
             "enonce": "On a relevé les délais de tous les clients de l’année. Quelle fonction d’écart-type utiliser ?",
             "options": [
               {
-                "id": "ecartypep-division-par-n-799f2609",
-                "libelle": "ECARTYPEP, division par n"
+                "id": "ecartypep-8b9f91e5",
+                "libelle": "ECARTYPEP"
               },
               {
-                "id": "ecartype-division-par-n-moins-1-c4f93574",
-                "libelle": "ECARTYPE, division par n − 1"
+                "id": "ecartype-38f1c796",
+                "libelle": "ECARTYPE"
               },
               {
-                "id": "var-la-variance-5f014c39",
-                "libelle": "VAR, la variance"
+                "id": "var-b0398cdf",
+                "libelle": "VAR"
               }
             ]
           },
@@ -5263,8 +5263,8 @@
                 "libelle": "Oui, si elles ont aussi la même médiane"
               },
               {
-                "id": "pas-forcement-l-etendue-ne-regarde-que-l-0acf9f62",
-                "libelle": "Pas forcément : l’étendue ne regarde que les deux extrêmes"
+                "id": "pas-forcement-d4427f42",
+                "libelle": "Pas forcément"
               },
               {
                 "id": "oui-toujours-501489fa",
@@ -5277,34 +5277,34 @@
             "enonce": "Rangs 1, 2, 3, 4 et valeurs 10, 20, 30, 60. Quelles sont les coordonnées du point moyen ?",
             "options": [
               {
-                "id": "2-5-30-les-deux-moyennes-a11b161c",
-                "libelle": "(2,5 ; 30), les deux moyennes"
+                "id": "2-5-30-5ea261b2",
+                "libelle": "(2,5 ; 30)"
               },
               {
-                "id": "2-20-les-valeurs-du-deuxieme-rang-51911fc2",
-                "libelle": "(2 ; 20), les valeurs du deuxième rang"
+                "id": "2-20-3f2e6445",
+                "libelle": "(2 ; 20)"
               },
               {
-                "id": "10-120-les-deux-sommes-5a54ef91",
-                "libelle": "(10 ; 120), les deux sommes"
+                "id": "10-120-0639b009",
+                "libelle": "(10 ; 120)"
               }
             ]
           },
           {
             "id": "b2-02-r-signe",
-            "enonce": "Un coefficient de corrélation vaut −0,96. Un ajustement affine est-il justifié ?",
+            "enonce": "Un coefficient de corrélation vaut −0,96. Que dire d’un ajustement affine ?",
             "options": [
               {
-                "id": "oui-les-points-sont-proches-d-une-droite-3a6eb09c",
-                "libelle": "Oui : les points sont proches d’une droite qui descend"
+                "id": "les-points-sont-proches-d-une-droite-qui-a788ed45",
+                "libelle": "Les points sont proches d’une droite qui descend"
               },
               {
-                "id": "non-r-est-negatif-e5c52dd4",
-                "libelle": "Non : r est négatif"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "non-la-pente-vaudrait-moins-0-96-0d8cb655",
-                "libelle": "Non : la pente vaudrait −0,96"
+                "id": "la-pente-vaudrait-moins-0-96-24486a56",
+                "libelle": "La pente vaudrait −0,96"
               }
             ]
           },
@@ -5313,16 +5313,16 @@
             "enonce": "r = 0,98 et la droite est y = 12x + 300. Quelle hausse par rang la droite prévoit-elle ?",
             "options": [
               {
-                "id": "0-98-le-coefficient-de-correlation-68f6ef57",
-                "libelle": "0,98, le coefficient de corrélation"
+                "id": "0-98-3c5a51c6",
+                "libelle": "0,98"
               },
               {
-                "id": "300-l-ordonnee-a-l-origine-975f0da5",
-                "libelle": "300, l’ordonnée à l’origine"
+                "id": "300-983bd614",
+                "libelle": "300"
               },
               {
-                "id": "12-le-coefficient-directeur-be82faad",
-                "libelle": "12, le coefficient directeur"
+                "id": "12-6b51d431",
+                "libelle": "12"
               }
             ]
           },
@@ -5331,8 +5331,8 @@
             "enonce": "Les ventes de parapluies et le nombre de rhumes montent ensemble en hiver, avec r = 0,95. Que conclure ?",
             "options": [
               {
-                "id": "rien-sur-une-cause-l-hiver-fait-varier-l-f9fb9f9c",
-                "libelle": "Rien sur une cause : l’hiver fait varier les deux séries"
+                "id": "aucune-cause-n-est-prouvee-c9d5ce4a",
+                "libelle": "Aucune cause n’est prouvée"
               },
               {
                 "id": "les-parapluies-donnent-des-rhumes-32e9dc86",
@@ -5349,16 +5349,16 @@
             "enonce": "Droite y = 5x + 40, avec x = 1 pour 2021. Quel x utiliser pour prévoir 2026 ?",
             "options": [
               {
-                "id": "5-l-ecart-entre-les-deux-annees-e74a24df",
-                "libelle": "5, l’écart entre les deux années"
+                "id": "5-ef2d127d",
+                "libelle": "5"
               },
               {
-                "id": "6-le-rang-de-2026-478bc17a",
-                "libelle": "6, le rang de 2026"
+                "id": "6-e7f6c011",
+                "libelle": "6"
               },
               {
-                "id": "2026-l-annee-elle-meme-ed0eb653",
-                "libelle": "2026, l’année elle-même"
+                "id": "2026-158a323a",
+                "libelle": "2026"
               }
             ]
           },
@@ -5367,16 +5367,16 @@
             "enonce": "L’inéquation d’un seuil donne x ≥ 7,2. Quel est le premier rang où le seuil est atteint ?",
             "options": [
               {
-                "id": "7-2-sans-arrondir-52022c27",
-                "libelle": "7,2, sans arrondir"
+                "id": "7-2-12bdb8ee",
+                "libelle": "7,2"
               },
               {
-                "id": "7-l-arrondi-a-l-entier-inferieur-7175211d",
-                "libelle": "7, l’arrondi à l’entier inférieur"
+                "id": "7-7902699b",
+                "libelle": "7"
               },
               {
-                "id": "8-l-entier-suivant-b4205cc5",
-                "libelle": "8, l’entier suivant"
+                "id": "8-2c624232",
+                "libelle": "8"
               }
             ]
           }

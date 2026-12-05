@@ -35,14 +35,8 @@ const COMPRENDRE: moteur.Acte = [
         'Vous confiez la reprise nettoyée à une IA. Elle annonce : « Délai de livraison de Strasbourg en 2026 : 10 jours ouvrés. » Que faites-vous ?',
         'Je le compare au mien et je lis sa méthode',
         [
-          [
-            'Je le reprends tel quel : elle a tout calculé',
-            'ia-crue-sur-parole',
-          ],
-          [
-            'Je le jette : une IA se trompe toujours',
-            'ia-rejetee-sans-comparaison',
-          ],
+          ['Je le reprends tel quel', 'ia-crue-sur-parole'],
+          ['Je le jette', 'ia-rejetee-sans-comparaison'],
         ],
       ),
     ],

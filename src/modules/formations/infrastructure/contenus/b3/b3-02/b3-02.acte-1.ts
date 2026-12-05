@@ -103,6 +103,7 @@ export const ACTE_1: moteur.Acte = [
       concepts: ['nettoyage'],
       notes: moteur.puces(
         'Révélation : taper la formule dans le classeur brut, en E783 ; Excel rend FAUX.',
+        'Correction de « FAUX » : les deux espaces font partie du texte.',
       ),
     },
     [
@@ -111,8 +112,8 @@ export const ACTE_1: moteur.Acte = [
         'nettoyage',
         false,
         'La cellule E783 contient le mot Bordeaux entouré d’une espace de chaque côté. Que rend la formule =E783="Bordeaux" ?',
-        'FAUX : les deux espaces font partie du texte',
-        [['VRAI : Excel ignore les espaces', 'espaces-non-supprimes']],
+        'FAUX',
+        [['VRAI', 'espaces-non-supprimes']],
       ),
     ],
   ),

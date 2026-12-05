@@ -624,7 +624,10 @@ const ACTE_2: moteur.Acte = [
       titre: 'Vote : deux séries qui montent ensemble',
       dureeMinutes: 8,
       concepts: ['correlation'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « Rien sur une cause » : la saison fait varier les deux ventes.',
+        'Correction de « Leur lien ne prouve pas une cause » : Les deux séries suivent le temps.',
+      ),
     },
     [
       moteur.vote(
@@ -632,7 +635,7 @@ const ACTE_2: moteur.Acte = [
         'correlation',
         false,
         'Mois par mois, les ventes de voiles d’Atelier Rivage et celles du glacier voisin montent et descendent ensemble. Que peut-on conclure ?',
-        'Rien sur une cause : la saison fait varier les deux ventes',
+        'Rien sur une cause',
         [
           [
             'Les glaces font vendre des voiles',
@@ -650,12 +653,9 @@ const ACTE_2: moteur.Acte = [
         'correlation',
         false,
         'De 2020 à 2025, les heures de formation des salariés d’Atelier Rivage et son chiffre d’affaires ont augmenté ensemble. Hélène conclut : « la formation fait notre chiffre d’affaires ». Que lui répondre ?',
-        'Les deux séries suivent le temps : leur lien ne prouve pas une cause',
+        'Leur lien ne prouve pas une cause',
         [
-          [
-            'Elle a raison : les deux séries montent ensemble',
-            'correlation-prise-pour-causalite',
-          ],
+          ['Elle a raison', 'correlation-prise-pour-causalite'],
           [
             'Elle a raison si le lien entre les séries est très fort',
             'correlation-prise-pour-causalite',
@@ -909,16 +909,13 @@ const ACTE_2: moteur.Acte = [
             'correlation',
             true,
             'Hélène demande : peut-on résumer la tendance du chiffre d’affaires par une droite ?',
-            'Oui : r est très proche de 1, les points sont presque alignés',
+            'Oui',
             [
               [
                 'Oui, et r prouve que les hausses de tarifs causent cette croissance',
                 'correlation-prise-pour-causalite',
               ],
-              [
-                'Non : r devrait être égal à la hausse annuelle du chiffre d’affaires',
-                'correlation-lue-comme-pente',
-              ],
+              ['Non', 'correlation-lue-comme-pente'],
             ],
             ['r est très proche de 1'],
           ),
@@ -1686,7 +1683,19 @@ const ACTE_4: moteur.Acte = [
   ),
   moteur.ecranDeRappel(
     { screenId: 'B2-02-A4-04-RAPPEL', concepts: [...CONCEPTS_DU_COURS] },
-    'Tous reçoivent les deux questions obligatoires (causalité, rang), en plus de leurs points faibles.',
+    [
+      'Tous reçoivent les deux questions obligatoires (causalité, rang), en plus de leurs points faibles.',
+      'Correction de « 23 » : la demi-somme des deux valeurs du milieu.',
+      'Correction de « 5 » : la valeur du milieu une fois la série triée.',
+      'Correction de « 6 jours » : la racine carrée de la variance.',
+      'Correction de « ECARTYPEP » : division par n.',
+      'Correction de « Pas forcément » : l’étendue ne regarde que les deux extrêmes.',
+      'Correction de « (2,5 ; 30) » : les deux moyennes.',
+      'Correction de « 12 » : le coefficient directeur.',
+      'Correction de « Rien sur une cause » : l’hiver fait varier les deux séries.',
+      'Correction de « 6 » : le rang de 2026.',
+      'Correction de « 8 » : l’entier suivant.',
+    ],
     'b2-02-a4-rappel',
     {
       questions: [
@@ -1694,20 +1703,20 @@ const ACTE_4: moteur.Acte = [
           'b2-02-r-mediane-paire',
           'mediane',
           'Quelle est la médiane de la série 12, 15, 20, 26, 31, 40 ?',
-          '23, la demi-somme des deux valeurs du milieu',
+          '23',
           [
-            ['20, la troisième valeur seule', 'mediane-rang-pair'],
-            ['24, la moyenne des six valeurs', 'moyenne-lue-comme-mediane'],
+            ['20', 'mediane-rang-pair'],
+            ['24', 'moyenne-lue-comme-mediane'],
           ],
         ),
         moteur.rappel(
           'b2-02-r-mediane-tri',
           'mediane',
           'Quelle est la médiane de la série 9, 2, 7, 4, 5 ?',
-          '5, la valeur du milieu une fois la série triée',
+          '5',
           [
-            ['7, la valeur du milieu de la liste', 'mediane-sans-tri'],
-            ['5,4, la moyenne des cinq valeurs', 'moyenne-lue-comme-mediane'],
+            ['7', 'mediane-sans-tri'],
+            ['5,4', 'moyenne-lue-comme-mediane'],
           ],
         ),
         moteur.rappel(
@@ -1724,36 +1733,27 @@ const ACTE_4: moteur.Acte = [
           'b2-02-r-variance',
           'ecart-type',
           'La variance d’une série de délais vaut 36 jours². Quel est son écart-type ?',
-          '6 jours, la racine carrée de la variance',
+          '6 jours',
           [
-            [
-              '36 jours, la variance elle-même',
-              'variance-confondue-avec-ecart-type',
-            ],
-            [
-              '18 jours, la moitié de la variance',
-              'variance-confondue-avec-ecart-type',
-            ],
+            ['36 jours', 'variance-confondue-avec-ecart-type'],
+            ['18 jours', 'variance-confondue-avec-ecart-type'],
           ],
         ),
         moteur.rappel(
           'b2-02-r-population',
           'ecart-type',
           'On a relevé les délais de tous les clients de l’année. Quelle fonction d’écart-type utiliser ?',
-          'ECARTYPEP, division par n',
+          'ECARTYPEP',
           [
-            [
-              'ECARTYPE, division par n − 1',
-              'ecart-type-population-echantillon',
-            ],
-            ['VAR, la variance', 'variance-confondue-avec-ecart-type'],
+            ['ECARTYPE', 'ecart-type-population-echantillon'],
+            ['VAR', 'variance-confondue-avec-ecart-type'],
           ],
         ),
         moteur.rappel(
           'b2-02-r-etendue',
           'dispersion',
           'Deux séries ont la même étendue. Ont-elles la même dispersion ?',
-          'Pas forcément : l’étendue ne regarde que les deux extrêmes',
+          'Pas forcément',
           [
             ['Oui, toujours', 'etendue-prise-pour-dispersion'],
             [
@@ -1766,40 +1766,37 @@ const ACTE_4: moteur.Acte = [
           'b2-02-r-point-moyen',
           'nuage-de-points',
           'Rangs 1, 2, 3, 4 et valeurs 10, 20, 30, 60. Quelles sont les coordonnées du point moyen ?',
-          '(2,5 ; 30), les deux moyennes',
+          '(2,5 ; 30)',
           [
-            ['(2 ; 20), les valeurs du deuxième rang', 'point-moyen-confondu'],
-            ['(10 ; 120), les deux sommes', 'point-moyen-confondu'],
+            ['(2 ; 20)', 'point-moyen-confondu'],
+            ['(10 ; 120)', 'point-moyen-confondu'],
           ],
         ),
         moteur.rappel(
           'b2-02-r-signe',
           'correlation',
-          'Un coefficient de corrélation vaut −0,96. Un ajustement affine est-il justifié ?',
-          'Oui : les points sont proches d’une droite qui descend',
+          'Un coefficient de corrélation vaut −0,96. Que dire d’un ajustement affine ?',
+          'Les points sont proches d’une droite qui descend',
           [
-            ['Non : r est négatif', 'correlation-jugee-au-signe'],
-            ['Non : la pente vaudrait −0,96', 'correlation-lue-comme-pente'],
+            ['Non', 'correlation-jugee-au-signe'],
+            ['La pente vaudrait −0,96', 'correlation-lue-comme-pente'],
           ],
         ),
         moteur.rappel(
           'b2-02-r-pente',
           'correlation',
           'r = 0,98 et la droite est y = 12x + 300. Quelle hausse par rang la droite prévoit-elle ?',
-          '12, le coefficient directeur',
+          '12',
           [
-            [
-              '0,98, le coefficient de corrélation',
-              'correlation-lue-comme-pente',
-            ],
-            ['300, l’ordonnée à l’origine', 'pente-ordonnee-inversees'],
+            ['0,98', 'correlation-lue-comme-pente'],
+            ['300', 'pente-ordonnee-inversees'],
           ],
         ),
         moteur.rappel(
           'b2-02-r-causalite',
           'correlation',
           'Les ventes de parapluies et le nombre de rhumes montent ensemble en hiver, avec r = 0,95. Que conclure ?',
-          'Rien sur une cause : l’hiver fait varier les deux séries',
+          'Aucune cause n’est prouvée',
           [
             [
               'Les parapluies donnent des rhumes',
@@ -1815,20 +1812,20 @@ const ACTE_4: moteur.Acte = [
           'b2-02-r-rang',
           'prevision',
           'Droite y = 5x + 40, avec x = 1 pour 2021. Quel x utiliser pour prévoir 2026 ?',
-          '6, le rang de 2026',
+          '6',
           [
-            ['2026, l’année elle-même', 'rang-pris-pour-annee'],
-            ['5, l’écart entre les deux années', 'rang-pris-pour-annee'],
+            ['2026', 'rang-pris-pour-annee'],
+            ['5', 'rang-pris-pour-annee'],
           ],
         ),
         moteur.rappel(
           'b2-02-r-seuil',
           'prevision',
           'L’inéquation d’un seuil donne x ≥ 7,2. Quel est le premier rang où le seuil est atteint ?',
-          '8, l’entier suivant',
+          '8',
           [
-            ['7, l’arrondi à l’entier inférieur', 'seuil-mal-arrondi'],
-            ['7,2, sans arrondir', 'seuil-mal-arrondi'],
+            ['7', 'seuil-mal-arrondi'],
+            ['7,2', 'seuil-mal-arrondi'],
           ],
         ),
       ],

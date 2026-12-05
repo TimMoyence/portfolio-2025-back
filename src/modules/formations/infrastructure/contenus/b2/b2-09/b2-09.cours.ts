@@ -135,15 +135,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'part-du-gateau.webp',
       imageAlt:
         'Un gâteau rond vu de dessus, coupé en parts toutes égales. Quelques parts portent une fraise, les autres non. Une main tend une assiette vers une part prise au hasard.',
-      scene:
-        'Un gâteau coupé en parts égales ; quelques parts portent une fraise, et l’on prend une part au hasard.',
       regle:
         'P(A) = nombre de cas de A ÷ nombre de cas en tout, quand tous les cas ont la même chance. Une probabilité est toujours entre 0 et 1.',
-      correspondances: [
-        ['Toutes les parts du gâteau', 'tous les cas possibles, l’univers'],
-        ['Les parts avec une fraise', 'l’événement A'],
-        ['La part du gâteau qui porte une fraise', 'P(A), entre 0 et 1'],
-      ],
     },
     'Question : « Si toutes les parts portaient une fraise, que vaudrait P(A) ? » 1 : l’événement est certain.',
   ),
@@ -157,15 +150,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'sac-de-billes.webp',
       imageAlt:
         'Un sac en toile ouvert, rempli de billes. Les billes rouges sont regroupées d’un côté, toutes les autres, bleues, vertes et jaunes, de l’autre. Une étiquette « pas rouge » entoure le second groupe.',
-      scene:
-        'Dans le sac, des billes rouges et des billes d’autres couleurs : toute bille qui n’est pas rouge est d’une autre couleur.',
       regle:
         'P(Ā) = 1 − P(A) : le contraire Ā regroupe tous les cas où A n’arrive pas.',
-      correspondances: [
-        ['Les billes rouges', 'l’événement A'],
-        ['Toutes les autres billes', 'le contraire Ā'],
-        ['Le sac entier', 'tous les cas, de probabilité 1'],
-      ],
     },
     'Question : « Que faut-il pour obtenir la part des billes qui ne sont pas rouges ? » Retirer la part des rouges du tout.',
   ),
@@ -179,15 +165,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'deux-cerceaux.webp',
       imageAlt:
         'Deux cerceaux posés au sol, un rouge et un bleu, qui se chevauchent. Des jouets sont rangés dedans : certains dans le seul cerceau rouge, d’autres dans le seul bleu, quelques-uns dans la partie commune.',
-      scene:
-        'Deux cerceaux posés au sol se chevauchent ; des jouets sont rangés dedans, certains dans la partie commune.',
       regle:
         'A ∩ B, « A et B », regroupe les cas où A et B arrivent à la fois : la partie commune.',
-      correspondances: [
-        ['Le cerceau rouge', 'l’événement A'],
-        ['Le cerceau bleu', 'l’événement B'],
-        ['Les jouets de la partie commune', 'A ∩ B, A et B à la fois'],
-      ],
     },
     'Question : « Un jouet du seul cerceau rouge est-il dans A ∩ B ? » Non : il est dans A, pas dans B.',
   ),
@@ -200,6 +179,8 @@ const ACTE_1: moteur.Acte = [
       notes: moteur.puces(
         'Avant la révélation, faire dire au tableau ce que vaut la probabilité de l’univers : 1.',
         'À la révélation, revenir sur l’écran d’image de chaque erreur : le sac de billes, puis les cerceaux.',
+        'Correction de « 0,85 » : 1 − 0,15.',
+        'Correction de « 0,75 » : 0,5 + 0,4 − 0,15.',
       ),
     },
     [
@@ -208,16 +189,16 @@ const ACTE_1: moteur.Acte = [
         'probabilite-d-un-evenement',
         false,
         'Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?',
-        '1 − 0,15, soit 0,85',
-        [['0,15 aussi, c’est la même bille', COMPLEMENT]],
+        '0,85',
+        [['0,15', COMPLEMENT]],
       ),
       moteur.vote(
         'b2-09-a1-vote-reunion',
         'probabilite-d-un-evenement',
         false,
         'P(A) = 0,5, P(B) = 0,4 et P(A ∩ B) = 0,15. Que vaut P(A ∪ B) ?',
-        '0,5 + 0,4 − 0,15, soit 0,75',
-        [['0,5 + 0,4, soit 0,9', REUNION]],
+        '0,75',
+        [['0,9', REUNION]],
       ),
     ],
   ),
@@ -231,18 +212,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'cerceaux-reunis.webp',
       imageAlt:
         'Les deux cerceaux qui se chevauchent, vus de dessus. Une main compte les jouets un à un : ceux de la partie commune portent une seule pastille, pas deux.',
-      scene:
-        'On compte les jouets des deux cerceaux ; ceux de la partie commune ne se comptent qu’une fois.',
       regle:
         'P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : A ∪ B, « A ou B », ne compte qu’une fois la partie commune.',
-      correspondances: [
-        ['Les jouets dans au moins un cerceau', 'A ∪ B, A ou B'],
-        [
-          'La partie commune, comptée deux fois si l’on ajoute les deux cerceaux',
-          'P(A ∩ B), à retirer une fois',
-        ],
-        ['La pastille unique', 'chaque cas compté une seule fois'],
-      ],
     },
     'Question : « Si les cerceaux ne se touchent pas, que vaut P(A ∪ B) ? » P(A) + P(B) : il n’y a rien à retirer.',
   ),
@@ -256,16 +227,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'commode-a-tiroirs.webp',
       imageAlt:
         'Une grande commode en bois : chaque rangée de tiroirs porte une taille de chaussettes, chaque colonne une couleur. Une étiquette sur chaque tiroir indique combien de paires il contient, et une étiquette au bout de chaque rangée en donne le total.',
-      scene:
-        'Une commode range les chaussettes par taille, une rangée par taille, et par couleur, une colonne par couleur ; une étiquette compte chaque tiroir.',
       regle:
         'Un tableau croisé compte dans chaque case les cas de A ∩ B ; les totaux des lignes et des colonnes redonnent l’effectif total.',
-      correspondances: [
-        ['Une rangée de tiroirs', 'une ligne, un événement A'],
-        ['Une colonne de tiroirs', 'une colonne, un événement B'],
-        ['Un tiroir', 'une case, l’effectif de A ∩ B'],
-        ['L’étiquette au bout de la rangée', 'l’effectif de A'],
-      ],
     },
     'Transition : « Les probabilités du lycée sont en place. Place au dossier du jour. »',
   ),
@@ -279,10 +242,7 @@ const ACTE_2: moteur.Acte = [
       diffusion: 'catalogue',
       dureeMinutes: 2,
       concepts: ['probabilite-conditionnelle', 'probabilites-totales'],
-      notes: moteur.puces(
-        '1 min de lecture silencieuse ; ne rien calculer.',
-        'Faire dire les trois questions d’Hélène : qui achète parmi les clients de la lettre, d’où viennent les défauts, le paiement change-t-il le risque de retard.',
-      ),
+      notes: moteur.puces('1 min de lecture silencieuse ; ne rien calculer.'),
     },
     'table',
     {
@@ -305,11 +265,6 @@ const ACTE_2: moteur.Acte = [
           rubrique: 'Les paiements',
           contenu:
             'Les clients paient en une fois ou en trois fois, sur mobile ou sur ordinateur. Quelques paiements arrivent en retard.',
-        },
-        {
-          rubrique: 'Les questions d’Hélène',
-          contenu:
-            'Parmi les clients de la lettre, quelle part achète ? Une voile défectueuse vient-elle plutôt de Rochefort ? Payer en trois fois change-t-il le risque de retard ?',
         },
       ],
       note: moteur.DONNEES_FICTIVES_DU_B2,
@@ -370,16 +325,8 @@ const ACTE_2: moteur.Acte = [
       fichier: 'ruisseaux-qui-se-partagent.webp',
       imageAlt:
         'Une source en haut d’une colline. Son eau se partage en deux ruisseaux, l’un large, l’autre étroit ; chaque ruisseau se partage à nouveau en deux. En bas, quatre petits bassins recueillent l’eau, plus ou moins remplis.',
-      scene:
-        'L’eau d’une source se partage en deux ruisseaux, puis chaque ruisseau se partage encore ; en bas, quatre petits bassins.',
       regle:
         'Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1.',
-      correspondances: [
-        ['La source', 'l’univers, de probabilité 1'],
-        ['Le premier partage', 'la première génération, P(A) et P(Ā)'],
-        ['Le second partage', 'la seconde génération, P_A(B) et P_A(B̄)'],
-        ['L’eau d’un petit bassin', 'le produit le long du chemin'],
-      ],
     },
     'Question : « Toute l’eau de la source arrive-t-elle dans les bassins ? » Oui : les quatre produits somment à 1.',
   ),
@@ -536,16 +483,10 @@ const ACTE_2: moteur.Acte = [
             'probabilite-conditionnelle',
             true,
             'Sur l’arbre, que représente 0,55 ?',
-            'P_L(A) : la part des acheteurs parmi les clients venus par la lettre',
+            'P_L(A)',
             [
-              [
-                'P(L ∩ A) : la part des clients venus par la lettre et acheteurs',
-                INTERSECTION,
-              ],
-              [
-                'P(A) : la part des acheteurs parmi tous les clients',
-                CONDITION_IGNOREE,
-              ],
+              ['P(L ∩ A)', INTERSECTION],
+              ['P(A)', CONDITION_IGNOREE],
             ],
           ),
           moteur.numerique(
@@ -563,8 +504,8 @@ const ACTE_2: moteur.Acte = [
             'probabilite-d-un-evenement',
             true,
             'Que vaut P_L̄(Ā), la part des non-acheteurs parmi les clients venus autrement ?',
-            '1 − 0,2, soit 0,8',
-            [['1 − 0,55, soit 0,45, comme sous L', COMPLEMENT]],
+            '0,8',
+            [['0,45', COMPLEMENT]],
           ),
           moteur.numerique(
             'b2-09-a2-chemin',
@@ -610,7 +551,10 @@ const ACTE_2: moteur.Acte = [
       titre: 'Vote : parmi qui compte-t-on ?',
       dureeMinutes: 4,
       concepts: ['probabilite-conditionnelle'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « 0,25 » : 40 ÷ 160.',
+        'Correction de « Par le nombre d’acheteurs » : la condition est l’achat.',
+      ),
     },
     [
       moteur.vote(
@@ -618,15 +562,15 @@ const ACTE_2: moteur.Acte = [
         'probabilite-conditionnelle',
         false,
         'Sur 800 visiteurs, 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?',
-        '40 ÷ 160, soit 0,25',
-        [['40 ÷ 800, soit 0,05', MAUVAIS_TOTAL]],
+        '0,25',
+        [['0,05', MAUVAIS_TOTAL]],
       ),
       moteur.vote(
         'b2-09-a2-vote-sens',
         'probabilite-conditionnelle',
         false,
         '« Parmi les acheteurs, la part venue du réseau social. » Par quoi divise-t-on ?',
-        'Par le nombre d’acheteurs : la condition est l’achat',
+        'Par le nombre d’acheteurs',
         [['Par le nombre de visiteurs venus du réseau', INVERSEE]],
       ),
     ],
@@ -641,18 +585,8 @@ const ACTE_2: moteur.Acte = [
       fichier: 'loupe-sur-une-ligne.webp',
       imageAlt:
         'Un grand registre ouvert sur une table, couvert de lignes et de colonnes cochées. Une loupe posée dessus grossit une seule ligne ; le reste de la page est flou.',
-      scene:
-        'Une loupe posée sur un grand registre ne laisse voir qu’une seule ligne ; on compte les coches de cette ligne seulement.',
       regle:
         'P_A(B) = effectif de A ∩ B ÷ effectif de A : sachant A, on ne regarde que la ligne A.',
-      correspondances: [
-        ['La ligne sous la loupe', 'la condition A'],
-        ['Les cases cochées de cette ligne', 'les cas de A ∩ B'],
-        [
-          'Le reste du registre, flou',
-          'les cas hors de A, qu’on ne compte pas',
-        ],
-      ],
     },
     'Question : « Par quel nombre divise-t-on : le total du registre, ou le total de la ligne ? » Le total de la ligne.',
   ),
@@ -761,7 +695,9 @@ const ACTE_3: moteur.Acte = [
       titre: 'Vote : combien de chemins mènent à B ?',
       dureeMinutes: 4,
       concepts: ['probabilites-totales'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « Deux » : l’un passe par M, l’autre par M̄.',
+      ),
     },
     [
       moteur.vote(
@@ -769,7 +705,7 @@ const ACTE_3: moteur.Acte = [
         'probabilites-totales',
         false,
         'Sur l’arbre des paiements, combien de chemins finissent par C, « paie par carte » ?',
-        'Deux : l’un passe par M, l’autre par M̄',
+        'Deux',
         [['Un seul, celui qui passe par M', INCOMPLETES]],
       ),
       moteur.vote(
@@ -998,7 +934,10 @@ const ACTE_3: moteur.Acte = [
       titre: 'Vote : sachant quoi ?',
       dureeMinutes: 4,
       concepts: ['probabilite-conditionnelle'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « P_D(F) » : on sait déjà que la voile est défectueuse.',
+        'Correction de « Non » : parmi les défectueuses, Rochefort pèse davantage.',
+      ),
     },
     [
       moteur.vote(
@@ -1006,21 +945,16 @@ const ACTE_3: moteur.Acte = [
         'probabilite-conditionnelle',
         false,
         'Une voile revient défectueuse. Pour savoir si elle vient de Rochefort, quelle probabilité cherche-t-on ?',
-        'P_D(F) : on sait déjà que la voile est défectueuse',
-        [['P_F(D) : on la lit directement sur l’arbre', INVERSEE]],
+        'P_D(F)',
+        [['P_F(D)', INVERSEE]],
       ),
       moteur.vote(
         'b2-09-a3-vote-ignoree',
         'probabilite-conditionnelle',
         false,
         'Parmi les voiles défectueuses, la part de Rochefort est-elle la part de Rochefort parmi toutes les voiles ?',
-        'Non : parmi les défectueuses, Rochefort pèse davantage',
-        [
-          [
-            'Oui : Rochefort coud toujours la même part des voiles',
-            CONDITION_IGNOREE,
-          ],
-        ],
+        'Non',
+        [['Oui', CONDITION_IGNOREE]],
       ),
     ],
   ),
@@ -1186,7 +1120,9 @@ const ACTE_4: moteur.Acte = [
       titre: 'Vote : indépendants ou incompatibles ?',
       dureeMinutes: 4,
       concepts: ['independance'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « Non » : savoir R rend F impossible.',
+      ),
     },
     [
       moteur.vote(
@@ -1194,8 +1130,8 @@ const ACTE_4: moteur.Acte = [
         'independance',
         false,
         'Une voile ne peut pas être cousue à la fois à La Rochelle et à Rochefort. R et F sont-ils indépendants ?',
-        'Non : savoir R rend F impossible',
-        [['Oui : ils n’ont rien en commun', INCOMPATIBILITE]],
+        'Non',
+        [['Oui', INCOMPATIBILITE]],
       ),
       moteur.vote(
         'b2-09-a4-vote-calcul',
@@ -1203,7 +1139,7 @@ const ACTE_4: moteur.Acte = [
         false,
         'Pour affirmer que deux événements sont indépendants, que faut-il ?',
         'Un calcul qui compare deux probabilités',
-        [['Une intuition : les deux n’ont pas de lien', SANS_CALCUL]],
+        [['Une intuition', SANS_CALCUL]],
       ),
     ],
   ),
@@ -1280,18 +1216,8 @@ const ACTE_4: moteur.Acte = [
       fichier: 'piece-et-meteo.webp',
       imageAlt:
         'Deux scènes côte à côte : une pièce lancée en l’air sous un grand soleil, puis la même pièce lancée sous la pluie. Sous chaque scène, la même petite balance, parfaitement équilibrée entre pile et face.',
-      scene:
-        'On lance une pièce sous le soleil, puis sous la pluie : elle tombe sur pile aussi souvent par tous les temps.',
       regle:
         'A et B sont indépendants quand P_A(B) = P(B) : savoir A ne change pas la chance de B.',
-      correspondances: [
-        ['La météo du jour', 'l’événement A'],
-        ['La pièce qui tombe sur pile', 'l’événement B'],
-        [
-          'Pile aussi souvent sous la pluie',
-          'P_A(B) = P(B), A et B indépendants',
-        ],
-      ],
     },
     'Question : « Une pièce peut-elle tomber à la fois sur pile et sur face ? » Non : pile et face sont incompatibles, et pas indépendants.',
   ),
@@ -1418,13 +1344,8 @@ const ACTE_4: moteur.Acte = [
             'independance',
             true,
             'L et B sont-ils indépendants ?',
-            'Oui : 0,3 × 0,2 donne 0,06, égal à P(L ∩ B)',
-            [
-              [
-                'Non : un client de la lettre peut aussi acheter un sac',
-                INCOMPATIBILITE,
-              ],
-            ],
+            'Oui',
+            [['Non', INCOMPATIBILITE]],
           ),
           moteur.numerique(
             'b2-09-a4-mobile',
@@ -1441,13 +1362,8 @@ const ACTE_4: moteur.Acte = [
             'independance',
             true,
             'M et B sont-ils indépendants ?',
-            'Non : P_M(B) diffère de P(B)',
-            [
-              [
-                'Oui, sans calcul : l’appareil ne change rien au sac',
-                SANS_CALCUL,
-              ],
-            ],
+            'Non',
+            [['Oui, sans calcul', SANS_CALCUL]],
           ),
         ],
       },
@@ -1522,13 +1438,8 @@ const ACTE_4: moteur.Acte = [
             'independance',
             true,
             'T et R sont-ils indépendants ?',
-            'Non : P_T(R) diffère de P(R)',
-            [
-              [
-                'Oui : le retard ne dépend pas du mode de paiement',
-                SANS_CALCUL,
-              ],
-            ],
+            'Non',
+            [['Oui', SANS_CALCUL]],
           ),
         ],
       },

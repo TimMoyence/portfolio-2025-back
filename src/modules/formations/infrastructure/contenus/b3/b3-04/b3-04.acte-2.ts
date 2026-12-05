@@ -218,12 +218,7 @@ export const ACTE_2: moteur.Acte = [
         false,
         'Les cinquante lettres de Rennes sont prêtes à fusionner. Que faites-vous d’abord ?',
         'Je parcours l’aperçu et je lance la vérification des erreurs',
-        [
-          [
-            'Je fusionne vers l’imprimante : j’ai vérifié la lettre type',
-            'fusion-sans-apercu',
-          ],
-        ],
+        [['Je fusionne vers l’imprimante', 'fusion-sans-apercu']],
       ),
     ],
   ),
@@ -392,12 +387,7 @@ export const ACTE_2: moteur.Acte = [
             true,
             'Le client CL001 demande sa lettre en PDF. Quel fichier lui envoyez-vous ?',
             'Lettre_CL001.pdf, sa seule lettre fusionnée par Enregistrement en cours',
-            [
-              [
-                'Lettres_Rennes.pdf : il y trouvera la sienne',
-                'pdf-de-toutes-les-lettres-a-chacun',
-              ],
-            ],
+            [['Lettres_Rennes.pdf', 'pdf-de-toutes-les-lettres-a-chacun']],
           ),
         ],
       },

@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "0c75f129b93fb0dac9ed67d1f5a2b558e512896f826cd5aaa0a8482f9eb6eeba",
+  "empreinte": "83be45a4709ae8948c1277265a68b8f4b51e10e87e7bbb318a8f3b02b4ebc539",
   "sujet": {
     "id": "b3-02-formules-et-ia-analyste",
     "titre": "Toutes les formules, puis l’IA analyste",
@@ -184,12 +184,12 @@
             "enonce": "La cellule E783 contient le mot Bordeaux entouré d’une espace de chaque côté. Que rend la formule =E783=\"Bordeaux\" ?",
             "options": [
               {
-                "id": "vrai-excel-ignore-les-espaces-81b752cc",
-                "libelle": "VRAI : Excel ignore les espaces"
+                "id": "vrai-85198ce5",
+                "libelle": "VRAI"
               },
               {
-                "id": "faux-les-deux-espaces-font-partie-du-tex-4320284f",
-                "libelle": "FAUX : les deux espaces font partie du texte"
+                "id": "faux-dd935312",
+                "libelle": "FAUX"
               }
             ]
           }
@@ -809,8 +809,8 @@
                 "libelle": "Oui, après un recalcul"
               },
               {
-                "id": "non-elles-sont-hors-de-la-plage-e5905e27",
-                "libelle": "Non : elles sont hors de la plage"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
                 "id": "oui-des-qu-on-les-colle-4ed9c2e0",
@@ -1016,8 +1016,8 @@
                 "libelle": "Oui, la barre est trois fois plus basse"
               },
               {
-                "id": "non-l-axe-ne-part-pas-de-zero-708d6099",
-                "libelle": "Non : l’axe ne part pas de zéro"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -1333,12 +1333,12 @@
                 "libelle": "Je le compare au mien et je lis sa méthode"
               },
               {
-                "id": "je-le-reprends-tel-quel-elle-a-tout-calc-e99ba2d1",
-                "libelle": "Je le reprends tel quel : elle a tout calculé"
+                "id": "je-le-reprends-tel-quel-93b34d0b",
+                "libelle": "Je le reprends tel quel"
               },
               {
-                "id": "je-le-jette-une-ia-se-trompe-toujours-353394a7",
-                "libelle": "Je le jette : une IA se trompe toujours"
+                "id": "je-le-jette-d3041323",
+                "libelle": "Je le jette"
               }
             ]
           }
@@ -1864,24 +1864,24 @@
             "enonce": "La cellule E783 contient le mot Bordeaux entouré d’une espace de chaque côté. Que rend la formule =E783=\"Bordeaux\" ?",
             "options": [
               {
-                "id": "vrai-excel-ignore-les-espaces-81b752cc",
-                "libelle": "VRAI : Excel ignore les espaces"
+                "id": "vrai-85198ce5",
+                "libelle": "VRAI"
               },
               {
-                "id": "faux-les-deux-espaces-font-partie-du-tex-4320284f",
-                "libelle": "FAUX : les deux espaces font partie du texte"
+                "id": "faux-dd935312",
+                "libelle": "FAUX"
               }
             ]
           }
         },
-        "notes": "• Révélation : taper la formule dans le classeur brut, en E783 ; Excel rend FAUX.",
+        "notes": "• Révélation : taper la formule dans le classeur brut, en E783 ; Excel rend FAUX.\n• Correction de « FAUX » : les deux espaces font partie du texte.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b3-02-a1-espaces",
-            "bonneReponse": "FAUX : les deux espaces font partie du texte",
-            "optionId": "faux-les-deux-espaces-font-partie-du-tex-4320284f",
+            "bonneReponse": "FAUX",
+            "optionId": "faux-dd935312",
             "confusions": [
               {
                 "id": "espaces-non-supprimes",
@@ -1896,12 +1896,12 @@
             "enonce": "La cellule E783 contient le mot Bordeaux entouré d’une espace de chaque côté. Que rend la formule =E783=\"Bordeaux\" ?",
             "options": [
               {
-                "id": "vrai-excel-ignore-les-espaces-81b752cc",
-                "libelle": "VRAI : Excel ignore les espaces"
+                "id": "vrai-85198ce5",
+                "libelle": "VRAI"
               },
               {
-                "id": "faux-les-deux-espaces-font-partie-du-tex-4320284f",
-                "libelle": "FAUX : les deux espaces font partie du texte"
+                "id": "faux-dd935312",
+                "libelle": "FAUX"
               }
             ]
           }
@@ -2883,8 +2883,8 @@
                 "libelle": "Oui, après un recalcul"
               },
               {
-                "id": "non-elles-sont-hors-de-la-plage-e5905e27",
-                "libelle": "Non : elles sont hors de la plage"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
                 "id": "oui-des-qu-on-les-colle-4ed9c2e0",
@@ -2893,14 +2893,14 @@
             ]
           }
         },
-        "notes": "• Révélation : coller trois lignes sous les données ; =SOMME(L2:L4039) ne bouge pas.",
+        "notes": "• Révélation : coller trois lignes sous les données ; =SOMME(L2:L4039) ne bouge pas.\n• Correction de « Non » : elles sont hors de la plage.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b3-02-a2-nouvelles-lignes",
-            "bonneReponse": "Non : elles sont hors de la plage",
-            "optionId": "non-elles-sont-hors-de-la-plage-e5905e27",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "plage-fixe-au-lieu-de-tableau",
@@ -2919,8 +2919,8 @@
                 "libelle": "Oui, après un recalcul"
               },
               {
-                "id": "non-elles-sont-hors-de-la-plage-e5905e27",
-                "libelle": "Non : elles sont hors de la plage"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
                 "id": "oui-des-qu-on-les-colle-4ed9c2e0",
@@ -3221,8 +3221,8 @@
                 "libelle": "Oui, la barre est trois fois plus basse"
               },
               {
-                "id": "non-l-axe-ne-part-pas-de-zero-708d6099",
-                "libelle": "Non : l’axe ne part pas de zéro"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -3231,14 +3231,14 @@
           "libelle": "Classeur de reprise avec T_Commandes",
           "reservee": true
         },
-        "notes": "• Ouvrir d’abord le classeur de reprise avec T_Commandes, tous : l’exercice 6 s’y fait.\n• À la révélation, redessiner au tableau les deux barres depuis zéro.",
+        "notes": "• Ouvrir d’abord le classeur de reprise avec T_Commandes, tous : l’exercice 6 s’y fait.\n• À la révélation, redessiner au tableau les deux barres depuis zéro.\n• Correction de « Non » : l’axe ne part pas de zéro.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b3-02-a2-graphique",
-            "bonneReponse": "Non : l’axe ne part pas de zéro",
-            "optionId": "non-l-axe-ne-part-pas-de-zero-708d6099",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "axe-tronque-lu-comme-ecart",
@@ -3261,8 +3261,8 @@
                 "libelle": "Oui, la barre est trois fois plus basse"
               },
               {
-                "id": "non-l-axe-ne-part-pas-de-zero-708d6099",
-                "libelle": "Non : l’axe ne part pas de zéro"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -3740,12 +3740,12 @@
                 "libelle": "Je le compare au mien et je lis sa méthode"
               },
               {
-                "id": "je-le-reprends-tel-quel-elle-a-tout-calc-e99ba2d1",
-                "libelle": "Je le reprends tel quel : elle a tout calculé"
+                "id": "je-le-reprends-tel-quel-93b34d0b",
+                "libelle": "Je le reprends tel quel"
               },
               {
-                "id": "je-le-jette-une-ia-se-trompe-toujours-353394a7",
-                "libelle": "Je le jette : une IA se trompe toujours"
+                "id": "je-le-jette-d3041323",
+                "libelle": "Je le jette"
               }
             ]
           }
@@ -3780,12 +3780,12 @@
                 "libelle": "Je le compare au mien et je lis sa méthode"
               },
               {
-                "id": "je-le-reprends-tel-quel-elle-a-tout-calc-e99ba2d1",
-                "libelle": "Je le reprends tel quel : elle a tout calculé"
+                "id": "je-le-reprends-tel-quel-93b34d0b",
+                "libelle": "Je le reprends tel quel"
               },
               {
-                "id": "je-le-jette-une-ia-se-trompe-toujours-353394a7",
-                "libelle": "Je le jette : une IA se trompe toujours"
+                "id": "je-le-jette-d3041323",
+                "libelle": "Je le jette"
               }
             ]
           }

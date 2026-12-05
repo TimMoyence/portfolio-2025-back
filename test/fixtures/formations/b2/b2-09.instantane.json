@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "0aacea29d2397bf8bb10c0eaeb002d4d25eded8b5cfe7ac662815021143373dc",
+  "empreinte": "dca633033f0945bee358ce37427e981f7551be33608e0373ac8e0dacfcf85f14",
   "sujet": {
     "id": "b2-09-probabilites-conditionnelles",
     "titre": "Probabilités conditionnelles",
@@ -61,14 +61,8 @@
                 "image": "/assets/cours/b2-09/v1/part-du-gateau.webp",
                 "imageAlt": "Un gâteau rond vu de dessus, coupé en parts toutes égales. Quelques parts portent une fraise, les autres non. Une main tend une assiette vers une part prise au hasard.",
                 "paragraphs": [
-                  "Un gâteau coupé en parts égales ; quelques parts portent une fraise, et l’on prend une part au hasard."
-                ],
-                "items": [
-                  "Toutes les parts du gâteau → tous les cas possibles, l’univers",
-                  "Les parts avec une fraise → l’événement A",
-                  "La part du gâteau qui porte une fraise → P(A), entre 0 et 1"
-                ],
-                "conclusion": "En maths, on écrit : P(A) = nombre de cas de A ÷ nombre de cas en tout, quand tous les cas ont la même chance. Une probabilité est toujours entre 0 et 1."
+                  "En maths, on écrit : P(A) = nombre de cas de A ÷ nombre de cas en tout, quand tous les cas ont la même chance. Une probabilité est toujours entre 0 et 1."
+                ]
               }
             },
             "metadonnees": {
@@ -99,14 +93,8 @@
                 "image": "/assets/cours/b2-09/v1/sac-de-billes.webp",
                 "imageAlt": "Un sac en toile ouvert, rempli de billes. Les billes rouges sont regroupées d’un côté, toutes les autres, bleues, vertes et jaunes, de l’autre. Une étiquette « pas rouge » entoure le second groupe.",
                 "paragraphs": [
-                  "Dans le sac, des billes rouges et des billes d’autres couleurs : toute bille qui n’est pas rouge est d’une autre couleur."
-                ],
-                "items": [
-                  "Les billes rouges → l’événement A",
-                  "Toutes les autres billes → le contraire Ā",
-                  "Le sac entier → tous les cas, de probabilité 1"
-                ],
-                "conclusion": "En maths, on écrit : P(Ā) = 1 − P(A) : le contraire Ā regroupe tous les cas où A n’arrive pas."
+                  "En maths, on écrit : P(Ā) = 1 − P(A) : le contraire Ā regroupe tous les cas où A n’arrive pas."
+                ]
               }
             },
             "metadonnees": {
@@ -137,14 +125,8 @@
                 "image": "/assets/cours/b2-09/v1/deux-cerceaux.webp",
                 "imageAlt": "Deux cerceaux posés au sol, un rouge et un bleu, qui se chevauchent. Des jouets sont rangés dedans : certains dans le seul cerceau rouge, d’autres dans le seul bleu, quelques-uns dans la partie commune.",
                 "paragraphs": [
-                  "Deux cerceaux posés au sol se chevauchent ; des jouets sont rangés dedans, certains dans la partie commune."
-                ],
-                "items": [
-                  "Le cerceau rouge → l’événement A",
-                  "Le cerceau bleu → l’événement B",
-                  "Les jouets de la partie commune → A ∩ B, A et B à la fois"
-                ],
-                "conclusion": "En maths, on écrit : A ∩ B, « A et B », regroupe les cas où A et B arrivent à la fois : la partie commune."
+                  "En maths, on écrit : A ∩ B, « A et B », regroupe les cas où A et B arrivent à la fois : la partie commune."
+                ]
               }
             },
             "metadonnees": {
@@ -169,12 +151,12 @@
             "enonce": "Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?",
             "options": [
               {
-                "id": "0-15-aussi-c-est-la-meme-bille-1ac36707",
-                "libelle": "0,15 aussi, c’est la même bille"
+                "id": "0-15-18be01a4",
+                "libelle": "0,15"
               },
               {
-                "id": "1-moins-0-15-soit-0-85-80e3c13c",
-                "libelle": "1 − 0,15, soit 0,85"
+                "id": "0-85-33e1ea9d",
+                "libelle": "0,85"
               }
             ]
           },
@@ -183,12 +165,12 @@
             "enonce": "P(A) = 0,5, P(B) = 0,4 et P(A ∩ B) = 0,15. Que vaut P(A ∪ B) ?",
             "options": [
               {
-                "id": "0-5-plus-0-4-soit-0-9-4857d787",
-                "libelle": "0,5 + 0,4, soit 0,9"
+                "id": "0-9-8c33cd0a",
+                "libelle": "0,9"
               },
               {
-                "id": "0-5-plus-0-4-moins-0-15-soit-0-75-1106d217",
-                "libelle": "0,5 + 0,4 − 0,15, soit 0,75"
+                "id": "0-75-5cdfe92c",
+                "libelle": "0,75"
               }
             ]
           }
@@ -212,14 +194,8 @@
                 "image": "/assets/cours/b2-09/v1/cerceaux-reunis.webp",
                 "imageAlt": "Les deux cerceaux qui se chevauchent, vus de dessus. Une main compte les jouets un à un : ceux de la partie commune portent une seule pastille, pas deux.",
                 "paragraphs": [
-                  "On compte les jouets des deux cerceaux ; ceux de la partie commune ne se comptent qu’une fois."
-                ],
-                "items": [
-                  "Les jouets dans au moins un cerceau → A ∪ B, A ou B",
-                  "La partie commune, comptée deux fois si l’on ajoute les deux cerceaux → P(A ∩ B), à retirer une fois",
-                  "La pastille unique → chaque cas compté une seule fois"
-                ],
-                "conclusion": "En maths, on écrit : P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : A ∪ B, « A ou B », ne compte qu’une fois la partie commune."
+                  "En maths, on écrit : P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : A ∪ B, « A ou B », ne compte qu’une fois la partie commune."
+                ]
               }
             },
             "metadonnees": {
@@ -250,15 +226,8 @@
                 "image": "/assets/cours/b2-09/v1/commode-a-tiroirs.webp",
                 "imageAlt": "Une grande commode en bois : chaque rangée de tiroirs porte une taille de chaussettes, chaque colonne une couleur. Une étiquette sur chaque tiroir indique combien de paires il contient, et une étiquette au bout de chaque rangée en donne le total.",
                 "paragraphs": [
-                  "Une commode range les chaussettes par taille, une rangée par taille, et par couleur, une colonne par couleur ; une étiquette compte chaque tiroir."
-                ],
-                "items": [
-                  "Une rangée de tiroirs → une ligne, un événement A",
-                  "Une colonne de tiroirs → une colonne, un événement B",
-                  "Un tiroir → une case, l’effectif de A ∩ B",
-                  "L’étiquette au bout de la rangée → l’effectif de A"
-                ],
-                "conclusion": "En maths, on écrit : Un tableau croisé compte dans chaque case les cas de A ∩ B ; les totaux des lignes et des colonnes redonnent l’effectif total."
+                  "En maths, on écrit : Un tableau croisé compte dans chaque case les cas de A ∩ B ; les totaux des lignes et des colonnes redonnent l’effectif total."
+                ]
               }
             },
             "metadonnees": {
@@ -313,10 +282,6 @@
                   {
                     "rubrique": "Les paiements",
                     "contenu": "Les clients paient en une fois ou en trois fois, sur mobile ou sur ordinateur. Quelques paiements arrivent en retard."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "Parmi les clients de la lettre, quelle part achète ? Une voile défectueuse vient-elle plutôt de Rochefort ? Payer en trois fois change-t-il le risque de retard ?"
                   }
                 ]
               }
@@ -392,15 +357,8 @@
                 "image": "/assets/cours/b2-09/v1/ruisseaux-qui-se-partagent.webp",
                 "imageAlt": "Une source en haut d’une colline. Son eau se partage en deux ruisseaux, l’un large, l’autre étroit ; chaque ruisseau se partage à nouveau en deux. En bas, quatre petits bassins recueillent l’eau, plus ou moins remplis.",
                 "paragraphs": [
-                  "L’eau d’une source se partage en deux ruisseaux, puis chaque ruisseau se partage encore ; en bas, quatre petits bassins."
-                ],
-                "items": [
-                  "La source → l’univers, de probabilité 1",
-                  "Le premier partage → la première génération, P(A) et P(Ā)",
-                  "Le second partage → la seconde génération, P_A(B) et P_A(B̄)",
-                  "L’eau d’un petit bassin → le produit le long du chemin"
-                ],
-                "conclusion": "En maths, on écrit : Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1."
+                  "En maths, on écrit : Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1."
+                ]
               }
             },
             "metadonnees": {
@@ -604,16 +562,16 @@
                   "enonce": "Sur l’arbre, que représente 0,55 ?",
                   "options": [
                     {
-                      "id": "p-l-a-la-part-des-clients-venus-par-la-l-108ee28e",
-                      "libelle": "P(L ∩ A) : la part des clients venus par la lettre et acheteurs"
+                      "id": "p-l-a-c5e6c63d",
+                      "libelle": "P(L ∩ A)"
                     },
                     {
-                      "id": "p-a-la-part-des-acheteurs-parmi-tous-les-e4582860",
-                      "libelle": "P(A) : la part des acheteurs parmi tous les clients"
+                      "id": "p-a-8d3dc068",
+                      "libelle": "P(A)"
                     },
                     {
-                      "id": "p-l-a-la-part-des-acheteurs-parmi-les-cl-1f967971",
-                      "libelle": "P_L(A) : la part des acheteurs parmi les clients venus par la lettre"
+                      "id": "p-l-a-8f31bbb8",
+                      "libelle": "P_L(A)"
                     }
                   ]
                 }
@@ -647,12 +605,12 @@
                   "enonce": "Que vaut P_L̄(Ā), la part des non-acheteurs parmi les clients venus autrement ?",
                   "options": [
                     {
-                      "id": "1-moins-0-55-soit-0-45-comme-sous-l-0809a9ed",
-                      "libelle": "1 − 0,55, soit 0,45, comme sous L"
+                      "id": "0-45-e226f4a2",
+                      "libelle": "0,45"
                     },
                     {
-                      "id": "1-moins-0-2-soit-0-8-f93ab8fb",
-                      "libelle": "1 − 0,2, soit 0,8"
+                      "id": "0-8-870832a6",
+                      "libelle": "0,8"
                     }
                   ]
                 }
@@ -693,12 +651,12 @@
             "enonce": "Sur 800 visiteurs, 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?",
             "options": [
               {
-                "id": "40-160-soit-0-25-c2d3175b",
-                "libelle": "40 ÷ 160, soit 0,25"
+                "id": "0-25-d5646641",
+                "libelle": "0,25"
               },
               {
-                "id": "40-800-soit-0-05-9084f9a7",
-                "libelle": "40 ÷ 800, soit 0,05"
+                "id": "0-05-eba71749",
+                "libelle": "0,05"
               }
             ]
           },
@@ -707,8 +665,8 @@
             "enonce": "« Parmi les acheteurs, la part venue du réseau social. » Par quoi divise-t-on ?",
             "options": [
               {
-                "id": "par-le-nombre-d-acheteurs-la-condition-e-d3184185",
-                "libelle": "Par le nombre d’acheteurs : la condition est l’achat"
+                "id": "par-le-nombre-d-acheteurs-232da21f",
+                "libelle": "Par le nombre d’acheteurs"
               },
               {
                 "id": "par-le-nombre-de-visiteurs-venus-du-rese-19c8add5",
@@ -736,14 +694,8 @@
                 "image": "/assets/cours/b2-09/v1/loupe-sur-une-ligne.webp",
                 "imageAlt": "Un grand registre ouvert sur une table, couvert de lignes et de colonnes cochées. Une loupe posée dessus grossit une seule ligne ; le reste de la page est flou.",
                 "paragraphs": [
-                  "Une loupe posée sur un grand registre ne laisse voir qu’une seule ligne ; on compte les coches de cette ligne seulement."
-                ],
-                "items": [
-                  "La ligne sous la loupe → la condition A",
-                  "Les cases cochées de cette ligne → les cas de A ∩ B",
-                  "Le reste du registre, flou → les cas hors de A, qu’on ne compte pas"
-                ],
-                "conclusion": "En maths, on écrit : P_A(B) = effectif de A ∩ B ÷ effectif de A : sachant A, on ne regarde que la ligne A."
+                  "En maths, on écrit : P_A(B) = effectif de A ∩ B ÷ effectif de A : sachant A, on ne regarde que la ligne A."
+                ]
               }
             },
             "metadonnees": {
@@ -955,8 +907,8 @@
             "enonce": "Sur l’arbre des paiements, combien de chemins finissent par C, « paie par carte » ?",
             "options": [
               {
-                "id": "deux-l-un-passe-par-m-l-autre-par-m-9b515b51",
-                "libelle": "Deux : l’un passe par M, l’autre par M̄"
+                "id": "deux-32fa6861",
+                "libelle": "Deux"
               },
               {
                 "id": "un-seul-celui-qui-passe-par-m-2a42a730",
@@ -1235,12 +1187,12 @@
             "enonce": "Une voile revient défectueuse. Pour savoir si elle vient de Rochefort, quelle probabilité cherche-t-on ?",
             "options": [
               {
-                "id": "p-f-d-on-la-lit-directement-sur-l-arbre-06e6b2eb",
-                "libelle": "P_F(D) : on la lit directement sur l’arbre"
+                "id": "p-f-d-8ee56b44",
+                "libelle": "P_F(D)"
               },
               {
-                "id": "p-d-f-on-sait-deja-que-la-voile-est-defe-3514121a",
-                "libelle": "P_D(F) : on sait déjà que la voile est défectueuse"
+                "id": "p-d-f-8713bcdd",
+                "libelle": "P_D(F)"
               }
             ]
           },
@@ -1249,12 +1201,12 @@
             "enonce": "Parmi les voiles défectueuses, la part de Rochefort est-elle la part de Rochefort parmi toutes les voiles ?",
             "options": [
               {
-                "id": "non-parmi-les-defectueuses-rochefort-pes-a18eaab8",
-                "libelle": "Non : parmi les défectueuses, Rochefort pèse davantage"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-rochefort-coud-toujours-la-meme-part-4a0800b7",
-                "libelle": "Oui : Rochefort coud toujours la même part des voiles"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           }
@@ -1491,12 +1443,12 @@
             "enonce": "Une voile ne peut pas être cousue à la fois à La Rochelle et à Rochefort. R et F sont-ils indépendants ?",
             "options": [
               {
-                "id": "non-savoir-r-rend-f-impossible-04326ebf",
-                "libelle": "Non : savoir R rend F impossible"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-ils-n-ont-rien-en-commun-779f89b0",
-                "libelle": "Oui : ils n’ont rien en commun"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -1509,8 +1461,8 @@
                 "libelle": "Un calcul qui compare deux probabilités"
               },
               {
-                "id": "une-intuition-les-deux-n-ont-pas-de-lien-a38dbf0f",
-                "libelle": "Une intuition : les deux n’ont pas de lien"
+                "id": "une-intuition-d7c93641",
+                "libelle": "Une intuition"
               }
             ]
           }
@@ -1665,14 +1617,8 @@
                 "image": "/assets/cours/b2-09/v1/piece-et-meteo.webp",
                 "imageAlt": "Deux scènes côte à côte : une pièce lancée en l’air sous un grand soleil, puis la même pièce lancée sous la pluie. Sous chaque scène, la même petite balance, parfaitement équilibrée entre pile et face.",
                 "paragraphs": [
-                  "On lance une pièce sous le soleil, puis sous la pluie : elle tombe sur pile aussi souvent par tous les temps."
-                ],
-                "items": [
-                  "La météo du jour → l’événement A",
-                  "La pièce qui tombe sur pile → l’événement B",
-                  "Pile aussi souvent sous la pluie → P_A(B) = P(B), A et B indépendants"
-                ],
-                "conclusion": "En maths, on écrit : A et B sont indépendants quand P_A(B) = P(B) : savoir A ne change pas la chance de B."
+                  "En maths, on écrit : A et B sont indépendants quand P_A(B) = P(B) : savoir A ne change pas la chance de B."
+                ]
               }
             },
             "metadonnees": {
@@ -1806,12 +1752,12 @@
                   "enonce": "L et B sont-ils indépendants ?",
                   "options": [
                     {
-                      "id": "oui-0-3-0-2-donne-0-06-egal-a-p-l-b-dd08fab7",
-                      "libelle": "Oui : 0,3 × 0,2 donne 0,06, égal à P(L ∩ B)"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     },
                     {
-                      "id": "non-un-client-de-la-lettre-peut-aussi-ac-f69af4c2",
-                      "libelle": "Non : un client de la lettre peut aussi acheter un sac"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     }
                   ]
                 }
@@ -1842,12 +1788,12 @@
                   "enonce": "M et B sont-ils indépendants ?",
                   "options": [
                     {
-                      "id": "non-p-m-b-differe-de-p-b-2c0c6cb0",
-                      "libelle": "Non : P_M(B) diffère de P(B)"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-sans-calcul-l-appareil-ne-change-rie-2b04beb5",
-                      "libelle": "Oui, sans calcul : l’appareil ne change rien au sac"
+                      "id": "oui-sans-calcul-db448a73",
+                      "libelle": "Oui, sans calcul"
                     }
                   ]
                 }
@@ -1918,12 +1864,12 @@
                   "enonce": "T et R sont-ils indépendants ?",
                   "options": [
                     {
-                      "id": "non-p-t-r-differe-de-p-r-b75ca83d",
-                      "libelle": "Non : P_T(R) diffère de P(R)"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-le-retard-ne-depend-pas-du-mode-de-p-c588e361",
-                      "libelle": "Oui : le retard ne dépend pas du mode de paiement"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -2122,14 +2068,8 @@
                 "image": "/assets/cours/b2-09/v1/part-du-gateau.webp",
                 "imageAlt": "Un gâteau rond vu de dessus, coupé en parts toutes égales. Quelques parts portent une fraise, les autres non. Une main tend une assiette vers une part prise au hasard.",
                 "paragraphs": [
-                  "Un gâteau coupé en parts égales ; quelques parts portent une fraise, et l’on prend une part au hasard."
-                ],
-                "items": [
-                  "Toutes les parts du gâteau → tous les cas possibles, l’univers",
-                  "Les parts avec une fraise → l’événement A",
-                  "La part du gâteau qui porte une fraise → P(A), entre 0 et 1"
-                ],
-                "conclusion": "En maths, on écrit : P(A) = nombre de cas de A ÷ nombre de cas en tout, quand tous les cas ont la même chance. Une probabilité est toujours entre 0 et 1."
+                  "En maths, on écrit : P(A) = nombre de cas de A ÷ nombre de cas en tout, quand tous les cas ont la même chance. Une probabilité est toujours entre 0 et 1."
+                ]
               }
             },
             "metadonnees": {
@@ -2167,14 +2107,8 @@
                 "image": "/assets/cours/b2-09/v1/sac-de-billes.webp",
                 "imageAlt": "Un sac en toile ouvert, rempli de billes. Les billes rouges sont regroupées d’un côté, toutes les autres, bleues, vertes et jaunes, de l’autre. Une étiquette « pas rouge » entoure le second groupe.",
                 "paragraphs": [
-                  "Dans le sac, des billes rouges et des billes d’autres couleurs : toute bille qui n’est pas rouge est d’une autre couleur."
-                ],
-                "items": [
-                  "Les billes rouges → l’événement A",
-                  "Toutes les autres billes → le contraire Ā",
-                  "Le sac entier → tous les cas, de probabilité 1"
-                ],
-                "conclusion": "En maths, on écrit : P(Ā) = 1 − P(A) : le contraire Ā regroupe tous les cas où A n’arrive pas."
+                  "En maths, on écrit : P(Ā) = 1 − P(A) : le contraire Ā regroupe tous les cas où A n’arrive pas."
+                ]
               }
             },
             "metadonnees": {
@@ -2212,14 +2146,8 @@
                 "image": "/assets/cours/b2-09/v1/deux-cerceaux.webp",
                 "imageAlt": "Deux cerceaux posés au sol, un rouge et un bleu, qui se chevauchent. Des jouets sont rangés dedans : certains dans le seul cerceau rouge, d’autres dans le seul bleu, quelques-uns dans la partie commune.",
                 "paragraphs": [
-                  "Deux cerceaux posés au sol se chevauchent ; des jouets sont rangés dedans, certains dans la partie commune."
-                ],
-                "items": [
-                  "Le cerceau rouge → l’événement A",
-                  "Le cerceau bleu → l’événement B",
-                  "Les jouets de la partie commune → A ∩ B, A et B à la fois"
-                ],
-                "conclusion": "En maths, on écrit : A ∩ B, « A et B », regroupe les cas où A et B arrivent à la fois : la partie commune."
+                  "En maths, on écrit : A ∩ B, « A et B », regroupe les cas où A et B arrivent à la fois : la partie commune."
+                ]
               }
             },
             "metadonnees": {
@@ -2251,12 +2179,12 @@
             "enonce": "Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?",
             "options": [
               {
-                "id": "0-15-aussi-c-est-la-meme-bille-1ac36707",
-                "libelle": "0,15 aussi, c’est la même bille"
+                "id": "0-15-18be01a4",
+                "libelle": "0,15"
               },
               {
-                "id": "1-moins-0-15-soit-0-85-80e3c13c",
-                "libelle": "1 − 0,15, soit 0,85"
+                "id": "0-85-33e1ea9d",
+                "libelle": "0,85"
               }
             ]
           },
@@ -2265,24 +2193,24 @@
             "enonce": "P(A) = 0,5, P(B) = 0,4 et P(A ∩ B) = 0,15. Que vaut P(A ∪ B) ?",
             "options": [
               {
-                "id": "0-5-plus-0-4-soit-0-9-4857d787",
-                "libelle": "0,5 + 0,4, soit 0,9"
+                "id": "0-9-8c33cd0a",
+                "libelle": "0,9"
               },
               {
-                "id": "0-5-plus-0-4-moins-0-15-soit-0-75-1106d217",
-                "libelle": "0,5 + 0,4 − 0,15, soit 0,75"
+                "id": "0-75-5cdfe92c",
+                "libelle": "0,75"
               }
             ]
           }
         },
-        "notes": "• Avant la révélation, faire dire au tableau ce que vaut la probabilité de l’univers : 1.\n• À la révélation, revenir sur l’écran d’image de chaque erreur : le sac de billes, puis les cerceaux.",
+        "notes": "• Avant la révélation, faire dire au tableau ce que vaut la probabilité de l’univers : 1.\n• À la révélation, revenir sur l’écran d’image de chaque erreur : le sac de billes, puis les cerceaux.\n• Correction de « 0,85 » : 1 − 0,15.\n• Correction de « 0,75 » : 0,5 + 0,4 − 0,15.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-09-a1-vote-contraire",
-            "bonneReponse": "1 − 0,15, soit 0,85",
-            "optionId": "1-moins-0-15-soit-0-85-80e3c13c",
+            "bonneReponse": "0,85",
+            "optionId": "0-85-33e1ea9d",
             "confusions": [
               {
                 "id": "complementaire-oublie",
@@ -2292,8 +2220,8 @@
           },
           {
             "questionId": "b2-09-a1-vote-reunion",
-            "bonneReponse": "0,5 + 0,4 − 0,15, soit 0,75",
-            "optionId": "0-5-plus-0-4-moins-0-15-soit-0-75-1106d217",
+            "bonneReponse": "0,75",
+            "optionId": "0-75-5cdfe92c",
             "confusions": [
               {
                 "id": "reunion-sans-intersection",
@@ -2308,12 +2236,12 @@
             "enonce": "Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?",
             "options": [
               {
-                "id": "0-15-aussi-c-est-la-meme-bille-1ac36707",
-                "libelle": "0,15 aussi, c’est la même bille"
+                "id": "0-15-18be01a4",
+                "libelle": "0,15"
               },
               {
-                "id": "1-moins-0-15-soit-0-85-80e3c13c",
-                "libelle": "1 − 0,15, soit 0,85"
+                "id": "0-85-33e1ea9d",
+                "libelle": "0,85"
               }
             ]
           },
@@ -2322,12 +2250,12 @@
             "enonce": "P(A) = 0,5, P(B) = 0,4 et P(A ∩ B) = 0,15. Que vaut P(A ∪ B) ?",
             "options": [
               {
-                "id": "0-5-plus-0-4-soit-0-9-4857d787",
-                "libelle": "0,5 + 0,4, soit 0,9"
+                "id": "0-9-8c33cd0a",
+                "libelle": "0,9"
               },
               {
-                "id": "0-5-plus-0-4-moins-0-15-soit-0-75-1106d217",
-                "libelle": "0,5 + 0,4 − 0,15, soit 0,75"
+                "id": "0-75-5cdfe92c",
+                "libelle": "0,75"
               }
             ]
           }
@@ -2353,14 +2281,8 @@
                 "image": "/assets/cours/b2-09/v1/cerceaux-reunis.webp",
                 "imageAlt": "Les deux cerceaux qui se chevauchent, vus de dessus. Une main compte les jouets un à un : ceux de la partie commune portent une seule pastille, pas deux.",
                 "paragraphs": [
-                  "On compte les jouets des deux cerceaux ; ceux de la partie commune ne se comptent qu’une fois."
-                ],
-                "items": [
-                  "Les jouets dans au moins un cerceau → A ∪ B, A ou B",
-                  "La partie commune, comptée deux fois si l’on ajoute les deux cerceaux → P(A ∩ B), à retirer une fois",
-                  "La pastille unique → chaque cas compté une seule fois"
-                ],
-                "conclusion": "En maths, on écrit : P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : A ∪ B, « A ou B », ne compte qu’une fois la partie commune."
+                  "En maths, on écrit : P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : A ∪ B, « A ou B », ne compte qu’une fois la partie commune."
+                ]
               }
             },
             "metadonnees": {
@@ -2398,15 +2320,8 @@
                 "image": "/assets/cours/b2-09/v1/commode-a-tiroirs.webp",
                 "imageAlt": "Une grande commode en bois : chaque rangée de tiroirs porte une taille de chaussettes, chaque colonne une couleur. Une étiquette sur chaque tiroir indique combien de paires il contient, et une étiquette au bout de chaque rangée en donne le total.",
                 "paragraphs": [
-                  "Une commode range les chaussettes par taille, une rangée par taille, et par couleur, une colonne par couleur ; une étiquette compte chaque tiroir."
-                ],
-                "items": [
-                  "Une rangée de tiroirs → une ligne, un événement A",
-                  "Une colonne de tiroirs → une colonne, un événement B",
-                  "Un tiroir → une case, l’effectif de A ∩ B",
-                  "L’étiquette au bout de la rangée → l’effectif de A"
-                ],
-                "conclusion": "En maths, on écrit : Un tableau croisé compte dans chaque case les cas de A ∩ B ; les totaux des lignes et des colonnes redonnent l’effectif total."
+                  "En maths, on écrit : Un tableau croisé compte dans chaque case les cas de A ∩ B ; les totaux des lignes et des colonnes redonnent l’effectif total."
+                ]
               }
             },
             "metadonnees": {
@@ -2468,10 +2383,6 @@
                   {
                     "rubrique": "Les paiements",
                     "contenu": "Les clients paient en une fois ou en trois fois, sur mobile ou sur ordinateur. Quelques paiements arrivent en retard."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "Parmi les clients de la lettre, quelle part achète ? Une voile défectueuse vient-elle plutôt de Rochefort ? Payer en trois fois change-t-il le risque de retard ?"
                   }
                 ]
               }
@@ -2488,7 +2399,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire les trois questions d’Hélène : qui achète parmi les clients de la lettre, d’où viennent les défauts, le paiement change-t-il le risque de retard.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2561,15 +2472,8 @@
                 "image": "/assets/cours/b2-09/v1/ruisseaux-qui-se-partagent.webp",
                 "imageAlt": "Une source en haut d’une colline. Son eau se partage en deux ruisseaux, l’un large, l’autre étroit ; chaque ruisseau se partage à nouveau en deux. En bas, quatre petits bassins recueillent l’eau, plus ou moins remplis.",
                 "paragraphs": [
-                  "L’eau d’une source se partage en deux ruisseaux, puis chaque ruisseau se partage encore ; en bas, quatre petits bassins."
-                ],
-                "items": [
-                  "La source → l’univers, de probabilité 1",
-                  "Le premier partage → la première génération, P(A) et P(Ā)",
-                  "Le second partage → la seconde génération, P_A(B) et P_A(B̄)",
-                  "L’eau d’un petit bassin → le produit le long du chemin"
-                ],
-                "conclusion": "En maths, on écrit : Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1."
+                  "En maths, on écrit : Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1."
+                ]
               }
             },
             "metadonnees": {
@@ -2801,16 +2705,16 @@
                   "enonce": "Sur l’arbre, que représente 0,55 ?",
                   "options": [
                     {
-                      "id": "p-l-a-la-part-des-clients-venus-par-la-l-108ee28e",
-                      "libelle": "P(L ∩ A) : la part des clients venus par la lettre et acheteurs"
+                      "id": "p-l-a-c5e6c63d",
+                      "libelle": "P(L ∩ A)"
                     },
                     {
-                      "id": "p-a-la-part-des-acheteurs-parmi-tous-les-e4582860",
-                      "libelle": "P(A) : la part des acheteurs parmi tous les clients"
+                      "id": "p-a-8d3dc068",
+                      "libelle": "P(A)"
                     },
                     {
-                      "id": "p-l-a-la-part-des-acheteurs-parmi-les-cl-1f967971",
-                      "libelle": "P_L(A) : la part des acheteurs parmi les clients venus par la lettre"
+                      "id": "p-l-a-8f31bbb8",
+                      "libelle": "P_L(A)"
                     }
                   ]
                 }
@@ -2844,12 +2748,12 @@
                   "enonce": "Que vaut P_L̄(Ā), la part des non-acheteurs parmi les clients venus autrement ?",
                   "options": [
                     {
-                      "id": "1-moins-0-55-soit-0-45-comme-sous-l-0809a9ed",
-                      "libelle": "1 − 0,55, soit 0,45, comme sous L"
+                      "id": "0-45-e226f4a2",
+                      "libelle": "0,45"
                     },
                     {
-                      "id": "1-moins-0-2-soit-0-8-f93ab8fb",
-                      "libelle": "1 − 0,2, soit 0,8"
+                      "id": "0-8-870832a6",
+                      "libelle": "0,8"
                     }
                   ]
                 }
@@ -2883,8 +2787,8 @@
         "corriges": [
           {
             "questionId": "b2-09-a2-lecture",
-            "bonneReponse": "P_L(A) : la part des acheteurs parmi les clients venus par la lettre",
-            "optionId": "p-l-a-la-part-des-acheteurs-parmi-les-cl-1f967971",
+            "bonneReponse": "P_L(A)",
+            "optionId": "p-l-a-8f31bbb8",
             "confusions": [
               {
                 "id": "intersection-pour-conditionnelle",
@@ -2913,8 +2817,8 @@
           },
           {
             "questionId": "b2-09-a2-complement",
-            "bonneReponse": "1 − 0,2, soit 0,8",
-            "optionId": "1-moins-0-2-soit-0-8-f93ab8fb",
+            "bonneReponse": "0,8",
+            "optionId": "0-8-870832a6",
             "confusions": [
               {
                 "id": "complementaire-oublie",
@@ -2944,16 +2848,16 @@
             "enonce": "Sur l’arbre, que représente 0,55 ?",
             "options": [
               {
-                "id": "p-l-a-la-part-des-clients-venus-par-la-l-108ee28e",
-                "libelle": "P(L ∩ A) : la part des clients venus par la lettre et acheteurs"
+                "id": "p-l-a-c5e6c63d",
+                "libelle": "P(L ∩ A)"
               },
               {
-                "id": "p-a-la-part-des-acheteurs-parmi-tous-les-e4582860",
-                "libelle": "P(A) : la part des acheteurs parmi tous les clients"
+                "id": "p-a-8d3dc068",
+                "libelle": "P(A)"
               },
               {
-                "id": "p-l-a-la-part-des-acheteurs-parmi-les-cl-1f967971",
-                "libelle": "P_L(A) : la part des acheteurs parmi les clients venus par la lettre"
+                "id": "p-l-a-8f31bbb8",
+                "libelle": "P_L(A)"
               }
             ]
           },
@@ -2967,12 +2871,12 @@
             "enonce": "Que vaut P_L̄(Ā), la part des non-acheteurs parmi les clients venus autrement ?",
             "options": [
               {
-                "id": "1-moins-0-55-soit-0-45-comme-sous-l-0809a9ed",
-                "libelle": "1 − 0,55, soit 0,45, comme sous L"
+                "id": "0-45-e226f4a2",
+                "libelle": "0,45"
               },
               {
-                "id": "1-moins-0-2-soit-0-8-f93ab8fb",
-                "libelle": "1 − 0,2, soit 0,8"
+                "id": "0-8-870832a6",
+                "libelle": "0,8"
               }
             ]
           },
@@ -3015,12 +2919,12 @@
             "enonce": "Sur 800 visiteurs, 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?",
             "options": [
               {
-                "id": "40-160-soit-0-25-c2d3175b",
-                "libelle": "40 ÷ 160, soit 0,25"
+                "id": "0-25-d5646641",
+                "libelle": "0,25"
               },
               {
-                "id": "40-800-soit-0-05-9084f9a7",
-                "libelle": "40 ÷ 800, soit 0,05"
+                "id": "0-05-eba71749",
+                "libelle": "0,05"
               }
             ]
           },
@@ -3029,8 +2933,8 @@
             "enonce": "« Parmi les acheteurs, la part venue du réseau social. » Par quoi divise-t-on ?",
             "options": [
               {
-                "id": "par-le-nombre-d-acheteurs-la-condition-e-d3184185",
-                "libelle": "Par le nombre d’acheteurs : la condition est l’achat"
+                "id": "par-le-nombre-d-acheteurs-232da21f",
+                "libelle": "Par le nombre d’acheteurs"
               },
               {
                 "id": "par-le-nombre-de-visiteurs-venus-du-rese-19c8add5",
@@ -3039,14 +2943,14 @@
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « 0,25 » : 40 ÷ 160.\n• Correction de « Par le nombre d’acheteurs » : la condition est l’achat.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-09-a2-vote-groupe",
-            "bonneReponse": "40 ÷ 160, soit 0,25",
-            "optionId": "40-160-soit-0-25-c2d3175b",
+            "bonneReponse": "0,25",
+            "optionId": "0-25-d5646641",
             "confusions": [
               {
                 "id": "mauvais-total-du-tableau",
@@ -3056,8 +2960,8 @@
           },
           {
             "questionId": "b2-09-a2-vote-sens",
-            "bonneReponse": "Par le nombre d’acheteurs : la condition est l’achat",
-            "optionId": "par-le-nombre-d-acheteurs-la-condition-e-d3184185",
+            "bonneReponse": "Par le nombre d’acheteurs",
+            "optionId": "par-le-nombre-d-acheteurs-232da21f",
             "confusions": [
               {
                 "id": "conditionnelle-inversee",
@@ -3072,12 +2976,12 @@
             "enonce": "Sur 800 visiteurs, 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?",
             "options": [
               {
-                "id": "40-160-soit-0-25-c2d3175b",
-                "libelle": "40 ÷ 160, soit 0,25"
+                "id": "0-25-d5646641",
+                "libelle": "0,25"
               },
               {
-                "id": "40-800-soit-0-05-9084f9a7",
-                "libelle": "40 ÷ 800, soit 0,05"
+                "id": "0-05-eba71749",
+                "libelle": "0,05"
               }
             ]
           },
@@ -3086,8 +2990,8 @@
             "enonce": "« Parmi les acheteurs, la part venue du réseau social. » Par quoi divise-t-on ?",
             "options": [
               {
-                "id": "par-le-nombre-d-acheteurs-la-condition-e-d3184185",
-                "libelle": "Par le nombre d’acheteurs : la condition est l’achat"
+                "id": "par-le-nombre-d-acheteurs-232da21f",
+                "libelle": "Par le nombre d’acheteurs"
               },
               {
                 "id": "par-le-nombre-de-visiteurs-venus-du-rese-19c8add5",
@@ -3117,14 +3021,8 @@
                 "image": "/assets/cours/b2-09/v1/loupe-sur-une-ligne.webp",
                 "imageAlt": "Un grand registre ouvert sur une table, couvert de lignes et de colonnes cochées. Une loupe posée dessus grossit une seule ligne ; le reste de la page est flou.",
                 "paragraphs": [
-                  "Une loupe posée sur un grand registre ne laisse voir qu’une seule ligne ; on compte les coches de cette ligne seulement."
-                ],
-                "items": [
-                  "La ligne sous la loupe → la condition A",
-                  "Les cases cochées de cette ligne → les cas de A ∩ B",
-                  "Le reste du registre, flou → les cas hors de A, qu’on ne compte pas"
-                ],
-                "conclusion": "En maths, on écrit : P_A(B) = effectif de A ∩ B ÷ effectif de A : sachant A, on ne regarde que la ligne A."
+                  "En maths, on écrit : P_A(B) = effectif de A ∩ B ÷ effectif de A : sachant A, on ne regarde que la ligne A."
+                ]
               }
             },
             "metadonnees": {
@@ -3458,8 +3356,8 @@
             "enonce": "Sur l’arbre des paiements, combien de chemins finissent par C, « paie par carte » ?",
             "options": [
               {
-                "id": "deux-l-un-passe-par-m-l-autre-par-m-9b515b51",
-                "libelle": "Deux : l’un passe par M, l’autre par M̄"
+                "id": "deux-32fa6861",
+                "libelle": "Deux"
               },
               {
                 "id": "un-seul-celui-qui-passe-par-m-2a42a730",
@@ -3482,14 +3380,14 @@
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Deux » : l’un passe par M, l’autre par M̄.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-09-a3-vote-chemins",
-            "bonneReponse": "Deux : l’un passe par M, l’autre par M̄",
-            "optionId": "deux-l-un-passe-par-m-l-autre-par-m-9b515b51",
+            "bonneReponse": "Deux",
+            "optionId": "deux-32fa6861",
             "confusions": [
               {
                 "id": "totales-incompletes",
@@ -3515,8 +3413,8 @@
             "enonce": "Sur l’arbre des paiements, combien de chemins finissent par C, « paie par carte » ?",
             "options": [
               {
-                "id": "deux-l-un-passe-par-m-l-autre-par-m-9b515b51",
-                "libelle": "Deux : l’un passe par M, l’autre par M̄"
+                "id": "deux-32fa6861",
+                "libelle": "Deux"
               },
               {
                 "id": "un-seul-celui-qui-passe-par-m-2a42a730",
@@ -3910,12 +3808,12 @@
             "enonce": "Une voile revient défectueuse. Pour savoir si elle vient de Rochefort, quelle probabilité cherche-t-on ?",
             "options": [
               {
-                "id": "p-f-d-on-la-lit-directement-sur-l-arbre-06e6b2eb",
-                "libelle": "P_F(D) : on la lit directement sur l’arbre"
+                "id": "p-f-d-8ee56b44",
+                "libelle": "P_F(D)"
               },
               {
-                "id": "p-d-f-on-sait-deja-que-la-voile-est-defe-3514121a",
-                "libelle": "P_D(F) : on sait déjà que la voile est défectueuse"
+                "id": "p-d-f-8713bcdd",
+                "libelle": "P_D(F)"
               }
             ]
           },
@@ -3924,24 +3822,24 @@
             "enonce": "Parmi les voiles défectueuses, la part de Rochefort est-elle la part de Rochefort parmi toutes les voiles ?",
             "options": [
               {
-                "id": "non-parmi-les-defectueuses-rochefort-pes-a18eaab8",
-                "libelle": "Non : parmi les défectueuses, Rochefort pèse davantage"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-rochefort-coud-toujours-la-meme-part-4a0800b7",
-                "libelle": "Oui : Rochefort coud toujours la même part des voiles"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « P_D(F) » : on sait déjà que la voile est défectueuse.\n• Correction de « Non » : parmi les défectueuses, Rochefort pèse davantage.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-09-a3-vote-condition",
-            "bonneReponse": "P_D(F) : on sait déjà que la voile est défectueuse",
-            "optionId": "p-d-f-on-sait-deja-que-la-voile-est-defe-3514121a",
+            "bonneReponse": "P_D(F)",
+            "optionId": "p-d-f-8713bcdd",
             "confusions": [
               {
                 "id": "conditionnelle-inversee",
@@ -3951,8 +3849,8 @@
           },
           {
             "questionId": "b2-09-a3-vote-ignoree",
-            "bonneReponse": "Non : parmi les défectueuses, Rochefort pèse davantage",
-            "optionId": "non-parmi-les-defectueuses-rochefort-pes-a18eaab8",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "condition-ignoree",
@@ -3967,12 +3865,12 @@
             "enonce": "Une voile revient défectueuse. Pour savoir si elle vient de Rochefort, quelle probabilité cherche-t-on ?",
             "options": [
               {
-                "id": "p-f-d-on-la-lit-directement-sur-l-arbre-06e6b2eb",
-                "libelle": "P_F(D) : on la lit directement sur l’arbre"
+                "id": "p-f-d-8ee56b44",
+                "libelle": "P_F(D)"
               },
               {
-                "id": "p-d-f-on-sait-deja-que-la-voile-est-defe-3514121a",
-                "libelle": "P_D(F) : on sait déjà que la voile est défectueuse"
+                "id": "p-d-f-8713bcdd",
+                "libelle": "P_D(F)"
               }
             ]
           },
@@ -3981,12 +3879,12 @@
             "enonce": "Parmi les voiles défectueuses, la part de Rochefort est-elle la part de Rochefort parmi toutes les voiles ?",
             "options": [
               {
-                "id": "non-parmi-les-defectueuses-rochefort-pes-a18eaab8",
-                "libelle": "Non : parmi les défectueuses, Rochefort pèse davantage"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-rochefort-coud-toujours-la-meme-part-4a0800b7",
-                "libelle": "Oui : Rochefort coud toujours la même part des voiles"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           }
@@ -4338,12 +4236,12 @@
             "enonce": "Une voile ne peut pas être cousue à la fois à La Rochelle et à Rochefort. R et F sont-ils indépendants ?",
             "options": [
               {
-                "id": "non-savoir-r-rend-f-impossible-04326ebf",
-                "libelle": "Non : savoir R rend F impossible"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-ils-n-ont-rien-en-commun-779f89b0",
-                "libelle": "Oui : ils n’ont rien en commun"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -4356,20 +4254,20 @@
                 "libelle": "Un calcul qui compare deux probabilités"
               },
               {
-                "id": "une-intuition-les-deux-n-ont-pas-de-lien-a38dbf0f",
-                "libelle": "Une intuition : les deux n’ont pas de lien"
+                "id": "une-intuition-d7c93641",
+                "libelle": "Une intuition"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Non » : savoir R rend F impossible.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-09-a4-vote-incompatibles",
-            "bonneReponse": "Non : savoir R rend F impossible",
-            "optionId": "non-savoir-r-rend-f-impossible-04326ebf",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "independance-et-incompatibilite-confondues",
@@ -4395,12 +4293,12 @@
             "enonce": "Une voile ne peut pas être cousue à la fois à La Rochelle et à Rochefort. R et F sont-ils indépendants ?",
             "options": [
               {
-                "id": "non-savoir-r-rend-f-impossible-04326ebf",
-                "libelle": "Non : savoir R rend F impossible"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-ils-n-ont-rien-en-commun-779f89b0",
-                "libelle": "Oui : ils n’ont rien en commun"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -4413,8 +4311,8 @@
                 "libelle": "Un calcul qui compare deux probabilités"
               },
               {
-                "id": "une-intuition-les-deux-n-ont-pas-de-lien-a38dbf0f",
-                "libelle": "Une intuition : les deux n’ont pas de lien"
+                "id": "une-intuition-d7c93641",
+                "libelle": "Une intuition"
               }
             ]
           }
@@ -4585,14 +4483,8 @@
                 "image": "/assets/cours/b2-09/v1/piece-et-meteo.webp",
                 "imageAlt": "Deux scènes côte à côte : une pièce lancée en l’air sous un grand soleil, puis la même pièce lancée sous la pluie. Sous chaque scène, la même petite balance, parfaitement équilibrée entre pile et face.",
                 "paragraphs": [
-                  "On lance une pièce sous le soleil, puis sous la pluie : elle tombe sur pile aussi souvent par tous les temps."
-                ],
-                "items": [
-                  "La météo du jour → l’événement A",
-                  "La pièce qui tombe sur pile → l’événement B",
-                  "Pile aussi souvent sous la pluie → P_A(B) = P(B), A et B indépendants"
-                ],
-                "conclusion": "En maths, on écrit : A et B sont indépendants quand P_A(B) = P(B) : savoir A ne change pas la chance de B."
+                  "En maths, on écrit : A et B sont indépendants quand P_A(B) = P(B) : savoir A ne change pas la chance de B."
+                ]
               }
             },
             "metadonnees": {
@@ -4747,12 +4639,12 @@
                   "enonce": "L et B sont-ils indépendants ?",
                   "options": [
                     {
-                      "id": "oui-0-3-0-2-donne-0-06-egal-a-p-l-b-dd08fab7",
-                      "libelle": "Oui : 0,3 × 0,2 donne 0,06, égal à P(L ∩ B)"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     },
                     {
-                      "id": "non-un-client-de-la-lettre-peut-aussi-ac-f69af4c2",
-                      "libelle": "Non : un client de la lettre peut aussi acheter un sac"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     }
                   ]
                 }
@@ -4783,12 +4675,12 @@
                   "enonce": "M et B sont-ils indépendants ?",
                   "options": [
                     {
-                      "id": "non-p-m-b-differe-de-p-b-2c0c6cb0",
-                      "libelle": "Non : P_M(B) diffère de P(B)"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-sans-calcul-l-appareil-ne-change-rie-2b04beb5",
-                      "libelle": "Oui, sans calcul : l’appareil ne change rien au sac"
+                      "id": "oui-sans-calcul-db448a73",
+                      "libelle": "Oui, sans calcul"
                     }
                   ]
                 }
@@ -4802,8 +4694,8 @@
         "corriges": [
           {
             "questionId": "b2-09-a4-lettre-sac",
-            "bonneReponse": "Oui : 0,3 × 0,2 donne 0,06, égal à P(L ∩ B)",
-            "optionId": "oui-0-3-0-2-donne-0-06-egal-a-p-l-b-dd08fab7",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "independance-et-incompatibilite-confondues",
@@ -4828,8 +4720,8 @@
           },
           {
             "questionId": "b2-09-a4-mobile-sac",
-            "bonneReponse": "Non : P_M(B) diffère de P(B)",
-            "optionId": "non-p-m-b-differe-de-p-b-2c0c6cb0",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "independance-sans-calcul",
@@ -4844,12 +4736,12 @@
             "enonce": "L et B sont-ils indépendants ?",
             "options": [
               {
-                "id": "oui-0-3-0-2-donne-0-06-egal-a-p-l-b-dd08fab7",
-                "libelle": "Oui : 0,3 × 0,2 donne 0,06, égal à P(L ∩ B)"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-un-client-de-la-lettre-peut-aussi-ac-f69af4c2",
-                "libelle": "Non : un client de la lettre peut aussi acheter un sac"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           },
@@ -4863,12 +4755,12 @@
             "enonce": "M et B sont-ils indépendants ?",
             "options": [
               {
-                "id": "non-p-m-b-differe-de-p-b-2c0c6cb0",
-                "libelle": "Non : P_M(B) diffère de P(B)"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-sans-calcul-l-appareil-ne-change-rie-2b04beb5",
-                "libelle": "Oui, sans calcul : l’appareil ne change rien au sac"
+                "id": "oui-sans-calcul-db448a73",
+                "libelle": "Oui, sans calcul"
               }
             ]
           }
@@ -4952,12 +4844,12 @@
                   "enonce": "T et R sont-ils indépendants ?",
                   "options": [
                     {
-                      "id": "non-p-t-r-differe-de-p-r-b75ca83d",
-                      "libelle": "Non : P_T(R) diffère de P(R)"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-le-retard-ne-depend-pas-du-mode-de-p-c588e361",
-                      "libelle": "Oui : le retard ne dépend pas du mode de paiement"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -5001,8 +4893,8 @@
           },
           {
             "questionId": "b2-09-a4-independance-retard",
-            "bonneReponse": "Non : P_T(R) diffère de P(R)",
-            "optionId": "non-p-t-r-differe-de-p-r-b75ca83d",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "independance-sans-calcul",
@@ -5027,12 +4919,12 @@
             "enonce": "T et R sont-ils indépendants ?",
             "options": [
               {
-                "id": "non-p-t-r-differe-de-p-r-b75ca83d",
-                "libelle": "Non : P_T(R) diffère de P(R)"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-le-retard-ne-depend-pas-du-mode-de-p-c588e361",
-                "libelle": "Oui : le retard ne dépend pas du mode de paiement"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           }
@@ -5105,7 +4997,7 @@
             }
           }
         },
-        "notes": "• Tous reçoivent les deux questions obligatoires (lire P_A(B), pondérer les probabilités totales), en plus de leurs points faibles.",
+        "notes": "• Tous reçoivent les deux questions obligatoires (lire P_A(B), pondérer les probabilités totales), en plus de leurs points faibles.\n• Correction de « P(A) + P(B) − P(A ∩ B) » : la part commune est comptée deux fois, on la retire une fois.\n• Correction de « P(A) × P_A(B) + P(Ā) × P_Ā(B) » : chaque chemin est multiplié par la probabilité de sa première branche.\n• Correction de « P_achat(lettre) » : la condition est l’achat.\n• Correction de « Ils sont indépendants » : B ne dépend pas de A.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -5122,8 +5014,8 @@
           },
           {
             "questionId": "b2-09-r-reunion",
-            "bonneReponse": "P(A) plus P(B), moins la part commune P(A ∩ B)",
-            "optionId": "p-a-plus-p-b-moins-la-part-commune-p-a-b-9c998705",
+            "bonneReponse": "P(A) + P(B) − P(A ∩ B)",
+            "optionId": "p-a-plus-p-b-moins-p-a-b-b9ca9037",
             "confusions": [
               {
                 "id": "reunion-sans-intersection",
@@ -5177,8 +5069,8 @@
           },
           {
             "questionId": "b2-09-r-sens",
-            "bonneReponse": "P_achat(lettre) : la condition est l’achat",
-            "optionId": "p-achat-lettre-la-condition-est-l-achat-8f1550c1",
+            "bonneReponse": "P_achat(lettre)",
+            "optionId": "p-achat-lettre-9ac8455d",
             "confusions": [
               {
                 "id": "conditionnelle-inversee",
@@ -5199,8 +5091,8 @@
           },
           {
             "questionId": "b2-09-r-ponderation",
-            "bonneReponse": "P(A) × P_A(B) + P(Ā) × P_Ā(B), chaque chemin multiplié",
-            "optionId": "p-a-p-a-b-plus-p-a-p-a-b-chaque-chemin-m-43f312ae",
+            "bonneReponse": "P(A) × P_A(B) + P(Ā) × P_Ā(B)",
+            "optionId": "p-a-p-a-b-plus-p-a-p-a-b-668395b2",
             "confusions": [
               {
                 "id": "totales-sans-ponderation",
@@ -5232,8 +5124,8 @@
           },
           {
             "questionId": "b2-09-r-independance-arbre",
-            "bonneReponse": "Ils sont indépendants : B ne dépend pas de A",
-            "optionId": "ils-sont-independants-b-ne-depend-pas-de-f245c893",
+            "bonneReponse": "Ils sont indépendants",
+            "optionId": "ils-sont-independants-4afafdef",
             "confusions": [
               {
                 "id": "independance-sans-calcul",
@@ -5262,12 +5154,12 @@
             "enonce": "Que vaut P(A ∪ B) ?",
             "options": [
               {
-                "id": "p-a-plus-p-b-moins-la-part-commune-p-a-b-9c998705",
-                "libelle": "P(A) plus P(B), moins la part commune P(A ∩ B)"
+                "id": "p-a-plus-p-b-moins-p-a-b-b9ca9037",
+                "libelle": "P(A) + P(B) − P(A ∩ B)"
               },
               {
-                "id": "p-a-plus-p-b-sans-rien-retirer-0ccd7509",
-                "libelle": "P(A) plus P(B), sans rien retirer"
+                "id": "p-a-plus-p-b-02dca82c",
+                "libelle": "P(A) + P(B)"
               }
             ]
           },
@@ -5332,12 +5224,12 @@
             "enonce": "« Parmi les clients qui achètent, la part venue de la lettre. » Quelle probabilité est-ce ?",
             "options": [
               {
-                "id": "p-achat-lettre-la-condition-est-l-achat-8f1550c1",
-                "libelle": "P_achat(lettre) : la condition est l’achat"
+                "id": "p-achat-lettre-9ac8455d",
+                "libelle": "P_achat(lettre)"
               },
               {
-                "id": "p-lettre-achat-la-condition-est-la-lettr-f912b237",
-                "libelle": "P_lettre(achat) : la condition est la lettre"
+                "id": "p-lettre-achat-2fa6337f",
+                "libelle": "P_lettre(achat)"
               }
             ]
           },
@@ -5360,12 +5252,12 @@
             "enonce": "P(B) par les probabilités totales sur la partition A, Ā ?",
             "options": [
               {
-                "id": "p-a-p-a-b-plus-p-a-p-a-b-chaque-chemin-m-43f312ae",
-                "libelle": "P(A) × P_A(B) + P(Ā) × P_Ā(B), chaque chemin multiplié"
+                "id": "p-a-p-a-b-plus-p-a-p-a-b-668395b2",
+                "libelle": "P(A) × P_A(B) + P(Ā) × P_Ā(B)"
               },
               {
-                "id": "p-a-b-plus-p-a-b-sans-les-ponderer-eb4ffd81",
-                "libelle": "P_A(B) + P_Ā(B), sans les pondérer"
+                "id": "p-a-b-plus-p-a-b-8360592f",
+                "libelle": "P_A(B) + P_Ā(B)"
               }
             ]
           },
@@ -5406,8 +5298,8 @@
                 "libelle": "Rien, sans un tableau des effectifs"
               },
               {
-                "id": "ils-sont-independants-b-ne-depend-pas-de-f245c893",
-                "libelle": "Ils sont indépendants : B ne dépend pas de A"
+                "id": "ils-sont-independants-4afafdef",
+                "libelle": "Ils sont indépendants"
               }
             ]
           }
@@ -5560,14 +5452,8 @@
                 "image": "/assets/cours/b2-09/v1/part-du-gateau.webp",
                 "imageAlt": "Un gâteau rond vu de dessus, coupé en parts toutes égales. Quelques parts portent une fraise, les autres non. Une main tend une assiette vers une part prise au hasard.",
                 "paragraphs": [
-                  "Un gâteau coupé en parts égales ; quelques parts portent une fraise, et l’on prend une part au hasard."
-                ],
-                "items": [
-                  "Toutes les parts du gâteau → tous les cas possibles, l’univers",
-                  "Les parts avec une fraise → l’événement A",
-                  "La part du gâteau qui porte une fraise → P(A), entre 0 et 1"
-                ],
-                "conclusion": "En maths, on écrit : P(A) = nombre de cas de A ÷ nombre de cas en tout, quand tous les cas ont la même chance. Une probabilité est toujours entre 0 et 1."
+                  "En maths, on écrit : P(A) = nombre de cas de A ÷ nombre de cas en tout, quand tous les cas ont la même chance. Une probabilité est toujours entre 0 et 1."
+                ]
               }
             },
             "metadonnees": {
@@ -5598,14 +5484,8 @@
                 "image": "/assets/cours/b2-09/v1/sac-de-billes.webp",
                 "imageAlt": "Un sac en toile ouvert, rempli de billes. Les billes rouges sont regroupées d’un côté, toutes les autres, bleues, vertes et jaunes, de l’autre. Une étiquette « pas rouge » entoure le second groupe.",
                 "paragraphs": [
-                  "Dans le sac, des billes rouges et des billes d’autres couleurs : toute bille qui n’est pas rouge est d’une autre couleur."
-                ],
-                "items": [
-                  "Les billes rouges → l’événement A",
-                  "Toutes les autres billes → le contraire Ā",
-                  "Le sac entier → tous les cas, de probabilité 1"
-                ],
-                "conclusion": "En maths, on écrit : P(Ā) = 1 − P(A) : le contraire Ā regroupe tous les cas où A n’arrive pas."
+                  "En maths, on écrit : P(Ā) = 1 − P(A) : le contraire Ā regroupe tous les cas où A n’arrive pas."
+                ]
               }
             },
             "metadonnees": {
@@ -5636,14 +5516,8 @@
                 "image": "/assets/cours/b2-09/v1/deux-cerceaux.webp",
                 "imageAlt": "Deux cerceaux posés au sol, un rouge et un bleu, qui se chevauchent. Des jouets sont rangés dedans : certains dans le seul cerceau rouge, d’autres dans le seul bleu, quelques-uns dans la partie commune.",
                 "paragraphs": [
-                  "Deux cerceaux posés au sol se chevauchent ; des jouets sont rangés dedans, certains dans la partie commune."
-                ],
-                "items": [
-                  "Le cerceau rouge → l’événement A",
-                  "Le cerceau bleu → l’événement B",
-                  "Les jouets de la partie commune → A ∩ B, A et B à la fois"
-                ],
-                "conclusion": "En maths, on écrit : A ∩ B, « A et B », regroupe les cas où A et B arrivent à la fois : la partie commune."
+                  "En maths, on écrit : A ∩ B, « A et B », regroupe les cas où A et B arrivent à la fois : la partie commune."
+                ]
               }
             },
             "metadonnees": {
@@ -5682,14 +5556,8 @@
                 "image": "/assets/cours/b2-09/v1/cerceaux-reunis.webp",
                 "imageAlt": "Les deux cerceaux qui se chevauchent, vus de dessus. Une main compte les jouets un à un : ceux de la partie commune portent une seule pastille, pas deux.",
                 "paragraphs": [
-                  "On compte les jouets des deux cerceaux ; ceux de la partie commune ne se comptent qu’une fois."
-                ],
-                "items": [
-                  "Les jouets dans au moins un cerceau → A ∪ B, A ou B",
-                  "La partie commune, comptée deux fois si l’on ajoute les deux cerceaux → P(A ∩ B), à retirer une fois",
-                  "La pastille unique → chaque cas compté une seule fois"
-                ],
-                "conclusion": "En maths, on écrit : P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : A ∪ B, « A ou B », ne compte qu’une fois la partie commune."
+                  "En maths, on écrit : P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : A ∪ B, « A ou B », ne compte qu’une fois la partie commune."
+                ]
               }
             },
             "metadonnees": {
@@ -5720,15 +5588,8 @@
                 "image": "/assets/cours/b2-09/v1/commode-a-tiroirs.webp",
                 "imageAlt": "Une grande commode en bois : chaque rangée de tiroirs porte une taille de chaussettes, chaque colonne une couleur. Une étiquette sur chaque tiroir indique combien de paires il contient, et une étiquette au bout de chaque rangée en donne le total.",
                 "paragraphs": [
-                  "Une commode range les chaussettes par taille, une rangée par taille, et par couleur, une colonne par couleur ; une étiquette compte chaque tiroir."
-                ],
-                "items": [
-                  "Une rangée de tiroirs → une ligne, un événement A",
-                  "Une colonne de tiroirs → une colonne, un événement B",
-                  "Un tiroir → une case, l’effectif de A ∩ B",
-                  "L’étiquette au bout de la rangée → l’effectif de A"
-                ],
-                "conclusion": "En maths, on écrit : Un tableau croisé compte dans chaque case les cas de A ∩ B ; les totaux des lignes et des colonnes redonnent l’effectif total."
+                  "En maths, on écrit : Un tableau croisé compte dans chaque case les cas de A ∩ B ; les totaux des lignes et des colonnes redonnent l’effectif total."
+                ]
               }
             },
             "metadonnees": {
@@ -5783,10 +5644,6 @@
                   {
                     "rubrique": "Les paiements",
                     "contenu": "Les clients paient en une fois ou en trois fois, sur mobile ou sur ordinateur. Quelques paiements arrivent en retard."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "Parmi les clients de la lettre, quelle part achète ? Une voile défectueuse vient-elle plutôt de Rochefort ? Payer en trois fois change-t-il le risque de retard ?"
                   }
                 ]
               }
@@ -5830,15 +5687,8 @@
                 "image": "/assets/cours/b2-09/v1/ruisseaux-qui-se-partagent.webp",
                 "imageAlt": "Une source en haut d’une colline. Son eau se partage en deux ruisseaux, l’un large, l’autre étroit ; chaque ruisseau se partage à nouveau en deux. En bas, quatre petits bassins recueillent l’eau, plus ou moins remplis.",
                 "paragraphs": [
-                  "L’eau d’une source se partage en deux ruisseaux, puis chaque ruisseau se partage encore ; en bas, quatre petits bassins."
-                ],
-                "items": [
-                  "La source → l’univers, de probabilité 1",
-                  "Le premier partage → la première génération, P(A) et P(Ā)",
-                  "Le second partage → la seconde génération, P_A(B) et P_A(B̄)",
-                  "L’eau d’un petit bassin → le produit le long du chemin"
-                ],
-                "conclusion": "En maths, on écrit : Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1."
+                  "En maths, on écrit : Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1."
+                ]
               }
             },
             "metadonnees": {
@@ -6017,14 +5867,8 @@
                 "image": "/assets/cours/b2-09/v1/loupe-sur-une-ligne.webp",
                 "imageAlt": "Un grand registre ouvert sur une table, couvert de lignes et de colonnes cochées. Une loupe posée dessus grossit une seule ligne ; le reste de la page est flou.",
                 "paragraphs": [
-                  "Une loupe posée sur un grand registre ne laisse voir qu’une seule ligne ; on compte les coches de cette ligne seulement."
-                ],
-                "items": [
-                  "La ligne sous la loupe → la condition A",
-                  "Les cases cochées de cette ligne → les cas de A ∩ B",
-                  "Le reste du registre, flou → les cas hors de A, qu’on ne compte pas"
-                ],
-                "conclusion": "En maths, on écrit : P_A(B) = effectif de A ∩ B ÷ effectif de A : sachant A, on ne regarde que la ligne A."
+                  "En maths, on écrit : P_A(B) = effectif de A ∩ B ÷ effectif de A : sachant A, on ne regarde que la ligne A."
+                ]
               }
             },
             "metadonnees": {
@@ -6562,14 +6406,8 @@
                 "image": "/assets/cours/b2-09/v1/piece-et-meteo.webp",
                 "imageAlt": "Deux scènes côte à côte : une pièce lancée en l’air sous un grand soleil, puis la même pièce lancée sous la pluie. Sous chaque scène, la même petite balance, parfaitement équilibrée entre pile et face.",
                 "paragraphs": [
-                  "On lance une pièce sous le soleil, puis sous la pluie : elle tombe sur pile aussi souvent par tous les temps."
-                ],
-                "items": [
-                  "La météo du jour → l’événement A",
-                  "La pièce qui tombe sur pile → l’événement B",
-                  "Pile aussi souvent sous la pluie → P_A(B) = P(B), A et B indépendants"
-                ],
-                "conclusion": "En maths, on écrit : A et B sont indépendants quand P_A(B) = P(B) : savoir A ne change pas la chance de B."
+                  "En maths, on écrit : A et B sont indépendants quand P_A(B) = P(B) : savoir A ne change pas la chance de B."
+                ]
               }
             },
             "metadonnees": {

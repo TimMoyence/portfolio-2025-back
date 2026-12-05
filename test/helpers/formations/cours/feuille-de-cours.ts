@@ -132,12 +132,6 @@ type EcranPourComprendre = readonly [
   notions: readonly string[],
 ];
 
-const paragraphe = (
-  props: Readonly<Record<string, unknown>>,
-  rang: number,
-): string =>
-  Array.isArray(props.paragraphs) ? String(props.paragraphs[rang]) : '';
-
 export function decrireLesEcransPourComprendre(
   code: string,
   contenu: ContenuDeCours,
@@ -151,22 +145,20 @@ export function decrireLesEcransPourComprendre(
   it.each(ecransPourComprendre)(
     `${reference} · nomme dans la règle de l’écran %s-ENFANT-%s la notion de la page suivante`,
     (rang, sujet, _page, _fichier, notions) => {
-      const { conclusion: regle } = texteDeLImage(
-        contenu,
-        enfantDe(rang, sujet),
-      );
+      const {
+        paragraphes: [regle = ''],
+      } = texteDeLImage(contenu, enfantDe(rang, sujet));
 
       expect(notions.filter((notion) => !regle.includes(notion))).toEqual([]);
     },
   );
 
   it.each(ecransPourComprendre)(
-    `${reference} · ouvre la page %s par 1 min d’une image du quotidien, titre et phrase sans un mot du cours`,
+    `${reference} · ouvre la page %s par 1 min d’une image du quotidien, titre sans un mot du cours`,
     (rang, sujet, page, fichier) => {
       const position = rangDuContenu(contenu, `${code}-${rang}-COURS-${page}`);
       const enfant = contenu.ecrans[position - 1];
       const props = proprietesV2(contenu, enfantDe(rang, sujet));
-      const phrase = paragraphe(props, 0);
       const presentation = enfant ? presentationDe(enfant) : null;
 
       expect(enfant?.screenId).toBe(enfantDe(rang, sujet));
@@ -178,11 +170,7 @@ export function decrireLesEcransPourComprendre(
       expect(props.image).toBe(
         `/assets/cours/${code.toLowerCase()}/v1/${fichier}.webp`,
       );
-      expect(
-        [enfant?.titre ?? '', phrase].filter((texte) =>
-          motsDuCours.test(texte),
-        ),
-      ).toEqual([]);
+      expect(String(enfant?.titre ?? '')).not.toMatch(motsDuCours);
     },
   );
 }

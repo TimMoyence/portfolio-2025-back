@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "400d448b20e0a14e4b485af4947eb3911bb7cf9a73e297378a38720b936191d8",
+  "empreinte": "66545a43c498f43c8d570d3b32d55dcc035a022ec152e1296c4a70c0951d4fcc",
   "sujet": {
     "id": "b2-07-derivee-optimisation",
     "titre": "Dérivée et optimisation",
@@ -67,15 +67,8 @@
                 "image": "/assets/cours/b2-07/v1/plante-qui-multiplie.webp",
                 "imageAlt": "Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.",
                 "paragraphs": [
-                  "Chaque semaine, la plante devient une fois et demie plus haute que la semaine d’avant : plus elle est grande, plus elle gagne de centimètres."
-                ],
-                "items": [
-                  "La plante du pot « semaine 0 » → la valeur de départ u₀, ou a",
-                  "Le numéro de la semaine → le rang n, ou x",
-                  "La flèche × 1,5 → la raison q, ou e^k",
-                  "La hauteur atteinte → uₙ, ou f(x)"
-                ],
-                "conclusion": "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                  "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                ]
               }
             },
             "metadonnees": {
@@ -106,14 +99,8 @@
                 "image": "/assets/cours/b2-07/v1/deux-ballons.webp",
                 "imageAlt": "Deux ballons de même taille au départ, marqués a. À gauche, un enfant gonfle le sien, qui grossit, k > 0. À droite, l’autre ballon se dégonfle, k < 0.",
                 "paragraphs": [
-                  "Deux ballons partent de la même taille : l’un se gonfle à la pompe, l’autre se dégonfle."
-                ],
-                "items": [
-                  "La taille commune au départ, marquée a → a = f(0)",
-                  "Le ballon qu’on gonfle, k > 0 → f croissante",
-                  "Le ballon qui se dégonfle, k < 0 → f décroissante"
-                ],
-                "conclusion": "En maths, on écrit : f(x) = a e^(kx).\na est la valeur de départ : f(0) = a × e⁰ = a × 1 = a.\nk règle le sens : k > 0, f croît ; k < 0, f décroît.\ne^k est le coefficient multiplicateur d’une unité à la suivante.\nPour 1 000e^(0,02x) : a = 1 000 et e^0,02 ≈ 1,0202, soit + 2,02 % par unité, pas + 2 %."
+                  "En maths, on écrit : f(x) = a e^(kx).\na est la valeur de départ : f(0) = a × e⁰ = a × 1 = a.\nk règle le sens : k > 0, f croît ; k < 0, f décroît.\ne^k est le coefficient multiplicateur d’une unité à la suivante.\nPour 1 000e^(0,02x) : a = 1 000 et e^0,02 ≈ 1,0202, soit + 2,02 % par unité, pas + 2 %."
+                ]
               }
             },
             "metadonnees": {
@@ -144,15 +131,8 @@
                 "image": "/assets/cours/b2-07/v1/bouton-retour.webp",
                 "imageAlt": "Une machine en bois : la carte 1,609 entre, la carte 5 ressort par la flèche eˣ. Dessous, une flèche repart de 5 vers 1,609 en passant par un gros bouton ln, qu’un enfant appuie.",
                 "paragraphs": [
-                  "La machine transforme 1,609 en 5 ; son bouton retour fait le chemin inverse et rend 1,609."
-                ],
-                "items": [
-                  "La flèche eˣ de la machine → la fonction exponentielle",
-                  "Le bouton ln → la fonction logarithme népérien",
-                  "La carte 1,609 qui entre → l’exposant x",
-                  "La carte 5 qui ressort → y = eˣ"
-                ],
-                "conclusion": "En maths, on écrit : eˣ = y ⇔ x = ln y, pour y > 0. ln défait l’exponentielle comme ÷ défait × : ln 5 ≈ 1,609, touche ln, pas log."
+                  "En maths, on écrit : eˣ = y ⇔ x = ln y, pour y > 0. ln défait l’exponentielle comme ÷ défait × : ln 5 ≈ 1,609, touche ln, pas log."
+                ]
               }
             },
             "metadonnees": {
@@ -183,14 +163,8 @@
                 "image": "/assets/cours/b2-07/v1/plante-et-fenetre.webp",
                 "imageAlt": "Une plante grimpante monte vers le rebord d’une fenêtre, marqué d’un trait rouge 10. Le long de la tige, des traits numérotés de 0 à 6 marquent les semaines ; l’enfant montre le trait 6, la semaine où la tige atteint le rebord.",
                 "paragraphs": [
-                  "La plante monte vers le rebord de la fenêtre. Plutôt que de mesurer chaque semaine, on calcule d’un coup la semaine où elle l’atteint."
-                ],
-                "items": [
-                  "Le rebord de la fenêtre, trait 10 → le seuil",
-                  "La hauteur de la plante → qⁿ, ici 1,5ⁿ",
-                  "Le trait 6, que montre le doigt → le plus petit entier n tel que qⁿ ≥ seuil"
-                ],
-                "conclusion": "En maths, on écrit : 1,5ⁿ ≥ 10 ⇔ n ≥ ln 10 ÷ ln 1,5 ≈ 5,68, donc n = 6 : on garde l’entier juste au-dessus. Si q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité."
+                  "En maths, on écrit : 1,5ⁿ ≥ 10 ⇔ n ≥ ln 10 ÷ ln 1,5 ≈ 5,68, donc n = 6 : on garde l’entier juste au-dessus. Si q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité."
+                ]
               }
             },
             "metadonnees": {
@@ -215,12 +189,12 @@
             "enonce": "Un stock suit le modèle 1 000e^(−0,05x). De quel pourcentage évolue-t-il à chaque unité ?",
             "options": [
               {
-                "id": "de-moins-5-pct-la-valeur-de-k-541e4179",
-                "libelle": "De −5 %, la valeur de k"
+                "id": "moins-5-pct-5076d0ec",
+                "libelle": "−5 %"
               },
               {
-                "id": "de-e-moins-0-05-moins-1-soit-environ-moi-a0c7cb64",
-                "libelle": "De e^(−0,05) − 1, soit environ −4,88 %"
+                "id": "environ-moins-4-88-pct-530370f9",
+                "libelle": "Environ −4,88 %"
               }
             ]
           },
@@ -229,12 +203,12 @@
             "enonce": "Quelle est la solution de eˣ = 6 ?",
             "options": [
               {
-                "id": "x-6-e-soit-environ-2-21-8a9a560e",
-                "libelle": "x = 6 ÷ e, soit environ 2,21"
+                "id": "environ-2-21-fe374b40",
+                "libelle": "Environ 2,21"
               },
               {
-                "id": "x-ln-6-soit-environ-1-79-2ee01095",
-                "libelle": "x = ln 6, soit environ 1,79"
+                "id": "environ-1-79-0b2f5e89",
+                "libelle": "Environ 1,79"
               }
             ]
           }
@@ -258,14 +232,8 @@
                 "image": "/assets/cours/b2-07/v1/verre-cuillere.webp",
                 "imageAlt": "Un enfant verse de l’eau dans un grand verre à moitié plein avec une cuillère, et compte sur ses doigts : trois doigts levés. Une flèche circulaire autour de la cuillère, et l’étiquette n = 3.",
                 "paragraphs": [
-                  "On verse de l’eau dans le verre, encore et encore, en comptant les tours sur ses doigts : trois doigts levés, n = 3."
-                ],
-                "items": [
-                  "La flèche qui tourne autour de la cuillère → la boucle, qui refait les mêmes instructions",
-                  "Les doigts levés, n = 3 → le compteur n, le rang atteint",
-                  "L’eau dans le verre → la valeur u, mise à jour à chaque tour"
-                ],
-                "conclusion": "En maths, on écrit : à chaque tour, n ← n + 1 puis u ← u × q. Une boucle refait les mêmes instructions ; le compteur dit combien de fois."
+                  "En maths, on écrit : à chaque tour, n ← n + 1 puis u ← u × q. Une boucle refait les mêmes instructions ; le compteur dit combien de fois."
+                ]
               }
             },
             "metadonnees": {
@@ -296,14 +264,8 @@
                 "image": "/assets/cours/b2-07/v1/pas-encore-plein.webp",
                 "imageAlt": "L’enfant devant le grand verre marqué d’un trait rouge plein. Il pense « pas encore… » et continue de verser. À côté, l’eau atteint le trait : il pose la cuillère, « fini ! ».",
                 "paragraphs": [
-                  "Tant que l’eau n’atteint pas le trait rouge « plein », on verse encore. Dès qu’elle l’atteint, on s’arrête."
-                ],
-                "items": [
-                  "Le trait rouge « plein » → le seuil, ici 1 000",
-                  "La pensée « pas encore… » → la condition u < 1 000, vraie tant qu’on n’a pas fini",
-                  "« Fini ! », la cuillère posée → la sortie de la boucle, puis Afficher n"
-                ],
-                "conclusion": "En maths, on écrit : objectif u ≥ 1 000, boucle « Tant que u < 1 000 » ; pour descendre sous 500, « Tant que u ≥ 500 ».\nAprès « Tant que », on écrit le contraire de l’objectif ; à la fin, Afficher n.\nLa plante de la fenêtre : u ← 1 ; n ← 0 ; Tant que u < 10 : n ← n + 1, u ← u × 1,5 ; Afficher n, soit 6.\nC’est le rang que donne ln : ln 10 ÷ ln 1,5 ≈ 5,68, arrondi au-dessus."
+                  "En maths, on écrit : objectif u ≥ 1 000, boucle « Tant que u < 1 000 » ; pour descendre sous 500, « Tant que u ≥ 500 ».\nAprès « Tant que », on écrit le contraire de l’objectif ; à la fin, Afficher n.\nLa plante de la fenêtre : u ← 1 ; n ← 0 ; Tant que u < 10 : n ← n + 1, u ← u × 1,5 ; Afficher n, soit 6.\nC’est le rang que donne ln : ln 10 ÷ ln 1,5 ≈ 5,68, arrondi au-dessus."
+                ]
               }
             },
             "metadonnees": {
@@ -359,10 +321,6 @@
                   {
                     "rubrique": "La capacité",
                     "contenu": "L’atelier coud au plus 120 cabas par semaine."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "Quel prix rapporte le bénéfice le plus élevé ? Ce prix reste-t-il le bon si l’atelier ne peut pas coudre toute la demande ?"
                   }
                 ]
               }
@@ -435,15 +393,8 @@
                 "image": "/assets/cours/b2-07/v1/velo-sur-la-colline.webp",
                 "imageAlt": "Une colline vue de côté et trois fois le même enfant à vélo : il monte en pédalant fort, flèche verte +, roule à plat au sommet, trait bleu 0, puis descend, flèche rouge −. Sous chaque roue, un petit segment suit la pente.",
                 "paragraphs": [
-                  "Le vélo monte la colline, roule à plat tout en haut, puis redescend."
-                ],
-                "items": [
-                  "Le segment sous la roue → la tangente au point d’abscisse a",
-                  "La montée, flèche verte + → f′(a) > 0",
-                  "Le plat du sommet, trait bleu 0 → f′(a) = 0",
-                  "La descente, flèche rouge − → f′(a) < 0"
-                ],
-                "conclusion": "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente : elle dit de combien f monte, juste là."
+                  "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente : elle dit de combien f monte, juste là."
+                ]
               }
             },
             "metadonnees": {
@@ -776,12 +727,12 @@
                   "enonce": "Quelle est la dérivée de f(x) = 4x² ?",
                   "options": [
                     {
-                      "id": "f-x-4x-on-enleve-le-carre-4409d36f",
-                      "libelle": "f′(x) = 4x, on enlève le carré"
+                      "id": "f-x-4x-00d4767d",
+                      "libelle": "f′(x) = 4x"
                     },
                     {
-                      "id": "f-x-8x-car-4-2x-8x-bcddee7b",
-                      "libelle": "f′(x) = 8x, car 4 × 2x = 8x"
+                      "id": "f-x-8x-e9761ec0",
+                      "libelle": "f′(x) = 8x"
                     }
                   ]
                 }
@@ -860,12 +811,12 @@
             "enonce": "Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
             "options": [
               {
-                "id": "oui-plus-les-ventes-sont-grandes-plus-el-fb494180",
-                "libelle": "Oui : plus les ventes sont grandes, plus elles grandissent vite"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-elles-gagnent-autant-de-sacs-chaque-72cc3a4c",
-                "libelle": "Non : elles gagnent autant de sacs chaque mois"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           },
@@ -903,14 +854,8 @@
                 "image": "/assets/cours/b2-07/v1/boule-de-neige.webp",
                 "imageAlt": "Une pente enneigée : un enfant pousse une boule de neige qui roule en grossissant, petite, moyenne, puis très grosse. Derrière chaque boule, des traits de vitesse de plus en plus longs.",
                 "paragraphs": [
-                  "La boule de neige roule dans la pente : plus elle est grosse, plus elle ramasse de neige à chaque tour."
-                ],
-                "items": [
-                  "La taille de la boule → la valeur a e^(kx)",
-                  "La neige ramassée à chaque tour → la dérivée a k e^(kx)",
-                  "Les traits de vitesse, plus longs derrière la plus grosse → la dérivée, proportionnelle à la valeur"
-                ],
-                "conclusion": "En maths, on écrit : (e^(kx))′ = k e^(kx), donc (a e^(kx))′ = a k e^(kx) : la vitesse de croissance est k fois la valeur. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                  "En maths, on écrit : (e^(kx))′ = k e^(kx), donc (a e^(kx))′ = a k e^(kx) : la vitesse de croissance est k fois la valeur. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                ]
               }
             },
             "metadonnees": {
@@ -1064,12 +1009,12 @@
                       "libelle": "V′(x) = 24 × e × 0,06x"
                     },
                     {
-                      "id": "v-x-24e-0-06x-car-400-0-06-24-58ab54c4",
-                      "libelle": "V′(x) = 24e^(0,06x), car 400 × 0,06 = 24"
+                      "id": "v-x-24e-0-06x-e8b0b169",
+                      "libelle": "V′(x) = 24e^(0,06x)"
                     },
                     {
-                      "id": "v-x-400e-0-06x-elle-meme-293bfc7d",
-                      "libelle": "V′(x) = 400e^(0,06x), elle-même"
+                      "id": "v-x-400e-0-06x-c47b2d89",
+                      "libelle": "V′(x) = 400e^(0,06x)"
                     }
                   ]
                 }
@@ -1100,12 +1045,12 @@
                   "enonce": "Comment évoluent les ventes en boutique W(x) = 900e^(−0,04x) ?",
                   "options": [
                     {
-                      "id": "elles-baissent-w-x-moins-36e-moins-0-04x-63babcb6",
-                      "libelle": "Elles baissent : W′(x) = −36e^(−0,04x) est négatif"
+                      "id": "elles-baissent-0728a5a4",
+                      "libelle": "Elles baissent"
                     },
                     {
-                      "id": "elles-augmentent-une-exponentielle-croit-3299b596",
-                      "libelle": "Elles augmentent : une exponentielle croît toujours"
+                      "id": "elles-augmentent-5ea0f435",
+                      "libelle": "Elles augmentent"
                     }
                   ]
                 }
@@ -1147,8 +1092,8 @@
                 "libelle": "On ne peut pas savoir sans calculer B"
               },
               {
-                "id": "il-augmente-puisque-la-courbe-monte-a-ce-515054f9",
-                "libelle": "Il augmente, puisque la courbe monte à cet endroit"
+                "id": "il-augmente-04d28a23",
+                "libelle": "Il augmente"
               }
             ]
           },
@@ -1157,8 +1102,8 @@
             "enonce": "Sur un intervalle, B′(x) est négatif. Que peut-on dire de B ?",
             "options": [
               {
-                "id": "b-est-negatif-l-atelier-perd-de-l-argent-b5671726",
-                "libelle": "B est négatif : l’atelier perd de l’argent"
+                "id": "b-est-negatif-b22888fd",
+                "libelle": "B est négatif"
               },
               {
                 "id": "b-decroit-sur-cet-intervalle-5f65e78f",
@@ -1186,14 +1131,8 @@
                 "image": "/assets/cours/b2-07/v1/panneaux-de-la-route.webp",
                 "imageAlt": "Une route de montagne qui monte puis descend. Avant la montée, un panneau vert avec une flèche montante et le signe + ; avant la descente, un panneau rouge avec une flèche descendante et le signe −. Une petite voiture jaune suit la route.",
                 "paragraphs": [
-                  "Au bord de la route, un panneau annonce une montée ou une descente. Il ne dit pas à quelle altitude roule la voiture."
-                ],
-                "items": [
-                  "Le panneau vert + → f′ > 0 : f croissante",
-                  "Le panneau rouge − → f′ < 0 : f décroissante",
-                  "L’altitude de la voiture → la valeur f(x), que le signe de f′ ne donne pas"
-                ],
-                "conclusion": "En maths, on écrit : f′ > 0 sur un intervalle ⇒ f croissante sur cet intervalle ; f′ < 0 ⇒ f décroissante. Le signe de f′ donne le sens ; le signe de f n’en dit rien."
+                  "En maths, on écrit : f′ > 0 sur un intervalle ⇒ f croissante sur cet intervalle ; f′ < 0 ⇒ f décroissante. Le signe de f′ donne le sens ; le signe de f n’en dit rien."
+                ]
               }
             },
             "metadonnees": {
@@ -1224,15 +1163,8 @@
                 "image": "/assets/cours/b2-07/v1/carte-du-trajet.webp",
                 "imageAlt": "Une carte de balade dessinée par un enfant : le sentier part du départ, monte jusqu’à un sommet marqué d’un drapeau, puis descend vers l’arrivée. Au-dessus, de grandes flèches montante puis descendante ; sous chaque point clé, une étiquette d’altitude à remplir.",
                 "paragraphs": [
-                  "Avant la balade, on dessine la carte : où le sentier monte, où il descend, et l’altitude des points clés."
-                ],
-                "items": [
-                  "Les panneaux départ et arrivée → les bornes de l’intervalle, sur la ligne x",
-                  "La flèche verte, puis la flèche rouge → la ligne des variations, ↗ puis ↘",
-                  "Le drapeau du sommet → la valeur de x où f′ change de signe",
-                  "Les étiquettes « Altitude : ___ » → les valeurs de f à écrire au bout des flèches"
-                ],
-                "conclusion": "En maths, on écrit : le tableau de variation résume f en trois lignes : une ligne x, une ligne du signe de f′, une ligne de flèches ↗ ↘ avec les valeurs de f aux bornes et là où le sens change."
+                  "En maths, on écrit : le tableau de variation résume f en trois lignes : une ligne x, une ligne du signe de f′, une ligne de flèches ↗ ↘ avec les valeurs de f aux bornes et là où le sens change."
+                ]
               }
             },
             "metadonnees": {
@@ -1372,8 +1304,8 @@
                   "enonce": "Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?",
                   "options": [
                     {
-                      "id": "x-19-car-diviser-par-moins-24-change-le-68837d87",
-                      "libelle": "x ≤ 19, car diviser par −24 change le sens"
+                      "id": "x-19-b8e1dc00",
+                      "libelle": "x ≤ 19"
                     },
                     {
                       "id": "x-19-en-gardant-le-sens-546fa52d",
@@ -1391,8 +1323,8 @@
                   "enonce": "Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?",
                   "options": [
                     {
-                      "id": "il-est-negatif-l-atelier-perd-de-l-argen-e1d5d287",
-                      "libelle": "Il est négatif : l’atelier perd de l’argent"
+                      "id": "il-est-negatif-bf3f9138",
+                      "libelle": "Il est négatif"
                     },
                     {
                       "id": "il-decroit-quand-le-prix-monte-dd000f5b",
@@ -1492,14 +1424,8 @@
                 "image": "/assets/cours/b2-07/v1/sommet-de-la-colline.webp",
                 "imageAlt": "L’enfant à vélo s’arrête au sommet arrondi d’une colline, un drapeau planté, étiquette sommet. Plus loin, une autre route monte, fait un petit replat, puis continue de monter ; sur le replat, un panneau barré pas un sommet.",
                 "paragraphs": [
-                  "Le vélo arrive en haut de la colline : il a fini de monter et va redescendre. Plus loin, la route fait un replat, puis remonte."
-                ],
-                "items": [
-                  "Le drapeau « sommet » → un maximum : f′ passe de + à −",
-                  "Le replat barré « pas un sommet » → f′ = 0 sans changement de signe : pas d’extremum",
-                  "La hauteur du drapeau → la valeur du maximum, f(a)"
-                ],
-                "conclusion": "En maths, on écrit : si f′ s’annule en a en passant de + à −, f(a) est un maximum ; de − à + : un minimum ; sans changement de signe, pas d’extremum."
+                  "En maths, on écrit : si f′ s’annule en a en passant de + à −, f(a) est un maximum ; de − à + : un minimum ; sans changement de signe, pas d’extremum."
+                ]
               }
             },
             "metadonnees": {
@@ -1530,14 +1456,8 @@
                 "image": "/assets/cours/b2-07/v1/barriere-sur-le-chemin.webp",
                 "imageAlt": "Une colline avec un drapeau au sommet. Sur le chemin qui monte, une barrière blanche et rouge ferme le passage avant le sommet. L’enfant, arrêté contre la barrière, lève les bras près de l’étiquette ici.",
                 "paragraphs": [
-                  "Une barrière ferme le chemin avant le sommet : le point le plus haut qu’on peut atteindre est contre la barrière, « ici »."
-                ],
-                "items": [
-                  "La barrière → une borne de l’intervalle, fixée par une contrainte",
-                  "Le drapeau hors d’atteinte → l’extremum situé hors de l’intervalle permis",
-                  "« Ici », contre la barrière → l’optimum sous contrainte, atteint à la borne"
-                ],
-                "conclusion": "En maths, on écrit : sur un intervalle, on compare les valeurs de f aux bornes et aux extremums. Sous contrainte, l’optimum peut être une borne."
+                  "En maths, on écrit : sur un intervalle, on compare les valeurs de f aux bornes et aux extremums. Sous contrainte, l’optimum peut être une borne."
+                ]
               }
             },
             "metadonnees": {
@@ -1841,8 +1761,8 @@
                   "enonce": "L’atelier coud au plus 120 cabas : 360 − 12x ≤ 120. Quels prix sont permis ?",
                   "options": [
                     {
-                      "id": "les-prix-x-20-car-diviser-par-moins-12-c-4d17fab9",
-                      "libelle": "Les prix x ≥ 20, car diviser par −12 change le sens"
+                      "id": "les-prix-x-20-5d9b842d",
+                      "libelle": "Les prix x ≥ 20"
                     },
                     {
                       "id": "les-prix-x-20-en-gardant-le-sens-f0d36971",
@@ -2029,8 +1949,8 @@
                   "enonce": "C′(x) ≥ 0 ⇔ e^(−0,1x) ≤ 0,25 ⇔ −0,1x ≤ ln 0,25. Que donne la dernière étape ?",
                   "options": [
                     {
-                      "id": "x-ln-0-25-moins-0-1-car-diviser-par-moin-fd83c2d9",
-                      "libelle": "x ≥ ln 0,25 ÷ (−0,1), car diviser par −0,1 change le sens"
+                      "id": "x-ln-0-25-moins-0-1-ba19f019",
+                      "libelle": "x ≥ ln 0,25 ÷ (−0,1)"
                     },
                     {
                       "id": "x-ln-0-25-moins-0-1-en-gardant-le-sens-2b90a589",
@@ -2261,15 +2181,8 @@
                 "image": "/assets/cours/b2-07/v1/plante-qui-multiplie.webp",
                 "imageAlt": "Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.",
                 "paragraphs": [
-                  "Chaque semaine, la plante devient une fois et demie plus haute que la semaine d’avant : plus elle est grande, plus elle gagne de centimètres."
-                ],
-                "items": [
-                  "La plante du pot « semaine 0 » → la valeur de départ u₀, ou a",
-                  "Le numéro de la semaine → le rang n, ou x",
-                  "La flèche × 1,5 → la raison q, ou e^k",
-                  "La hauteur atteinte → uₙ, ou f(x)"
-                ],
-                "conclusion": "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                  "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                ]
               }
             },
             "metadonnees": {
@@ -2307,14 +2220,8 @@
                 "image": "/assets/cours/b2-07/v1/deux-ballons.webp",
                 "imageAlt": "Deux ballons de même taille au départ, marqués a. À gauche, un enfant gonfle le sien, qui grossit, k > 0. À droite, l’autre ballon se dégonfle, k < 0.",
                 "paragraphs": [
-                  "Deux ballons partent de la même taille : l’un se gonfle à la pompe, l’autre se dégonfle."
-                ],
-                "items": [
-                  "La taille commune au départ, marquée a → a = f(0)",
-                  "Le ballon qu’on gonfle, k > 0 → f croissante",
-                  "Le ballon qui se dégonfle, k < 0 → f décroissante"
-                ],
-                "conclusion": "En maths, on écrit : f(x) = a e^(kx).\na est la valeur de départ : f(0) = a × e⁰ = a × 1 = a.\nk règle le sens : k > 0, f croît ; k < 0, f décroît.\ne^k est le coefficient multiplicateur d’une unité à la suivante.\nPour 1 000e^(0,02x) : a = 1 000 et e^0,02 ≈ 1,0202, soit + 2,02 % par unité, pas + 2 %."
+                  "En maths, on écrit : f(x) = a e^(kx).\na est la valeur de départ : f(0) = a × e⁰ = a × 1 = a.\nk règle le sens : k > 0, f croît ; k < 0, f décroît.\ne^k est le coefficient multiplicateur d’une unité à la suivante.\nPour 1 000e^(0,02x) : a = 1 000 et e^0,02 ≈ 1,0202, soit + 2,02 % par unité, pas + 2 %."
+                ]
               }
             },
             "metadonnees": {
@@ -2352,15 +2259,8 @@
                 "image": "/assets/cours/b2-07/v1/bouton-retour.webp",
                 "imageAlt": "Une machine en bois : la carte 1,609 entre, la carte 5 ressort par la flèche eˣ. Dessous, une flèche repart de 5 vers 1,609 en passant par un gros bouton ln, qu’un enfant appuie.",
                 "paragraphs": [
-                  "La machine transforme 1,609 en 5 ; son bouton retour fait le chemin inverse et rend 1,609."
-                ],
-                "items": [
-                  "La flèche eˣ de la machine → la fonction exponentielle",
-                  "Le bouton ln → la fonction logarithme népérien",
-                  "La carte 1,609 qui entre → l’exposant x",
-                  "La carte 5 qui ressort → y = eˣ"
-                ],
-                "conclusion": "En maths, on écrit : eˣ = y ⇔ x = ln y, pour y > 0. ln défait l’exponentielle comme ÷ défait × : ln 5 ≈ 1,609, touche ln, pas log."
+                  "En maths, on écrit : eˣ = y ⇔ x = ln y, pour y > 0. ln défait l’exponentielle comme ÷ défait × : ln 5 ≈ 1,609, touche ln, pas log."
+                ]
               }
             },
             "metadonnees": {
@@ -2398,14 +2298,8 @@
                 "image": "/assets/cours/b2-07/v1/plante-et-fenetre.webp",
                 "imageAlt": "Une plante grimpante monte vers le rebord d’une fenêtre, marqué d’un trait rouge 10. Le long de la tige, des traits numérotés de 0 à 6 marquent les semaines ; l’enfant montre le trait 6, la semaine où la tige atteint le rebord.",
                 "paragraphs": [
-                  "La plante monte vers le rebord de la fenêtre. Plutôt que de mesurer chaque semaine, on calcule d’un coup la semaine où elle l’atteint."
-                ],
-                "items": [
-                  "Le rebord de la fenêtre, trait 10 → le seuil",
-                  "La hauteur de la plante → qⁿ, ici 1,5ⁿ",
-                  "Le trait 6, que montre le doigt → le plus petit entier n tel que qⁿ ≥ seuil"
-                ],
-                "conclusion": "En maths, on écrit : 1,5ⁿ ≥ 10 ⇔ n ≥ ln 10 ÷ ln 1,5 ≈ 5,68, donc n = 6 : on garde l’entier juste au-dessus. Si q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité."
+                  "En maths, on écrit : 1,5ⁿ ≥ 10 ⇔ n ≥ ln 10 ÷ ln 1,5 ≈ 5,68, donc n = 6 : on garde l’entier juste au-dessus. Si q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité."
+                ]
               }
             },
             "metadonnees": {
@@ -2437,12 +2331,12 @@
             "enonce": "Un stock suit le modèle 1 000e^(−0,05x). De quel pourcentage évolue-t-il à chaque unité ?",
             "options": [
               {
-                "id": "de-moins-5-pct-la-valeur-de-k-541e4179",
-                "libelle": "De −5 %, la valeur de k"
+                "id": "moins-5-pct-5076d0ec",
+                "libelle": "−5 %"
               },
               {
-                "id": "de-e-moins-0-05-moins-1-soit-environ-moi-a0c7cb64",
-                "libelle": "De e^(−0,05) − 1, soit environ −4,88 %"
+                "id": "environ-moins-4-88-pct-530370f9",
+                "libelle": "Environ −4,88 %"
               }
             ]
           },
@@ -2451,24 +2345,24 @@
             "enonce": "Quelle est la solution de eˣ = 6 ?",
             "options": [
               {
-                "id": "x-6-e-soit-environ-2-21-8a9a560e",
-                "libelle": "x = 6 ÷ e, soit environ 2,21"
+                "id": "environ-2-21-fe374b40",
+                "libelle": "Environ 2,21"
               },
               {
-                "id": "x-ln-6-soit-environ-1-79-2ee01095",
-                "libelle": "x = ln 6, soit environ 1,79"
+                "id": "environ-1-79-0b2f5e89",
+                "libelle": "Environ 1,79"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Environ −4,88 % » : e^(−0,05) − 1.\n• Correction de « Environ 1,79 » : x = ln 6.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-07-a1-vote-taux",
-            "bonneReponse": "De e^(−0,05) − 1, soit environ −4,88 %",
-            "optionId": "de-e-moins-0-05-moins-1-soit-environ-moi-a0c7cb64",
+            "bonneReponse": "Environ −4,88 %",
+            "optionId": "environ-moins-4-88-pct-530370f9",
             "confusions": [
               {
                 "id": "k-confondu-avec-taux",
@@ -2478,8 +2372,8 @@
           },
           {
             "questionId": "b2-07-a1-vote-ln",
-            "bonneReponse": "x = ln 6, soit environ 1,79",
-            "optionId": "x-ln-6-soit-environ-1-79-2ee01095",
+            "bonneReponse": "Environ 1,79",
+            "optionId": "environ-1-79-0b2f5e89",
             "confusions": [
               {
                 "id": "seuil-par-division",
@@ -2494,12 +2388,12 @@
             "enonce": "Un stock suit le modèle 1 000e^(−0,05x). De quel pourcentage évolue-t-il à chaque unité ?",
             "options": [
               {
-                "id": "de-moins-5-pct-la-valeur-de-k-541e4179",
-                "libelle": "De −5 %, la valeur de k"
+                "id": "moins-5-pct-5076d0ec",
+                "libelle": "−5 %"
               },
               {
-                "id": "de-e-moins-0-05-moins-1-soit-environ-moi-a0c7cb64",
-                "libelle": "De e^(−0,05) − 1, soit environ −4,88 %"
+                "id": "environ-moins-4-88-pct-530370f9",
+                "libelle": "Environ −4,88 %"
               }
             ]
           },
@@ -2508,12 +2402,12 @@
             "enonce": "Quelle est la solution de eˣ = 6 ?",
             "options": [
               {
-                "id": "x-6-e-soit-environ-2-21-8a9a560e",
-                "libelle": "x = 6 ÷ e, soit environ 2,21"
+                "id": "environ-2-21-fe374b40",
+                "libelle": "Environ 2,21"
               },
               {
-                "id": "x-ln-6-soit-environ-1-79-2ee01095",
-                "libelle": "x = ln 6, soit environ 1,79"
+                "id": "environ-1-79-0b2f5e89",
+                "libelle": "Environ 1,79"
               }
             ]
           }
@@ -2539,14 +2433,8 @@
                 "image": "/assets/cours/b2-07/v1/verre-cuillere.webp",
                 "imageAlt": "Un enfant verse de l’eau dans un grand verre à moitié plein avec une cuillère, et compte sur ses doigts : trois doigts levés. Une flèche circulaire autour de la cuillère, et l’étiquette n = 3.",
                 "paragraphs": [
-                  "On verse de l’eau dans le verre, encore et encore, en comptant les tours sur ses doigts : trois doigts levés, n = 3."
-                ],
-                "items": [
-                  "La flèche qui tourne autour de la cuillère → la boucle, qui refait les mêmes instructions",
-                  "Les doigts levés, n = 3 → le compteur n, le rang atteint",
-                  "L’eau dans le verre → la valeur u, mise à jour à chaque tour"
-                ],
-                "conclusion": "En maths, on écrit : à chaque tour, n ← n + 1 puis u ← u × q. Une boucle refait les mêmes instructions ; le compteur dit combien de fois."
+                  "En maths, on écrit : à chaque tour, n ← n + 1 puis u ← u × q. Une boucle refait les mêmes instructions ; le compteur dit combien de fois."
+                ]
               }
             },
             "metadonnees": {
@@ -2584,14 +2472,8 @@
                 "image": "/assets/cours/b2-07/v1/pas-encore-plein.webp",
                 "imageAlt": "L’enfant devant le grand verre marqué d’un trait rouge plein. Il pense « pas encore… » et continue de verser. À côté, l’eau atteint le trait : il pose la cuillère, « fini ! ».",
                 "paragraphs": [
-                  "Tant que l’eau n’atteint pas le trait rouge « plein », on verse encore. Dès qu’elle l’atteint, on s’arrête."
-                ],
-                "items": [
-                  "Le trait rouge « plein » → le seuil, ici 1 000",
-                  "La pensée « pas encore… » → la condition u < 1 000, vraie tant qu’on n’a pas fini",
-                  "« Fini ! », la cuillère posée → la sortie de la boucle, puis Afficher n"
-                ],
-                "conclusion": "En maths, on écrit : objectif u ≥ 1 000, boucle « Tant que u < 1 000 » ; pour descendre sous 500, « Tant que u ≥ 500 ».\nAprès « Tant que », on écrit le contraire de l’objectif ; à la fin, Afficher n.\nLa plante de la fenêtre : u ← 1 ; n ← 0 ; Tant que u < 10 : n ← n + 1, u ← u × 1,5 ; Afficher n, soit 6.\nC’est le rang que donne ln : ln 10 ÷ ln 1,5 ≈ 5,68, arrondi au-dessus."
+                  "En maths, on écrit : objectif u ≥ 1 000, boucle « Tant que u < 1 000 » ; pour descendre sous 500, « Tant que u ≥ 500 ».\nAprès « Tant que », on écrit le contraire de l’objectif ; à la fin, Afficher n.\nLa plante de la fenêtre : u ← 1 ; n ← 0 ; Tant que u < 10 : n ← n + 1, u ← u × 1,5 ; Afficher n, soit 6.\nC’est le rang que donne ln : ln 10 ÷ ln 1,5 ≈ 5,68, arrondi au-dessus."
+                ]
               }
             },
             "metadonnees": {
@@ -2654,10 +2536,6 @@
                   {
                     "rubrique": "La capacité",
                     "contenu": "L’atelier coud au plus 120 cabas par semaine."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "Quel prix rapporte le bénéfice le plus élevé ? Ce prix reste-t-il le bon si l’atelier ne peut pas coudre toute la demande ?"
                   }
                 ]
               }
@@ -2744,15 +2622,8 @@
                 "image": "/assets/cours/b2-07/v1/velo-sur-la-colline.webp",
                 "imageAlt": "Une colline vue de côté et trois fois le même enfant à vélo : il monte en pédalant fort, flèche verte +, roule à plat au sommet, trait bleu 0, puis descend, flèche rouge −. Sous chaque roue, un petit segment suit la pente.",
                 "paragraphs": [
-                  "Le vélo monte la colline, roule à plat tout en haut, puis redescend."
-                ],
-                "items": [
-                  "Le segment sous la roue → la tangente au point d’abscisse a",
-                  "La montée, flèche verte + → f′(a) > 0",
-                  "Le plat du sommet, trait bleu 0 → f′(a) = 0",
-                  "La descente, flèche rouge − → f′(a) < 0"
-                ],
-                "conclusion": "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente : elle dit de combien f monte, juste là."
+                  "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente : elle dit de combien f monte, juste là."
+                ]
               }
             },
             "metadonnees": {
@@ -3113,12 +2984,12 @@
                   "enonce": "Quelle est la dérivée de f(x) = 4x² ?",
                   "options": [
                     {
-                      "id": "f-x-4x-on-enleve-le-carre-4409d36f",
-                      "libelle": "f′(x) = 4x, on enlève le carré"
+                      "id": "f-x-4x-00d4767d",
+                      "libelle": "f′(x) = 4x"
                     },
                     {
-                      "id": "f-x-8x-car-4-2x-8x-bcddee7b",
-                      "libelle": "f′(x) = 8x, car 4 × 2x = 8x"
+                      "id": "f-x-8x-e9761ec0",
+                      "libelle": "f′(x) = 8x"
                     }
                   ]
                 }
@@ -3190,8 +3061,8 @@
         "corriges": [
           {
             "questionId": "b2-07-a2-carre",
-            "bonneReponse": "f′(x) = 8x, car 4 × 2x = 8x",
-            "optionId": "f-x-8x-car-4-2x-8x-bcddee7b",
+            "bonneReponse": "f′(x) = 8x",
+            "optionId": "f-x-8x-e9761ec0",
             "confusions": [
               {
                 "id": "exposant-non-descendu",
@@ -3255,12 +3126,12 @@
             "enonce": "Quelle est la dérivée de f(x) = 4x² ?",
             "options": [
               {
-                "id": "f-x-4x-on-enleve-le-carre-4409d36f",
-                "libelle": "f′(x) = 4x, on enlève le carré"
+                "id": "f-x-4x-00d4767d",
+                "libelle": "f′(x) = 4x"
               },
               {
-                "id": "f-x-8x-car-4-2x-8x-bcddee7b",
-                "libelle": "f′(x) = 8x, car 4 × 2x = 8x"
+                "id": "f-x-8x-e9761ec0",
+                "libelle": "f′(x) = 8x"
               }
             ]
           },
@@ -3326,12 +3197,12 @@
             "enonce": "Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
             "options": [
               {
-                "id": "oui-plus-les-ventes-sont-grandes-plus-el-fb494180",
-                "libelle": "Oui : plus les ventes sont grandes, plus elles grandissent vite"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-elles-gagnent-autant-de-sacs-chaque-72cc3a4c",
-                "libelle": "Non : elles gagnent autant de sacs chaque mois"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           },
@@ -3350,14 +3221,14 @@
             ]
           }
         },
-        "notes": "• Avec 2ˣ, la dérivée vaut environ 0,69 fois la valeur ; avec 3ˣ, environ 1,10 fois. Entre les deux, un seul nombre donne exactement 1 fois : e ≈ 2,718. C’est pour cela qu’on l’a choisi.",
+        "notes": "• Avec 2ˣ, la dérivée vaut environ 0,69 fois la valeur ; avec 3ˣ, environ 1,10 fois. Entre les deux, un seul nombre donne exactement 1 fois : e ≈ 2,718. C’est pour cela qu’on l’a choisi.\n• Correction de « Oui » : plus les ventes sont grandes, plus elles grandissent vite.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-07-a2-vote-vitesse",
-            "bonneReponse": "Oui : plus les ventes sont grandes, plus elles grandissent vite",
-            "optionId": "oui-plus-les-ventes-sont-grandes-plus-el-fb494180",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "nature-de-suite-confondue",
@@ -3383,12 +3254,12 @@
             "enonce": "Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
             "options": [
               {
-                "id": "oui-plus-les-ventes-sont-grandes-plus-el-fb494180",
-                "libelle": "Oui : plus les ventes sont grandes, plus elles grandissent vite"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-elles-gagnent-autant-de-sacs-chaque-72cc3a4c",
-                "libelle": "Non : elles gagnent autant de sacs chaque mois"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           },
@@ -3428,14 +3299,8 @@
                 "image": "/assets/cours/b2-07/v1/boule-de-neige.webp",
                 "imageAlt": "Une pente enneigée : un enfant pousse une boule de neige qui roule en grossissant, petite, moyenne, puis très grosse. Derrière chaque boule, des traits de vitesse de plus en plus longs.",
                 "paragraphs": [
-                  "La boule de neige roule dans la pente : plus elle est grosse, plus elle ramasse de neige à chaque tour."
-                ],
-                "items": [
-                  "La taille de la boule → la valeur a e^(kx)",
-                  "La neige ramassée à chaque tour → la dérivée a k e^(kx)",
-                  "Les traits de vitesse, plus longs derrière la plus grosse → la dérivée, proportionnelle à la valeur"
-                ],
-                "conclusion": "En maths, on écrit : (e^(kx))′ = k e^(kx), donc (a e^(kx))′ = a k e^(kx) : la vitesse de croissance est k fois la valeur. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                  "En maths, on écrit : (e^(kx))′ = k e^(kx), donc (a e^(kx))′ = a k e^(kx) : la vitesse de croissance est k fois la valeur. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                ]
               }
             },
             "metadonnees": {
@@ -3603,12 +3468,12 @@
                       "libelle": "V′(x) = 24 × e × 0,06x"
                     },
                     {
-                      "id": "v-x-24e-0-06x-car-400-0-06-24-58ab54c4",
-                      "libelle": "V′(x) = 24e^(0,06x), car 400 × 0,06 = 24"
+                      "id": "v-x-24e-0-06x-e8b0b169",
+                      "libelle": "V′(x) = 24e^(0,06x)"
                     },
                     {
-                      "id": "v-x-400e-0-06x-elle-meme-293bfc7d",
-                      "libelle": "V′(x) = 400e^(0,06x), elle-même"
+                      "id": "v-x-400e-0-06x-c47b2d89",
+                      "libelle": "V′(x) = 400e^(0,06x)"
                     }
                   ]
                 }
@@ -3639,12 +3504,12 @@
                   "enonce": "Comment évoluent les ventes en boutique W(x) = 900e^(−0,04x) ?",
                   "options": [
                     {
-                      "id": "elles-baissent-w-x-moins-36e-moins-0-04x-63babcb6",
-                      "libelle": "Elles baissent : W′(x) = −36e^(−0,04x) est négatif"
+                      "id": "elles-baissent-0728a5a4",
+                      "libelle": "Elles baissent"
                     },
                     {
-                      "id": "elles-augmentent-une-exponentielle-croit-3299b596",
-                      "libelle": "Elles augmentent : une exponentielle croît toujours"
+                      "id": "elles-augmentent-5ea0f435",
+                      "libelle": "Elles augmentent"
                     }
                   ]
                 }
@@ -3675,8 +3540,8 @@
         "corriges": [
           {
             "questionId": "b2-07-a2-derivee-ventes",
-            "bonneReponse": "V′(x) = 24e^(0,06x), car 400 × 0,06 = 24",
-            "optionId": "v-x-24e-0-06x-car-400-0-06-24-58ab54c4",
+            "bonneReponse": "V′(x) = 24e^(0,06x)",
+            "optionId": "v-x-24e-0-06x-e8b0b169",
             "confusions": [
               {
                 "id": "derivee-de-l-exponentielle-sans-k",
@@ -3701,8 +3566,8 @@
           },
           {
             "questionId": "b2-07-a2-sens-boutique",
-            "bonneReponse": "Elles baissent : W′(x) = −36e^(−0,04x) est négatif",
-            "optionId": "elles-baissent-w-x-moins-36e-moins-0-04x-63babcb6",
+            "bonneReponse": "Elles baissent",
+            "optionId": "elles-baissent-0728a5a4",
             "confusions": [
               {
                 "id": "signe-de-k-ignore",
@@ -3736,12 +3601,12 @@
                 "libelle": "V′(x) = 24 × e × 0,06x"
               },
               {
-                "id": "v-x-24e-0-06x-car-400-0-06-24-58ab54c4",
-                "libelle": "V′(x) = 24e^(0,06x), car 400 × 0,06 = 24"
+                "id": "v-x-24e-0-06x-e8b0b169",
+                "libelle": "V′(x) = 24e^(0,06x)"
               },
               {
-                "id": "v-x-400e-0-06x-elle-meme-293bfc7d",
-                "libelle": "V′(x) = 400e^(0,06x), elle-même"
+                "id": "v-x-400e-0-06x-c47b2d89",
+                "libelle": "V′(x) = 400e^(0,06x)"
               }
             ]
           },
@@ -3755,12 +3620,12 @@
             "enonce": "Comment évoluent les ventes en boutique W(x) = 900e^(−0,04x) ?",
             "options": [
               {
-                "id": "elles-baissent-w-x-moins-36e-moins-0-04x-63babcb6",
-                "libelle": "Elles baissent : W′(x) = −36e^(−0,04x) est négatif"
+                "id": "elles-baissent-0728a5a4",
+                "libelle": "Elles baissent"
               },
               {
-                "id": "elles-augmentent-une-exponentielle-croit-3299b596",
-                "libelle": "Elles augmentent : une exponentielle croît toujours"
+                "id": "elles-augmentent-5ea0f435",
+                "libelle": "Elles augmentent"
               }
             ]
           },
@@ -3807,8 +3672,8 @@
                 "libelle": "On ne peut pas savoir sans calculer B"
               },
               {
-                "id": "il-augmente-puisque-la-courbe-monte-a-ce-515054f9",
-                "libelle": "Il augmente, puisque la courbe monte à cet endroit"
+                "id": "il-augmente-04d28a23",
+                "libelle": "Il augmente"
               }
             ]
           },
@@ -3817,8 +3682,8 @@
             "enonce": "Sur un intervalle, B′(x) est négatif. Que peut-on dire de B ?",
             "options": [
               {
-                "id": "b-est-negatif-l-atelier-perd-de-l-argent-b5671726",
-                "libelle": "B est négatif : l’atelier perd de l’argent"
+                "id": "b-est-negatif-b22888fd",
+                "libelle": "B est négatif"
               },
               {
                 "id": "b-decroit-sur-cet-intervalle-5f65e78f",
@@ -3827,14 +3692,14 @@
             ]
           }
         },
-        "notes": "• Passer le prix de 15 € à 16 € fait monter le bénéfice de 1 260 € à 1 344 €, soit + 84 €. La pente B′(15) = 96 annonçait la bonne direction, pas le montant exact.",
+        "notes": "• Passer le prix de 15 € à 16 € fait monter le bénéfice de 1 260 € à 1 344 €, soit + 84 €. La pente B′(15) = 96 annonçait la bonne direction, pas le montant exact.\n• Correction de « Il augmente » : la courbe monte à cet endroit.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-07-a3-vote-monte",
-            "bonneReponse": "Il augmente, puisque la courbe monte à cet endroit",
-            "optionId": "il-augmente-puisque-la-courbe-monte-a-ce-515054f9",
+            "bonneReponse": "Il augmente",
+            "optionId": "il-augmente-04d28a23",
             "confusions": [
               {
                 "id": "valeur-et-pente-confondues",
@@ -3864,8 +3729,8 @@
                 "libelle": "On ne peut pas savoir sans calculer B"
               },
               {
-                "id": "il-augmente-puisque-la-courbe-monte-a-ce-515054f9",
-                "libelle": "Il augmente, puisque la courbe monte à cet endroit"
+                "id": "il-augmente-04d28a23",
+                "libelle": "Il augmente"
               }
             ]
           },
@@ -3874,8 +3739,8 @@
             "enonce": "Sur un intervalle, B′(x) est négatif. Que peut-on dire de B ?",
             "options": [
               {
-                "id": "b-est-negatif-l-atelier-perd-de-l-argent-b5671726",
-                "libelle": "B est négatif : l’atelier perd de l’argent"
+                "id": "b-est-negatif-b22888fd",
+                "libelle": "B est négatif"
               },
               {
                 "id": "b-decroit-sur-cet-intervalle-5f65e78f",
@@ -3905,14 +3770,8 @@
                 "image": "/assets/cours/b2-07/v1/panneaux-de-la-route.webp",
                 "imageAlt": "Une route de montagne qui monte puis descend. Avant la montée, un panneau vert avec une flèche montante et le signe + ; avant la descente, un panneau rouge avec une flèche descendante et le signe −. Une petite voiture jaune suit la route.",
                 "paragraphs": [
-                  "Au bord de la route, un panneau annonce une montée ou une descente. Il ne dit pas à quelle altitude roule la voiture."
-                ],
-                "items": [
-                  "Le panneau vert + → f′ > 0 : f croissante",
-                  "Le panneau rouge − → f′ < 0 : f décroissante",
-                  "L’altitude de la voiture → la valeur f(x), que le signe de f′ ne donne pas"
-                ],
-                "conclusion": "En maths, on écrit : f′ > 0 sur un intervalle ⇒ f croissante sur cet intervalle ; f′ < 0 ⇒ f décroissante. Le signe de f′ donne le sens ; le signe de f n’en dit rien."
+                  "En maths, on écrit : f′ > 0 sur un intervalle ⇒ f croissante sur cet intervalle ; f′ < 0 ⇒ f décroissante. Le signe de f′ donne le sens ; le signe de f n’en dit rien."
+                ]
               }
             },
             "metadonnees": {
@@ -3950,15 +3809,8 @@
                 "image": "/assets/cours/b2-07/v1/carte-du-trajet.webp",
                 "imageAlt": "Une carte de balade dessinée par un enfant : le sentier part du départ, monte jusqu’à un sommet marqué d’un drapeau, puis descend vers l’arrivée. Au-dessus, de grandes flèches montante puis descendante ; sous chaque point clé, une étiquette d’altitude à remplir.",
                 "paragraphs": [
-                  "Avant la balade, on dessine la carte : où le sentier monte, où il descend, et l’altitude des points clés."
-                ],
-                "items": [
-                  "Les panneaux départ et arrivée → les bornes de l’intervalle, sur la ligne x",
-                  "La flèche verte, puis la flèche rouge → la ligne des variations, ↗ puis ↘",
-                  "Le drapeau du sommet → la valeur de x où f′ change de signe",
-                  "Les étiquettes « Altitude : ___ » → les valeurs de f à écrire au bout des flèches"
-                ],
-                "conclusion": "En maths, on écrit : le tableau de variation résume f en trois lignes : une ligne x, une ligne du signe de f′, une ligne de flèches ↗ ↘ avec les valeurs de f aux bornes et là où le sens change."
+                  "En maths, on écrit : le tableau de variation résume f en trois lignes : une ligne x, une ligne du signe de f′, une ligne de flèches ↗ ↘ avec les valeurs de f aux bornes et là où le sens change."
+                ]
               }
             },
             "metadonnees": {
@@ -4119,8 +3971,8 @@
                   "enonce": "Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?",
                   "options": [
                     {
-                      "id": "x-19-car-diviser-par-moins-24-change-le-68837d87",
-                      "libelle": "x ≤ 19, car diviser par −24 change le sens"
+                      "id": "x-19-b8e1dc00",
+                      "libelle": "x ≤ 19"
                     },
                     {
                       "id": "x-19-en-gardant-le-sens-546fa52d",
@@ -4138,8 +3990,8 @@
                   "enonce": "Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?",
                   "options": [
                     {
-                      "id": "il-est-negatif-l-atelier-perd-de-l-argen-e1d5d287",
-                      "libelle": "Il est négatif : l’atelier perd de l’argent"
+                      "id": "il-est-negatif-bf3f9138",
+                      "libelle": "Il est négatif"
                     },
                     {
                       "id": "il-decroit-quand-le-prix-monte-dd000f5b",
@@ -4192,8 +4044,8 @@
         "corriges": [
           {
             "questionId": "b2-07-a3-signe",
-            "bonneReponse": "x ≤ 19, car diviser par −24 change le sens",
-            "optionId": "x-19-car-diviser-par-moins-24-change-le-68837d87",
+            "bonneReponse": "x ≤ 19",
+            "optionId": "x-19-b8e1dc00",
             "confusions": [
               {
                 "id": "sens-inegalite-ln-negatif",
@@ -4241,8 +4093,8 @@
             "enonce": "Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?",
             "options": [
               {
-                "id": "x-19-car-diviser-par-moins-24-change-le-68837d87",
-                "libelle": "x ≤ 19, car diviser par −24 change le sens"
+                "id": "x-19-b8e1dc00",
+                "libelle": "x ≤ 19"
               },
               {
                 "id": "x-19-en-gardant-le-sens-546fa52d",
@@ -4255,8 +4107,8 @@
             "enonce": "Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?",
             "options": [
               {
-                "id": "il-est-negatif-l-atelier-perd-de-l-argen-e1d5d287",
-                "libelle": "Il est négatif : l’atelier perd de l’argent"
+                "id": "il-est-negatif-bf3f9138",
+                "libelle": "Il est négatif"
               },
               {
                 "id": "il-decroit-quand-le-prix-monte-dd000f5b",
@@ -4362,14 +4214,8 @@
                 "image": "/assets/cours/b2-07/v1/sommet-de-la-colline.webp",
                 "imageAlt": "L’enfant à vélo s’arrête au sommet arrondi d’une colline, un drapeau planté, étiquette sommet. Plus loin, une autre route monte, fait un petit replat, puis continue de monter ; sur le replat, un panneau barré pas un sommet.",
                 "paragraphs": [
-                  "Le vélo arrive en haut de la colline : il a fini de monter et va redescendre. Plus loin, la route fait un replat, puis remonte."
-                ],
-                "items": [
-                  "Le drapeau « sommet » → un maximum : f′ passe de + à −",
-                  "Le replat barré « pas un sommet » → f′ = 0 sans changement de signe : pas d’extremum",
-                  "La hauteur du drapeau → la valeur du maximum, f(a)"
-                ],
-                "conclusion": "En maths, on écrit : si f′ s’annule en a en passant de + à −, f(a) est un maximum ; de − à + : un minimum ; sans changement de signe, pas d’extremum."
+                  "En maths, on écrit : si f′ s’annule en a en passant de + à −, f(a) est un maximum ; de − à + : un minimum ; sans changement de signe, pas d’extremum."
+                ]
               }
             },
             "metadonnees": {
@@ -4407,14 +4253,8 @@
                 "image": "/assets/cours/b2-07/v1/barriere-sur-le-chemin.webp",
                 "imageAlt": "Une colline avec un drapeau au sommet. Sur le chemin qui monte, une barrière blanche et rouge ferme le passage avant le sommet. L’enfant, arrêté contre la barrière, lève les bras près de l’étiquette ici.",
                 "paragraphs": [
-                  "Une barrière ferme le chemin avant le sommet : le point le plus haut qu’on peut atteindre est contre la barrière, « ici »."
-                ],
-                "items": [
-                  "La barrière → une borne de l’intervalle, fixée par une contrainte",
-                  "Le drapeau hors d’atteinte → l’extremum situé hors de l’intervalle permis",
-                  "« Ici », contre la barrière → l’optimum sous contrainte, atteint à la borne"
-                ],
-                "conclusion": "En maths, on écrit : sur un intervalle, on compare les valeurs de f aux bornes et aux extremums. Sous contrainte, l’optimum peut être une borne."
+                  "En maths, on écrit : sur un intervalle, on compare les valeurs de f aux bornes et aux extremums. Sous contrainte, l’optimum peut être une borne."
+                ]
               }
             },
             "metadonnees": {
@@ -4739,8 +4579,8 @@
                   "enonce": "L’atelier coud au plus 120 cabas : 360 − 12x ≤ 120. Quels prix sont permis ?",
                   "options": [
                     {
-                      "id": "les-prix-x-20-car-diviser-par-moins-12-c-4d17fab9",
-                      "libelle": "Les prix x ≥ 20, car diviser par −12 change le sens"
+                      "id": "les-prix-x-20-5d9b842d",
+                      "libelle": "Les prix x ≥ 20"
                     },
                     {
                       "id": "les-prix-x-20-en-gardant-le-sens-f0d36971",
@@ -4808,8 +4648,8 @@
           },
           {
             "questionId": "b2-07-a4-capacite",
-            "bonneReponse": "Les prix x ≥ 20, car diviser par −12 change le sens",
-            "optionId": "les-prix-x-20-car-diviser-par-moins-12-c-4d17fab9",
+            "bonneReponse": "Les prix x ≥ 20",
+            "optionId": "les-prix-x-20-5d9b842d",
             "confusions": [
               {
                 "id": "sens-inegalite-ln-negatif",
@@ -4859,8 +4699,8 @@
             "enonce": "L’atelier coud au plus 120 cabas : 360 − 12x ≤ 120. Quels prix sont permis ?",
             "options": [
               {
-                "id": "les-prix-x-20-car-diviser-par-moins-12-c-4d17fab9",
-                "libelle": "Les prix x ≥ 20, car diviser par −12 change le sens"
+                "id": "les-prix-x-20-5d9b842d",
+                "libelle": "Les prix x ≥ 20"
               },
               {
                 "id": "les-prix-x-20-en-gardant-le-sens-f0d36971",
@@ -5270,8 +5110,8 @@
                   "enonce": "C′(x) ≥ 0 ⇔ e^(−0,1x) ≤ 0,25 ⇔ −0,1x ≤ ln 0,25. Que donne la dernière étape ?",
                   "options": [
                     {
-                      "id": "x-ln-0-25-moins-0-1-car-diviser-par-moin-fd83c2d9",
-                      "libelle": "x ≥ ln 0,25 ÷ (−0,1), car diviser par −0,1 change le sens"
+                      "id": "x-ln-0-25-moins-0-1-ba19f019",
+                      "libelle": "x ≥ ln 0,25 ÷ (−0,1)"
                     },
                     {
                       "id": "x-ln-0-25-moins-0-1-en-gardant-le-sens-2b90a589",
@@ -5338,8 +5178,8 @@
           },
           {
             "questionId": "b2-07-a4-signe-cout",
-            "bonneReponse": "x ≥ ln 0,25 ÷ (−0,1), car diviser par −0,1 change le sens",
-            "optionId": "x-ln-0-25-moins-0-1-car-diviser-par-moin-fd83c2d9",
+            "bonneReponse": "x ≥ ln 0,25 ÷ (−0,1)",
+            "optionId": "x-ln-0-25-moins-0-1-ba19f019",
             "confusions": [
               {
                 "id": "sens-inegalite-ln-negatif",
@@ -5402,8 +5242,8 @@
             "enonce": "C′(x) ≥ 0 ⇔ e^(−0,1x) ≤ 0,25 ⇔ −0,1x ≤ ln 0,25. Que donne la dernière étape ?",
             "options": [
               {
-                "id": "x-ln-0-25-moins-0-1-car-diviser-par-moin-fd83c2d9",
-                "libelle": "x ≥ ln 0,25 ÷ (−0,1), car diviser par −0,1 change le sens"
+                "id": "x-ln-0-25-moins-0-1-ba19f019",
+                "libelle": "x ≥ ln 0,25 ÷ (−0,1)"
               },
               {
                 "id": "x-ln-0-25-moins-0-1-en-gardant-le-sens-2b90a589",
@@ -5471,14 +5311,14 @@
             }
           }
         },
-        "notes": "",
+        "notes": "• Correction de « 1 » : comme toute puissance d’exposant nul.\n• Correction de « Environ 5,13 % » : e^0,05 − 1.\n• Correction de « Environ 1,39 » : x = ln 4.\n• Correction de « u ≤ 800 » : la boucle tourne tant que l’objectif n’est pas atteint.\n• Correction de « 10x » : l’exposant descend devant et perd un.\n• Correction de « 3 » : la dérivée d’un nombre seul vaut 0.\n• Correction de « 0,5e^(0,5x) » : on multiplie par k.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-07-r-zero",
-            "bonneReponse": "1, comme toute puissance d’exposant nul",
-            "optionId": "1-comme-toute-puissance-d-exposant-nul-8d2c2051",
+            "bonneReponse": "1",
+            "optionId": "1-6b86b273",
             "confusions": [
               {
                 "id": "exponentielle-lue-comme-produit",
@@ -5488,8 +5328,8 @@
           },
           {
             "questionId": "b2-07-r-taux",
-            "bonneReponse": "e^0,05 − 1, soit environ 5,13 %",
-            "optionId": "e-0-05-moins-1-soit-environ-5-13-pct-b53080bf",
+            "bonneReponse": "Environ 5,13 %",
+            "optionId": "environ-5-13-pct-91781502",
             "confusions": [
               {
                 "id": "k-confondu-avec-taux",
@@ -5499,8 +5339,8 @@
           },
           {
             "questionId": "b2-07-r-equation",
-            "bonneReponse": "x = ln 4, soit environ 1,39",
-            "optionId": "x-ln-4-soit-environ-1-39-7cf95237",
+            "bonneReponse": "Environ 1,39",
+            "optionId": "environ-1-39-8c8cb049",
             "confusions": [
               {
                 "id": "seuil-par-division",
@@ -5510,8 +5350,8 @@
           },
           {
             "questionId": "b2-07-r-condition",
-            "bonneReponse": "u ≤ 800 : la boucle tourne tant que l’objectif n’est pas atteint",
-            "optionId": "u-800-la-boucle-tourne-tant-que-l-object-cdb83b07",
+            "bonneReponse": "u ≤ 800",
+            "optionId": "u-800-d756f142",
             "confusions": [
               {
                 "id": "condition-tant-que-inversee",
@@ -5532,8 +5372,8 @@
           },
           {
             "questionId": "b2-07-r-carre",
-            "bonneReponse": "10x : l’exposant descend devant et perd un",
-            "optionId": "10x-l-exposant-descend-devant-et-perd-un-75fab43e",
+            "bonneReponse": "10x",
+            "optionId": "10x-687f5e47",
             "confusions": [
               {
                 "id": "exposant-non-descendu",
@@ -5543,8 +5383,8 @@
           },
           {
             "questionId": "b2-07-r-constante",
-            "bonneReponse": "3 : la dérivée d’un nombre seul vaut 0",
-            "optionId": "3-la-derivee-d-un-nombre-seul-vaut-0-6fd347e6",
+            "bonneReponse": "3",
+            "optionId": "3-4e074085",
             "confusions": [
               {
                 "id": "constante-non-annulee",
@@ -5554,8 +5394,8 @@
           },
           {
             "questionId": "b2-07-r-exponentielle",
-            "bonneReponse": "0,5e^(0,5x) : on multiplie par k",
-            "optionId": "0-5e-0-5x-on-multiplie-par-k-ee28e392",
+            "bonneReponse": "0,5e^(0,5x)",
+            "optionId": "0-5e-0-5x-fd7fab35",
             "confusions": [
               {
                 "id": "derivee-de-l-exponentielle-sans-k",
@@ -5614,12 +5454,12 @@
             "enonce": "Que vaut e⁰ ?",
             "options": [
               {
-                "id": "1-comme-toute-puissance-d-exposant-nul-8d2c2051",
-                "libelle": "1, comme toute puissance d’exposant nul"
+                "id": "1-6b86b273",
+                "libelle": "1"
               },
               {
-                "id": "0-puisque-l-exposant-est-nul-584d1212",
-                "libelle": "0, puisque l’exposant est nul"
+                "id": "0-5feceb66",
+                "libelle": "0"
               }
             ]
           },
@@ -5628,12 +5468,12 @@
             "enonce": "Un modèle s’écrit a e^(0,05x). Quel est son taux d’évolution par unité ?",
             "options": [
               {
-                "id": "e-0-05-moins-1-soit-environ-5-13-pct-b53080bf",
-                "libelle": "e^0,05 − 1, soit environ 5,13 %"
+                "id": "environ-5-13-pct-91781502",
+                "libelle": "Environ 5,13 %"
               },
               {
-                "id": "exactement-5-pct-la-valeur-de-k-7e95f2f1",
-                "libelle": "Exactement 5 %, la valeur de k"
+                "id": "exactement-5-pct-dbb2e867",
+                "libelle": "Exactement 5 %"
               }
             ]
           },
@@ -5642,12 +5482,12 @@
             "enonce": "Quelle est la solution de eˣ = 4 ?",
             "options": [
               {
-                "id": "x-ln-4-soit-environ-1-39-7cf95237",
-                "libelle": "x = ln 4, soit environ 1,39"
+                "id": "environ-1-39-8c8cb049",
+                "libelle": "Environ 1,39"
               },
               {
-                "id": "x-4-e-soit-environ-1-47-92f37597",
-                "libelle": "x = 4 ÷ e, soit environ 1,47"
+                "id": "environ-1-47-fce58947",
+                "libelle": "Environ 1,47"
               }
             ]
           },
@@ -5656,12 +5496,12 @@
             "enonce": "Une boucle cherche le premier rang où u dépasse 800. Quelle condition écrire après « Tant que » ?",
             "options": [
               {
-                "id": "u-800-c-est-l-objectif-a-atteindre-c4fdc056",
-                "libelle": "u > 800 : c’est l’objectif à atteindre"
+                "id": "u-800-c66b3588",
+                "libelle": "u > 800"
               },
               {
-                "id": "u-800-la-boucle-tourne-tant-que-l-object-cdb83b07",
-                "libelle": "u ≤ 800 : la boucle tourne tant que l’objectif n’est pas atteint"
+                "id": "u-800-d756f142",
+                "libelle": "u ≤ 800"
               }
             ]
           },
@@ -5684,12 +5524,12 @@
             "enonce": "Quelle est la dérivée de 5x² ?",
             "options": [
               {
-                "id": "10x-l-exposant-descend-devant-et-perd-un-75fab43e",
-                "libelle": "10x : l’exposant descend devant et perd un"
+                "id": "10x-687f5e47",
+                "libelle": "10x"
               },
               {
-                "id": "5x-on-a-seulement-enleve-le-carre-ad67e55d",
-                "libelle": "5x : on a seulement enlevé le carré"
+                "id": "5x-ff6a421c",
+                "libelle": "5x"
               }
             ]
           },
@@ -5698,12 +5538,12 @@
             "enonce": "Quelle est la dérivée de 3x + 700 ?",
             "options": [
               {
-                "id": "3-la-derivee-d-un-nombre-seul-vaut-0-6fd347e6",
-                "libelle": "3 : la dérivée d’un nombre seul vaut 0"
+                "id": "3-4e074085",
+                "libelle": "3"
               },
               {
-                "id": "3-plus-700-chaque-terme-se-garde-60211d6b",
-                "libelle": "3 + 700 : chaque terme se garde"
+                "id": "3-plus-700-60d0522f",
+                "libelle": "3 + 700"
               }
             ]
           },
@@ -5712,12 +5552,12 @@
             "enonce": "Quelle est la dérivée de e^(0,5x) ?",
             "options": [
               {
-                "id": "0-5e-0-5x-on-multiplie-par-k-ee28e392",
-                "libelle": "0,5e^(0,5x) : on multiplie par k"
+                "id": "0-5e-0-5x-fd7fab35",
+                "libelle": "0,5e^(0,5x)"
               },
               {
-                "id": "e-0-5x-l-exponentielle-reste-la-meme-f8dd194e",
-                "libelle": "e^(0,5x) : l’exponentielle reste la même"
+                "id": "e-0-5x-c35bd0a5",
+                "libelle": "e^(0,5x)"
               }
             ]
           },
@@ -5754,8 +5594,8 @@
             "enonce": "f′(3) = 0. Quand f admet-elle un maximum en 3 ?",
             "options": [
               {
-                "id": "toujours-f-3-0-suffit-52860364",
-                "libelle": "Toujours : f′(3) = 0 suffit"
+                "id": "toujours-f2cd7e89",
+                "libelle": "Toujours"
               },
               {
                 "id": "quand-f-passe-de-plus-a-moins-en-3-183bf50b",
@@ -5936,15 +5776,8 @@
                 "image": "/assets/cours/b2-07/v1/plante-qui-multiplie.webp",
                 "imageAlt": "Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.",
                 "paragraphs": [
-                  "Chaque semaine, la plante devient une fois et demie plus haute que la semaine d’avant : plus elle est grande, plus elle gagne de centimètres."
-                ],
-                "items": [
-                  "La plante du pot « semaine 0 » → la valeur de départ u₀, ou a",
-                  "Le numéro de la semaine → le rang n, ou x",
-                  "La flèche × 1,5 → la raison q, ou e^k",
-                  "La hauteur atteinte → uₙ, ou f(x)"
-                ],
-                "conclusion": "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                  "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                ]
               }
             },
             "metadonnees": {
@@ -5975,14 +5808,8 @@
                 "image": "/assets/cours/b2-07/v1/deux-ballons.webp",
                 "imageAlt": "Deux ballons de même taille au départ, marqués a. À gauche, un enfant gonfle le sien, qui grossit, k > 0. À droite, l’autre ballon se dégonfle, k < 0.",
                 "paragraphs": [
-                  "Deux ballons partent de la même taille : l’un se gonfle à la pompe, l’autre se dégonfle."
-                ],
-                "items": [
-                  "La taille commune au départ, marquée a → a = f(0)",
-                  "Le ballon qu’on gonfle, k > 0 → f croissante",
-                  "Le ballon qui se dégonfle, k < 0 → f décroissante"
-                ],
-                "conclusion": "En maths, on écrit : f(x) = a e^(kx).\na est la valeur de départ : f(0) = a × e⁰ = a × 1 = a.\nk règle le sens : k > 0, f croît ; k < 0, f décroît.\ne^k est le coefficient multiplicateur d’une unité à la suivante.\nPour 1 000e^(0,02x) : a = 1 000 et e^0,02 ≈ 1,0202, soit + 2,02 % par unité, pas + 2 %."
+                  "En maths, on écrit : f(x) = a e^(kx).\na est la valeur de départ : f(0) = a × e⁰ = a × 1 = a.\nk règle le sens : k > 0, f croît ; k < 0, f décroît.\ne^k est le coefficient multiplicateur d’une unité à la suivante.\nPour 1 000e^(0,02x) : a = 1 000 et e^0,02 ≈ 1,0202, soit + 2,02 % par unité, pas + 2 %."
+                ]
               }
             },
             "metadonnees": {
@@ -6013,15 +5840,8 @@
                 "image": "/assets/cours/b2-07/v1/bouton-retour.webp",
                 "imageAlt": "Une machine en bois : la carte 1,609 entre, la carte 5 ressort par la flèche eˣ. Dessous, une flèche repart de 5 vers 1,609 en passant par un gros bouton ln, qu’un enfant appuie.",
                 "paragraphs": [
-                  "La machine transforme 1,609 en 5 ; son bouton retour fait le chemin inverse et rend 1,609."
-                ],
-                "items": [
-                  "La flèche eˣ de la machine → la fonction exponentielle",
-                  "Le bouton ln → la fonction logarithme népérien",
-                  "La carte 1,609 qui entre → l’exposant x",
-                  "La carte 5 qui ressort → y = eˣ"
-                ],
-                "conclusion": "En maths, on écrit : eˣ = y ⇔ x = ln y, pour y > 0. ln défait l’exponentielle comme ÷ défait × : ln 5 ≈ 1,609, touche ln, pas log."
+                  "En maths, on écrit : eˣ = y ⇔ x = ln y, pour y > 0. ln défait l’exponentielle comme ÷ défait × : ln 5 ≈ 1,609, touche ln, pas log."
+                ]
               }
             },
             "metadonnees": {
@@ -6052,14 +5872,8 @@
                 "image": "/assets/cours/b2-07/v1/plante-et-fenetre.webp",
                 "imageAlt": "Une plante grimpante monte vers le rebord d’une fenêtre, marqué d’un trait rouge 10. Le long de la tige, des traits numérotés de 0 à 6 marquent les semaines ; l’enfant montre le trait 6, la semaine où la tige atteint le rebord.",
                 "paragraphs": [
-                  "La plante monte vers le rebord de la fenêtre. Plutôt que de mesurer chaque semaine, on calcule d’un coup la semaine où elle l’atteint."
-                ],
-                "items": [
-                  "Le rebord de la fenêtre, trait 10 → le seuil",
-                  "La hauteur de la plante → qⁿ, ici 1,5ⁿ",
-                  "Le trait 6, que montre le doigt → le plus petit entier n tel que qⁿ ≥ seuil"
-                ],
-                "conclusion": "En maths, on écrit : 1,5ⁿ ≥ 10 ⇔ n ≥ ln 10 ÷ ln 1,5 ≈ 5,68, donc n = 6 : on garde l’entier juste au-dessus. Si q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité."
+                  "En maths, on écrit : 1,5ⁿ ≥ 10 ⇔ n ≥ ln 10 ÷ ln 1,5 ≈ 5,68, donc n = 6 : on garde l’entier juste au-dessus. Si q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité."
+                ]
               }
             },
             "metadonnees": {
@@ -6098,14 +5912,8 @@
                 "image": "/assets/cours/b2-07/v1/verre-cuillere.webp",
                 "imageAlt": "Un enfant verse de l’eau dans un grand verre à moitié plein avec une cuillère, et compte sur ses doigts : trois doigts levés. Une flèche circulaire autour de la cuillère, et l’étiquette n = 3.",
                 "paragraphs": [
-                  "On verse de l’eau dans le verre, encore et encore, en comptant les tours sur ses doigts : trois doigts levés, n = 3."
-                ],
-                "items": [
-                  "La flèche qui tourne autour de la cuillère → la boucle, qui refait les mêmes instructions",
-                  "Les doigts levés, n = 3 → le compteur n, le rang atteint",
-                  "L’eau dans le verre → la valeur u, mise à jour à chaque tour"
-                ],
-                "conclusion": "En maths, on écrit : à chaque tour, n ← n + 1 puis u ← u × q. Une boucle refait les mêmes instructions ; le compteur dit combien de fois."
+                  "En maths, on écrit : à chaque tour, n ← n + 1 puis u ← u × q. Une boucle refait les mêmes instructions ; le compteur dit combien de fois."
+                ]
               }
             },
             "metadonnees": {
@@ -6136,14 +5944,8 @@
                 "image": "/assets/cours/b2-07/v1/pas-encore-plein.webp",
                 "imageAlt": "L’enfant devant le grand verre marqué d’un trait rouge plein. Il pense « pas encore… » et continue de verser. À côté, l’eau atteint le trait : il pose la cuillère, « fini ! ».",
                 "paragraphs": [
-                  "Tant que l’eau n’atteint pas le trait rouge « plein », on verse encore. Dès qu’elle l’atteint, on s’arrête."
-                ],
-                "items": [
-                  "Le trait rouge « plein » → le seuil, ici 1 000",
-                  "La pensée « pas encore… » → la condition u < 1 000, vraie tant qu’on n’a pas fini",
-                  "« Fini ! », la cuillère posée → la sortie de la boucle, puis Afficher n"
-                ],
-                "conclusion": "En maths, on écrit : objectif u ≥ 1 000, boucle « Tant que u < 1 000 » ; pour descendre sous 500, « Tant que u ≥ 500 ».\nAprès « Tant que », on écrit le contraire de l’objectif ; à la fin, Afficher n.\nLa plante de la fenêtre : u ← 1 ; n ← 0 ; Tant que u < 10 : n ← n + 1, u ← u × 1,5 ; Afficher n, soit 6.\nC’est le rang que donne ln : ln 10 ÷ ln 1,5 ≈ 5,68, arrondi au-dessus."
+                  "En maths, on écrit : objectif u ≥ 1 000, boucle « Tant que u < 1 000 » ; pour descendre sous 500, « Tant que u ≥ 500 ».\nAprès « Tant que », on écrit le contraire de l’objectif ; à la fin, Afficher n.\nLa plante de la fenêtre : u ← 1 ; n ← 0 ; Tant que u < 10 : n ← n + 1, u ← u × 1,5 ; Afficher n, soit 6.\nC’est le rang que donne ln : ln 10 ÷ ln 1,5 ≈ 5,68, arrondi au-dessus."
+                ]
               }
             },
             "metadonnees": {
@@ -6199,10 +6001,6 @@
                   {
                     "rubrique": "La capacité",
                     "contenu": "L’atelier coud au plus 120 cabas par semaine."
-                  },
-                  {
-                    "rubrique": "Les questions d’Hélène",
-                    "contenu": "Quel prix rapporte le bénéfice le plus élevé ? Ce prix reste-t-il le bon si l’atelier ne peut pas coudre toute la demande ?"
                   }
                 ]
               }
@@ -6243,15 +6041,8 @@
                 "image": "/assets/cours/b2-07/v1/velo-sur-la-colline.webp",
                 "imageAlt": "Une colline vue de côté et trois fois le même enfant à vélo : il monte en pédalant fort, flèche verte +, roule à plat au sommet, trait bleu 0, puis descend, flèche rouge −. Sous chaque roue, un petit segment suit la pente.",
                 "paragraphs": [
-                  "Le vélo monte la colline, roule à plat tout en haut, puis redescend."
-                ],
-                "items": [
-                  "Le segment sous la roue → la tangente au point d’abscisse a",
-                  "La montée, flèche verte + → f′(a) > 0",
-                  "Le plat du sommet, trait bleu 0 → f′(a) = 0",
-                  "La descente, flèche rouge − → f′(a) < 0"
-                ],
-                "conclusion": "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente : elle dit de combien f monte, juste là."
+                  "En maths, on écrit : f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente : elle dit de combien f monte, juste là."
+                ]
               }
             },
             "metadonnees": {
@@ -6559,14 +6350,8 @@
                 "image": "/assets/cours/b2-07/v1/boule-de-neige.webp",
                 "imageAlt": "Une pente enneigée : un enfant pousse une boule de neige qui roule en grossissant, petite, moyenne, puis très grosse. Derrière chaque boule, des traits de vitesse de plus en plus longs.",
                 "paragraphs": [
-                  "La boule de neige roule dans la pente : plus elle est grosse, plus elle ramasse de neige à chaque tour."
-                ],
-                "items": [
-                  "La taille de la boule → la valeur a e^(kx)",
-                  "La neige ramassée à chaque tour → la dérivée a k e^(kx)",
-                  "Les traits de vitesse, plus longs derrière la plus grosse → la dérivée, proportionnelle à la valeur"
-                ],
-                "conclusion": "En maths, on écrit : (e^(kx))′ = k e^(kx), donc (a e^(kx))′ = a k e^(kx) : la vitesse de croissance est k fois la valeur. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                  "En maths, on écrit : (e^(kx))′ = k e^(kx), donc (a e^(kx))′ = a k e^(kx) : la vitesse de croissance est k fois la valeur. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k."
+                ]
               }
             },
             "metadonnees": {
@@ -6730,14 +6515,8 @@
                 "image": "/assets/cours/b2-07/v1/panneaux-de-la-route.webp",
                 "imageAlt": "Une route de montagne qui monte puis descend. Avant la montée, un panneau vert avec une flèche montante et le signe + ; avant la descente, un panneau rouge avec une flèche descendante et le signe −. Une petite voiture jaune suit la route.",
                 "paragraphs": [
-                  "Au bord de la route, un panneau annonce une montée ou une descente. Il ne dit pas à quelle altitude roule la voiture."
-                ],
-                "items": [
-                  "Le panneau vert + → f′ > 0 : f croissante",
-                  "Le panneau rouge − → f′ < 0 : f décroissante",
-                  "L’altitude de la voiture → la valeur f(x), que le signe de f′ ne donne pas"
-                ],
-                "conclusion": "En maths, on écrit : f′ > 0 sur un intervalle ⇒ f croissante sur cet intervalle ; f′ < 0 ⇒ f décroissante. Le signe de f′ donne le sens ; le signe de f n’en dit rien."
+                  "En maths, on écrit : f′ > 0 sur un intervalle ⇒ f croissante sur cet intervalle ; f′ < 0 ⇒ f décroissante. Le signe de f′ donne le sens ; le signe de f n’en dit rien."
+                ]
               }
             },
             "metadonnees": {
@@ -6768,15 +6547,8 @@
                 "image": "/assets/cours/b2-07/v1/carte-du-trajet.webp",
                 "imageAlt": "Une carte de balade dessinée par un enfant : le sentier part du départ, monte jusqu’à un sommet marqué d’un drapeau, puis descend vers l’arrivée. Au-dessus, de grandes flèches montante puis descendante ; sous chaque point clé, une étiquette d’altitude à remplir.",
                 "paragraphs": [
-                  "Avant la balade, on dessine la carte : où le sentier monte, où il descend, et l’altitude des points clés."
-                ],
-                "items": [
-                  "Les panneaux départ et arrivée → les bornes de l’intervalle, sur la ligne x",
-                  "La flèche verte, puis la flèche rouge → la ligne des variations, ↗ puis ↘",
-                  "Le drapeau du sommet → la valeur de x où f′ change de signe",
-                  "Les étiquettes « Altitude : ___ » → les valeurs de f à écrire au bout des flèches"
-                ],
-                "conclusion": "En maths, on écrit : le tableau de variation résume f en trois lignes : une ligne x, une ligne du signe de f′, une ligne de flèches ↗ ↘ avec les valeurs de f aux bornes et là où le sens change."
+                  "En maths, on écrit : le tableau de variation résume f en trois lignes : une ligne x, une ligne du signe de f′, une ligne de flèches ↗ ↘ avec les valeurs de f aux bornes et là où le sens change."
+                ]
               }
             },
             "metadonnees": {
@@ -6891,14 +6663,8 @@
                 "image": "/assets/cours/b2-07/v1/sommet-de-la-colline.webp",
                 "imageAlt": "L’enfant à vélo s’arrête au sommet arrondi d’une colline, un drapeau planté, étiquette sommet. Plus loin, une autre route monte, fait un petit replat, puis continue de monter ; sur le replat, un panneau barré pas un sommet.",
                 "paragraphs": [
-                  "Le vélo arrive en haut de la colline : il a fini de monter et va redescendre. Plus loin, la route fait un replat, puis remonte."
-                ],
-                "items": [
-                  "Le drapeau « sommet » → un maximum : f′ passe de + à −",
-                  "Le replat barré « pas un sommet » → f′ = 0 sans changement de signe : pas d’extremum",
-                  "La hauteur du drapeau → la valeur du maximum, f(a)"
-                ],
-                "conclusion": "En maths, on écrit : si f′ s’annule en a en passant de + à −, f(a) est un maximum ; de − à + : un minimum ; sans changement de signe, pas d’extremum."
+                  "En maths, on écrit : si f′ s’annule en a en passant de + à −, f(a) est un maximum ; de − à + : un minimum ; sans changement de signe, pas d’extremum."
+                ]
               }
             },
             "metadonnees": {
@@ -6929,14 +6695,8 @@
                 "image": "/assets/cours/b2-07/v1/barriere-sur-le-chemin.webp",
                 "imageAlt": "Une colline avec un drapeau au sommet. Sur le chemin qui monte, une barrière blanche et rouge ferme le passage avant le sommet. L’enfant, arrêté contre la barrière, lève les bras près de l’étiquette ici.",
                 "paragraphs": [
-                  "Une barrière ferme le chemin avant le sommet : le point le plus haut qu’on peut atteindre est contre la barrière, « ici »."
-                ],
-                "items": [
-                  "La barrière → une borne de l’intervalle, fixée par une contrainte",
-                  "Le drapeau hors d’atteinte → l’extremum situé hors de l’intervalle permis",
-                  "« Ici », contre la barrière → l’optimum sous contrainte, atteint à la borne"
-                ],
-                "conclusion": "En maths, on écrit : sur un intervalle, on compare les valeurs de f aux bornes et aux extremums. Sous contrainte, l’optimum peut être une borne."
+                  "En maths, on écrit : sur un intervalle, on compare les valeurs de f aux bornes et aux extremums. Sous contrainte, l’optimum peut être une borne."
+                ]
               }
             },
             "metadonnees": {

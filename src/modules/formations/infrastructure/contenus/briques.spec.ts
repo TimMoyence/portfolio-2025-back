@@ -30,20 +30,18 @@ const SOCLE_D_IMAGE: Parameters<typeof pourComprendre>[0] = {
 const SCENE: Parameters<typeof pourComprendre>[1] = {
   fichier: 'velo.webp',
   imageAlt: 'Un vélo monte une colline, roule à plat au sommet, puis descend.',
-  scene: 'Le vélo monte, roule à plat, puis redescend.',
   regle: 'f′(a) est la pente de la tangente.',
-  correspondances: [
-    ['La montée', 'f′(a) > 0'],
-    ['Le plat du sommet', 'f′(a) = 0'],
-    ['La descente', 'f′(a) < 0'],
-  ],
 };
 
 describe('pourComprendreDans', () => {
-  it('RET-05 · sert la phrase, puis chaque correspondance image → cours, puis la règle en conclusion', () => {
-    expect(
-      pourComprendre(SOCLE_D_IMAGE, SCENE, 'Question : la pente en haut ?'),
-    ).toMatchObject({
+  it('PC-1 · sert le titre, l’image et la règle en un seul paragraphe, ni items ni conclusion', () => {
+    const ecran = pourComprendre(
+      SOCLE_D_IMAGE,
+      SCENE,
+      'Question : la pente en haut ?',
+    );
+
+    expect(ecran).toMatchObject({
       notes: '• Question : la pente en haut ?',
       proprietes: {
         presentation: {
@@ -51,53 +49,22 @@ describe('pourComprendreDans', () => {
           props: {
             title: 'La pente sous le vélo',
             image: '/assets/cours/b2-99/v1/velo.webp',
-            paragraphs: ['Le vélo monte, roule à plat, puis redescend.'],
-            items: [
-              'La montée → f′(a) > 0',
-              'Le plat du sommet → f′(a) = 0',
-              'La descente → f′(a) < 0',
-            ],
-            conclusion:
+            imageAlt:
+              'Un vélo monte une colline, roule à plat au sommet, puis descend.',
+            paragraphs: [
               'En maths, on écrit : f′(a) est la pente de la tangente.',
+            ],
           },
         },
       },
     });
+    expect(
+      Object.keys(ecran.proprietes.presentation?.props ?? {}),
+    ).toStrictEqual(['title', 'image', 'imageAlt', 'paragraphs']);
   });
 
   it('RET-09 · ne sert aucune note quand l’écran n’a pas de relance', () => {
     expect(pourComprendre(SOCLE_D_IMAGE, SCENE).notes).toBe('');
-  });
-
-  it('sert la quatrième correspondance quand l’écran en donne quatre', () => {
-    const ecran = pourComprendre(
-      SOCLE_D_IMAGE,
-      {
-        ...SCENE,
-        correspondances: [
-          ['La montée', 'f′(a) > 0'],
-          ['Le plat du sommet', 'f′(a) = 0'],
-          ['La descente', 'f′(a) < 0'],
-          ['Le segment sous la roue', 'la tangente'],
-        ],
-      },
-      'Question : la pente en haut ?',
-    );
-
-    expect(ecran).toMatchObject({
-      proprietes: {
-        presentation: {
-          props: {
-            items: [
-              'La montée → f′(a) > 0',
-              'Le plat du sommet → f′(a) = 0',
-              'La descente → f′(a) < 0',
-              'Le segment sous la roue → la tangente',
-            ],
-          },
-        },
-      },
-    });
   });
 });
 

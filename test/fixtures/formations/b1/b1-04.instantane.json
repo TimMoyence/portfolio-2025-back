@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "462905e17e69570cf45a4c5100580b297a41a89604f338c23019af64e6fb9b6e",
+  "empreinte": "b215972dc1670d6f5c99d8ef76d1f429326d6b86d5445a8a500193e83d53f694",
   "sujet": {
     "id": "b1-04-series-deux-variables",
     "titre": "Séries à deux variables : ajuster et prévoir",
@@ -27,12 +27,12 @@
             "enonce": "Sur la droite y = 2x + 3, que vaut y pour x = 4 ?",
             "options": [
               {
-                "id": "3-4-plus-2-14-86459ba9",
-                "libelle": "3 × 4 + 2 = 14"
+                "id": "14-8527a891",
+                "libelle": "14"
               },
               {
-                "id": "2-4-plus-3-11-13308bd2",
-                "libelle": "2 × 4 + 3 = 11"
+                "id": "11-4fc82b26",
+                "libelle": "11"
               }
             ],
             "metadonnees": {
@@ -88,12 +88,12 @@
             "enonce": "Trois mois : budgets de publicité 100, 200 et 300 € ; chiffres d’affaires 5, 9 et 10 k€. Quel point résume les trois mois ?",
             "options": [
               {
-                "id": "600-24-les-sommes-8494fc24",
-                "libelle": "(600 ; 24), les sommes"
+                "id": "600-24-b81f56d9",
+                "libelle": "(600 ; 24)"
               },
               {
-                "id": "200-8-la-moyenne-des-budgets-et-la-moyen-747f3e95",
-                "libelle": "(200 ; 8), la moyenne des budgets et la moyenne des chiffres d’affaires"
+                "id": "200-8-69837005",
+                "libelle": "(200 ; 8)"
               }
             ]
           },
@@ -152,10 +152,6 @@
                   {
                     "rubrique": "Le premier mois",
                     "contenu": "Janvier : 400 € de publicité, 21 000 € de chiffre d’affaires."
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« En décembre, je mettrais 1 500 € de publicité. Quel chiffre d’affaires attendre, et peut-on s’y fier ? »"
                   }
                 ]
               }
@@ -228,14 +224,8 @@
                 "image": "/assets/cours/b1-04/v1/plateau-equilibre.webp",
                 "imageAlt": "Dessin : un enfant tient un grand plateau sur un seul doigt ; une douzaine de biscuits éparpillés dessus, plus serrés vers un coin ; le plateau reste à plat, un autre enfant s’en étonne.",
                 "paragraphs": [
-                  "Les biscuits sont éparpillés sur le plateau ; il tient à plat sur un seul doigt, glissé là où ils pèsent le plus."
-                ],
-                "items": [
-                  "Le plateau → le repère, x en abscisse, y en ordonnée",
-                  "Un biscuit → un point (xᵢ ; yᵢ), un mois",
-                  "Le doigt sous le plateau → le point moyen G(x̄ ; ȳ)"
-                ],
-                "conclusion": "En maths, on écrit : chaque mois devient un point (x ; y) du nuage de points ; le point moyen G(x̄ ; ȳ) est le centre d’équilibre du nuage."
+                  "En maths, on écrit : chaque mois devient un point (x ; y) du nuage de points ; le point moyen G(x̄ ; ȳ) est le centre d’équilibre du nuage."
+                ]
               }
             },
             "metadonnees": {
@@ -321,15 +311,8 @@
                 "image": "/assets/cours/b1-04/v1/baton-ficelles.webp",
                 "imageAlt": "Dessin : une dizaine de cailloux qui montent de gauche à droite ; un long bâton posé en travers ; de chaque caillou, une petite ficelle verticale tendue jusqu’au bâton ; un enfant ajuste le bâton.",
                 "paragraphs": [
-                  "Un bâton est posé entre les cailloux ; une ficelle tendue relie chaque caillou au bâton, et on le pousse pour que les ficelles soient, ensemble, les plus courtes."
-                ],
-                "items": [
-                  "Les cailloux → les points du nuage",
-                  "Le bâton → la droite d’ajustement y = ax + b",
-                  "Une ficelle verticale → l’écart entre yᵢ et axᵢ + b",
-                  "Le bâton le plus près de tous → la droite des moindres carrés"
-                ],
-                "conclusion": "En maths, on écrit : la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible."
+                  "En maths, on écrit : la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible."
+                ]
               }
             },
             "metadonnees": {
@@ -808,14 +791,8 @@
                 "image": "/assets/cours/b1-04/v1/oiseaux-vols.webp",
                 "imageAlt": "Dessin : un ciel clair ; à gauche, des oiseaux en file presque parfaite qui monte vers la droite ; au centre, une file presque parfaite qui descend ; à droite, des oiseaux éparpillés en tous sens ; deux enfants les regardent.",
                 "paragraphs": [
-                  "Trois vols d’oiseaux dans le ciel : une file qui monte, une file qui descend, et une volée éparpillée sans direction."
-                ],
-                "items": [
-                  "La file qui monte → r proche de 1",
-                  "La file qui descend → r proche de −1, un aussi bon alignement",
-                  "La volée éparpillée → r proche de 0 : pas d’ajustement affine"
-                ],
-                "conclusion": "En maths, on écrit : le coefficient de corrélation r, entre −1 et 1, dit si les points sont bien alignés : proche de 1 ou de −1, oui ; proche de 0, non."
+                  "En maths, on écrit : le coefficient de corrélation r, entre −1 et 1, dit si les points sont bien alignés : proche de 1 ou de −1, oui ; proche de 0, non."
+                ]
               }
             },
             "metadonnees": {
@@ -901,14 +878,8 @@
                 "image": "/assets/cours/b1-04/v1/pluie-parapluies.webp",
                 "imageAlt": "Dessin : une rue sous un gros nuage qui pleut ; quatre enfants en bottes de pluie tiennent un parapluie ouvert ; un cinquième, à l’abri, tient un parapluie fermé et porte des baskets.",
                 "paragraphs": [
-                  "Sous l’averse, tous sortent bottes et parapluie ; les parapluies ne font pas pousser les bottes : c’est la pluie qui fait sortir les deux."
-                ],
-                "items": [
-                  "Les parapluies ouverts → une première série",
-                  "Les bottes → une seconde série, liée à la première",
-                  "La pluie → le facteur caché, cause commune des deux"
-                ],
-                "conclusion": "En maths, on écrit : une corrélation forte dit que deux séries varient ensemble ; elle ne prouve pas que l’une est la cause de l’autre. Souvent, un facteur caché fait varier les deux."
+                  "En maths, on écrit : une corrélation forte dit que deux séries varient ensemble ; elle ne prouve pas que l’une est la cause de l’autre. Souvent, un facteur caché fait varier les deux."
+                ]
               }
             },
             "metadonnees": {
@@ -1320,12 +1291,12 @@
                   "enonce": "Théo propose d’offrir un chocolat chaud à chaque client pour vendre plus de jeux. Que lui répondre ?",
                   "options": [
                     {
-                      "id": "bonne-idee-r-est-proche-de-1-2d8fe609",
-                      "libelle": "Bonne idée : r est proche de 1"
+                      "id": "bonne-idee-bade50fd",
+                      "libelle": "Bonne idée"
                     },
                     {
-                      "id": "la-liaison-ne-prouve-pas-une-cause-l-hiv-825bc530",
-                      "libelle": "La liaison ne prouve pas une cause : l’hiver fait monter les deux"
+                      "id": "la-liaison-ne-prouve-pas-une-cause-21942ac2",
+                      "libelle": "La liaison ne prouve pas une cause"
                     }
                   ]
                 }
@@ -1339,12 +1310,12 @@
                   "enonce": "Entre la température et les chocolats servis, r = −0,97. Un ajustement affine est-il justifié ?",
                   "options": [
                     {
-                      "id": "non-r-est-negatif-e5c52dd4",
-                      "libelle": "Non : r est négatif"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-r-est-proche-de-moins-1-e5426d31",
-                      "libelle": "Oui : r est proche de −1"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -1358,12 +1329,12 @@
                   "enonce": "Inès lit le coefficient de corrélation comme le nombre de jeux vendus en plus par chocolat servi. A-t-elle raison ?",
                   "options": [
                     {
-                      "id": "non-r-mesure-l-alignement-le-nombre-par-b1d09b62",
-                      "libelle": "Non : r mesure l’alignement, le nombre par chocolat est la pente a"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-r-est-le-coefficient-de-x-02d71343",
-                      "libelle": "Oui : r est le coefficient de x"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -1404,12 +1375,12 @@
             "enonce": "Les budgets de publicité observés vont de 400 € à 1 300 €. Que vaut la prévision du CA pour 5 000 € de publicité ?",
             "options": [
               {
-                "id": "une-prevision-tres-fragile-5-000-eur-est-571a53e7",
-                "libelle": "Une prévision très fragile : 5 000 € est loin des données"
+                "id": "une-prevision-tres-fragile-dd9d0186",
+                "libelle": "Une prévision très fragile"
               },
               {
-                "id": "une-prevision-sure-la-droite-est-bien-aj-ff269071",
-                "libelle": "Une prévision sûre : la droite est bien ajustée"
+                "id": "une-prevision-sure-127f625b",
+                "libelle": "Une prévision sûre"
               }
             ]
           },
@@ -1418,8 +1389,8 @@
             "enonce": "Le rang 0 est l’année 2020 et y = 2x + 50. Quel x pour prévoir 2027 ?",
             "options": [
               {
-                "id": "x-7-le-rang-de-2027-a61775b2",
-                "libelle": "x = 7, le rang de 2027"
+                "id": "x-7-71ecbb7b",
+                "libelle": "x = 7"
               },
               {
                 "id": "x-2027-25742793",
@@ -1447,14 +1418,8 @@
                 "image": "/assets/cours/b1-04/v1/pierres-brouillard.webp",
                 "imageAlt": "Dessin : une rivière traversée par un chemin de grosses pierres plates ; au soleil, un enfant saute d’une pierre à l’autre ; plus loin, les pierres disparaissent dans un épais brouillard ; un autre enfant y tend prudemment le pied.",
                 "paragraphs": [
-                  "On saute sans crainte d’une pierre à l’autre là où on les voit ; plus loin, le chemin entre dans le brouillard et chaque pas devient un pari."
-                ],
-                "items": [
-                  "Les pierres au soleil → les données observées",
-                  "Sauter entre deux pierres visibles → interpoler",
-                  "Avancer dans le brouillard → extrapoler, avec réserve"
-                ],
-                "conclusion": "En maths, on écrit : prévoir entre les données observées, c’est interpoler ; prévoir au-delà, c’est extrapoler, avec d’autant plus de réserve qu’on s’éloigne."
+                  "En maths, on écrit : prévoir entre les données observées, c’est interpoler ; prévoir au-delà, c’est extrapoler, avec d’autant plus de réserve qu’on s’éloigne."
+                ]
               }
             },
             "metadonnees": {
@@ -1540,15 +1505,8 @@
                 "image": "/assets/cours/b1-04/v1/chambranle-traits.webp",
                 "imageAlt": "Dessin : l’encadrement d’une porte en bois ; une colonne de petits traits au crayon qui montent ; un enfant dos au montant, la main sur la tête ; plus haut, un ruban adhésif rouge et un petit dessin de manège punaisé.",
                 "paragraphs": [
-                  "Un trait au crayon à chaque anniversaire, qui monte régulièrement ; plus haut, un ruban rouge marque la taille du grand manège."
-                ],
-                "items": [
-                  "Les traits au crayon → les valeurs observées",
-                  "La montée régulière → la droite y = ax + b",
-                  "Le ruban rouge → le seuil à dépasser",
-                  "Le premier anniversaire au-dessus du ruban → le premier rang entier solution"
-                ],
-                "conclusion": "En maths, on écrit : pour savoir quand la droite atteint un seuil, on résout ax + b > seuil, puis on retient le premier rang entier qui convient."
+                  "En maths, on écrit : pour savoir quand la droite atteint un seuil, on résout ax + b > seuil, puis on retient le premier rang entier qui convient."
+                ]
               }
             },
             "metadonnees": {
@@ -1870,12 +1828,12 @@
                   "enonce": "Proposition P : « L’espérance de vie des femmes nées après 2006 restera inférieure ou égale à 86 ans. » Selon D, P est-elle vraie ?",
                   "options": [
                     {
-                      "id": "vraie-0-1x-plus-84-2-86-donne-x-18-on-re-953e5bd1",
-                      "libelle": "Vraie : 0,1x + 84,2 = 86 donne x = 18, on reste à 86 ans"
+                      "id": "vraie-8be08e9b",
+                      "libelle": "Vraie"
                     },
                     {
-                      "id": "fausse-d-depasse-86-ans-pour-les-femmes-a552fc90",
-                      "libelle": "Fausse : D dépasse 86 ans pour les femmes nées à partir de 2025"
+                      "id": "fausse-0d57917b",
+                      "libelle": "Fausse"
                     }
                   ]
                 }
@@ -2043,12 +2001,12 @@
             "enonce": "Sur la droite y = 2x + 3, que vaut y pour x = 4 ?",
             "options": [
               {
-                "id": "3-4-plus-2-14-86459ba9",
-                "libelle": "3 × 4 + 2 = 14"
+                "id": "14-8527a891",
+                "libelle": "14"
               },
               {
-                "id": "2-4-plus-3-11-13308bd2",
-                "libelle": "2 × 4 + 3 = 11"
+                "id": "11-4fc82b26",
+                "libelle": "11"
               }
             ],
             "metadonnees": {
@@ -2061,14 +2019,14 @@
           },
           "delaiMs": 0
         },
-        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du collège : dans y = ax + b, a multiplie x, b s’ajoute.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.",
+        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du collège : dans y = ax + b, a multiplie x, b s’ajoute.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « 11 » : 2 × 4 + 3.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b1-04-a1-diagnostic-droite",
-            "bonneReponse": "2 × 4 + 3 = 11",
-            "optionId": "2-4-plus-3-11-13308bd2",
+            "bonneReponse": "11",
+            "optionId": "11-4fc82b26",
             "confusions": [
               {
                 "id": "pente-ordonnee-inversees",
@@ -2083,12 +2041,12 @@
             "enonce": "Sur la droite y = 2x + 3, que vaut y pour x = 4 ?",
             "options": [
               {
-                "id": "3-4-plus-2-14-86459ba9",
-                "libelle": "3 × 4 + 2 = 14"
+                "id": "14-8527a891",
+                "libelle": "14"
               },
               {
-                "id": "2-4-plus-3-11-13308bd2",
-                "libelle": "2 × 4 + 3 = 11"
+                "id": "11-4fc82b26",
+                "libelle": "11"
               }
             ]
           }
@@ -2145,12 +2103,12 @@
             "enonce": "Trois mois : budgets de publicité 100, 200 et 300 € ; chiffres d’affaires 5, 9 et 10 k€. Quel point résume les trois mois ?",
             "options": [
               {
-                "id": "600-24-les-sommes-8494fc24",
-                "libelle": "(600 ; 24), les sommes"
+                "id": "600-24-b81f56d9",
+                "libelle": "(600 ; 24)"
               },
               {
-                "id": "200-8-la-moyenne-des-budgets-et-la-moyen-747f3e95",
-                "libelle": "(200 ; 8), la moyenne des budgets et la moyenne des chiffres d’affaires"
+                "id": "200-8-69837005",
+                "libelle": "(200 ; 8)"
               }
             ]
           },
@@ -2169,14 +2127,14 @@
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « (200 ; 8) » : la moyenne des budgets et la moyenne des chiffres d’affaires.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b1-04-a1-vote-point-moyen",
-            "bonneReponse": "(200 ; 8), la moyenne des budgets et la moyenne des chiffres d’affaires",
-            "optionId": "200-8-la-moyenne-des-budgets-et-la-moyen-747f3e95",
+            "bonneReponse": "(200 ; 8)",
+            "optionId": "200-8-69837005",
             "confusions": [
               {
                 "id": "point-moyen-confondu",
@@ -2202,12 +2160,12 @@
             "enonce": "Trois mois : budgets de publicité 100, 200 et 300 € ; chiffres d’affaires 5, 9 et 10 k€. Quel point résume les trois mois ?",
             "options": [
               {
-                "id": "600-24-les-sommes-8494fc24",
-                "libelle": "(600 ; 24), les sommes"
+                "id": "600-24-b81f56d9",
+                "libelle": "(600 ; 24)"
               },
               {
-                "id": "200-8-la-moyenne-des-budgets-et-la-moyen-747f3e95",
-                "libelle": "(200 ; 8), la moyenne des budgets et la moyenne des chiffres d’affaires"
+                "id": "200-8-69837005",
+                "libelle": "(200 ; 8)"
               }
             ]
           },
@@ -2268,10 +2226,6 @@
                   {
                     "rubrique": "Le premier mois",
                     "contenu": "Janvier : 400 € de publicité, 21 000 € de chiffre d’affaires."
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« En décembre, je mettrais 1 500 € de publicité. Quel chiffre d’affaires attendre, et peut-on s’y fier ? »"
                   }
                 ]
               }
@@ -2358,14 +2312,8 @@
                 "image": "/assets/cours/b1-04/v1/plateau-equilibre.webp",
                 "imageAlt": "Dessin : un enfant tient un grand plateau sur un seul doigt ; une douzaine de biscuits éparpillés dessus, plus serrés vers un coin ; le plateau reste à plat, un autre enfant s’en étonne.",
                 "paragraphs": [
-                  "Les biscuits sont éparpillés sur le plateau ; il tient à plat sur un seul doigt, glissé là où ils pèsent le plus."
-                ],
-                "items": [
-                  "Le plateau → le repère, x en abscisse, y en ordonnée",
-                  "Un biscuit → un point (xᵢ ; yᵢ), un mois",
-                  "Le doigt sous le plateau → le point moyen G(x̄ ; ȳ)"
-                ],
-                "conclusion": "En maths, on écrit : chaque mois devient un point (x ; y) du nuage de points ; le point moyen G(x̄ ; ȳ) est le centre d’équilibre du nuage."
+                  "En maths, on écrit : chaque mois devient un point (x ; y) du nuage de points ; le point moyen G(x̄ ; ȳ) est le centre d’équilibre du nuage."
+                ]
               }
             },
             "metadonnees": {
@@ -2465,15 +2413,8 @@
                 "image": "/assets/cours/b1-04/v1/baton-ficelles.webp",
                 "imageAlt": "Dessin : une dizaine de cailloux qui montent de gauche à droite ; un long bâton posé en travers ; de chaque caillou, une petite ficelle verticale tendue jusqu’au bâton ; un enfant ajuste le bâton.",
                 "paragraphs": [
-                  "Un bâton est posé entre les cailloux ; une ficelle tendue relie chaque caillou au bâton, et on le pousse pour que les ficelles soient, ensemble, les plus courtes."
-                ],
-                "items": [
-                  "Les cailloux → les points du nuage",
-                  "Le bâton → la droite d’ajustement y = ax + b",
-                  "Une ficelle verticale → l’écart entre yᵢ et axᵢ + b",
-                  "Le bâton le plus près de tous → la droite des moindres carrés"
-                ],
-                "conclusion": "En maths, on écrit : la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible."
+                  "En maths, on écrit : la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible."
+                ]
               }
             },
             "metadonnees": {
@@ -3072,14 +3013,8 @@
                 "image": "/assets/cours/b1-04/v1/oiseaux-vols.webp",
                 "imageAlt": "Dessin : un ciel clair ; à gauche, des oiseaux en file presque parfaite qui monte vers la droite ; au centre, une file presque parfaite qui descend ; à droite, des oiseaux éparpillés en tous sens ; deux enfants les regardent.",
                 "paragraphs": [
-                  "Trois vols d’oiseaux dans le ciel : une file qui monte, une file qui descend, et une volée éparpillée sans direction."
-                ],
-                "items": [
-                  "La file qui monte → r proche de 1",
-                  "La file qui descend → r proche de −1, un aussi bon alignement",
-                  "La volée éparpillée → r proche de 0 : pas d’ajustement affine"
-                ],
-                "conclusion": "En maths, on écrit : le coefficient de corrélation r, entre −1 et 1, dit si les points sont bien alignés : proche de 1 ou de −1, oui ; proche de 0, non."
+                  "En maths, on écrit : le coefficient de corrélation r, entre −1 et 1, dit si les points sont bien alignés : proche de 1 ou de −1, oui ; proche de 0, non."
+                ]
               }
             },
             "metadonnees": {
@@ -3179,14 +3114,8 @@
                 "image": "/assets/cours/b1-04/v1/pluie-parapluies.webp",
                 "imageAlt": "Dessin : une rue sous un gros nuage qui pleut ; quatre enfants en bottes de pluie tiennent un parapluie ouvert ; un cinquième, à l’abri, tient un parapluie fermé et porte des baskets.",
                 "paragraphs": [
-                  "Sous l’averse, tous sortent bottes et parapluie ; les parapluies ne font pas pousser les bottes : c’est la pluie qui fait sortir les deux."
-                ],
-                "items": [
-                  "Les parapluies ouverts → une première série",
-                  "Les bottes → une seconde série, liée à la première",
-                  "La pluie → le facteur caché, cause commune des deux"
-                ],
-                "conclusion": "En maths, on écrit : une corrélation forte dit que deux séries varient ensemble ; elle ne prouve pas que l’une est la cause de l’autre. Souvent, un facteur caché fait varier les deux."
+                  "En maths, on écrit : une corrélation forte dit que deux séries varient ensemble ; elle ne prouve pas que l’une est la cause de l’autre. Souvent, un facteur caché fait varier les deux."
+                ]
               }
             },
             "metadonnees": {
@@ -3718,12 +3647,12 @@
                   "enonce": "Théo propose d’offrir un chocolat chaud à chaque client pour vendre plus de jeux. Que lui répondre ?",
                   "options": [
                     {
-                      "id": "bonne-idee-r-est-proche-de-1-2d8fe609",
-                      "libelle": "Bonne idée : r est proche de 1"
+                      "id": "bonne-idee-bade50fd",
+                      "libelle": "Bonne idée"
                     },
                     {
-                      "id": "la-liaison-ne-prouve-pas-une-cause-l-hiv-825bc530",
-                      "libelle": "La liaison ne prouve pas une cause : l’hiver fait monter les deux"
+                      "id": "la-liaison-ne-prouve-pas-une-cause-21942ac2",
+                      "libelle": "La liaison ne prouve pas une cause"
                     }
                   ]
                 }
@@ -3737,12 +3666,12 @@
                   "enonce": "Entre la température et les chocolats servis, r = −0,97. Un ajustement affine est-il justifié ?",
                   "options": [
                     {
-                      "id": "non-r-est-negatif-e5c52dd4",
-                      "libelle": "Non : r est négatif"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-r-est-proche-de-moins-1-e5426d31",
-                      "libelle": "Oui : r est proche de −1"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -3756,12 +3685,12 @@
                   "enonce": "Inès lit le coefficient de corrélation comme le nombre de jeux vendus en plus par chocolat servi. A-t-elle raison ?",
                   "options": [
                     {
-                      "id": "non-r-mesure-l-alignement-le-nombre-par-b1d09b62",
-                      "libelle": "Non : r mesure l’alignement, le nombre par chocolat est la pente a"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-r-est-le-coefficient-de-x-02d71343",
-                      "libelle": "Oui : r est le coefficient de x"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -3786,8 +3715,8 @@
           },
           {
             "questionId": "b1-04-a2-cause",
-            "bonneReponse": "La liaison ne prouve pas une cause : l’hiver fait monter les deux",
-            "optionId": "la-liaison-ne-prouve-pas-une-cause-l-hiv-825bc530",
+            "bonneReponse": "La liaison ne prouve pas une cause",
+            "optionId": "la-liaison-ne-prouve-pas-une-cause-21942ac2",
             "confusions": [
               {
                 "id": "correlation-prise-pour-causalite",
@@ -3797,8 +3726,8 @@
           },
           {
             "questionId": "b1-04-a2-signe",
-            "bonneReponse": "Oui : r est proche de −1",
-            "optionId": "oui-r-est-proche-de-moins-1-e5426d31",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "correlation-jugee-au-signe",
@@ -3808,8 +3737,8 @@
           },
           {
             "questionId": "b1-04-a2-pente",
-            "bonneReponse": "Non : r mesure l’alignement, le nombre par chocolat est la pente a",
-            "optionId": "non-r-mesure-l-alignement-le-nombre-par-b1d09b62",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "correlation-lue-comme-pente",
@@ -3829,12 +3758,12 @@
             "enonce": "Théo propose d’offrir un chocolat chaud à chaque client pour vendre plus de jeux. Que lui répondre ?",
             "options": [
               {
-                "id": "bonne-idee-r-est-proche-de-1-2d8fe609",
-                "libelle": "Bonne idée : r est proche de 1"
+                "id": "bonne-idee-bade50fd",
+                "libelle": "Bonne idée"
               },
               {
-                "id": "la-liaison-ne-prouve-pas-une-cause-l-hiv-825bc530",
-                "libelle": "La liaison ne prouve pas une cause : l’hiver fait monter les deux"
+                "id": "la-liaison-ne-prouve-pas-une-cause-21942ac2",
+                "libelle": "La liaison ne prouve pas une cause"
               }
             ]
           },
@@ -3843,12 +3772,12 @@
             "enonce": "Entre la température et les chocolats servis, r = −0,97. Un ajustement affine est-il justifié ?",
             "options": [
               {
-                "id": "non-r-est-negatif-e5c52dd4",
-                "libelle": "Non : r est négatif"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-r-est-proche-de-moins-1-e5426d31",
-                "libelle": "Oui : r est proche de −1"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -3857,12 +3786,12 @@
             "enonce": "Inès lit le coefficient de corrélation comme le nombre de jeux vendus en plus par chocolat servi. A-t-elle raison ?",
             "options": [
               {
-                "id": "non-r-mesure-l-alignement-le-nombre-par-b1d09b62",
-                "libelle": "Non : r mesure l’alignement, le nombre par chocolat est la pente a"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-r-est-le-coefficient-de-x-02d71343",
-                "libelle": "Oui : r est le coefficient de x"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           }
@@ -3927,12 +3856,12 @@
             "enonce": "Les budgets de publicité observés vont de 400 € à 1 300 €. Que vaut la prévision du CA pour 5 000 € de publicité ?",
             "options": [
               {
-                "id": "une-prevision-tres-fragile-5-000-eur-est-571a53e7",
-                "libelle": "Une prévision très fragile : 5 000 € est loin des données"
+                "id": "une-prevision-tres-fragile-dd9d0186",
+                "libelle": "Une prévision très fragile"
               },
               {
-                "id": "une-prevision-sure-la-droite-est-bien-aj-ff269071",
-                "libelle": "Une prévision sûre : la droite est bien ajustée"
+                "id": "une-prevision-sure-127f625b",
+                "libelle": "Une prévision sûre"
               }
             ]
           },
@@ -3941,8 +3870,8 @@
             "enonce": "Le rang 0 est l’année 2020 et y = 2x + 50. Quel x pour prévoir 2027 ?",
             "options": [
               {
-                "id": "x-7-le-rang-de-2027-a61775b2",
-                "libelle": "x = 7, le rang de 2027"
+                "id": "x-7-71ecbb7b",
+                "libelle": "x = 7"
               },
               {
                 "id": "x-2027-25742793",
@@ -3951,14 +3880,14 @@
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Une prévision très fragile » : 5 000 € est loin des données.\n• Correction de « x = 7 » : le rang de 2027.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b1-04-a3-vote-extrapoler",
-            "bonneReponse": "Une prévision très fragile : 5 000 € est loin des données",
-            "optionId": "une-prevision-tres-fragile-5-000-eur-est-571a53e7",
+            "bonneReponse": "Une prévision très fragile",
+            "optionId": "une-prevision-tres-fragile-dd9d0186",
             "confusions": [
               {
                 "id": "extrapolation-sans-reserve",
@@ -3968,8 +3897,8 @@
           },
           {
             "questionId": "b1-04-a3-vote-rang",
-            "bonneReponse": "x = 7, le rang de 2027",
-            "optionId": "x-7-le-rang-de-2027-a61775b2",
+            "bonneReponse": "x = 7",
+            "optionId": "x-7-71ecbb7b",
             "confusions": [
               {
                 "id": "rang-pris-pour-annee",
@@ -3984,12 +3913,12 @@
             "enonce": "Les budgets de publicité observés vont de 400 € à 1 300 €. Que vaut la prévision du CA pour 5 000 € de publicité ?",
             "options": [
               {
-                "id": "une-prevision-tres-fragile-5-000-eur-est-571a53e7",
-                "libelle": "Une prévision très fragile : 5 000 € est loin des données"
+                "id": "une-prevision-tres-fragile-dd9d0186",
+                "libelle": "Une prévision très fragile"
               },
               {
-                "id": "une-prevision-sure-la-droite-est-bien-aj-ff269071",
-                "libelle": "Une prévision sûre : la droite est bien ajustée"
+                "id": "une-prevision-sure-127f625b",
+                "libelle": "Une prévision sûre"
               }
             ]
           },
@@ -3998,8 +3927,8 @@
             "enonce": "Le rang 0 est l’année 2020 et y = 2x + 50. Quel x pour prévoir 2027 ?",
             "options": [
               {
-                "id": "x-7-le-rang-de-2027-a61775b2",
-                "libelle": "x = 7, le rang de 2027"
+                "id": "x-7-71ecbb7b",
+                "libelle": "x = 7"
               },
               {
                 "id": "x-2027-25742793",
@@ -4029,14 +3958,8 @@
                 "image": "/assets/cours/b1-04/v1/pierres-brouillard.webp",
                 "imageAlt": "Dessin : une rivière traversée par un chemin de grosses pierres plates ; au soleil, un enfant saute d’une pierre à l’autre ; plus loin, les pierres disparaissent dans un épais brouillard ; un autre enfant y tend prudemment le pied.",
                 "paragraphs": [
-                  "On saute sans crainte d’une pierre à l’autre là où on les voit ; plus loin, le chemin entre dans le brouillard et chaque pas devient un pari."
-                ],
-                "items": [
-                  "Les pierres au soleil → les données observées",
-                  "Sauter entre deux pierres visibles → interpoler",
-                  "Avancer dans le brouillard → extrapoler, avec réserve"
-                ],
-                "conclusion": "En maths, on écrit : prévoir entre les données observées, c’est interpoler ; prévoir au-delà, c’est extrapoler, avec d’autant plus de réserve qu’on s’éloigne."
+                  "En maths, on écrit : prévoir entre les données observées, c’est interpoler ; prévoir au-delà, c’est extrapoler, avec d’autant plus de réserve qu’on s’éloigne."
+                ]
               }
             },
             "metadonnees": {
@@ -4136,15 +4059,8 @@
                 "image": "/assets/cours/b1-04/v1/chambranle-traits.webp",
                 "imageAlt": "Dessin : l’encadrement d’une porte en bois ; une colonne de petits traits au crayon qui montent ; un enfant dos au montant, la main sur la tête ; plus haut, un ruban adhésif rouge et un petit dessin de manège punaisé.",
                 "paragraphs": [
-                  "Un trait au crayon à chaque anniversaire, qui monte régulièrement ; plus haut, un ruban rouge marque la taille du grand manège."
-                ],
-                "items": [
-                  "Les traits au crayon → les valeurs observées",
-                  "La montée régulière → la droite y = ax + b",
-                  "Le ruban rouge → le seuil à dépasser",
-                  "Le premier anniversaire au-dessus du ruban → le premier rang entier solution"
-                ],
-                "conclusion": "En maths, on écrit : pour savoir quand la droite atteint un seuil, on résout ax + b > seuil, puis on retient le premier rang entier qui convient."
+                  "En maths, on écrit : pour savoir quand la droite atteint un seuil, on résout ax + b > seuil, puis on retient le premier rang entier qui convient."
+                ]
               }
             },
             "metadonnees": {
@@ -4494,12 +4410,12 @@
                   "enonce": "Proposition P : « L’espérance de vie des femmes nées après 2006 restera inférieure ou égale à 86 ans. » Selon D, P est-elle vraie ?",
                   "options": [
                     {
-                      "id": "vraie-0-1x-plus-84-2-86-donne-x-18-on-re-953e5bd1",
-                      "libelle": "Vraie : 0,1x + 84,2 = 86 donne x = 18, on reste à 86 ans"
+                      "id": "vraie-8be08e9b",
+                      "libelle": "Vraie"
                     },
                     {
-                      "id": "fausse-d-depasse-86-ans-pour-les-femmes-a552fc90",
-                      "libelle": "Fausse : D dépasse 86 ans pour les femmes nées à partir de 2025"
+                      "id": "fausse-0d57917b",
+                      "libelle": "Fausse"
                     }
                   ]
                 }
@@ -4558,8 +4474,8 @@
           },
           {
             "questionId": "b1-04-a3-annale-p",
-            "bonneReponse": "Fausse : D dépasse 86 ans pour les femmes nées à partir de 2025",
-            "optionId": "fausse-d-depasse-86-ans-pour-les-femmes-a552fc90",
+            "bonneReponse": "Fausse",
+            "optionId": "fausse-0d57917b",
             "confusions": [
               {
                 "id": "seuil-mal-arrondi",
@@ -4594,12 +4510,12 @@
             "enonce": "Proposition P : « L’espérance de vie des femmes nées après 2006 restera inférieure ou égale à 86 ans. » Selon D, P est-elle vraie ?",
             "options": [
               {
-                "id": "vraie-0-1x-plus-84-2-86-donne-x-18-on-re-953e5bd1",
-                "libelle": "Vraie : 0,1x + 84,2 = 86 donne x = 18, on reste à 86 ans"
+                "id": "vraie-8be08e9b",
+                "libelle": "Vraie"
               },
               {
-                "id": "fausse-d-depasse-86-ans-pour-les-femmes-a552fc90",
-                "libelle": "Fausse : D dépasse 86 ans pour les femmes nées à partir de 2025"
+                "id": "fausse-0d57917b",
+                "libelle": "Fausse"
               }
             ]
           }
@@ -4682,14 +4598,14 @@
             }
           }
         },
-        "notes": "",
+        "notes": "• Correction de « G(4 ; 20) » : la moyenne des x et la moyenne des y.\n• Correction de « =PENTE(C2:C11;B2:B11) » : la plage des y d’abord.\n• Correction de « 40 » : l’ordonnée à l’origine.\n• Correction de « Oui » : r est proche de −1, les points sont presque alignés.\n• Correction de « Le second » : |r₂| est plus proche de 1.\n• Correction de « $B$2:$B$11 » : c’est la plage des y.\n• Correction de « Non » : le soleil fait monter les deux.\n• Correction de « x = 8 » : le rang de 2026.\n• Correction de « Rang 8 » : 2x + 10 > 25 donne x > 7,5.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b1-04-r-point-moyen",
-            "bonneReponse": "G(4 ; 20), la moyenne des x et la moyenne des y",
-            "optionId": "g-4-20-la-moyenne-des-x-et-la-moyenne-de-84acd338",
+            "bonneReponse": "G(4 ; 20)",
+            "optionId": "g-4-20-b858ddbc",
             "confusions": [
               {
                 "id": "point-moyen-confondu",
@@ -4699,8 +4615,8 @@
           },
           {
             "questionId": "b1-04-r-pente",
-            "bonneReponse": "=PENTE(C2:C11;B2:B11), la plage des y d’abord",
-            "optionId": "pente-c2-c11-b2-b11-la-plage-des-y-d-abo-56423dac",
+            "bonneReponse": "=PENTE(C2:C11;B2:B11)",
+            "optionId": "pente-c2-c11-b2-b11-870b3063",
             "confusions": [
               {
                 "id": "pente-ordonnee-inversees",
@@ -4710,8 +4626,8 @@
           },
           {
             "questionId": "b1-04-r-ordonnee",
-            "bonneReponse": "40, l’ordonnée à l’origine",
-            "optionId": "40-l-ordonnee-a-l-origine-5fc6ba25",
+            "bonneReponse": "40",
+            "optionId": "40-d59eced1",
             "confusions": [
               {
                 "id": "pente-ordonnee-inversees",
@@ -4732,8 +4648,8 @@
           },
           {
             "questionId": "b1-04-r-signe",
-            "bonneReponse": "Oui : r est proche de −1, les points sont presque alignés",
-            "optionId": "oui-r-est-proche-de-moins-1-les-points-s-910555f7",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "correlation-jugee-au-signe",
@@ -4754,8 +4670,8 @@
           },
           {
             "questionId": "b1-04-r-comparer",
-            "bonneReponse": "Le second : |r₂| est plus proche de 1",
-            "optionId": "le-second-r-est-plus-proche-de-1-a9f97361",
+            "bonneReponse": "Le second",
+            "optionId": "le-second-203c1170",
             "confusions": [
               {
                 "id": "correlation-jugee-au-signe",
@@ -4765,8 +4681,8 @@
           },
           {
             "questionId": "b1-04-r-dollar",
-            "bonneReponse": "La plage des y : $B$2:$B$11",
-            "optionId": "la-plage-des-y-b-2-b-11-85f5e76d",
+            "bonneReponse": "$B$2:$B$11",
+            "optionId": "b-2-b-11-af8c0af3",
             "confusions": [
               {
                 "id": "reference-non-figee-en-ligne",
@@ -4776,8 +4692,8 @@
           },
           {
             "questionId": "b1-04-r-cause",
-            "bonneReponse": "Non : le soleil fait monter les deux",
-            "optionId": "non-le-soleil-fait-monter-les-deux-154acbd6",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "correlation-prise-pour-causalite",
@@ -4798,8 +4714,8 @@
           },
           {
             "questionId": "b1-04-r-rang",
-            "bonneReponse": "x = 8, le rang de 2026",
-            "optionId": "x-8-le-rang-de-2026-8f933a6a",
+            "bonneReponse": "x = 8",
+            "optionId": "x-8-cf165bd1",
             "confusions": [
               {
                 "id": "rang-pris-pour-annee",
@@ -4809,8 +4725,8 @@
           },
           {
             "questionId": "b1-04-r-seuil",
-            "bonneReponse": "2x + 10 > 25 donne x > 7,5 : rang 8",
-            "optionId": "2x-plus-10-25-donne-x-7-5-rang-8-f329a9d7",
+            "bonneReponse": "Rang 8",
+            "optionId": "rang-8-27508dd7",
             "confusions": [
               {
                 "id": "seuil-mal-arrondi",
@@ -4825,12 +4741,12 @@
             "enonce": "x : 2, 4, 6 ; y : 10, 20, 30. Quel est le point moyen G ?",
             "options": [
               {
-                "id": "g-4-20-la-moyenne-des-x-et-la-moyenne-de-84acd338",
-                "libelle": "G(4 ; 20), la moyenne des x et la moyenne des y"
+                "id": "g-4-20-b858ddbc",
+                "libelle": "G(4 ; 20)"
               },
               {
-                "id": "g-12-60-les-sommes-eb7c4332",
-                "libelle": "G(12 ; 60), les sommes"
+                "id": "g-12-60-5fe867a1",
+                "libelle": "G(12 ; 60)"
               }
             ]
           },
@@ -4839,8 +4755,8 @@
             "enonce": "Les x sont en B2:B11, les y en C2:C11. Quelle formule donne la pente a ?",
             "options": [
               {
-                "id": "pente-c2-c11-b2-b11-la-plage-des-y-d-abo-56423dac",
-                "libelle": "=PENTE(C2:C11;B2:B11), la plage des y d’abord"
+                "id": "pente-c2-c11-b2-b11-870b3063",
+                "libelle": "=PENTE(C2:C11;B2:B11)"
               },
               {
                 "id": "pente-b2-b11-c2-c11-35c80a98",
@@ -4853,12 +4769,12 @@
             "enonce": "Droite y = 1,5x + 40. Que vaut y pour x = 0 ?",
             "options": [
               {
-                "id": "40-l-ordonnee-a-l-origine-5fc6ba25",
-                "libelle": "40, l’ordonnée à l’origine"
+                "id": "40-d59eced1",
+                "libelle": "40"
               },
               {
-                "id": "1-5-la-pente-d134042f",
-                "libelle": "1,5, la pente"
+                "id": "1-5-e10f709e",
+                "libelle": "1,5"
               }
             ]
           },
@@ -4881,12 +4797,12 @@
             "enonce": "r = −0,98. L’ajustement affine est-il justifié ?",
             "options": [
               {
-                "id": "non-r-est-negatif-e5c52dd4",
-                "libelle": "Non : r est négatif"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-r-est-proche-de-moins-1-les-points-s-910555f7",
-                "libelle": "Oui : r est proche de −1, les points sont presque alignés"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -4909,12 +4825,12 @@
             "enonce": "Deux ajustements : r₁ = 0,62 et r₂ = −0,95. Lequel retenir ?",
             "options": [
               {
-                "id": "le-second-r-est-plus-proche-de-1-a9f97361",
-                "libelle": "Le second : |r₂| est plus proche de 1"
+                "id": "le-second-203c1170",
+                "libelle": "Le second"
               },
               {
-                "id": "le-premier-r-est-positif-06268fda",
-                "libelle": "Le premier : r₁ est positif"
+                "id": "le-premier-731ea17c",
+                "libelle": "Le premier"
               }
             ]
           },
@@ -4923,12 +4839,12 @@
             "enonce": "En F2, =COEFFICIENT.CORRELATION(C2:C11;B2:B11), recopiée vers la droite pour la colonne D. Que figer ?",
             "options": [
               {
-                "id": "la-plage-des-y-b-2-b-11-85f5e76d",
-                "libelle": "La plage des y : $B$2:$B$11"
+                "id": "b-2-b-11-af8c0af3",
+                "libelle": "$B$2:$B$11"
               },
               {
-                "id": "rien-la-recopie-suit-toute-seule-06fe28fd",
-                "libelle": "Rien : la recopie suit toute seule"
+                "id": "rien-c455bb4a",
+                "libelle": "Rien"
               }
             ]
           },
@@ -4937,12 +4853,12 @@
             "enonce": "Glaces vendues et coups de soleil : r = 0,9. Les glaces causent-elles les coups de soleil ?",
             "options": [
               {
-                "id": "non-le-soleil-fait-monter-les-deux-154acbd6",
-                "libelle": "Non : le soleil fait monter les deux"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-r-est-proche-de-1-456ef80b",
-                "libelle": "Oui : r est proche de 1"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -4969,8 +4885,8 @@
                 "libelle": "x = 2026"
               },
               {
-                "id": "x-8-le-rang-de-2026-8f933a6a",
-                "libelle": "x = 8, le rang de 2026"
+                "id": "x-8-cf165bd1",
+                "libelle": "x = 8"
               }
             ]
           },
@@ -4983,8 +4899,8 @@
                 "libelle": "Rang 7"
               },
               {
-                "id": "2x-plus-10-25-donne-x-7-5-rang-8-f329a9d7",
-                "libelle": "2x + 10 > 25 donne x > 7,5 : rang 8"
+                "id": "rang-8-27508dd7",
+                "libelle": "Rang 8"
               }
             ]
           }
@@ -5183,10 +5099,6 @@
                   {
                     "rubrique": "Le premier mois",
                     "contenu": "Janvier : 400 € de publicité, 21 000 € de chiffre d’affaires."
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« En décembre, je mettrais 1 500 € de publicité. Quel chiffre d’affaires attendre, et peut-on s’y fier ? »"
                   }
                 ]
               }
@@ -5227,14 +5139,8 @@
                 "image": "/assets/cours/b1-04/v1/plateau-equilibre.webp",
                 "imageAlt": "Dessin : un enfant tient un grand plateau sur un seul doigt ; une douzaine de biscuits éparpillés dessus, plus serrés vers un coin ; le plateau reste à plat, un autre enfant s’en étonne.",
                 "paragraphs": [
-                  "Les biscuits sont éparpillés sur le plateau ; il tient à plat sur un seul doigt, glissé là où ils pèsent le plus."
-                ],
-                "items": [
-                  "Le plateau → le repère, x en abscisse, y en ordonnée",
-                  "Un biscuit → un point (xᵢ ; yᵢ), un mois",
-                  "Le doigt sous le plateau → le point moyen G(x̄ ; ȳ)"
-                ],
-                "conclusion": "En maths, on écrit : chaque mois devient un point (x ; y) du nuage de points ; le point moyen G(x̄ ; ȳ) est le centre d’équilibre du nuage."
+                  "En maths, on écrit : chaque mois devient un point (x ; y) du nuage de points ; le point moyen G(x̄ ; ȳ) est le centre d’équilibre du nuage."
+                ]
               }
             },
             "metadonnees": {
@@ -5320,15 +5226,8 @@
                 "image": "/assets/cours/b1-04/v1/baton-ficelles.webp",
                 "imageAlt": "Dessin : une dizaine de cailloux qui montent de gauche à droite ; un long bâton posé en travers ; de chaque caillou, une petite ficelle verticale tendue jusqu’au bâton ; un enfant ajuste le bâton.",
                 "paragraphs": [
-                  "Un bâton est posé entre les cailloux ; une ficelle tendue relie chaque caillou au bâton, et on le pousse pour que les ficelles soient, ensemble, les plus courtes."
-                ],
-                "items": [
-                  "Les cailloux → les points du nuage",
-                  "Le bâton → la droite d’ajustement y = ax + b",
-                  "Une ficelle verticale → l’écart entre yᵢ et axᵢ + b",
-                  "Le bâton le plus près de tous → la droite des moindres carrés"
-                ],
-                "conclusion": "En maths, on écrit : la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible."
+                  "En maths, on écrit : la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible."
+                ]
               }
             },
             "metadonnees": {
@@ -5454,14 +5353,8 @@
                 "image": "/assets/cours/b1-04/v1/oiseaux-vols.webp",
                 "imageAlt": "Dessin : un ciel clair ; à gauche, des oiseaux en file presque parfaite qui monte vers la droite ; au centre, une file presque parfaite qui descend ; à droite, des oiseaux éparpillés en tous sens ; deux enfants les regardent.",
                 "paragraphs": [
-                  "Trois vols d’oiseaux dans le ciel : une file qui monte, une file qui descend, et une volée éparpillée sans direction."
-                ],
-                "items": [
-                  "La file qui monte → r proche de 1",
-                  "La file qui descend → r proche de −1, un aussi bon alignement",
-                  "La volée éparpillée → r proche de 0 : pas d’ajustement affine"
-                ],
-                "conclusion": "En maths, on écrit : le coefficient de corrélation r, entre −1 et 1, dit si les points sont bien alignés : proche de 1 ou de −1, oui ; proche de 0, non."
+                  "En maths, on écrit : le coefficient de corrélation r, entre −1 et 1, dit si les points sont bien alignés : proche de 1 ou de −1, oui ; proche de 0, non."
+                ]
               }
             },
             "metadonnees": {
@@ -5547,14 +5440,8 @@
                 "image": "/assets/cours/b1-04/v1/pluie-parapluies.webp",
                 "imageAlt": "Dessin : une rue sous un gros nuage qui pleut ; quatre enfants en bottes de pluie tiennent un parapluie ouvert ; un cinquième, à l’abri, tient un parapluie fermé et porte des baskets.",
                 "paragraphs": [
-                  "Sous l’averse, tous sortent bottes et parapluie ; les parapluies ne font pas pousser les bottes : c’est la pluie qui fait sortir les deux."
-                ],
-                "items": [
-                  "Les parapluies ouverts → une première série",
-                  "Les bottes → une seconde série, liée à la première",
-                  "La pluie → le facteur caché, cause commune des deux"
-                ],
-                "conclusion": "En maths, on écrit : une corrélation forte dit que deux séries varient ensemble ; elle ne prouve pas que l’une est la cause de l’autre. Souvent, un facteur caché fait varier les deux."
+                  "En maths, on écrit : une corrélation forte dit que deux séries varient ensemble ; elle ne prouve pas que l’une est la cause de l’autre. Souvent, un facteur caché fait varier les deux."
+                ]
               }
             },
             "metadonnees": {
@@ -5680,14 +5567,8 @@
                 "image": "/assets/cours/b1-04/v1/pierres-brouillard.webp",
                 "imageAlt": "Dessin : une rivière traversée par un chemin de grosses pierres plates ; au soleil, un enfant saute d’une pierre à l’autre ; plus loin, les pierres disparaissent dans un épais brouillard ; un autre enfant y tend prudemment le pied.",
                 "paragraphs": [
-                  "On saute sans crainte d’une pierre à l’autre là où on les voit ; plus loin, le chemin entre dans le brouillard et chaque pas devient un pari."
-                ],
-                "items": [
-                  "Les pierres au soleil → les données observées",
-                  "Sauter entre deux pierres visibles → interpoler",
-                  "Avancer dans le brouillard → extrapoler, avec réserve"
-                ],
-                "conclusion": "En maths, on écrit : prévoir entre les données observées, c’est interpoler ; prévoir au-delà, c’est extrapoler, avec d’autant plus de réserve qu’on s’éloigne."
+                  "En maths, on écrit : prévoir entre les données observées, c’est interpoler ; prévoir au-delà, c’est extrapoler, avec d’autant plus de réserve qu’on s’éloigne."
+                ]
               }
             },
             "metadonnees": {
@@ -5773,15 +5654,8 @@
                 "image": "/assets/cours/b1-04/v1/chambranle-traits.webp",
                 "imageAlt": "Dessin : l’encadrement d’une porte en bois ; une colonne de petits traits au crayon qui montent ; un enfant dos au montant, la main sur la tête ; plus haut, un ruban adhésif rouge et un petit dessin de manège punaisé.",
                 "paragraphs": [
-                  "Un trait au crayon à chaque anniversaire, qui monte régulièrement ; plus haut, un ruban rouge marque la taille du grand manège."
-                ],
-                "items": [
-                  "Les traits au crayon → les valeurs observées",
-                  "La montée régulière → la droite y = ax + b",
-                  "Le ruban rouge → le seuil à dépasser",
-                  "Le premier anniversaire au-dessus du ruban → le premier rang entier solution"
-                ],
-                "conclusion": "En maths, on écrit : pour savoir quand la droite atteint un seuil, on résout ax + b > seuil, puis on retient le premier rang entier qui convient."
+                  "En maths, on écrit : pour savoir quand la droite atteint un seuil, on résout ax + b > seuil, puis on retient le premier rang entier qui convient."
+                ]
               }
             },
             "metadonnees": {

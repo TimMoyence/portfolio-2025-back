@@ -51,14 +51,8 @@ const AUDIT: moteur.Acte = [
         `La partie 2 de la note revient réécrite par une IA : le style est plus fluide, mais la hausse de ${pourcent(VALEURS_B3_01['b3-01-a3-evolution'])} y est devenue une baisse. Que faites-vous ?`,
         'Je relis chaque phrase contre la note et je corrige',
         [
-          [
-            'Je la colle telle quelle : elle est mieux écrite',
-            'texte-d-ia-repris-sans-relecture',
-          ],
-          [
-            'Je jette tout : une IA invente toujours',
-            'texte-d-ia-rejete-sans-relecture',
-          ],
+          ['Je la colle telle quelle', 'texte-d-ia-repris-sans-relecture'],
+          ['Je jette tout', 'texte-d-ia-rejete-sans-relecture'],
         ],
       ),
     ],

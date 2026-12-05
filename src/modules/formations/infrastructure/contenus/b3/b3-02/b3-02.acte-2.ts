@@ -192,6 +192,7 @@ const CROISER: moteur.Acte = [
       concepts: ['tableau-croise-dynamique'],
       notes: moteur.puces(
         'Révélation : coller trois lignes sous les données ; =SOMME(L2:L4039) ne bouge pas.',
+        'Correction de « Non » : elles sont hors de la plage.',
       ),
     },
     [
@@ -200,7 +201,7 @@ const CROISER: moteur.Acte = [
         'tableau-croise-dynamique',
         false,
         'L’export d’octobre ajoute 200 lignes, collées sous les données. =SOMME(L2:L4039) les additionne-t-elle ?',
-        'Non : elles sont hors de la plage',
+        'Non',
         [
           ['Oui, dès qu’on les colle', 'plage-fixe-au-lieu-de-tableau'],
           ['Oui, après un recalcul', 'plage-fixe-au-lieu-de-tableau'],
@@ -338,6 +339,7 @@ const MONTRER: moteur.Acte = [
       notes: moteur.puces(
         'Ouvrir d’abord le classeur de reprise avec T_Commandes, tous : l’exercice 6 s’y fait.',
         'À la révélation, redessiner au tableau les deux barres depuis zéro.',
+        'Correction de « Non » : l’axe ne part pas de zéro.',
       ),
     },
     [
@@ -346,7 +348,7 @@ const MONTRER: moteur.Acte = [
         'choix-du-graphique',
         false,
         'Le collègue de Nadia écrit sous son graphique : « Rennes vend trois fois moins que Nantes ». A-t-il raison ?',
-        'Non : l’axe ne part pas de zéro',
+        'Non',
         [
           [
             'Oui, la barre est trois fois plus basse',

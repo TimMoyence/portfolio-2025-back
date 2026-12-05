@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "274d9f6de980c3a2b2e8534c201cad4eeb3587dc9707aa9b905880ca98483def",
+  "empreinte": "b89748e61520c4026e025ddc022a76ebc1659d96b634f69fa40c751d8c88d088",
   "sujet": {
     "id": "b2-04-suites",
     "titre": "Suites : modéliser une évolution régulière",
@@ -29,16 +29,16 @@
             "enonce": "Pour augmenter un montant de 6 %, par quel nombre le multiplie-t-on ?",
             "options": [
               {
-                "id": "par-0-06-le-taux-ecrit-en-decimal-2e566670",
-                "libelle": "Par 0,06 : le taux écrit en décimal"
+                "id": "par-0-06-d6792e36",
+                "libelle": "Par 0,06"
               },
               {
-                "id": "par-6-le-taux-lu-tel-quel-89dede35",
-                "libelle": "Par 6 : le taux lu tel quel"
+                "id": "par-6-4cf298a5",
+                "libelle": "Par 6"
               },
               {
-                "id": "par-1-06-le-coefficient-multiplicateur-1-8c9f8da1",
-                "libelle": "Par 1,06 : le coefficient multiplicateur 1 + 6 ÷ 100"
+                "id": "par-1-06-c29aa29d",
+                "libelle": "Par 1,06"
               }
             ],
             "metadonnees": {
@@ -545,12 +545,12 @@
                   "enonce": "Quelle est la nature de la suite (uₙ) ?",
                   "options": [
                     {
-                      "id": "geometrique-on-multiplie-par-44-chaque-a-6ea0437f",
-                      "libelle": "Géométrique : on multiplie par 44 chaque année"
+                      "id": "geometrique-73155bff",
+                      "libelle": "Géométrique"
                     },
                     {
-                      "id": "arithmetique-on-ajoute-44-k-eur-chaque-a-f15a4c1b",
-                      "libelle": "Arithmétique : on ajoute 44 k€ chaque année"
+                      "id": "arithmetique-c47a5497",
+                      "libelle": "Arithmétique"
                     }
                   ]
                 }
@@ -581,16 +581,16 @@
                   "enonce": "Quelle formule donne uₙ en fonction de n ?",
                   "options": [
                     {
-                      "id": "u-826-plus-44n-le-depart-plus-n-fois-la-6534faaa",
-                      "libelle": "uₙ = 826 + 44n : le départ, plus n fois la raison"
+                      "id": "u-826-plus-44n-b990bfe3",
+                      "libelle": "uₙ = 826 + 44n"
                     },
                     {
-                      "id": "u-826-44-le-depart-multiplie-n-fois-par-eb175e33",
-                      "libelle": "uₙ = 826 × 44ⁿ : le départ, multiplié n fois par 44"
+                      "id": "u-826-44-7a8229b0",
+                      "libelle": "uₙ = 826 × 44ⁿ"
                     },
                     {
-                      "id": "u-44-plus-826n-la-raison-plus-n-fois-le-5e8fed1a",
-                      "libelle": "uₙ = 44 + 826n : la raison, plus n fois le départ"
+                      "id": "u-44-plus-826n-338346db",
+                      "libelle": "uₙ = 44 + 826n"
                     }
                   ]
                 }
@@ -948,15 +948,15 @@
               "donnees": {
                 "question": {
                   "id": "b2-04-a2-raison",
-                  "enonce": "Quelle est la raison de la suite (vₙ) ?",
+                  "enonce": "Quel calcul donne la raison de la suite (vₙ) ?",
                   "options": [
                     {
-                      "id": "q-1-06-on-multiplie-par-1-plus-0-06-2b92fd04",
-                      "libelle": "q = 1,06 : on multiplie par 1 + 0,06"
+                      "id": "1-plus-6-100-2b9deaad",
+                      "libelle": "1 + 6 ÷ 100"
                     },
                     {
-                      "id": "q-0-06-le-taux-ecrit-en-decimal-27a65603",
-                      "libelle": "q = 0,06 : le taux écrit en décimal"
+                      "id": "6-100-3c148bb9",
+                      "libelle": "6 ÷ 100"
                     }
                   ]
                 }
@@ -1269,12 +1269,12 @@
             "enonce": "Un compteur part de 100. On lui ajoute 30 tant qu’il est strictement inférieur à 200. Sur quelle valeur s’arrête-t-il ?",
             "options": [
               {
-                "id": "sur-190-la-derniere-valeur-encore-inferi-86cd509c",
-                "libelle": "Sur 190 : la dernière valeur encore inférieure à 200"
+                "id": "sur-190-2995ce0d",
+                "libelle": "Sur 190"
               },
               {
-                "id": "sur-220-la-premiere-valeur-qui-n-est-plu-e952c805",
-                "libelle": "Sur 220 : la première valeur qui n’est plus inférieure à 200"
+                "id": "sur-220-6dc53860",
+                "libelle": "Sur 220"
               }
             ]
           },
@@ -1283,12 +1283,12 @@
             "enonce": "On additionne les chiffres d’affaires des années 2026 à 2030 incluses. Combien de nombres additionne-t-on ?",
             "options": [
               {
-                "id": "quatre-nombres-2030-moins-2026-4-c8b707dc",
-                "libelle": "Quatre nombres : 2030 − 2026 = 4"
+                "id": "quatre-nombres-700a33e1",
+                "libelle": "Quatre nombres"
               },
               {
-                "id": "cinq-nombres-un-par-annee-de-2026-a-2030-b16e043b",
-                "libelle": "Cinq nombres : un par année, de 2026 à 2030"
+                "id": "cinq-nombres-2e537e56",
+                "libelle": "Cinq nombres"
               }
             ]
           }
@@ -2167,16 +2167,16 @@
             "enonce": "Pour augmenter un montant de 6 %, par quel nombre le multiplie-t-on ?",
             "options": [
               {
-                "id": "par-0-06-le-taux-ecrit-en-decimal-2e566670",
-                "libelle": "Par 0,06 : le taux écrit en décimal"
+                "id": "par-0-06-d6792e36",
+                "libelle": "Par 0,06"
               },
               {
-                "id": "par-6-le-taux-lu-tel-quel-89dede35",
-                "libelle": "Par 6 : le taux lu tel quel"
+                "id": "par-6-4cf298a5",
+                "libelle": "Par 6"
               },
               {
-                "id": "par-1-06-le-coefficient-multiplicateur-1-8c9f8da1",
-                "libelle": "Par 1,06 : le coefficient multiplicateur 1 + 6 ÷ 100"
+                "id": "par-1-06-c29aa29d",
+                "libelle": "Par 1,06"
               }
             ],
             "metadonnees": {
@@ -2189,14 +2189,14 @@
           },
           "delaiMs": 0
         },
-        "notes": "• Avant de lancer : vérifier au pupitre que tous les postes ont rejoint la séance.\n• Annoncer « seule la participation compte ». Chacun répond sans calculatrice.\n• Piège : prendre le taux (0,06) pour le coefficient ; tout l’acte 2 repose sur cette distinction.\n• Papier : la question est en tête du livret ; vote à main levée.",
+        "notes": "• Avant de lancer : vérifier au pupitre que tous les postes ont rejoint la séance.\n• Annoncer « seule la participation compte ». Chacun répond sans calculatrice.\n• Piège : prendre le taux (0,06) pour le coefficient ; tout l’acte 2 repose sur cette distinction.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « Par 1,06 » : le coefficient multiplicateur 1 + 6 ÷ 100.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-04-a1-rappel-coefficient",
-            "bonneReponse": "Par 1,06 : le coefficient multiplicateur 1 + 6 ÷ 100",
-            "optionId": "par-1-06-le-coefficient-multiplicateur-1-8c9f8da1",
+            "bonneReponse": "Par 1,06",
+            "optionId": "par-1-06-c29aa29d",
             "confusions": [
               {
                 "id": "coefficient-confondu-avec-taux",
@@ -2211,16 +2211,16 @@
             "enonce": "Pour augmenter un montant de 6 %, par quel nombre le multiplie-t-on ?",
             "options": [
               {
-                "id": "par-0-06-le-taux-ecrit-en-decimal-2e566670",
-                "libelle": "Par 0,06 : le taux écrit en décimal"
+                "id": "par-0-06-d6792e36",
+                "libelle": "Par 0,06"
               },
               {
-                "id": "par-6-le-taux-lu-tel-quel-89dede35",
-                "libelle": "Par 6 : le taux lu tel quel"
+                "id": "par-6-4cf298a5",
+                "libelle": "Par 6"
               },
               {
-                "id": "par-1-06-le-coefficient-multiplicateur-1-8c9f8da1",
-                "libelle": "Par 1,06 : le coefficient multiplicateur 1 + 6 ÷ 100"
+                "id": "par-1-06-c29aa29d",
+                "libelle": "Par 1,06"
               }
             ]
           }
@@ -2843,12 +2843,12 @@
                   "enonce": "Quelle est la nature de la suite (uₙ) ?",
                   "options": [
                     {
-                      "id": "geometrique-on-multiplie-par-44-chaque-a-6ea0437f",
-                      "libelle": "Géométrique : on multiplie par 44 chaque année"
+                      "id": "geometrique-73155bff",
+                      "libelle": "Géométrique"
                     },
                     {
-                      "id": "arithmetique-on-ajoute-44-k-eur-chaque-a-f15a4c1b",
-                      "libelle": "Arithmétique : on ajoute 44 k€ chaque année"
+                      "id": "arithmetique-c47a5497",
+                      "libelle": "Arithmétique"
                     }
                   ]
                 }
@@ -2879,16 +2879,16 @@
                   "enonce": "Quelle formule donne uₙ en fonction de n ?",
                   "options": [
                     {
-                      "id": "u-826-plus-44n-le-depart-plus-n-fois-la-6534faaa",
-                      "libelle": "uₙ = 826 + 44n : le départ, plus n fois la raison"
+                      "id": "u-826-plus-44n-b990bfe3",
+                      "libelle": "uₙ = 826 + 44n"
                     },
                     {
-                      "id": "u-826-44-le-depart-multiplie-n-fois-par-eb175e33",
-                      "libelle": "uₙ = 826 × 44ⁿ : le départ, multiplié n fois par 44"
+                      "id": "u-826-44-7a8229b0",
+                      "libelle": "uₙ = 826 × 44ⁿ"
                     },
                     {
-                      "id": "u-44-plus-826n-la-raison-plus-n-fois-le-5e8fed1a",
-                      "libelle": "uₙ = 44 + 826n : la raison, plus n fois le départ"
+                      "id": "u-44-plus-826n-338346db",
+                      "libelle": "uₙ = 44 + 826n"
                     }
                   ]
                 }
@@ -2920,8 +2920,8 @@
         "corriges": [
           {
             "questionId": "b2-04-a1-nature",
-            "bonneReponse": "Arithmétique : on ajoute 44 k€ chaque année",
-            "optionId": "arithmetique-on-ajoute-44-k-eur-chaque-a-f15a4c1b",
+            "bonneReponse": "Arithmétique",
+            "optionId": "arithmetique-c47a5497",
             "confusions": [
               {
                 "id": "nature-de-suite-confondue",
@@ -2942,8 +2942,8 @@
           },
           {
             "questionId": "b2-04-a1-terme-general",
-            "bonneReponse": "uₙ = 826 + 44n : le départ, plus n fois la raison",
-            "optionId": "u-826-plus-44n-le-depart-plus-n-fois-la-6534faaa",
+            "bonneReponse": "uₙ = 826 + 44n",
+            "optionId": "u-826-plus-44n-b990bfe3",
             "confusions": [
               {
                 "id": "pente-ordonnee-inversees",
@@ -2977,12 +2977,12 @@
             "enonce": "Quelle est la nature de la suite (uₙ) ?",
             "options": [
               {
-                "id": "geometrique-on-multiplie-par-44-chaque-a-6ea0437f",
-                "libelle": "Géométrique : on multiplie par 44 chaque année"
+                "id": "geometrique-73155bff",
+                "libelle": "Géométrique"
               },
               {
-                "id": "arithmetique-on-ajoute-44-k-eur-chaque-a-f15a4c1b",
-                "libelle": "Arithmétique : on ajoute 44 k€ chaque année"
+                "id": "arithmetique-c47a5497",
+                "libelle": "Arithmétique"
               }
             ]
           },
@@ -2996,16 +2996,16 @@
             "enonce": "Quelle formule donne uₙ en fonction de n ?",
             "options": [
               {
-                "id": "u-826-plus-44n-le-depart-plus-n-fois-la-6534faaa",
-                "libelle": "uₙ = 826 + 44n : le départ, plus n fois la raison"
+                "id": "u-826-plus-44n-b990bfe3",
+                "libelle": "uₙ = 826 + 44n"
               },
               {
-                "id": "u-826-44-le-depart-multiplie-n-fois-par-eb175e33",
-                "libelle": "uₙ = 826 × 44ⁿ : le départ, multiplié n fois par 44"
+                "id": "u-826-44-7a8229b0",
+                "libelle": "uₙ = 826 × 44ⁿ"
               },
               {
-                "id": "u-44-plus-826n-la-raison-plus-n-fois-le-5e8fed1a",
-                "libelle": "uₙ = 44 + 826n : la raison, plus n fois le départ"
+                "id": "u-44-plus-826n-338346db",
+                "libelle": "uₙ = 44 + 826n"
               }
             ]
           },
@@ -3499,15 +3499,15 @@
               "donnees": {
                 "question": {
                   "id": "b2-04-a2-raison",
-                  "enonce": "Quelle est la raison de la suite (vₙ) ?",
+                  "enonce": "Quel calcul donne la raison de la suite (vₙ) ?",
                   "options": [
                     {
-                      "id": "q-1-06-on-multiplie-par-1-plus-0-06-2b92fd04",
-                      "libelle": "q = 1,06 : on multiplie par 1 + 0,06"
+                      "id": "1-plus-6-100-2b9deaad",
+                      "libelle": "1 + 6 ÷ 100"
                     },
                     {
-                      "id": "q-0-06-le-taux-ecrit-en-decimal-27a65603",
-                      "libelle": "q = 0,06 : le taux écrit en décimal"
+                      "id": "6-100-3c148bb9",
+                      "libelle": "6 ÷ 100"
                     }
                   ]
                 }
@@ -3579,8 +3579,8 @@
         "corriges": [
           {
             "questionId": "b2-04-a2-raison",
-            "bonneReponse": "q = 1,06 : on multiplie par 1 + 0,06",
-            "optionId": "q-1-06-on-multiplie-par-1-plus-0-06-2b92fd04",
+            "bonneReponse": "1 + 6 ÷ 100",
+            "optionId": "1-plus-6-100-2b9deaad",
             "confusions": [
               {
                 "id": "coefficient-confondu-avec-taux",
@@ -3633,15 +3633,15 @@
         "questions": [
           {
             "id": "b2-04-a2-raison",
-            "enonce": "Quelle est la raison de la suite (vₙ) ?",
+            "enonce": "Quel calcul donne la raison de la suite (vₙ) ?",
             "options": [
               {
-                "id": "q-1-06-on-multiplie-par-1-plus-0-06-2b92fd04",
-                "libelle": "q = 1,06 : on multiplie par 1 + 0,06"
+                "id": "1-plus-6-100-2b9deaad",
+                "libelle": "1 + 6 ÷ 100"
               },
               {
-                "id": "q-0-06-le-taux-ecrit-en-decimal-27a65603",
-                "libelle": "q = 0,06 : le taux écrit en décimal"
+                "id": "6-100-3c148bb9",
+                "libelle": "6 ÷ 100"
               }
             ]
           },
@@ -4112,12 +4112,12 @@
             "enonce": "Un compteur part de 100. On lui ajoute 30 tant qu’il est strictement inférieur à 200. Sur quelle valeur s’arrête-t-il ?",
             "options": [
               {
-                "id": "sur-190-la-derniere-valeur-encore-inferi-86cd509c",
-                "libelle": "Sur 190 : la dernière valeur encore inférieure à 200"
+                "id": "sur-190-2995ce0d",
+                "libelle": "Sur 190"
               },
               {
-                "id": "sur-220-la-premiere-valeur-qui-n-est-plu-e952c805",
-                "libelle": "Sur 220 : la première valeur qui n’est plus inférieure à 200"
+                "id": "sur-220-6dc53860",
+                "libelle": "Sur 220"
               }
             ]
           },
@@ -4126,24 +4126,24 @@
             "enonce": "On additionne les chiffres d’affaires des années 2026 à 2030 incluses. Combien de nombres additionne-t-on ?",
             "options": [
               {
-                "id": "quatre-nombres-2030-moins-2026-4-c8b707dc",
-                "libelle": "Quatre nombres : 2030 − 2026 = 4"
+                "id": "quatre-nombres-700a33e1",
+                "libelle": "Quatre nombres"
               },
               {
-                "id": "cinq-nombres-un-par-annee-de-2026-a-2030-b16e043b",
-                "libelle": "Cinq nombres : un par année, de 2026 à 2030"
+                "id": "cinq-nombres-2e537e56",
+                "libelle": "Cinq nombres"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Sur 220 » : la première valeur qui n’est plus inférieure à 200.\n• Correction de « Cinq nombres » : un par année, de 2026 à 2030.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b2-04-a3-arret",
-            "bonneReponse": "Sur 220 : la première valeur qui n’est plus inférieure à 200",
-            "optionId": "sur-220-la-premiere-valeur-qui-n-est-plu-e952c805",
+            "bonneReponse": "Sur 220",
+            "optionId": "sur-220-6dc53860",
             "confusions": [
               {
                 "id": "seuil-mal-arrondi",
@@ -4153,8 +4153,8 @@
           },
           {
             "questionId": "b2-04-a3-nombre-de-termes",
-            "bonneReponse": "Cinq nombres : un par année, de 2026 à 2030",
-            "optionId": "cinq-nombres-un-par-annee-de-2026-a-2030-b16e043b",
+            "bonneReponse": "Cinq nombres",
+            "optionId": "cinq-nombres-2e537e56",
             "confusions": [
               {
                 "id": "nombre-de-termes-decale",
@@ -4169,12 +4169,12 @@
             "enonce": "Un compteur part de 100. On lui ajoute 30 tant qu’il est strictement inférieur à 200. Sur quelle valeur s’arrête-t-il ?",
             "options": [
               {
-                "id": "sur-190-la-derniere-valeur-encore-inferi-86cd509c",
-                "libelle": "Sur 190 : la dernière valeur encore inférieure à 200"
+                "id": "sur-190-2995ce0d",
+                "libelle": "Sur 190"
               },
               {
-                "id": "sur-220-la-premiere-valeur-qui-n-est-plu-e952c805",
-                "libelle": "Sur 220 : la première valeur qui n’est plus inférieure à 200"
+                "id": "sur-220-6dc53860",
+                "libelle": "Sur 220"
               }
             ]
           },
@@ -4183,12 +4183,12 @@
             "enonce": "On additionne les chiffres d’affaires des années 2026 à 2030 incluses. Combien de nombres additionne-t-on ?",
             "options": [
               {
-                "id": "quatre-nombres-2030-moins-2026-4-c8b707dc",
-                "libelle": "Quatre nombres : 2030 − 2026 = 4"
+                "id": "quatre-nombres-700a33e1",
+                "libelle": "Quatre nombres"
               },
               {
-                "id": "cinq-nombres-un-par-annee-de-2026-a-2030-b16e043b",
-                "libelle": "Cinq nombres : un par année, de 2026 à 2030"
+                "id": "cinq-nombres-2e537e56",
+                "libelle": "Cinq nombres"
               }
             ]
           }
@@ -5576,7 +5576,7 @@
             }
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Géométrique » : chaque terme est le précédent multiplié par 1,1.\n• Correction de « q = 0,80 » : 1 − 0,20.\n• Correction de « 1 040,40 € » : 1 000 × 1,02 × 1,02.\n• Correction de « À 2029 » : quatre années après 2025.\n• Correction de « Il affiche 2 » : u vaut alors 30.\n• Correction de « Sept termes » : 9 − 3 + 1.\n• Correction de « 36 k€ » : la somme des trois mois.\n• Correction de « Elle décroît » : chaque terme perd 3 %.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -5593,8 +5593,8 @@
           },
           {
             "questionId": "b2-04-r-nature",
-            "bonneReponse": "Géométrique : chaque terme est le précédent multiplié par 1,1",
-            "optionId": "geometrique-chaque-terme-est-le-preceden-88b86e38",
+            "bonneReponse": "Géométrique",
+            "optionId": "geometrique-73155bff",
             "confusions": [
               {
                 "id": "nature-de-suite-confondue",
@@ -5604,8 +5604,8 @@
           },
           {
             "questionId": "b2-04-r-baisse",
-            "bonneReponse": "q = 0,80, soit 1 − 0,20",
-            "optionId": "q-0-80-soit-1-moins-0-20-05b01a75",
+            "bonneReponse": "q = 0,80",
+            "optionId": "q-0-80-a8da7ff4",
             "confusions": [
               {
                 "id": "coefficient-confondu-avec-taux",
@@ -5619,8 +5619,8 @@
           },
           {
             "questionId": "b2-04-r-geometrique",
-            "bonneReponse": "1 040,40 €, soit 1 000 × 1,02 × 1,02",
-            "optionId": "1-040-40-eur-soit-1-000-1-02-1-02-7128045c",
+            "bonneReponse": "1 040,40 €",
+            "optionId": "1-040-40-eur-2934d9cb",
             "confusions": [
               {
                 "id": "taux-successifs-additionnes",
@@ -5641,8 +5641,8 @@
           },
           {
             "questionId": "b2-04-r-rang",
-            "bonneReponse": "À 2029 : quatre années après 2025",
-            "optionId": "a-2029-quatre-annees-apres-2025-4f021508",
+            "bonneReponse": "À 2029",
+            "optionId": "a-2029-9f5bdeab",
             "confusions": [
               {
                 "id": "rang-decale",
@@ -5663,8 +5663,8 @@
           },
           {
             "questionId": "b2-04-r-affichage",
-            "bonneReponse": "Il affiche 2 : u vaut alors 30",
-            "optionId": "il-affiche-2-u-vaut-alors-30-40b1f083",
+            "bonneReponse": "Il affiche 2",
+            "optionId": "il-affiche-2-69fbc0ff",
             "confusions": [
               {
                 "id": "seuil-mal-arrondi",
@@ -5674,8 +5674,8 @@
           },
           {
             "questionId": "b2-04-r-nombre-de-termes",
-            "bonneReponse": "Sept termes : 9 − 3 + 1",
-            "optionId": "sept-termes-9-moins-3-plus-1-a31ba87b",
+            "bonneReponse": "Sept termes",
+            "optionId": "sept-termes-46305c67",
             "confusions": [
               {
                 "id": "nombre-de-termes-decale",
@@ -5685,8 +5685,8 @@
           },
           {
             "questionId": "b2-04-r-somme",
-            "bonneReponse": "36 k€ : la somme des trois mois",
-            "optionId": "36-k-eur-la-somme-des-trois-mois-02931138",
+            "bonneReponse": "36 k€",
+            "optionId": "36-k-eur-14b90ab5",
             "confusions": [
               {
                 "id": "terme-pris-pour-somme",
@@ -5707,8 +5707,8 @@
           },
           {
             "questionId": "b2-04-r-sens",
-            "bonneReponse": "Elle décroît : chaque terme perd 3 %",
-            "optionId": "elle-decroit-chaque-terme-perd-3-pct-08b723e5",
+            "bonneReponse": "Elle décroît",
+            "optionId": "elle-decroit-1f71a519",
             "confusions": [
               {
                 "id": "sens-de-variation",
@@ -5737,12 +5737,12 @@
             "enonce": "Un effectif vaut 200, puis 220, puis 242. Quelle est la nature de la suite ?",
             "options": [
               {
-                "id": "geometrique-chaque-terme-est-le-preceden-88b86e38",
-                "libelle": "Géométrique : chaque terme est le précédent multiplié par 1,1"
+                "id": "geometrique-73155bff",
+                "libelle": "Géométrique"
               },
               {
-                "id": "arithmetique-on-ajoute-20-a-chaque-fois-0945b6b2",
-                "libelle": "Arithmétique : on ajoute 20 à chaque fois"
+                "id": "arithmetique-c47a5497",
+                "libelle": "Arithmétique"
               }
             ]
           },
@@ -5751,16 +5751,16 @@
             "enonce": "Un prix baisse de 20 % par an. Quelle est la raison de la suite ?",
             "options": [
               {
-                "id": "q-1-20-soit-1-plus-0-20-c6cb852c",
-                "libelle": "q = 1,20, soit 1 + 0,20"
+                "id": "q-1-20-bd5857e5",
+                "libelle": "q = 1,20"
               },
               {
-                "id": "q-0-80-soit-1-moins-0-20-05b01a75",
-                "libelle": "q = 0,80, soit 1 − 0,20"
+                "id": "q-0-80-a8da7ff4",
+                "libelle": "q = 0,80"
               },
               {
-                "id": "q-0-20-le-taux-de-la-baisse-0b051be2",
-                "libelle": "q = 0,20, le taux de la baisse"
+                "id": "q-0-20-beef6081",
+                "libelle": "q = 0,20"
               }
             ]
           },
@@ -5769,12 +5769,12 @@
             "enonce": "Un capital de 1 000 € est placé à 2 % par an. Que vaut-il après deux ans ?",
             "options": [
               {
-                "id": "1-040-eur-soit-1-000-plus-2-20-c6fb8134",
-                "libelle": "1 040 €, soit 1 000 + 2 × 20"
+                "id": "1-040-eur-f5064d94",
+                "libelle": "1 040 €"
               },
               {
-                "id": "1-040-40-eur-soit-1-000-1-02-1-02-7128045c",
-                "libelle": "1 040,40 €, soit 1 000 × 1,02 × 1,02"
+                "id": "1-040-40-eur-2934d9cb",
+                "libelle": "1 040,40 €"
               }
             ]
           },
@@ -5797,12 +5797,12 @@
             "enonce": "Le rang 0 est l’année 2025. À quelle année correspond le rang 4 ?",
             "options": [
               {
-                "id": "a-2029-quatre-annees-apres-2025-4f021508",
-                "libelle": "À 2029 : quatre années après 2025"
+                "id": "a-2029-9f5bdeab",
+                "libelle": "À 2029"
               },
               {
-                "id": "a-2028-la-quatrieme-annee-5d614c77",
-                "libelle": "À 2028 : la quatrième année"
+                "id": "a-2028-98b1e59d",
+                "libelle": "À 2028"
               }
             ]
           },
@@ -5825,12 +5825,12 @@
             "enonce": "u ← 10 ; n ← 0. Tant que u < 25 : n ← n + 1 ; u ← u + 10. Qu’affiche « Afficher n » ?",
             "options": [
               {
-                "id": "il-affiche-2-u-vaut-alors-30-40b1f083",
-                "libelle": "Il affiche 2 : u vaut alors 30"
+                "id": "il-affiche-2-69fbc0ff",
+                "libelle": "Il affiche 2"
               },
               {
-                "id": "il-affiche-1-u-vaut-alors-20-732bd81b",
-                "libelle": "Il affiche 1 : u vaut alors 20"
+                "id": "il-affiche-1-9bbd90ba",
+                "libelle": "Il affiche 1"
               }
             ]
           },
@@ -5839,12 +5839,12 @@
             "enonce": "Combien de termes additionne-t-on du rang 3 au rang 9 inclus ?",
             "options": [
               {
-                "id": "sept-termes-9-moins-3-plus-1-a31ba87b",
-                "libelle": "Sept termes : 9 − 3 + 1"
+                "id": "sept-termes-46305c67",
+                "libelle": "Sept termes"
               },
               {
-                "id": "six-termes-9-moins-3-6dcb150f",
-                "libelle": "Six termes : 9 − 3"
+                "id": "six-termes-b997a672",
+                "libelle": "Six termes"
               }
             ]
           },
@@ -5853,12 +5853,12 @@
             "enonce": "Des ventes mensuelles valent 10, 12 et 14 k€. Quel est leur cumul ?",
             "options": [
               {
-                "id": "14-k-eur-la-valeur-du-dernier-mois-abfe1967",
-                "libelle": "14 k€ : la valeur du dernier mois"
+                "id": "14-k-eur-38ab15a0",
+                "libelle": "14 k€"
               },
               {
-                "id": "36-k-eur-la-somme-des-trois-mois-02931138",
-                "libelle": "36 k€ : la somme des trois mois"
+                "id": "36-k-eur-14b90ab5",
+                "libelle": "36 k€"
               }
             ]
           },
@@ -5881,12 +5881,12 @@
             "enonce": "Une suite géométrique a pour raison 0,97 et un premier terme positif. Comment varie-t-elle ?",
             "options": [
               {
-                "id": "elle-decroit-chaque-terme-perd-3-pct-08b723e5",
-                "libelle": "Elle décroît : chaque terme perd 3 %"
+                "id": "elle-decroit-1f71a519",
+                "libelle": "Elle décroît"
               },
               {
-                "id": "elle-croit-sa-raison-est-positive-63793aeb",
-                "libelle": "Elle croît : sa raison est positive"
+                "id": "elle-croit-08f8942c",
+                "libelle": "Elle croît"
               }
             ]
           }

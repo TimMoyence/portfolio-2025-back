@@ -71,13 +71,6 @@ export const VELO_SUR_LA_COLLINE = {
   fichier: 'velo-sur-la-colline.webp',
   imageAlt:
     'Une colline vue de côté et trois fois le même enfant à vélo : il monte en pédalant fort, flèche verte +, roule à plat au sommet, trait bleu 0, puis descend, flèche rouge −. Sous chaque roue, un petit segment suit la pente.',
-  scene: 'Le vélo monte la colline, roule à plat tout en haut, puis redescend.',
-  correspondances: [
-    ['Le segment sous la roue', 'la tangente au point d’abscisse a'],
-    ['La montée, flèche verte +', 'f′(a) > 0'],
-    ['Le plat du sommet, trait bleu 0', 'f′(a) = 0'],
-    ['La descente, flèche rouge −', 'f′(a) < 0'],
-  ],
 } as const;
 
 const ACTE_1: moteur.Acte = [
@@ -113,16 +106,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'plante-qui-multiplie.webp',
       imageAlt:
         'Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.',
-      scene:
-        'Chaque semaine, la plante devient une fois et demie plus haute que la semaine d’avant : plus elle est grande, plus elle gagne de centimètres.',
       regle:
         'uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ.',
-      correspondances: [
-        ['La plante du pot « semaine 0 »', 'la valeur de départ u₀, ou a'],
-        ['Le numéro de la semaine', 'le rang n, ou x'],
-        ['La flèche × 1,5', 'la raison q, ou e^k'],
-        ['La hauteur atteinte', 'uₙ, ou f(x)'],
-      ],
     },
     'Intérêts simples : on ajoute chaque année le même montant. Intérêts composés : on multiplie. 1 000 € à 5 % pendant 10 ans donnent 1 500 € d’un côté, environ 1 628,89 € de l’autre.',
   ),
@@ -136,8 +121,6 @@ const ACTE_1: moteur.Acte = [
       fichier: 'deux-ballons.webp',
       imageAlt:
         'Deux ballons de même taille au départ, marqués a. À gauche, un enfant gonfle le sien, qui grossit, k > 0. À droite, l’autre ballon se dégonfle, k < 0.',
-      scene:
-        'Deux ballons partent de la même taille : l’un se gonfle à la pompe, l’autre se dégonfle.',
       regle: [
         'f(x) = a e^(kx).',
         'a est la valeur de départ : f(0) = a × e⁰ = a × 1 = a.',
@@ -145,11 +128,6 @@ const ACTE_1: moteur.Acte = [
         'e^k est le coefficient multiplicateur d’une unité à la suivante.',
         'Pour 1 000e^(0,02x) : a = 1 000 et e^0,02 ≈ 1,0202, soit + 2,02 % par unité, pas + 2 %.',
       ].join('\n'),
-      correspondances: [
-        ['La taille commune au départ, marquée a', 'a = f(0)'],
-        ['Le ballon qu’on gonfle, k > 0', 'f croissante'],
-        ['Le ballon qui se dégonfle, k < 0', 'f décroissante'],
-      ],
     },
     'En 1683, Jacob Bernoulli place 1 € à 100 % et capitalise de plus en plus souvent : 2 € une fois l’an, environ 2,61 € chaque mois, e ≈ 2,72 € à chaque instant. Le nombre e est né d’un problème d’intérêts.',
     '1 000e^(0,02x), c’est 2 % capitalisés en continu, soit 2,02 % par unité : l’écart entre taux nominal et taux effectif.',
@@ -164,16 +142,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'bouton-retour.webp',
       imageAlt:
         'Une machine en bois : la carte 1,609 entre, la carte 5 ressort par la flèche eˣ. Dessous, une flèche repart de 5 vers 1,609 en passant par un gros bouton ln, qu’un enfant appuie.',
-      scene:
-        'La machine transforme 1,609 en 5 ; son bouton retour fait le chemin inverse et rend 1,609.',
       regle:
         'eˣ = y ⇔ x = ln y, pour y > 0. ln défait l’exponentielle comme ÷ défait × : ln 5 ≈ 1,609, touche ln, pas log.',
-      correspondances: [
-        ['La flèche eˣ de la machine', 'la fonction exponentielle'],
-        ['Le bouton ln', 'la fonction logarithme népérien'],
-        ['La carte 1,609 qui entre', 'l’exposant x'],
-        ['La carte 5 qui ressort', 'y = eˣ'],
-      ],
     },
     'Si la calculatrice affiche 0,699, c’est la touche log, en base 10. ln 5 vaut 1,609.',
     '« Népérien » rend hommage à John Napier (Neper), qui publie en 1614 les premières tables de logarithmes : elles changent les multiplications en additions.',
@@ -188,18 +158,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'plante-et-fenetre.webp',
       imageAlt:
         'Une plante grimpante monte vers le rebord d’une fenêtre, marqué d’un trait rouge 10. Le long de la tige, des traits numérotés de 0 à 6 marquent les semaines ; l’enfant montre le trait 6, la semaine où la tige atteint le rebord.',
-      scene:
-        'La plante monte vers le rebord de la fenêtre. Plutôt que de mesurer chaque semaine, on calcule d’un coup la semaine où elle l’atteint.',
       regle:
         '1,5ⁿ ≥ 10 ⇔ n ≥ ln 10 ÷ ln 1,5 ≈ 5,68, donc n = 6 : on garde l’entier juste au-dessus. Si q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité.',
-      correspondances: [
-        ['Le rebord de la fenêtre, trait 10', 'le seuil'],
-        ['La hauteur de la plante', 'qⁿ, ici 1,5ⁿ'],
-        [
-          'Le trait 6, que montre le doigt',
-          'le plus petit entier n tel que qⁿ ≥ seuil',
-        ],
-      ],
     },
     'Le piège arrive avec un résultat comme 5,2 : l’arrondi habituel donne 5, le seuil demande 6. Pour un seuil, on prend toujours l’entier du dessus.',
     'Doubler un capital placé à 5 % : ln 2 ÷ ln 1,05 ≈ 14,2, donc 15 ans. Les banquiers ont un raccourci, la règle de 72 (72 ÷ 5 = 14,4), déjà chez Luca Pacioli en 1494, dans l’ouvrage qui imprime pour la première fois la comptabilité en partie double.',
@@ -210,7 +170,10 @@ const ACTE_1: moteur.Acte = [
       titre: 'Vote : l’exponentielle et ln, deux questions',
       dureeMinutes: 4,
       concepts: ['fonction-exponentielle', 'logarithme-neperien'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « Environ −4,88 % » : e^(−0,05) − 1.',
+        'Correction de « Environ 1,79 » : x = ln 6.',
+      ),
     },
     [
       moteur.vote(
@@ -218,16 +181,16 @@ const ACTE_1: moteur.Acte = [
         'fonction-exponentielle',
         false,
         'Un stock suit le modèle 1 000e^(−0,05x). De quel pourcentage évolue-t-il à chaque unité ?',
-        'De e^(−0,05) − 1, soit environ −4,88 %',
-        [['De −5 %, la valeur de k', K_POUR_TAUX]],
+        'Environ −4,88 %',
+        [['−5 %', K_POUR_TAUX]],
       ),
       moteur.vote(
         'b2-07-a1-vote-ln',
         'logarithme-neperien',
         false,
         'Quelle est la solution de eˣ = 6 ?',
-        'x = ln 6, soit environ 1,79',
-        [['x = 6 ÷ e, soit environ 2,21', SEUIL_PAR_DIVISION]],
+        'Environ 1,79',
+        [['Environ 2,21', SEUIL_PAR_DIVISION]],
       ),
     ],
   ),
@@ -241,18 +204,8 @@ const ACTE_1: moteur.Acte = [
       fichier: 'verre-cuillere.webp',
       imageAlt:
         'Un enfant verse de l’eau dans un grand verre à moitié plein avec une cuillère, et compte sur ses doigts : trois doigts levés. Une flèche circulaire autour de la cuillère, et l’étiquette n = 3.',
-      scene:
-        'On verse de l’eau dans le verre, encore et encore, en comptant les tours sur ses doigts : trois doigts levés, n = 3.',
       regle:
         'à chaque tour, n ← n + 1 puis u ← u × q. Une boucle refait les mêmes instructions ; le compteur dit combien de fois.',
-      correspondances: [
-        [
-          'La flèche qui tourne autour de la cuillère',
-          'la boucle, qui refait les mêmes instructions',
-        ],
-        ['Les doigts levés, n = 3', 'le compteur n, le rang atteint'],
-        ['L’eau dans le verre', 'la valeur u, mise à jour à chaque tour'],
-      ],
     },
     '« Algorithme » vient d’al-Khwarizmi, mathématicien de Bagdad au IXe siècle. Le titre de son livre a aussi donné « algèbre », d’« al-jabr ».',
   ),
@@ -266,25 +219,12 @@ const ACTE_1: moteur.Acte = [
       fichier: 'pas-encore-plein.webp',
       imageAlt:
         'L’enfant devant le grand verre marqué d’un trait rouge plein. Il pense « pas encore… » et continue de verser. À côté, l’eau atteint le trait : il pose la cuillère, « fini ! ».',
-      scene:
-        'Tant que l’eau n’atteint pas le trait rouge « plein », on verse encore. Dès qu’elle l’atteint, on s’arrête.',
       regle: [
         'objectif u ≥ 1 000, boucle « Tant que u < 1 000 » ; pour descendre sous 500, « Tant que u ≥ 500 ».',
         'Après « Tant que », on écrit le contraire de l’objectif ; à la fin, Afficher n.',
         'La plante de la fenêtre : u ← 1 ; n ← 0 ; Tant que u < 10 : n ← n + 1, u ← u × 1,5 ; Afficher n, soit 6.',
         'C’est le rang que donne ln : ln 10 ÷ ln 1,5 ≈ 5,68, arrondi au-dessus.',
       ].join('\n'),
-      correspondances: [
-        ['Le trait rouge « plein »', 'le seuil, ici 1 000'],
-        [
-          'La pensée « pas encore… »',
-          'la condition u < 1 000, vraie tant qu’on n’a pas fini',
-        ],
-        [
-          '« Fini ! », la cuillère posée',
-          'la sortie de la boucle, puis Afficher n',
-        ],
-      ],
     },
     'Avec « Tant que u > 1 000 » et u qui part de 1, la boucle ne tourne jamais et affiche n = 0. Une réponse 0 trahit une condition inversée.',
   ),
@@ -326,11 +266,6 @@ const ACTE_2: moteur.Acte = [
         {
           rubrique: 'La capacité',
           contenu: 'L’atelier coud au plus 120 cabas par semaine.',
-        },
-        {
-          rubrique: 'Les questions d’Hélène',
-          contenu:
-            'Quel prix rapporte le bénéfice le plus élevé ? Ce prix reste-t-il le bon si l’atelier ne peut pas coudre toute la demande ?',
         },
       ],
       note: moteur.DONNEES_FICTIVES_DU_B2,
@@ -579,8 +514,8 @@ const ACTE_2: moteur.Acte = [
             'fonction-derivee',
             true,
             'Quelle est la dérivée de f(x) = 4x² ?',
-            'f′(x) = 8x, car 4 × 2x = 8x',
-            [['f′(x) = 4x, on enlève le carré', EXPOSANT]],
+            'f′(x) = 8x',
+            [['f′(x) = 4x', EXPOSANT]],
           ),
           moteur.numerique(
             'b2-07-a2-cube',
@@ -644,6 +579,7 @@ const ACTE_2: moteur.Acte = [
       concepts: ['fonction-derivee', 'fonction-exponentielle'],
       notes: moteur.puces(
         'Avec 2ˣ, la dérivée vaut environ 0,69 fois la valeur ; avec 3ˣ, environ 1,10 fois. Entre les deux, un seul nombre donne exactement 1 fois : e ≈ 2,718. C’est pour cela qu’on l’a choisi.',
+        'Correction de « Oui » : plus les ventes sont grandes, plus elles grandissent vite.',
       ),
     },
     [
@@ -652,13 +588,8 @@ const ACTE_2: moteur.Acte = [
         'fonction-exponentielle',
         false,
         'Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?',
-        'Oui : plus les ventes sont grandes, plus elles grandissent vite',
-        [
-          [
-            'Non : elles gagnent autant de sacs chaque mois',
-            AJOUTER_POUR_MULTIPLIER,
-          ],
-        ],
+        'Oui',
+        [['Non', AJOUTER_POUR_MULTIPLIER]],
       ),
       moteur.vote(
         'b2-07-a2-vote-derivee',
@@ -680,18 +611,8 @@ const ACTE_2: moteur.Acte = [
       fichier: 'boule-de-neige.webp',
       imageAlt:
         'Une pente enneigée : un enfant pousse une boule de neige qui roule en grossissant, petite, moyenne, puis très grosse. Derrière chaque boule, des traits de vitesse de plus en plus longs.',
-      scene:
-        'La boule de neige roule dans la pente : plus elle est grosse, plus elle ramasse de neige à chaque tour.',
       regle:
         '(e^(kx))′ = k e^(kx), donc (a e^(kx))′ = a k e^(kx) : la vitesse de croissance est k fois la valeur. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k.',
-      correspondances: [
-        ['La taille de la boule', 'la valeur a e^(kx)'],
-        ['La neige ramassée à chaque tour', 'la dérivée a k e^(kx)'],
-        [
-          'Les traits de vitesse, plus longs derrière la plus grosse',
-          'la dérivée, proportionnelle à la valeur',
-        ],
-      ],
     },
     'Une exponentielle grandit d’autant plus vite qu’elle est grosse : c’est l’« effet boule de neige » d’une dette dont on ne paie pas les intérêts.',
   ),
@@ -776,9 +697,9 @@ const ACTE_2: moteur.Acte = [
             'fonction-derivee',
             true,
             'Quelle est la dérivée V′(x) des ventes en ligne ?',
-            'V′(x) = 24e^(0,06x), car 400 × 0,06 = 24',
+            'V′(x) = 24e^(0,06x)',
             [
-              ['V′(x) = 400e^(0,06x), elle-même', SANS_K],
+              ['V′(x) = 400e^(0,06x)', SANS_K],
               ['V′(x) = 24 × e × 0,06x', LUE_COMME_PRODUIT],
             ],
           ),
@@ -797,13 +718,8 @@ const ACTE_2: moteur.Acte = [
             'fonction-derivee',
             true,
             'Comment évoluent les ventes en boutique W(x) = 900e^(−0,04x) ?',
-            'Elles baissent : W′(x) = −36e^(−0,04x) est négatif',
-            [
-              [
-                'Elles augmentent : une exponentielle croît toujours',
-                SIGNE_DE_K,
-              ],
-            ],
+            'Elles baissent',
+            [['Elles augmentent', SIGNE_DE_K]],
           ),
           moteur.numerique(
             'b2-07-a2-vitesse-boutique',
@@ -849,6 +765,7 @@ const ACTE_3: moteur.Acte = [
       concepts: ['variations-d-une-fonction', 'fonction-derivee'],
       notes: moteur.puces(
         'Passer le prix de 15 € à 16 € fait monter le bénéfice de 1 260 € à 1 344 €, soit + 84 €. La pente B′(15) = 96 annonçait la bonne direction, pas le montant exact.',
+        'Correction de « Il augmente » : la courbe monte à cet endroit.',
       ),
     },
     [
@@ -857,7 +774,7 @@ const ACTE_3: moteur.Acte = [
         'variations-d-une-fonction',
         false,
         'Au prix de 15 €, la pente de la courbe du bénéfice est positive. Si Hélène monte un peu le prix, que fait le bénéfice ?',
-        'Il augmente, puisque la courbe monte à cet endroit',
+        'Il augmente',
         [['On ne peut pas savoir sans calculer B', VALEUR_POUR_PENTE]],
       ),
       moteur.vote(
@@ -866,7 +783,7 @@ const ACTE_3: moteur.Acte = [
         false,
         'Sur un intervalle, B′(x) est négatif. Que peut-on dire de B ?',
         'B décroît sur cet intervalle',
-        [['B est négatif : l’atelier perd de l’argent', SIGNE_DE_F]],
+        [['B est négatif', SIGNE_DE_F]],
       ),
     ],
   ),
@@ -880,18 +797,8 @@ const ACTE_3: moteur.Acte = [
       fichier: 'panneaux-de-la-route.webp',
       imageAlt:
         'Une route de montagne qui monte puis descend. Avant la montée, un panneau vert avec une flèche montante et le signe + ; avant la descente, un panneau rouge avec une flèche descendante et le signe −. Une petite voiture jaune suit la route.',
-      scene:
-        'Au bord de la route, un panneau annonce une montée ou une descente. Il ne dit pas à quelle altitude roule la voiture.',
       regle:
         'f′ > 0 sur un intervalle ⇒ f croissante sur cet intervalle ; f′ < 0 ⇒ f décroissante. Le signe de f′ donne le sens ; le signe de f n’en dit rien.',
-      correspondances: [
-        ['Le panneau vert +', 'f′ > 0 : f croissante'],
-        ['Le panneau rouge −', 'f′ < 0 : f décroissante'],
-        [
-          'L’altitude de la voiture',
-          'la valeur f(x), que le signe de f′ ne donne pas',
-        ],
-      ],
     },
     'Un chiffre d’affaires en baisse peut rester le plus gros du secteur : la tendance n’est pas le niveau.',
   ),
@@ -905,25 +812,8 @@ const ACTE_3: moteur.Acte = [
       fichier: 'carte-du-trajet.webp',
       imageAlt:
         'Une carte de balade dessinée par un enfant : le sentier part du départ, monte jusqu’à un sommet marqué d’un drapeau, puis descend vers l’arrivée. Au-dessus, de grandes flèches montante puis descendante ; sous chaque point clé, une étiquette d’altitude à remplir.',
-      scene:
-        'Avant la balade, on dessine la carte : où le sentier monte, où il descend, et l’altitude des points clés.',
       regle:
         'le tableau de variation résume f en trois lignes : une ligne x, une ligne du signe de f′, une ligne de flèches ↗ ↘ avec les valeurs de f aux bornes et là où le sens change.',
-      correspondances: [
-        [
-          'Les panneaux départ et arrivée',
-          'les bornes de l’intervalle, sur la ligne x',
-        ],
-        [
-          'La flèche verte, puis la flèche rouge',
-          'la ligne des variations, ↗ puis ↘',
-        ],
-        ['Le drapeau du sommet', 'la valeur de x où f′ change de signe'],
-        [
-          'Les étiquettes « Altitude : ___ »',
-          'les valeurs de f à écrire au bout des flèches',
-        ],
-      ],
     },
   ),
   moteur.ecranV2(
@@ -1050,7 +940,7 @@ const ACTE_3: moteur.Acte = [
             'variations-d-une-fonction',
             true,
             'Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?',
-            'x ≤ 19, car diviser par −24 change le sens',
+            'x ≤ 19',
             [['x ≥ 19, en gardant le sens', SENS_INCHANGE]],
           ),
           moteur.vote(
@@ -1059,7 +949,7 @@ const ACTE_3: moteur.Acte = [
             true,
             'Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?',
             'Il décroît quand le prix monte',
-            [['Il est négatif : l’atelier perd de l’argent', SIGNE_DE_F]],
+            [['Il est négatif', SIGNE_DE_F]],
           ),
           moteur.numerique(
             'b2-07-a3-depart',
@@ -1149,18 +1039,8 @@ const ACTE_4: moteur.Acte = [
       fichier: 'sommet-de-la-colline.webp',
       imageAlt:
         'L’enfant à vélo s’arrête au sommet arrondi d’une colline, un drapeau planté, étiquette sommet. Plus loin, une autre route monte, fait un petit replat, puis continue de monter ; sur le replat, un panneau barré pas un sommet.',
-      scene:
-        'Le vélo arrive en haut de la colline : il a fini de monter et va redescendre. Plus loin, la route fait un replat, puis remonte.',
       regle:
         'si f′ s’annule en a en passant de + à −, f(a) est un maximum ; de − à + : un minimum ; sans changement de signe, pas d’extremum.',
-      correspondances: [
-        ['Le drapeau « sommet »', 'un maximum : f′ passe de + à −'],
-        [
-          'Le replat barré « pas un sommet »',
-          'f′ = 0 sans changement de signe : pas d’extremum',
-        ],
-        ['La hauteur du drapeau', 'la valeur du maximum, f(a)'],
-      ],
     },
     'Dès les années 1630, Fermat trouve les maximums en cherchant où une petite variation de x ne change presque plus la valeur. C’est l’idée de f′ = 0, une génération avant Newton et Leibniz.',
     'Le contre-exemple à retenir : x³ a une dérivée nulle en 0 (3 × 0² = 0), et pourtant elle monte toujours.',
@@ -1175,21 +1055,8 @@ const ACTE_4: moteur.Acte = [
       fichier: 'barriere-sur-le-chemin.webp',
       imageAlt:
         'Une colline avec un drapeau au sommet. Sur le chemin qui monte, une barrière blanche et rouge ferme le passage avant le sommet. L’enfant, arrêté contre la barrière, lève les bras près de l’étiquette ici.',
-      scene:
-        'Une barrière ferme le chemin avant le sommet : le point le plus haut qu’on peut atteindre est contre la barrière, « ici ».',
       regle:
         'sur un intervalle, on compare les valeurs de f aux bornes et aux extremums. Sous contrainte, l’optimum peut être une borne.',
-      correspondances: [
-        ['La barrière', 'une borne de l’intervalle, fixée par une contrainte'],
-        [
-          'Le drapeau hors d’atteinte',
-          'l’extremum situé hors de l’intervalle permis',
-        ],
-        [
-          '« Ici », contre la barrière',
-          'l’optimum sous contrainte, atteint à la borne',
-        ],
-      ],
     },
   ),
   moteur.ecranV2(
@@ -1343,7 +1210,7 @@ const ACTE_4: moteur.Acte = [
             'optimisation',
             true,
             'L’atelier coud au plus 120 cabas : 360 − 12x ≤ 120. Quels prix sont permis ?',
-            'Les prix x ≥ 20, car diviser par −12 change le sens',
+            'Les prix x ≥ 20',
             [['Les prix x ≤ 20, en gardant le sens', SENS_INCHANGE]],
           ),
           moteur.numerique(
@@ -1455,7 +1322,7 @@ const ACTE_4: moteur.Acte = [
             'optimisation',
             true,
             'C′(x) ≥ 0 ⇔ e^(−0,1x) ≤ 0,25 ⇔ −0,1x ≤ ln 0,25. Que donne la dernière étape ?',
-            'x ≥ ln 0,25 ÷ (−0,1), car diviser par −0,1 change le sens',
+            'x ≥ ln 0,25 ÷ (−0,1)',
             [['x ≤ ln 0,25 ÷ (−0,1), en gardant le sens', SENS_INCHANGE]],
           ),
           moteur.numerique(

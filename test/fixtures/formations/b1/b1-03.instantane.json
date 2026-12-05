@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "50649a75622376a4a34e3164cd84a22883ed7315fccad4f3adf0acd2b6825aa2",
+  "empreinte": "075d82b17fd6e42331f471f02a79751b25097e0ccf25e398f374c19256868db6",
   "sujet": {
     "id": "b1-03-tcd-serie-une-variable",
     "titre": "Traiter un fichier : TCD et série à une variable",
@@ -32,16 +32,16 @@
             "enonce": "Un jeu s’achète 40 € HT et se vend 50 € HT. Quel est son taux de marge ?",
             "options": [
               {
-                "id": "10-50-20-pct-5dbbfed3",
-                "libelle": "10 ÷ 50 = 20 %"
+                "id": "20-pct-7ae8d407",
+                "libelle": "20 %"
               },
               {
-                "id": "50-moins-40-10-pct-9991baa4",
-                "libelle": "50 − 40 = 10 %"
+                "id": "10-pct-0363ceb0",
+                "libelle": "10 %"
               },
               {
-                "id": "10-40-25-pct-c5108b5b",
-                "libelle": "10 ÷ 40 = 25 %"
+                "id": "25-pct-04574c67",
+                "libelle": "25 %"
               }
             ],
             "metadonnees": {
@@ -111,8 +111,8 @@
             "enonce": "Deux ventes : l’une à 50 % de marge sur 10 € de coût, l’autre à 10 % de marge sur 100 € de coût. Quel est le taux de marge des deux ventes ensemble ?",
             "options": [
               {
-                "id": "30-pct-la-moyenne-des-deux-taux-8154efb1",
-                "libelle": "30 %, la moyenne des deux taux"
+                "id": "30-pct-cb164f50",
+                "libelle": "30 %"
               },
               {
                 "id": "environ-13-6-pct-adf143fb",
@@ -165,10 +165,6 @@
                   {
                     "rubrique": "Le taux de marge",
                     "contenu": "Marge ÷ coût d’achat HT, comme au B1-01 ; la marge vaut CA HT − coût d’achat HT."
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« Quel canal rapporte le plus, et à quel taux de marge ? »"
                   }
                 ]
               }
@@ -241,15 +237,8 @@
                 "image": "/assets/cours/b1-03/v1/bonbons-tas.webp",
                 "imageAlt": "Dessin : un sac de bonbons vidé sur une table ; trois tas bien séparés, rouges, jaunes et verts, de tailles différentes ; des enfants autour de la table, l’un montre le tas rouge du doigt.",
                 "paragraphs": [
-                  "Le sac est vidé sur la table et les bonbons sont rangés en tas, un par couleur, de tailles différentes."
-                ],
-                "items": [
-                  "Le sac vidé sur la table → le fichier des ventes",
-                  "Un bonbon → une vente, avec son montant",
-                  "Sa couleur → son canal de vente",
-                  "Un tas par couleur → une ligne du TCD par canal"
-                ],
-                "conclusion": "En maths, on écrit : regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre."
+                  "En maths, on écrit : regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre."
+                ]
               }
             },
             "metadonnees": {
@@ -336,14 +325,8 @@
                 "image": "/assets/cours/b1-03/v1/limonade-pots.webp",
                 "imageAlt": "Dessin : un stand de limonade le soir ; deux pots en verre, l’un plein de pièces gagnées, l’autre des pièces dépensées pour les citrons ; l’enfant les vide côte à côte sur la table, un seul carnet ouvert devant lui.",
                 "paragraphs": [
-                  "Le soir, au stand de limonade, les deux pots sont vidés côte à côte : les pièces gagnées et les pièces dépensées pour les citrons."
-                ],
-                "items": [
-                  "Le pot des pièces gagnées → la somme des ventes",
-                  "Le pot des pièces dépensées → la somme des coûts",
-                  "Le carnet ouvert, un seul calcul → le champ calculé, posé sur les sommes"
-                ],
-                "conclusion": "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente."
+                  "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente."
+                ]
               }
             },
             "metadonnees": {
@@ -547,12 +530,12 @@
                   "enonce": "Théo prend la moyenne des taux de marge des 240 ventes pour le taux du mois. A-t-il le bon taux ?",
                   "options": [
                     {
-                      "id": "oui-chaque-vente-compte-autant-625a378e",
-                      "libelle": "Oui : chaque vente compte autant"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     },
                     {
-                      "id": "non-le-taux-du-mois-se-calcule-sur-les-s-a56d6ae1",
-                      "libelle": "Non : le taux du mois se calcule sur les sommes du TCD"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     }
                   ]
                 }
@@ -637,14 +620,8 @@
                 "image": "/assets/cours/b1-03/v1/file-rubans.webp",
                 "imageAlt": "Dessin : huit enfants rangés du plus petit au plus grand ; un ruban rouge au milieu de la file, deux rubans bleus au milieu de chaque moitié ; quatre petits groupes de deux enfants.",
                 "paragraphs": [
-                  "Une file rangée de la plus petite taille à la plus grande ; un trait rouge la coupe en deux, puis deux traits bleus coupent chaque moitié en deux."
-                ],
-                "items": [
-                  "La file rangée par taille → la série rangée dans l’ordre croissant",
-                  "Le trait rouge → la médiane Me",
-                  "Les deux traits bleus → les quartiles Q₁ et Q₃"
-                ],
-                "conclusion": "En maths, on écrit : on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié."
+                  "En maths, on écrit : on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié."
+                ]
               }
             },
             "metadonnees": {
@@ -731,14 +708,8 @@
                 "image": "/assets/cours/b1-03/v1/equipes-tailles.webp",
                 "imageAlt": "Dessin : deux équipes de cinq enfants côte à côte, une même ligne pointillée à mi-hauteur ; à gauche, tous presque à la ligne ; à droite, un géant, un tout petit et des tailles très différentes.",
                 "paragraphs": [
-                  "Deux équipes, la même ligne pointillée : en vert, tous arrivent presque à la ligne ; en violet, du très grand au tout petit."
-                ],
-                "items": [
-                  "La ligne pointillée → la moyenne, la même pour les deux équipes",
-                  "L’équipe verte, tous près de la ligne → un petit écart type",
-                  "L’équipe violette, du très grand au tout petit → un grand écart type"
-                ],
-                "conclusion": "En maths, on écrit : l’écart type σ dit de combien les valeurs s’écartent de la moyenne, en général."
+                  "En maths, on écrit : l’écart type σ dit de combien les valeurs s’écartent de la moyenne, en général."
+                ]
               }
             },
             "metadonnees": {
@@ -935,12 +906,12 @@
                   "enonce": "Quel nombre résume le mieux le panier typique de la marketplace ?",
                   "options": [
                     {
-                      "id": "la-mediane-le-panier-de-95-eur-tire-la-m-732e1537",
-                      "libelle": "La médiane : le panier de 95 € tire la moyenne vers le haut"
+                      "id": "la-mediane-0219b757",
+                      "libelle": "La médiane"
                     },
                     {
-                      "id": "la-moyenne-elle-compte-tous-les-paniers-80e789d1",
-                      "libelle": "La moyenne : elle compte tous les paniers"
+                      "id": "la-moyenne-6a4435c9",
+                      "libelle": "La moyenne"
                     }
                   ]
                 }
@@ -1356,12 +1327,12 @@
             "enonce": "Des paniers groupés par tranches : 30 paniers entre 20 € et 40 €. Pour calculer une moyenne, quel montant prendre pour eux ?",
             "options": [
               {
-                "id": "30-eur-le-milieu-de-la-tranche-dca9d72c",
-                "libelle": "30 €, le milieu de la tranche"
+                "id": "30-eur-f8721423",
+                "libelle": "30 €"
               },
               {
-                "id": "20-eur-le-debut-de-la-tranche-a36488b1",
-                "libelle": "20 €, le début de la tranche"
+                "id": "20-eur-83a3228c",
+                "libelle": "20 €"
               }
             ]
           }
@@ -1385,14 +1356,8 @@
                 "image": "/assets/cours/b1-03/v1/file-boite.webp",
                 "imageAlt": "Dessin : une file d’enfants rangés par taille ; les enfants du milieu entourés d’une grande boîte en carton ouverte ; deux bras tendus vont jusqu’au plus petit et jusqu’au plus grand.",
                 "paragraphs": [
-                  "La file est rangée par taille ; une boîte en carton entoure la moitié du milieu, et une sangle va du plus petit au plus grand."
-                ],
-                "items": [
-                  "La boîte en carton → la boîte, de Q₁ à Q₃ : la moitié centrale",
-                  "La sangle de part et d’autre → les moustaches",
-                  "Le plus petit et le plus grand de la file → le minimum et le maximum"
-                ],
-                "conclusion": "En maths, on écrit : la boîte à moustaches va de Q₁ à Q₃, les moustaches du minimum au maximum."
+                  "En maths, on écrit : la boîte à moustaches va de Q₁ à Q₃, les moustaches du minimum au maximum."
+                ]
               }
             },
             "metadonnees": {
@@ -1478,14 +1443,8 @@
                 "image": "/assets/cours/b1-03/v1/billes-boites.webp",
                 "imageAlt": "Dessin : un tapis couvert de billes de toutes tailles ; trois boîtes alignées, pour les petites, les moyennes et les grosses billes ; un enfant y range les billes.",
                 "paragraphs": [
-                  "Trop de billes pour les regarder une à une : on les range par grosseur dans trois boîtes, puis on compte chaque boîte."
-                ],
-                "items": [
-                  "Une bille → une valeur de la série",
-                  "Une boîte : petites, moyennes ou grosses → une classe [a ; b[",
-                  "Le nombre de billes dans une boîte → l’effectif de la classe"
-                ],
-                "conclusion": "En maths, on écrit : on regroupe la série en classes [a ; b[ et on compte l’effectif de chacune ; on lit ensuite les classes, plus chaque valeur."
+                  "En maths, on écrit : on regroupe la série en classes [a ; b[ et on compte l’effectif de chacune ; on lit ensuite les classes, plus chaque valeur."
+                ]
               }
             },
             "metadonnees": {
@@ -1680,12 +1639,12 @@
                   "enonce": "Quels paniers sont les plus réguliers ?",
                   "options": [
                     {
-                      "id": "autant-medianes-proches-d396777d",
-                      "libelle": "Autant : médianes proches"
+                      "id": "autant-a8e6c664",
+                      "libelle": "Autant"
                     },
                     {
-                      "id": "nantes-la-boite-la-plus-courte-ae6d3060",
-                      "libelle": "Nantes : la boîte la plus courte"
+                      "id": "nantes-1e3c7690",
+                      "libelle": "Nantes"
                     }
                   ]
                 }
@@ -1703,8 +1662,8 @@
                       "libelle": "Un quart, malgré la longueur"
                     },
                     {
-                      "id": "la-plupart-partie-la-plus-longue-ccc9c166",
-                      "libelle": "La plupart : partie la plus longue"
+                      "id": "la-plupart-0e1edc1c",
+                      "libelle": "La plupart"
                     }
                   ]
                 }
@@ -1928,16 +1887,16 @@
             "enonce": "Un jeu s’achète 40 € HT et se vend 50 € HT. Quel est son taux de marge ?",
             "options": [
               {
-                "id": "10-50-20-pct-5dbbfed3",
-                "libelle": "10 ÷ 50 = 20 %"
+                "id": "20-pct-7ae8d407",
+                "libelle": "20 %"
               },
               {
-                "id": "50-moins-40-10-pct-9991baa4",
-                "libelle": "50 − 40 = 10 %"
+                "id": "10-pct-0363ceb0",
+                "libelle": "10 %"
               },
               {
-                "id": "10-40-25-pct-c5108b5b",
-                "libelle": "10 ÷ 40 = 25 %"
+                "id": "25-pct-04574c67",
+                "libelle": "25 %"
               }
             ],
             "metadonnees": {
@@ -1950,14 +1909,14 @@
           },
           "delaiMs": 0
         },
-        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du B1-01 : le taux de marge se rapporte au coût d’achat HT.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.",
+        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du B1-01 : le taux de marge se rapporte au coût d’achat HT.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « 25 % » : 10 ÷ 40.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b1-03-a1-diagnostic-marge",
-            "bonneReponse": "10 ÷ 40 = 25 %",
-            "optionId": "10-40-25-pct-c5108b5b",
+            "bonneReponse": "25 %",
+            "optionId": "25-pct-04574c67",
             "confusions": [
               {
                 "id": "marque-confondue-avec-marge",
@@ -1976,16 +1935,16 @@
             "enonce": "Un jeu s’achète 40 € HT et se vend 50 € HT. Quel est son taux de marge ?",
             "options": [
               {
-                "id": "10-50-20-pct-5dbbfed3",
-                "libelle": "10 ÷ 50 = 20 %"
+                "id": "20-pct-7ae8d407",
+                "libelle": "20 %"
               },
               {
-                "id": "50-moins-40-10-pct-9991baa4",
-                "libelle": "50 − 40 = 10 %"
+                "id": "10-pct-0363ceb0",
+                "libelle": "10 %"
               },
               {
-                "id": "10-40-25-pct-c5108b5b",
-                "libelle": "10 ÷ 40 = 25 %"
+                "id": "25-pct-04574c67",
+                "libelle": "25 %"
               }
             ]
           }
@@ -2056,8 +2015,8 @@
             "enonce": "Deux ventes : l’une à 50 % de marge sur 10 € de coût, l’autre à 10 % de marge sur 100 € de coût. Quel est le taux de marge des deux ventes ensemble ?",
             "options": [
               {
-                "id": "30-pct-la-moyenne-des-deux-taux-8154efb1",
-                "libelle": "30 %, la moyenne des deux taux"
+                "id": "30-pct-cb164f50",
+                "libelle": "30 %"
               },
               {
                 "id": "environ-13-6-pct-adf143fb",
@@ -2113,8 +2072,8 @@
             "enonce": "Deux ventes : l’une à 50 % de marge sur 10 € de coût, l’autre à 10 % de marge sur 100 € de coût. Quel est le taux de marge des deux ventes ensemble ?",
             "options": [
               {
-                "id": "30-pct-la-moyenne-des-deux-taux-8154efb1",
-                "libelle": "30 %, la moyenne des deux taux"
+                "id": "30-pct-cb164f50",
+                "libelle": "30 %"
               },
               {
                 "id": "environ-13-6-pct-adf143fb",
@@ -2169,10 +2128,6 @@
                   {
                     "rubrique": "Le taux de marge",
                     "contenu": "Marge ÷ coût d’achat HT, comme au B1-01 ; la marge vaut CA HT − coût d’achat HT."
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« Quel canal rapporte le plus, et à quel taux de marge ? »"
                   }
                 ]
               }
@@ -2259,15 +2214,8 @@
                 "image": "/assets/cours/b1-03/v1/bonbons-tas.webp",
                 "imageAlt": "Dessin : un sac de bonbons vidé sur une table ; trois tas bien séparés, rouges, jaunes et verts, de tailles différentes ; des enfants autour de la table, l’un montre le tas rouge du doigt.",
                 "paragraphs": [
-                  "Le sac est vidé sur la table et les bonbons sont rangés en tas, un par couleur, de tailles différentes."
-                ],
-                "items": [
-                  "Le sac vidé sur la table → le fichier des ventes",
-                  "Un bonbon → une vente, avec son montant",
-                  "Sa couleur → son canal de vente",
-                  "Un tas par couleur → une ligne du TCD par canal"
-                ],
-                "conclusion": "En maths, on écrit : regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre."
+                  "En maths, on écrit : regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre."
+                ]
               }
             },
             "metadonnees": {
@@ -2368,14 +2316,8 @@
                 "image": "/assets/cours/b1-03/v1/limonade-pots.webp",
                 "imageAlt": "Dessin : un stand de limonade le soir ; deux pots en verre, l’un plein de pièces gagnées, l’autre des pièces dépensées pour les citrons ; l’enfant les vide côte à côte sur la table, un seul carnet ouvert devant lui.",
                 "paragraphs": [
-                  "Le soir, au stand de limonade, les deux pots sont vidés côte à côte : les pièces gagnées et les pièces dépensées pour les citrons."
-                ],
-                "items": [
-                  "Le pot des pièces gagnées → la somme des ventes",
-                  "Le pot des pièces dépensées → la somme des coûts",
-                  "Le carnet ouvert, un seul calcul → le champ calculé, posé sur les sommes"
-                ],
-                "conclusion": "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente."
+                  "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente."
+                ]
               }
             },
             "metadonnees": {
@@ -2600,12 +2542,12 @@
                   "enonce": "Théo prend la moyenne des taux de marge des 240 ventes pour le taux du mois. A-t-il le bon taux ?",
                   "options": [
                     {
-                      "id": "oui-chaque-vente-compte-autant-625a378e",
-                      "libelle": "Oui : chaque vente compte autant"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     },
                     {
-                      "id": "non-le-taux-du-mois-se-calcule-sur-les-s-a56d6ae1",
-                      "libelle": "Non : le taux du mois se calcule sur les sommes du TCD"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     }
                   ]
                 }
@@ -2661,8 +2603,8 @@
           },
           {
             "questionId": "b1-03-a1-theo",
-            "bonneReponse": "Non : le taux du mois se calcule sur les sommes du TCD",
-            "optionId": "non-le-taux-du-mois-se-calcule-sur-les-s-a56d6ae1",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "moyenne-simple-des-taux",
@@ -2692,12 +2634,12 @@
             "enonce": "Théo prend la moyenne des taux de marge des 240 ventes pour le taux du mois. A-t-il le bon taux ?",
             "options": [
               {
-                "id": "oui-chaque-vente-compte-autant-625a378e",
-                "libelle": "Oui : chaque vente compte autant"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-le-taux-du-mois-se-calcule-sur-les-s-a56d6ae1",
-                "libelle": "Non : le taux du mois se calcule sur les sommes du TCD"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -2815,14 +2757,8 @@
                 "image": "/assets/cours/b1-03/v1/file-rubans.webp",
                 "imageAlt": "Dessin : huit enfants rangés du plus petit au plus grand ; un ruban rouge au milieu de la file, deux rubans bleus au milieu de chaque moitié ; quatre petits groupes de deux enfants.",
                 "paragraphs": [
-                  "Une file rangée de la plus petite taille à la plus grande ; un trait rouge la coupe en deux, puis deux traits bleus coupent chaque moitié en deux."
-                ],
-                "items": [
-                  "La file rangée par taille → la série rangée dans l’ordre croissant",
-                  "Le trait rouge → la médiane Me",
-                  "Les deux traits bleus → les quartiles Q₁ et Q₃"
-                ],
-                "conclusion": "En maths, on écrit : on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié."
+                  "En maths, on écrit : on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié."
+                ]
               }
             },
             "metadonnees": {
@@ -2923,14 +2859,8 @@
                 "image": "/assets/cours/b1-03/v1/equipes-tailles.webp",
                 "imageAlt": "Dessin : deux équipes de cinq enfants côte à côte, une même ligne pointillée à mi-hauteur ; à gauche, tous presque à la ligne ; à droite, un géant, un tout petit et des tailles très différentes.",
                 "paragraphs": [
-                  "Deux équipes, la même ligne pointillée : en vert, tous arrivent presque à la ligne ; en violet, du très grand au tout petit."
-                ],
-                "items": [
-                  "La ligne pointillée → la moyenne, la même pour les deux équipes",
-                  "L’équipe verte, tous près de la ligne → un petit écart type",
-                  "L’équipe violette, du très grand au tout petit → un grand écart type"
-                ],
-                "conclusion": "En maths, on écrit : l’écart type σ dit de combien les valeurs s’écartent de la moyenne, en général."
+                  "En maths, on écrit : l’écart type σ dit de combien les valeurs s’écartent de la moyenne, en général."
+                ]
               }
             },
             "metadonnees": {
@@ -3148,12 +3078,12 @@
                   "enonce": "Quel nombre résume le mieux le panier typique de la marketplace ?",
                   "options": [
                     {
-                      "id": "la-mediane-le-panier-de-95-eur-tire-la-m-732e1537",
-                      "libelle": "La médiane : le panier de 95 € tire la moyenne vers le haut"
+                      "id": "la-mediane-0219b757",
+                      "libelle": "La médiane"
                     },
                     {
-                      "id": "la-moyenne-elle-compte-tous-les-paniers-80e789d1",
-                      "libelle": "La moyenne : elle compte tous les paniers"
+                      "id": "la-moyenne-6a4435c9",
+                      "libelle": "La moyenne"
                     }
                   ]
                 }
@@ -3212,8 +3142,8 @@
           },
           {
             "questionId": "b1-03-a2-resume",
-            "bonneReponse": "La médiane : le panier de 95 € tire la moyenne vers le haut",
-            "optionId": "la-mediane-le-panier-de-95-eur-tire-la-m-732e1537",
+            "bonneReponse": "La médiane",
+            "optionId": "la-mediane-0219b757",
             "confusions": [
               {
                 "id": "valeur-extreme-ignoree",
@@ -3243,12 +3173,12 @@
             "enonce": "Quel nombre résume le mieux le panier typique de la marketplace ?",
             "options": [
               {
-                "id": "la-mediane-le-panier-de-95-eur-tire-la-m-732e1537",
-                "libelle": "La médiane : le panier de 95 € tire la moyenne vers le haut"
+                "id": "la-mediane-0219b757",
+                "libelle": "La médiane"
               },
               {
-                "id": "la-moyenne-elle-compte-tous-les-paniers-80e789d1",
-                "libelle": "La moyenne : elle compte tous les paniers"
+                "id": "la-moyenne-6a4435c9",
+                "libelle": "La moyenne"
               }
             ]
           }
@@ -3859,17 +3789,17 @@
             "enonce": "Des paniers groupés par tranches : 30 paniers entre 20 € et 40 €. Pour calculer une moyenne, quel montant prendre pour eux ?",
             "options": [
               {
-                "id": "30-eur-le-milieu-de-la-tranche-dca9d72c",
-                "libelle": "30 €, le milieu de la tranche"
+                "id": "30-eur-f8721423",
+                "libelle": "30 €"
               },
               {
-                "id": "20-eur-le-debut-de-la-tranche-a36488b1",
-                "libelle": "20 €, le début de la tranche"
+                "id": "20-eur-83a3228c",
+                "libelle": "20 €"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « 30 € » : le milieu de la tranche.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3886,8 +3816,8 @@
           },
           {
             "questionId": "b1-03-a3-vote-centre",
-            "bonneReponse": "30 €, le milieu de la tranche",
-            "optionId": "30-eur-le-milieu-de-la-tranche-dca9d72c",
+            "bonneReponse": "30 €",
+            "optionId": "30-eur-f8721423",
             "confusions": [
               {
                 "id": "centre-de-classe-oublie",
@@ -3916,12 +3846,12 @@
             "enonce": "Des paniers groupés par tranches : 30 paniers entre 20 € et 40 €. Pour calculer une moyenne, quel montant prendre pour eux ?",
             "options": [
               {
-                "id": "30-eur-le-milieu-de-la-tranche-dca9d72c",
-                "libelle": "30 €, le milieu de la tranche"
+                "id": "30-eur-f8721423",
+                "libelle": "30 €"
               },
               {
-                "id": "20-eur-le-debut-de-la-tranche-a36488b1",
-                "libelle": "20 €, le début de la tranche"
+                "id": "20-eur-83a3228c",
+                "libelle": "20 €"
               }
             ]
           }
@@ -3947,14 +3877,8 @@
                 "image": "/assets/cours/b1-03/v1/file-boite.webp",
                 "imageAlt": "Dessin : une file d’enfants rangés par taille ; les enfants du milieu entourés d’une grande boîte en carton ouverte ; deux bras tendus vont jusqu’au plus petit et jusqu’au plus grand.",
                 "paragraphs": [
-                  "La file est rangée par taille ; une boîte en carton entoure la moitié du milieu, et une sangle va du plus petit au plus grand."
-                ],
-                "items": [
-                  "La boîte en carton → la boîte, de Q₁ à Q₃ : la moitié centrale",
-                  "La sangle de part et d’autre → les moustaches",
-                  "Le plus petit et le plus grand de la file → le minimum et le maximum"
-                ],
-                "conclusion": "En maths, on écrit : la boîte à moustaches va de Q₁ à Q₃, les moustaches du minimum au maximum."
+                  "En maths, on écrit : la boîte à moustaches va de Q₁ à Q₃, les moustaches du minimum au maximum."
+                ]
               }
             },
             "metadonnees": {
@@ -4054,14 +3978,8 @@
                 "image": "/assets/cours/b1-03/v1/billes-boites.webp",
                 "imageAlt": "Dessin : un tapis couvert de billes de toutes tailles ; trois boîtes alignées, pour les petites, les moyennes et les grosses billes ; un enfant y range les billes.",
                 "paragraphs": [
-                  "Trop de billes pour les regarder une à une : on les range par grosseur dans trois boîtes, puis on compte chaque boîte."
-                ],
-                "items": [
-                  "Une bille → une valeur de la série",
-                  "Une boîte : petites, moyennes ou grosses → une classe [a ; b[",
-                  "Le nombre de billes dans une boîte → l’effectif de la classe"
-                ],
-                "conclusion": "En maths, on écrit : on regroupe la série en classes [a ; b[ et on compte l’effectif de chacune ; on lit ensuite les classes, plus chaque valeur."
+                  "En maths, on écrit : on regroupe la série en classes [a ; b[ et on compte l’effectif de chacune ; on lit ensuite les classes, plus chaque valeur."
+                ]
               }
             },
             "metadonnees": {
@@ -4284,12 +4202,12 @@
                   "enonce": "Quels paniers sont les plus réguliers ?",
                   "options": [
                     {
-                      "id": "autant-medianes-proches-d396777d",
-                      "libelle": "Autant : médianes proches"
+                      "id": "autant-a8e6c664",
+                      "libelle": "Autant"
                     },
                     {
-                      "id": "nantes-la-boite-la-plus-courte-ae6d3060",
-                      "libelle": "Nantes : la boîte la plus courte"
+                      "id": "nantes-1e3c7690",
+                      "libelle": "Nantes"
                     }
                   ]
                 }
@@ -4307,8 +4225,8 @@
                       "libelle": "Un quart, malgré la longueur"
                     },
                     {
-                      "id": "la-plupart-partie-la-plus-longue-ccc9c166",
-                      "libelle": "La plupart : partie la plus longue"
+                      "id": "la-plupart-0e1edc1c",
+                      "libelle": "La plupart"
                     }
                   ]
                 }
@@ -4364,8 +4282,8 @@
         "corriges": [
           {
             "questionId": "b1-03-a3-regulier",
-            "bonneReponse": "Nantes : la boîte la plus courte",
-            "optionId": "nantes-la-boite-la-plus-courte-ae6d3060",
+            "bonneReponse": "Nantes",
+            "optionId": "nantes-1e3c7690",
             "confusions": [
               {
                 "id": "meme-moyenne-meme-serie",
@@ -4413,12 +4331,12 @@
             "enonce": "Quels paniers sont les plus réguliers ?",
             "options": [
               {
-                "id": "autant-medianes-proches-d396777d",
-                "libelle": "Autant : médianes proches"
+                "id": "autant-a8e6c664",
+                "libelle": "Autant"
               },
               {
-                "id": "nantes-la-boite-la-plus-courte-ae6d3060",
-                "libelle": "Nantes : la boîte la plus courte"
+                "id": "nantes-1e3c7690",
+                "libelle": "Nantes"
               }
             ]
           },
@@ -4431,8 +4349,8 @@
                 "libelle": "Un quart, malgré la longueur"
               },
               {
-                "id": "la-plupart-partie-la-plus-longue-ccc9c166",
-                "libelle": "La plupart : partie la plus longue"
+                "id": "la-plupart-0e1edc1c",
+                "libelle": "La plupart"
               }
             ]
           },
@@ -4535,7 +4453,7 @@
             }
           }
         },
-        "notes": "",
+        "notes": "• Correction de « 50 % » : 200 ÷ 400.\n• Correction de « 46,4 % » : (500 + 10) ÷ 1 100.\n• Correction de « 5 » : la série rangée 1, 4, 5, 7, 9 a 5 en son milieu.\n• Correction de « 5 » : (4 + 6) ÷ 2.\n• Correction de « Rang 3 » : 10 ÷ 4 = 2,5, arrondi au-dessus.\n• Correction de « =ECARTYPEP(B2:B22) » : sur toute la population.\n• Correction de « A est plus régulière » : sa moitié centrale est plus serrée.\n• Correction de « 20 » : le centre de la classe, (10 + 30) ÷ 2.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -4563,8 +4481,8 @@
           },
           {
             "questionId": "b1-03-r-marge",
-            "bonneReponse": "200 ÷ 400 = 50 %",
-            "optionId": "200-400-50-pct-73c1e78a",
+            "bonneReponse": "50 %",
+            "optionId": "50-pct-97945fd3",
             "confusions": [
               {
                 "id": "marque-confondue-avec-marge",
@@ -4574,8 +4492,8 @@
           },
           {
             "questionId": "b1-03-r-champ",
-            "bonneReponse": "(500 + 10) ÷ 1 100 ≈ 46,4 %",
-            "optionId": "500-plus-10-1-100-46-4-pct-d3b04951",
+            "bonneReponse": "46,4 %",
+            "optionId": "46-4-pct-41d76ee8",
             "confusions": [
               {
                 "id": "moyenne-simple-des-taux",
@@ -4585,8 +4503,8 @@
           },
           {
             "questionId": "b1-03-r-mediane-impaire",
-            "bonneReponse": "Rangés 1, 4, 5, 7, 9 : la médiane vaut 5",
-            "optionId": "ranges-1-4-5-7-9-la-mediane-vaut-5-c6e64a96",
+            "bonneReponse": "5",
+            "optionId": "5-ef2d127d",
             "confusions": [
               {
                 "id": "mediane-sans-tri",
@@ -4596,8 +4514,8 @@
           },
           {
             "questionId": "b1-03-r-mediane-paire",
-            "bonneReponse": "(4 + 6) ÷ 2 = 5",
-            "optionId": "4-plus-6-2-5-6e58ac35",
+            "bonneReponse": "5",
+            "optionId": "5-ef2d127d",
             "confusions": [
               {
                 "id": "mediane-rang-pair",
@@ -4607,8 +4525,8 @@
           },
           {
             "questionId": "b1-03-r-rang",
-            "bonneReponse": "10 ÷ 4 = 2,5, arrondi au-dessus : rang 3",
-            "optionId": "10-4-2-5-arrondi-au-dessus-rang-3-4ed770a8",
+            "bonneReponse": "Rang 3",
+            "optionId": "rang-3-0e8a95be",
             "confusions": [
               {
                 "id": "rang-de-quartile-arrondi-par-defaut",
@@ -4629,8 +4547,8 @@
           },
           {
             "questionId": "b1-03-r-ecart-type",
-            "bonneReponse": "=ECARTYPEP(B2:B22), sur toute la population",
-            "optionId": "ecartypep-b2-b22-sur-toute-la-population-38ab739e",
+            "bonneReponse": "=ECARTYPEP(B2:B22)",
+            "optionId": "ecartypep-b2-b22-624c088e",
             "confusions": [
               {
                 "id": "ecart-type-population-echantillon",
@@ -4651,8 +4569,8 @@
           },
           {
             "questionId": "b1-03-r-comparer",
-            "bonneReponse": "A est plus régulière : sa moitié centrale est plus serrée",
-            "optionId": "a-est-plus-reguliere-sa-moitie-centrale-180ecf50",
+            "bonneReponse": "A est plus régulière",
+            "optionId": "a-est-plus-reguliere-11521392",
             "confusions": [
               {
                 "id": "meme-moyenne-meme-serie",
@@ -4662,8 +4580,8 @@
           },
           {
             "questionId": "b1-03-r-classes",
-            "bonneReponse": "Son centre, (10 + 30) ÷ 2 = 20",
-            "optionId": "son-centre-10-plus-30-2-20-85e5ecbd",
+            "bonneReponse": "20",
+            "optionId": "20-f5ca38f7",
             "confusions": [
               {
                 "id": "centre-de-classe-oublie",
@@ -4696,8 +4614,8 @@
                 "libelle": "Passer le champ en Somme pour additionner les montants"
               },
               {
-                "id": "rien-c-est-le-chiffre-d-affaires-aafa932d",
-                "libelle": "Rien : c’est le chiffre d’affaires"
+                "id": "rien-c455bb4a",
+                "libelle": "Rien"
               }
             ]
           },
@@ -4706,12 +4624,12 @@
             "enonce": "CA HT 600 €, coût d’achat HT 400 €. Quel est le taux de marge ?",
             "options": [
               {
-                "id": "200-400-50-pct-73c1e78a",
-                "libelle": "200 ÷ 400 = 50 %"
+                "id": "50-pct-97945fd3",
+                "libelle": "50 %"
               },
               {
-                "id": "200-600-33-3-pct-a05e5853",
-                "libelle": "200 ÷ 600 ≈ 33,3 %"
+                "id": "33-3-pct-b8b34a99",
+                "libelle": "33,3 %"
               }
             ]
           },
@@ -4720,12 +4638,12 @@
             "enonce": "Deux canaux : 50 % de marge sur 1 000 € de coût, 10 % sur 100 € de coût. Quel est le taux du total ?",
             "options": [
               {
-                "id": "50-pct-plus-10-pct-2-30-pct-dfd0864a",
-                "libelle": "(50 % + 10 %) ÷ 2 = 30 %"
+                "id": "30-pct-cb164f50",
+                "libelle": "30 %"
               },
               {
-                "id": "500-plus-10-1-100-46-4-pct-d3b04951",
-                "libelle": "(500 + 10) ÷ 1 100 ≈ 46,4 %"
+                "id": "46-4-pct-41d76ee8",
+                "libelle": "46,4 %"
               }
             ]
           },
@@ -4734,12 +4652,12 @@
             "enonce": "Quelle est la médiane de 4, 9, 7, 1, 5 ?",
             "options": [
               {
-                "id": "7-au-milieu-de-la-liste-4964a7a4",
-                "libelle": "7, au milieu de la liste"
+                "id": "7-7902699b",
+                "libelle": "7"
               },
               {
-                "id": "ranges-1-4-5-7-9-la-mediane-vaut-5-c6e64a96",
-                "libelle": "Rangés 1, 4, 5, 7, 9 : la médiane vaut 5"
+                "id": "5-ef2d127d",
+                "libelle": "5"
               }
             ]
           },
@@ -4748,12 +4666,12 @@
             "enonce": "Quelle est la médiane de 2, 4, 6, 10 ?",
             "options": [
               {
-                "id": "4-plus-6-2-5-6e58ac35",
-                "libelle": "(4 + 6) ÷ 2 = 5"
+                "id": "5-ef2d127d",
+                "libelle": "5"
               },
               {
-                "id": "4-la-valeur-de-rang-2-4fbdd07a",
-                "libelle": "4, la valeur de rang 2"
+                "id": "4-4b227777",
+                "libelle": "4"
               }
             ]
           },
@@ -4762,12 +4680,12 @@
             "enonce": "Une série rangée compte 10 valeurs. Quel est le rang de Q₁ ?",
             "options": [
               {
-                "id": "10-4-2-5-arrondi-au-dessus-rang-3-4ed770a8",
-                "libelle": "10 ÷ 4 = 2,5, arrondi au-dessus : rang 3"
+                "id": "rang-3-0e8a95be",
+                "libelle": "Rang 3"
               },
               {
-                "id": "10-4-2-5-arrondi-au-dessous-rang-2-b1e283dc",
-                "libelle": "10 ÷ 4 = 2,5, arrondi au-dessous : rang 2"
+                "id": "rang-2-80d2d8a7",
+                "libelle": "Rang 2"
               }
             ]
           },
@@ -4790,8 +4708,8 @@
             "enonce": "Toutes les ventes de la semaine, sans exception, sont en B2:B22. Quelle formule donne leur écart type ?",
             "options": [
               {
-                "id": "ecartypep-b2-b22-sur-toute-la-population-38ab739e",
-                "libelle": "=ECARTYPEP(B2:B22), sur toute la population"
+                "id": "ecartypep-b2-b22-624c088e",
+                "libelle": "=ECARTYPEP(B2:B22)"
               },
               {
                 "id": "ecartype-b2-b22-c10b4ddb",
@@ -4808,8 +4726,8 @@
                 "libelle": "La moitié, de Q₁ à Q₃"
               },
               {
-                "id": "un-quart-puisque-c-est-une-seule-partie-b3d1a708",
-                "libelle": "Un quart, puisque c’est une seule partie"
+                "id": "un-quart-045810c2",
+                "libelle": "Un quart"
               }
             ]
           },
@@ -4818,12 +4736,12 @@
             "enonce": "Deux boîtes ont la même médiane ; la boîte A est deux fois plus courte. Que conclure ?",
             "options": [
               {
-                "id": "les-deux-series-se-ressemblent-meme-medi-e50ce33a",
-                "libelle": "Les deux séries se ressemblent : même médiane"
+                "id": "les-deux-series-se-ressemblent-773e8138",
+                "libelle": "Les deux séries se ressemblent"
               },
               {
-                "id": "a-est-plus-reguliere-sa-moitie-centrale-180ecf50",
-                "libelle": "A est plus régulière : sa moitié centrale est plus serrée"
+                "id": "a-est-plus-reguliere-11521392",
+                "libelle": "A est plus régulière"
               }
             ]
           },
@@ -4832,12 +4750,12 @@
             "enonce": "La classe [10 ; 30[ compte 5 valeurs. Quelle valeur la représente dans une moyenne approchée ?",
             "options": [
               {
-                "id": "sa-borne-de-debut-10-13d5c2b4",
-                "libelle": "Sa borne de début, 10"
+                "id": "10-4a44dc15",
+                "libelle": "10"
               },
               {
-                "id": "son-centre-10-plus-30-2-20-85e5ecbd",
-                "libelle": "Son centre, (10 + 30) ÷ 2 = 20"
+                "id": "20-f5ca38f7",
+                "libelle": "20"
               }
             ]
           }
@@ -5050,10 +4968,6 @@
                   {
                     "rubrique": "Le taux de marge",
                     "contenu": "Marge ÷ coût d’achat HT, comme au B1-01 ; la marge vaut CA HT − coût d’achat HT."
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« Quel canal rapporte le plus, et à quel taux de marge ? »"
                   }
                 ]
               }
@@ -5094,15 +5008,8 @@
                 "image": "/assets/cours/b1-03/v1/bonbons-tas.webp",
                 "imageAlt": "Dessin : un sac de bonbons vidé sur une table ; trois tas bien séparés, rouges, jaunes et verts, de tailles différentes ; des enfants autour de la table, l’un montre le tas rouge du doigt.",
                 "paragraphs": [
-                  "Le sac est vidé sur la table et les bonbons sont rangés en tas, un par couleur, de tailles différentes."
-                ],
-                "items": [
-                  "Le sac vidé sur la table → le fichier des ventes",
-                  "Un bonbon → une vente, avec son montant",
-                  "Sa couleur → son canal de vente",
-                  "Un tas par couleur → une ligne du TCD par canal"
-                ],
-                "conclusion": "En maths, on écrit : regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre."
+                  "En maths, on écrit : regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre."
+                ]
               }
             },
             "metadonnees": {
@@ -5189,14 +5096,8 @@
                 "image": "/assets/cours/b1-03/v1/limonade-pots.webp",
                 "imageAlt": "Dessin : un stand de limonade le soir ; deux pots en verre, l’un plein de pièces gagnées, l’autre des pièces dépensées pour les citrons ; l’enfant les vide côte à côte sur la table, un seul carnet ouvert devant lui.",
                 "paragraphs": [
-                  "Le soir, au stand de limonade, les deux pots sont vidés côte à côte : les pièces gagnées et les pièces dépensées pour les citrons."
-                ],
-                "items": [
-                  "Le pot des pièces gagnées → la somme des ventes",
-                  "Le pot des pièces dépensées → la somme des coûts",
-                  "Le carnet ouvert, un seul calcul → le champ calculé, posé sur les sommes"
-                ],
-                "conclusion": "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente."
+                  "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente."
+                ]
               }
             },
             "metadonnees": {
@@ -5314,14 +5215,8 @@
                 "image": "/assets/cours/b1-03/v1/file-rubans.webp",
                 "imageAlt": "Dessin : huit enfants rangés du plus petit au plus grand ; un ruban rouge au milieu de la file, deux rubans bleus au milieu de chaque moitié ; quatre petits groupes de deux enfants.",
                 "paragraphs": [
-                  "Une file rangée de la plus petite taille à la plus grande ; un trait rouge la coupe en deux, puis deux traits bleus coupent chaque moitié en deux."
-                ],
-                "items": [
-                  "La file rangée par taille → la série rangée dans l’ordre croissant",
-                  "Le trait rouge → la médiane Me",
-                  "Les deux traits bleus → les quartiles Q₁ et Q₃"
-                ],
-                "conclusion": "En maths, on écrit : on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié."
+                  "En maths, on écrit : on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié."
+                ]
               }
             },
             "metadonnees": {
@@ -5408,14 +5303,8 @@
                 "image": "/assets/cours/b1-03/v1/equipes-tailles.webp",
                 "imageAlt": "Dessin : deux équipes de cinq enfants côte à côte, une même ligne pointillée à mi-hauteur ; à gauche, tous presque à la ligne ; à droite, un géant, un tout petit et des tailles très différentes.",
                 "paragraphs": [
-                  "Deux équipes, la même ligne pointillée : en vert, tous arrivent presque à la ligne ; en violet, du très grand au tout petit."
-                ],
-                "items": [
-                  "La ligne pointillée → la moyenne, la même pour les deux équipes",
-                  "L’équipe verte, tous près de la ligne → un petit écart type",
-                  "L’équipe violette, du très grand au tout petit → un grand écart type"
-                ],
-                "conclusion": "En maths, on écrit : l’écart type σ dit de combien les valeurs s’écartent de la moyenne, en général."
+                  "En maths, on écrit : l’écart type σ dit de combien les valeurs s’écartent de la moyenne, en général."
+                ]
               }
             },
             "metadonnees": {
@@ -5541,14 +5430,8 @@
                 "image": "/assets/cours/b1-03/v1/file-boite.webp",
                 "imageAlt": "Dessin : une file d’enfants rangés par taille ; les enfants du milieu entourés d’une grande boîte en carton ouverte ; deux bras tendus vont jusqu’au plus petit et jusqu’au plus grand.",
                 "paragraphs": [
-                  "La file est rangée par taille ; une boîte en carton entoure la moitié du milieu, et une sangle va du plus petit au plus grand."
-                ],
-                "items": [
-                  "La boîte en carton → la boîte, de Q₁ à Q₃ : la moitié centrale",
-                  "La sangle de part et d’autre → les moustaches",
-                  "Le plus petit et le plus grand de la file → le minimum et le maximum"
-                ],
-                "conclusion": "En maths, on écrit : la boîte à moustaches va de Q₁ à Q₃, les moustaches du minimum au maximum."
+                  "En maths, on écrit : la boîte à moustaches va de Q₁ à Q₃, les moustaches du minimum au maximum."
+                ]
               }
             },
             "metadonnees": {
@@ -5634,14 +5517,8 @@
                 "image": "/assets/cours/b1-03/v1/billes-boites.webp",
                 "imageAlt": "Dessin : un tapis couvert de billes de toutes tailles ; trois boîtes alignées, pour les petites, les moyennes et les grosses billes ; un enfant y range les billes.",
                 "paragraphs": [
-                  "Trop de billes pour les regarder une à une : on les range par grosseur dans trois boîtes, puis on compte chaque boîte."
-                ],
-                "items": [
-                  "Une bille → une valeur de la série",
-                  "Une boîte : petites, moyennes ou grosses → une classe [a ; b[",
-                  "Le nombre de billes dans une boîte → l’effectif de la classe"
-                ],
-                "conclusion": "En maths, on écrit : on regroupe la série en classes [a ; b[ et on compte l’effectif de chacune ; on lit ensuite les classes, plus chaque valeur."
+                  "En maths, on écrit : on regroupe la série en classes [a ; b[ et on compte l’effectif de chacune ; on lit ensuite les classes, plus chaque valeur."
+                ]
               }
             },
             "metadonnees": {

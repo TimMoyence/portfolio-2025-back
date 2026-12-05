@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "b6e9f1f0fc69efdfc32a12fe2a8bce68702a85fc877738014adb492c919060b2",
+  "empreinte": "389d4fd9c9e257ff6c316aeb2bba4a5560d3075af90b590bfd1a2319135f09de",
   "sujet": {
     "id": "b1-05-logique-conditions",
     "titre": "Logique : conditions et contrôles",
@@ -87,12 +87,12 @@
             "enonce": "« Le stage est ouvert aux étudiants de BTS ou aux alternants. » Inès est en BTS et en alternance. Peut-elle s’inscrire ?",
             "options": [
               {
-                "id": "non-il-faut-remplir-une-seule-des-deux-ff4d5f2c",
-                "libelle": "Non : il faut remplir une seule des deux"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-elle-remplit-les-deux-conditions-ou-e6d62333",
-                "libelle": "Oui : elle remplit les deux conditions, « ou » l’accepte"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -101,12 +101,12 @@
             "enonce": "« S’il pleut, le tournoi en plein air est annulé. » Le tournoi est annulé. Pleut-il forcément ?",
             "options": [
               {
-                "id": "oui-la-regle-le-dit-15740a79",
-                "libelle": "Oui : la règle le dit"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-il-peut-etre-annule-pour-une-autre-r-91443c6b",
-                "libelle": "Non : il peut être annulé pour une autre raison"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -155,10 +155,6 @@
                   {
                     "rubrique": "Le contrôle",
                     "contenu": "« Si un client est abonné au club, alors sa livraison est offerte. »"
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« Le site accorde des remises à des clients qui n’y ont pas droit. Qui a écrit les règles, et comment les vérifier ? »"
                   }
                 ]
               }
@@ -231,14 +227,8 @@
                 "image": "/assets/cours/b1-05/v1/serrures-portes.webp",
                 "imageAlt": "Dessin : à gauche, une porte fermée par un cadenas rouge et un cadenas bleu, un enfant tient une clé de chaque couleur ; à droite, une salle de jeux à deux portes ouvertes, une rouge et une bleue, trois enfants y entrent.",
                 "paragraphs": [
-                  "À gauche, une porte fermée par deux cadenas : il faut les deux clés pour entrer. À droite, une salle à deux portes ouvertes : on entre par l’une, par l’autre, ou en passant la tête par les deux."
-                ],
-                "items": [
-                  "Les deux cadenas → « P et Q » : les deux conditions sont exigées",
-                  "Les deux portes ouvertes → « P ou Q » : une seule suffit",
-                  "Celui qui passe par les deux portes → « ou » reste vrai quand les deux sont vraies"
-                ],
-                "conclusion": "En maths, on écrit : les connecteurs « et », « ou » et « non » relient des conditions. « P et Q » est vraie si les deux le sont ; « P ou Q » si au moins une l’est, les deux comprises ; « non P » est le contraire de P. La table de vérité donne toutes les combinaisons."
+                  "En maths, on écrit : les connecteurs « et », « ou » et « non » relient des conditions. « P et Q » est vraie si les deux le sont ; « P ou Q » si au moins une l’est, les deux comprises ; « non P » est le contraire de P. La table de vérité donne toutes les combinaisons."
+                ]
               }
             },
             "metadonnees": {
@@ -324,15 +314,8 @@
                 "image": "/assets/cours/b1-05/v1/pluie-arrosoir.webp",
                 "imageAlt": "Dessin : à gauche, il pleut sur un jardin, le chemin est mouillé, un enfant sous un parapluie ; à droite, grand soleil sur le même jardin, le chemin est mouillé aussi, un enfant l’arrose avec un tuyau.",
                 "paragraphs": [
-                  "Quand il pleut, le chemin est mouillé. Mais un chemin mouillé sous le soleil peut venir d’un tuyau d’arrosage : la pluie n’est pas la seule raison."
-                ],
-                "items": [
-                  "La pluie → la condition P",
-                  "Le chemin mouillé → la conséquence Q",
-                  "Le chemin mouillé au soleil → P fausse, Q vraie : l’implication reste vraie",
-                  "Le tuyau d’arrosage → la réciproque Q ⇒ P n’est pas affirmée"
-                ],
-                "conclusion": "En maths, on écrit : l’implication « si P alors Q », P ⇒ Q, n’est fausse que si P est vraie et Q fausse. L’équivalence P ⇔ Q, « P si et seulement si Q », est vraie quand P et Q ont la même valeur : elle affirme aussi la réciproque."
+                  "En maths, on écrit : l’implication « si P alors Q », P ⇒ Q, n’est fausse que si P est vraie et Q fausse. L’équivalence P ⇔ Q, « P si et seulement si Q », est vraie quand P et Q ont la même valeur : elle affirme aussi la réciproque."
+                ]
               }
             },
             "metadonnees": {
@@ -570,12 +553,12 @@
                   "enonce": "Chloé est fidèle et son panier fait 50 € pile. A-t-elle la remise ?",
                   "options": [
                     {
-                      "id": "non-il-faut-depasser-50-eur-b6bcd062",
-                      "libelle": "Non : il faut dépasser 50 €"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-elle-est-fidele-et-50-50-cf953b00",
-                      "libelle": "Oui : elle est fidèle et 50 ≥ 50"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -589,12 +572,12 @@
                   "enonce": "Farid est abonné et son panier fait 64 €. Sa livraison est-elle offerte ?",
                   "options": [
                     {
-                      "id": "non-ou-exclut-le-cas-ou-les-deux-sont-vr-6ba1588a",
-                      "libelle": "Non : « ou » exclut le cas où les deux sont vraies"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-les-deux-conditions-sont-vraies-ou-l-c32e6c36",
-                      "libelle": "Oui : les deux conditions sont vraies, « ou » l’est aussi"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -608,12 +591,12 @@
                   "enonce": "Hugo n’est pas abonné, son panier fait 49 € et il paie sa livraison. Contredit-il la règle du contrôle ?",
                   "options": [
                     {
-                      "id": "non-sa-condition-est-fausse-l-implicatio-8fdc2fbb",
-                      "libelle": "Non : sa condition est fausse, l’implication reste vraie"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-sa-condition-est-fausse-donc-la-regl-83558fb3",
-                      "libelle": "Oui : sa condition est fausse, donc la règle aussi"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -627,12 +610,12 @@
                   "enonce": "Ana n’est pas abonnée, son panier fait 72 € et sa livraison est offerte. Contredit-elle la règle du contrôle ?",
                   "options": [
                     {
-                      "id": "non-la-regle-ne-dit-rien-des-clients-non-cec91c0c",
-                      "libelle": "Non : la règle ne dit rien des clients non abonnés"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-seuls-les-abonnes-devraient-en-profi-798a18bb",
-                      "libelle": "Oui : seuls les abonnés devraient en profiter"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -712,14 +695,8 @@
                 "image": "/assets/cours/b1-05/v1/portillon-casque.webp",
                 "imageAlt": "Dessin : l’entrée d’un karting pour enfants fermée par un portillon ; un enfant avec billet et casque entre ; trois enfants refusés attendent : un avec billet sans casque, un avec casque sans billet, un sans rien.",
                 "paragraphs": [
-                  "Au karting, on entre avec un billet et un casque. Restent dehors celui qui n’a pas de billet, celui qui n’a pas de casque, et celui qui n’a ni l’un ni l’autre."
-                ],
-                "items": [
-                  "Entrer → « billet et casque »",
-                  "Rester dehors → « pas de billet ou pas de casque »",
-                  "Les trois refusés → les trois cas du « ou », dont celui des deux manques"
-                ],
-                "conclusion": "En maths, on écrit : les lois de Morgan nient deux conditions. Le contraire de « P et Q » est « non P ou non Q » ; le contraire de « P ou Q » est « non P et non Q ». On nie chaque condition et on échange le connecteur."
+                  "En maths, on écrit : les lois de Morgan nient deux conditions. Le contraire de « P et Q » est « non P ou non Q » ; le contraire de « P ou Q » est « non P et non Q ». On nie chaque condition et on échange le connecteur."
+                ]
               }
             },
             "metadonnees": {
@@ -805,15 +782,8 @@
                 "image": "/assets/cours/b1-05/v1/toise-manege.webp",
                 "imageAlt": "Dessin : l’entrée d’un manège avec une toise en forme de girafe et une barre horizontale ; un enfant dépasse la barre, un autre la touche pile du haut de la tête, un troisième est trop petit et regarde le manège.",
                 "paragraphs": [
-                  "À l’entrée du manège, une girafe en bois porte une barre : on passe si on la touche ou si on la dépasse. Celui qui la touche tout juste du haut de la tête entre aussi ; seul le plus petit reste dehors."
-                ],
-                "items": [
-                  "La barre → la borne 120 cm",
-                  "Toucher ou dépasser la barre → le prédicat « x ≥ 120 »",
-                  "Celui qui touche pile la barre → x = 120 vérifie P(x)",
-                  "Le plus petit → la négation « x < 120 »"
-                ],
-                "conclusion": "En maths, on écrit : un prédicat P(x), comme « x ≥ 120 », devient vrai ou faux quand on remplace x par une valeur. Sa négation non P(x) est « x < 120 » : la valeur de la borne change de camp."
+                  "En maths, on écrit : un prédicat P(x), comme « x ≥ 120 », devient vrai ou faux quand on remplace x par une valeur. Sa négation non P(x) est « x < 120 » : la valeur de la borne change de camp."
+                ]
               }
             },
             "metadonnees": {
@@ -1246,12 +1216,12 @@
             "enonce": "« Chaque table a un animateur » et « un animateur s’occupe de toutes les tables » : même sens ?",
             "options": [
               {
-                "id": "oui-ce-sont-les-memes-mots-8a98242b",
-                "libelle": "Oui : ce sont les mêmes mots"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-la-seconde-affirme-un-seul-animateur-637981f6",
-                "libelle": "Non : la seconde affirme un seul animateur pour toutes les tables"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -1275,14 +1245,8 @@
                 "image": "/assets/cours/b1-05/v1/panier-pommes.webp",
                 "imageAlt": "Dessin : un grand panier d’osier plein de pommes rouges sur une table de marché ; au milieu, une seule pomme brune avec un petit ver ; un enfant la montre du doigt, un autre tient une belle pomme.",
                 "paragraphs": [
-                  "Pour dire que les pommes du panier ne sont pas toutes belles, il suffit de montrer la pomme abîmée. Inutile qu’elles soient toutes gâtées."
-                ],
-                "items": [
-                  "« Toutes les pommes sont belles » → pour tout x, P(x)",
-                  "La pomme abîmée → un contre-exemple",
-                  "Une pomme suffit → il existe x tel que non P(x)"
-                ],
-                "conclusion": "En maths, on écrit : « pour tout x, P(x) » se nie en « il existe x tel que non P(x) » : un seul contre-exemple suffit. « Il existe x tel que P(x) » se nie en « pour tout x, non P(x) »."
+                  "En maths, on écrit : « pour tout x, P(x) » se nie en « il existe x tel que non P(x) » : un seul contre-exemple suffit. « Il existe x tel que P(x) » se nie en « pour tout x, non P(x) »."
+                ]
               }
             },
             "metadonnees": {
@@ -1368,14 +1332,8 @@
                 "image": "/assets/cours/b1-05/v1/cles-cadenas.webp",
                 "imageAlt": "Dessin : à gauche, quatre casiers colorés, devant chacun un enfant avec une clé de la même couleur ; à droite, les mêmes casiers ouverts et un seul enfant qui tient une grosse clé dorée.",
                 "paragraphs": [
-                  "À gauche, devant quatre casiers, quatre amis tiennent chacun leur clé, toutes différentes. À droite, devant les mêmes casiers, un seul tient une clé dorée qui les ouvre tous."
-                ],
-                "items": [
-                  "Une clé par casier → pour tout casier, il existe une clé",
-                  "La clé dorée → il existe une clé pour tous les casiers",
-                  "Les deux scènes → les mêmes mots, dans un autre ordre"
-                ],
-                "conclusion": "En maths, on écrit : l’ordre des quantificateurs compte. « Pour tout casier, il existe une clé qui l’ouvre » permet une clé par casier ; « il existe une clé qui ouvre tous les casiers » exige un passe-partout."
+                  "En maths, on écrit : l’ordre des quantificateurs compte. « Pour tout casier, il existe une clé qui l’ouvre » permet une clé par casier ; « il existe une clé qui ouvre tous les casiers » exige un passe-partout."
+                ]
               }
             },
             "metadonnees": {
@@ -1689,8 +1647,8 @@
                       "libelle": "A seulement"
                     },
                     {
-                      "id": "les-deux-ce-sont-les-memes-mots-48bc40df",
-                      "libelle": "Les deux : ce sont les mêmes mots"
+                      "id": "les-deux-a4f7b73e",
+                      "libelle": "Les deux"
                     }
                   ]
                 }
@@ -1957,12 +1915,12 @@
             "enonce": "« Le stage est ouvert aux étudiants de BTS ou aux alternants. » Inès est en BTS et en alternance. Peut-elle s’inscrire ?",
             "options": [
               {
-                "id": "non-il-faut-remplir-une-seule-des-deux-ff4d5f2c",
-                "libelle": "Non : il faut remplir une seule des deux"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-elle-remplit-les-deux-conditions-ou-e6d62333",
-                "libelle": "Oui : elle remplit les deux conditions, « ou » l’accepte"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -1971,24 +1929,24 @@
             "enonce": "« S’il pleut, le tournoi en plein air est annulé. » Le tournoi est annulé. Pleut-il forcément ?",
             "options": [
               {
-                "id": "oui-la-regle-le-dit-15740a79",
-                "libelle": "Oui : la règle le dit"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-il-peut-etre-annule-pour-une-autre-r-91443c6b",
-                "libelle": "Non : il peut être annulé pour une autre raison"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Oui » : elle remplit les deux conditions, « ou » l’accepte.\n• Correction de « Non » : il peut être annulé pour une autre raison.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b1-05-a1-vote-ou",
-            "bonneReponse": "Oui : elle remplit les deux conditions, « ou » l’accepte",
-            "optionId": "oui-elle-remplit-les-deux-conditions-ou-e6d62333",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "ou-lu-exclusif",
@@ -1998,8 +1956,8 @@
           },
           {
             "questionId": "b1-05-a1-vote-si-alors",
-            "bonneReponse": "Non : il peut être annulé pour une autre raison",
-            "optionId": "non-il-peut-etre-annule-pour-une-autre-r-91443c6b",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "implication-lue-comme-equivalence",
@@ -2014,12 +1972,12 @@
             "enonce": "« Le stage est ouvert aux étudiants de BTS ou aux alternants. » Inès est en BTS et en alternance. Peut-elle s’inscrire ?",
             "options": [
               {
-                "id": "non-il-faut-remplir-une-seule-des-deux-ff4d5f2c",
-                "libelle": "Non : il faut remplir une seule des deux"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-elle-remplit-les-deux-conditions-ou-e6d62333",
-                "libelle": "Oui : elle remplit les deux conditions, « ou » l’accepte"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -2028,12 +1986,12 @@
             "enonce": "« S’il pleut, le tournoi en plein air est annulé. » Le tournoi est annulé. Pleut-il forcément ?",
             "options": [
               {
-                "id": "oui-la-regle-le-dit-15740a79",
-                "libelle": "Oui : la règle le dit"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-il-peut-etre-annule-pour-une-autre-r-91443c6b",
-                "libelle": "Non : il peut être annulé pour une autre raison"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -2084,10 +2042,6 @@
                   {
                     "rubrique": "Le contrôle",
                     "contenu": "« Si un client est abonné au club, alors sa livraison est offerte. »"
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« Le site accorde des remises à des clients qui n’y ont pas droit. Qui a écrit les règles, et comment les vérifier ? »"
                   }
                 ]
               }
@@ -2174,14 +2128,8 @@
                 "image": "/assets/cours/b1-05/v1/serrures-portes.webp",
                 "imageAlt": "Dessin : à gauche, une porte fermée par un cadenas rouge et un cadenas bleu, un enfant tient une clé de chaque couleur ; à droite, une salle de jeux à deux portes ouvertes, une rouge et une bleue, trois enfants y entrent.",
                 "paragraphs": [
-                  "À gauche, une porte fermée par deux cadenas : il faut les deux clés pour entrer. À droite, une salle à deux portes ouvertes : on entre par l’une, par l’autre, ou en passant la tête par les deux."
-                ],
-                "items": [
-                  "Les deux cadenas → « P et Q » : les deux conditions sont exigées",
-                  "Les deux portes ouvertes → « P ou Q » : une seule suffit",
-                  "Celui qui passe par les deux portes → « ou » reste vrai quand les deux sont vraies"
-                ],
-                "conclusion": "En maths, on écrit : les connecteurs « et », « ou » et « non » relient des conditions. « P et Q » est vraie si les deux le sont ; « P ou Q » si au moins une l’est, les deux comprises ; « non P » est le contraire de P. La table de vérité donne toutes les combinaisons."
+                  "En maths, on écrit : les connecteurs « et », « ou » et « non » relient des conditions. « P et Q » est vraie si les deux le sont ; « P ou Q » si au moins une l’est, les deux comprises ; « non P » est le contraire de P. La table de vérité donne toutes les combinaisons."
+                ]
               }
             },
             "metadonnees": {
@@ -2281,15 +2229,8 @@
                 "image": "/assets/cours/b1-05/v1/pluie-arrosoir.webp",
                 "imageAlt": "Dessin : à gauche, il pleut sur un jardin, le chemin est mouillé, un enfant sous un parapluie ; à droite, grand soleil sur le même jardin, le chemin est mouillé aussi, un enfant l’arrose avec un tuyau.",
                 "paragraphs": [
-                  "Quand il pleut, le chemin est mouillé. Mais un chemin mouillé sous le soleil peut venir d’un tuyau d’arrosage : la pluie n’est pas la seule raison."
-                ],
-                "items": [
-                  "La pluie → la condition P",
-                  "Le chemin mouillé → la conséquence Q",
-                  "Le chemin mouillé au soleil → P fausse, Q vraie : l’implication reste vraie",
-                  "Le tuyau d’arrosage → la réciproque Q ⇒ P n’est pas affirmée"
-                ],
-                "conclusion": "En maths, on écrit : l’implication « si P alors Q », P ⇒ Q, n’est fausse que si P est vraie et Q fausse. L’équivalence P ⇔ Q, « P si et seulement si Q », est vraie quand P et Q ont la même valeur : elle affirme aussi la réciproque."
+                  "En maths, on écrit : l’implication « si P alors Q », P ⇒ Q, n’est fausse que si P est vraie et Q fausse. L’équivalence P ⇔ Q, « P si et seulement si Q », est vraie quand P et Q ont la même valeur : elle affirme aussi la réciproque."
+                ]
               }
             },
             "metadonnees": {
@@ -2555,12 +2496,12 @@
                   "enonce": "Chloé est fidèle et son panier fait 50 € pile. A-t-elle la remise ?",
                   "options": [
                     {
-                      "id": "non-il-faut-depasser-50-eur-b6bcd062",
-                      "libelle": "Non : il faut dépasser 50 €"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-elle-est-fidele-et-50-50-cf953b00",
-                      "libelle": "Oui : elle est fidèle et 50 ≥ 50"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -2574,12 +2515,12 @@
                   "enonce": "Farid est abonné et son panier fait 64 €. Sa livraison est-elle offerte ?",
                   "options": [
                     {
-                      "id": "non-ou-exclut-le-cas-ou-les-deux-sont-vr-6ba1588a",
-                      "libelle": "Non : « ou » exclut le cas où les deux sont vraies"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-les-deux-conditions-sont-vraies-ou-l-c32e6c36",
-                      "libelle": "Oui : les deux conditions sont vraies, « ou » l’est aussi"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -2593,12 +2534,12 @@
                   "enonce": "Hugo n’est pas abonné, son panier fait 49 € et il paie sa livraison. Contredit-il la règle du contrôle ?",
                   "options": [
                     {
-                      "id": "non-sa-condition-est-fausse-l-implicatio-8fdc2fbb",
-                      "libelle": "Non : sa condition est fausse, l’implication reste vraie"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-sa-condition-est-fausse-donc-la-regl-83558fb3",
-                      "libelle": "Oui : sa condition est fausse, donc la règle aussi"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -2612,12 +2553,12 @@
                   "enonce": "Ana n’est pas abonnée, son panier fait 72 € et sa livraison est offerte. Contredit-elle la règle du contrôle ?",
                   "options": [
                     {
-                      "id": "non-la-regle-ne-dit-rien-des-clients-non-cec91c0c",
-                      "libelle": "Non : la règle ne dit rien des clients non abonnés"
+                      "id": "non-7f62496b",
+                      "libelle": "Non"
                     },
                     {
-                      "id": "oui-seuls-les-abonnes-devraient-en-profi-798a18bb",
-                      "libelle": "Oui : seuls les abonnés devraient en profiter"
+                      "id": "oui-0a904076",
+                      "libelle": "Oui"
                     }
                   ]
                 }
@@ -2631,8 +2572,8 @@
         "corriges": [
           {
             "questionId": "b1-05-a1-remise-chloe",
-            "bonneReponse": "Oui : elle est fidèle et 50 ≥ 50",
-            "optionId": "oui-elle-est-fidele-et-50-50-cf953b00",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "borne-stricte-large",
@@ -2642,8 +2583,8 @@
           },
           {
             "questionId": "b1-05-a1-livraison-farid",
-            "bonneReponse": "Oui : les deux conditions sont vraies, « ou » l’est aussi",
-            "optionId": "oui-les-deux-conditions-sont-vraies-ou-l-c32e6c36",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "ou-lu-exclusif",
@@ -2653,8 +2594,8 @@
           },
           {
             "questionId": "b1-05-a1-implication-hugo",
-            "bonneReponse": "Non : sa condition est fausse, l’implication reste vraie",
-            "optionId": "non-sa-condition-est-fausse-l-implicatio-8fdc2fbb",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "implication-fausse-si-premisse-fausse",
@@ -2664,8 +2605,8 @@
           },
           {
             "questionId": "b1-05-a1-reciproque-ana",
-            "bonneReponse": "Non : la règle ne dit rien des clients non abonnés",
-            "optionId": "non-la-regle-ne-dit-rien-des-clients-non-cec91c0c",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "implication-lue-comme-equivalence",
@@ -2680,12 +2621,12 @@
             "enonce": "Chloé est fidèle et son panier fait 50 € pile. A-t-elle la remise ?",
             "options": [
               {
-                "id": "non-il-faut-depasser-50-eur-b6bcd062",
-                "libelle": "Non : il faut dépasser 50 €"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-elle-est-fidele-et-50-50-cf953b00",
-                "libelle": "Oui : elle est fidèle et 50 ≥ 50"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -2694,12 +2635,12 @@
             "enonce": "Farid est abonné et son panier fait 64 €. Sa livraison est-elle offerte ?",
             "options": [
               {
-                "id": "non-ou-exclut-le-cas-ou-les-deux-sont-vr-6ba1588a",
-                "libelle": "Non : « ou » exclut le cas où les deux sont vraies"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-les-deux-conditions-sont-vraies-ou-l-c32e6c36",
-                "libelle": "Oui : les deux conditions sont vraies, « ou » l’est aussi"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -2708,12 +2649,12 @@
             "enonce": "Hugo n’est pas abonné, son panier fait 49 € et il paie sa livraison. Contredit-il la règle du contrôle ?",
             "options": [
               {
-                "id": "non-sa-condition-est-fausse-l-implicatio-8fdc2fbb",
-                "libelle": "Non : sa condition est fausse, l’implication reste vraie"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-sa-condition-est-fausse-donc-la-regl-83558fb3",
-                "libelle": "Oui : sa condition est fausse, donc la règle aussi"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           },
@@ -2722,12 +2663,12 @@
             "enonce": "Ana n’est pas abonnée, son panier fait 72 € et sa livraison est offerte. Contredit-elle la règle du contrôle ?",
             "options": [
               {
-                "id": "non-la-regle-ne-dit-rien-des-clients-non-cec91c0c",
-                "libelle": "Non : la règle ne dit rien des clients non abonnés"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               },
               {
-                "id": "oui-seuls-les-abonnes-devraient-en-profi-798a18bb",
-                "libelle": "Oui : seuls les abonnés devraient en profiter"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               }
             ]
           }
@@ -2845,14 +2786,8 @@
                 "image": "/assets/cours/b1-05/v1/portillon-casque.webp",
                 "imageAlt": "Dessin : l’entrée d’un karting pour enfants fermée par un portillon ; un enfant avec billet et casque entre ; trois enfants refusés attendent : un avec billet sans casque, un avec casque sans billet, un sans rien.",
                 "paragraphs": [
-                  "Au karting, on entre avec un billet et un casque. Restent dehors celui qui n’a pas de billet, celui qui n’a pas de casque, et celui qui n’a ni l’un ni l’autre."
-                ],
-                "items": [
-                  "Entrer → « billet et casque »",
-                  "Rester dehors → « pas de billet ou pas de casque »",
-                  "Les trois refusés → les trois cas du « ou », dont celui des deux manques"
-                ],
-                "conclusion": "En maths, on écrit : les lois de Morgan nient deux conditions. Le contraire de « P et Q » est « non P ou non Q » ; le contraire de « P ou Q » est « non P et non Q ». On nie chaque condition et on échange le connecteur."
+                  "En maths, on écrit : les lois de Morgan nient deux conditions. Le contraire de « P et Q » est « non P ou non Q » ; le contraire de « P ou Q » est « non P et non Q ». On nie chaque condition et on échange le connecteur."
+                ]
               }
             },
             "metadonnees": {
@@ -2952,15 +2887,8 @@
                 "image": "/assets/cours/b1-05/v1/toise-manege.webp",
                 "imageAlt": "Dessin : l’entrée d’un manège avec une toise en forme de girafe et une barre horizontale ; un enfant dépasse la barre, un autre la touche pile du haut de la tête, un troisième est trop petit et regarde le manège.",
                 "paragraphs": [
-                  "À l’entrée du manège, une girafe en bois porte une barre : on passe si on la touche ou si on la dépasse. Celui qui la touche tout juste du haut de la tête entre aussi ; seul le plus petit reste dehors."
-                ],
-                "items": [
-                  "La barre → la borne 120 cm",
-                  "Toucher ou dépasser la barre → le prédicat « x ≥ 120 »",
-                  "Celui qui touche pile la barre → x = 120 vérifie P(x)",
-                  "Le plus petit → la négation « x < 120 »"
-                ],
-                "conclusion": "En maths, on écrit : un prédicat P(x), comme « x ≥ 120 », devient vrai ou faux quand on remplace x par une valeur. Sa négation non P(x) est « x < 120 » : la valeur de la borne change de camp."
+                  "En maths, on écrit : un prédicat P(x), comme « x ≥ 120 », devient vrai ou faux quand on remplace x par une valeur. Sa négation non P(x) est « x < 120 » : la valeur de la borne change de camp."
+                ]
               }
             },
             "metadonnees": {
@@ -3735,17 +3663,17 @@
             "enonce": "« Chaque table a un animateur » et « un animateur s’occupe de toutes les tables » : même sens ?",
             "options": [
               {
-                "id": "oui-ce-sont-les-memes-mots-8a98242b",
-                "libelle": "Oui : ce sont les mêmes mots"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-la-seconde-affirme-un-seul-animateur-637981f6",
-                "libelle": "Non : la seconde affirme un seul animateur pour toutes les tables"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Non » : la seconde affirme un seul animateur pour toutes les tables.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3762,8 +3690,8 @@
           },
           {
             "questionId": "b1-05-a3-vote-ordre",
-            "bonneReponse": "Non : la seconde affirme un seul animateur pour toutes les tables",
-            "optionId": "non-la-seconde-affirme-un-seul-animateur-637981f6",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "ordre-quantificateurs-inverse",
@@ -3792,12 +3720,12 @@
             "enonce": "« Chaque table a un animateur » et « un animateur s’occupe de toutes les tables » : même sens ?",
             "options": [
               {
-                "id": "oui-ce-sont-les-memes-mots-8a98242b",
-                "libelle": "Oui : ce sont les mêmes mots"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-la-seconde-affirme-un-seul-animateur-637981f6",
-                "libelle": "Non : la seconde affirme un seul animateur pour toutes les tables"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -3823,14 +3751,8 @@
                 "image": "/assets/cours/b1-05/v1/panier-pommes.webp",
                 "imageAlt": "Dessin : un grand panier d’osier plein de pommes rouges sur une table de marché ; au milieu, une seule pomme brune avec un petit ver ; un enfant la montre du doigt, un autre tient une belle pomme.",
                 "paragraphs": [
-                  "Pour dire que les pommes du panier ne sont pas toutes belles, il suffit de montrer la pomme abîmée. Inutile qu’elles soient toutes gâtées."
-                ],
-                "items": [
-                  "« Toutes les pommes sont belles » → pour tout x, P(x)",
-                  "La pomme abîmée → un contre-exemple",
-                  "Une pomme suffit → il existe x tel que non P(x)"
-                ],
-                "conclusion": "En maths, on écrit : « pour tout x, P(x) » se nie en « il existe x tel que non P(x) » : un seul contre-exemple suffit. « Il existe x tel que P(x) » se nie en « pour tout x, non P(x) »."
+                  "En maths, on écrit : « pour tout x, P(x) » se nie en « il existe x tel que non P(x) » : un seul contre-exemple suffit. « Il existe x tel que P(x) » se nie en « pour tout x, non P(x) »."
+                ]
               }
             },
             "metadonnees": {
@@ -3930,14 +3852,8 @@
                 "image": "/assets/cours/b1-05/v1/cles-cadenas.webp",
                 "imageAlt": "Dessin : à gauche, quatre casiers colorés, devant chacun un enfant avec une clé de la même couleur ; à droite, les mêmes casiers ouverts et un seul enfant qui tient une grosse clé dorée.",
                 "paragraphs": [
-                  "À gauche, devant quatre casiers, quatre amis tiennent chacun leur clé, toutes différentes. À droite, devant les mêmes casiers, un seul tient une clé dorée qui les ouvre tous."
-                ],
-                "items": [
-                  "Une clé par casier → pour tout casier, il existe une clé",
-                  "La clé dorée → il existe une clé pour tous les casiers",
-                  "Les deux scènes → les mêmes mots, dans un autre ordre"
-                ],
-                "conclusion": "En maths, on écrit : l’ordre des quantificateurs compte. « Pour tout casier, il existe une clé qui l’ouvre » permet une clé par casier ; « il existe une clé qui ouvre tous les casiers » exige un passe-partout."
+                  "En maths, on écrit : l’ordre des quantificateurs compte. « Pour tout casier, il existe une clé qui l’ouvre » permet une clé par casier ; « il existe une clé qui ouvre tous les casiers » exige un passe-partout."
+                ]
               }
             },
             "metadonnees": {
@@ -4279,8 +4195,8 @@
                       "libelle": "A seulement"
                     },
                     {
-                      "id": "les-deux-ce-sont-les-memes-mots-48bc40df",
-                      "libelle": "Les deux : ce sont les mêmes mots"
+                      "id": "les-deux-a4f7b73e",
+                      "libelle": "Les deux"
                     }
                   ]
                 }
@@ -4405,8 +4321,8 @@
                 "libelle": "A seulement"
               },
               {
-                "id": "les-deux-ce-sont-les-memes-mots-48bc40df",
-                "libelle": "Les deux : ce sont les mêmes mots"
+                "id": "les-deux-a4f7b73e",
+                "libelle": "Les deux"
               }
             ]
           }
@@ -4488,14 +4404,14 @@
             }
           }
         },
-        "notes": "",
+        "notes": "• Correction de « Fausse » : « et » exige les deux.\n• Correction de « Vraie » : « ou » accepte les deux.\n• Correction de « 19 » : 15 + 9 − 5.\n• Correction de « Vraie » : seule « P vraie et Q fausse » la rend fausse.\n• Correction de « Pas forcément » : la réciproque n’est pas affirmée.\n• Correction de « Oui » : ≥ inclut 50.\n• Correction de « Non » : la seconde affirme un tuteur unique pour tous.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b1-05-r-et",
-            "bonneReponse": "Fausse : « et » exige les deux",
-            "optionId": "fausse-et-exige-les-deux-81c15b15",
+            "bonneReponse": "Fausse",
+            "optionId": "fausse-0d57917b",
             "confusions": [
               {
                 "id": "et-traduit-par-ou",
@@ -4505,8 +4421,8 @@
           },
           {
             "questionId": "b1-05-r-ou",
-            "bonneReponse": "Vraie : « ou » accepte les deux",
-            "optionId": "vraie-ou-accepte-les-deux-5d6f95c1",
+            "bonneReponse": "Vraie",
+            "optionId": "vraie-8be08e9b",
             "confusions": [
               {
                 "id": "ou-lu-exclusif",
@@ -4516,8 +4432,8 @@
           },
           {
             "questionId": "b1-05-r-compter-ou",
-            "bonneReponse": "19 : 15 + 9 − 5",
-            "optionId": "19-15-plus-9-moins-5-b5324990",
+            "bonneReponse": "19",
+            "optionId": "19-9400f1b2",
             "confusions": [
               {
                 "id": "ou-compte-deux-fois",
@@ -4527,8 +4443,8 @@
           },
           {
             "questionId": "b1-05-r-premisse",
-            "bonneReponse": "Vraie : seule « P vraie et Q fausse » la rend fausse",
-            "optionId": "vraie-seule-p-vraie-et-q-fausse-la-rend-c14972a5",
+            "bonneReponse": "Vraie",
+            "optionId": "vraie-8be08e9b",
             "confusions": [
               {
                 "id": "implication-fausse-si-premisse-fausse",
@@ -4538,8 +4454,8 @@
           },
           {
             "questionId": "b1-05-r-reciproque",
-            "bonneReponse": "Pas forcément : la réciproque n’est pas affirmée",
-            "optionId": "pas-forcement-la-reciproque-n-est-pas-af-439b5696",
+            "bonneReponse": "Pas forcément",
+            "optionId": "pas-forcement-d4427f42",
             "confusions": [
               {
                 "id": "implication-lue-comme-equivalence",
@@ -4549,8 +4465,8 @@
           },
           {
             "questionId": "b1-05-r-borne",
-            "bonneReponse": "Oui : ≥ inclut 50",
-            "optionId": "oui-inclut-50-5bdf38e1",
+            "bonneReponse": "Oui",
+            "optionId": "oui-0a904076",
             "confusions": [
               {
                 "id": "borne-stricte-large",
@@ -4615,8 +4531,8 @@
           },
           {
             "questionId": "b1-05-r-ordre",
-            "bonneReponse": "Non : la seconde affirme un tuteur unique pour tous",
-            "optionId": "non-la-seconde-affirme-un-tuteur-unique-286e5676",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "ordre-quantificateurs-inverse",
@@ -4631,12 +4547,12 @@
             "enonce": "P vraie, Q fausse. Que vaut « P et Q » ?",
             "options": [
               {
-                "id": "fausse-et-exige-les-deux-81c15b15",
-                "libelle": "Fausse : « et » exige les deux"
+                "id": "fausse-0d57917b",
+                "libelle": "Fausse"
               },
               {
-                "id": "vraie-une-des-deux-suffit-093eeac2",
-                "libelle": "Vraie : une des deux suffit"
+                "id": "vraie-8be08e9b",
+                "libelle": "Vraie"
               }
             ]
           },
@@ -4645,12 +4561,12 @@
             "enonce": "P vraie, Q vraie. Que vaut « P ou Q » ?",
             "options": [
               {
-                "id": "vraie-ou-accepte-les-deux-5d6f95c1",
-                "libelle": "Vraie : « ou » accepte les deux"
+                "id": "vraie-8be08e9b",
+                "libelle": "Vraie"
               },
               {
-                "id": "fausse-ou-veut-une-seule-des-deux-b32e5f77",
-                "libelle": "Fausse : « ou » veut une seule des deux"
+                "id": "fausse-0d57917b",
+                "libelle": "Fausse"
               }
             ]
           },
@@ -4659,12 +4575,12 @@
             "enonce": "15 fidèles, 9 abonnés, dont 5 à la fois. Combien sont fidèles ou abonnés ?",
             "options": [
               {
-                "id": "19-15-plus-9-moins-5-b5324990",
-                "libelle": "19 : 15 + 9 − 5"
+                "id": "19-9400f1b2",
+                "libelle": "19"
               },
               {
-                "id": "24-15-plus-9-e25b76a9",
-                "libelle": "24 : 15 + 9"
+                "id": "24-c2356069",
+                "libelle": "24"
               }
             ]
           },
@@ -4673,12 +4589,12 @@
             "enonce": "P fausse, Q fausse. Que vaut « si P alors Q » ?",
             "options": [
               {
-                "id": "fausse-p-est-fausse-12caf4c9",
-                "libelle": "Fausse : P est fausse"
+                "id": "fausse-0d57917b",
+                "libelle": "Fausse"
               },
               {
-                "id": "vraie-seule-p-vraie-et-q-fausse-la-rend-c14972a5",
-                "libelle": "Vraie : seule « P vraie et Q fausse » la rend fausse"
+                "id": "vraie-8be08e9b",
+                "libelle": "Vraie"
               }
             ]
           },
@@ -4691,8 +4607,8 @@
                 "libelle": "Oui, forcément"
               },
               {
-                "id": "pas-forcement-la-reciproque-n-est-pas-af-439b5696",
-                "libelle": "Pas forcément : la réciproque n’est pas affirmée"
+                "id": "pas-forcement-d4427f42",
+                "libelle": "Pas forcément"
               }
             ]
           },
@@ -4701,12 +4617,12 @@
             "enonce": "« Panier ≥ 50 € » : un panier de 50 € pile la vérifie-t-il ?",
             "options": [
               {
-                "id": "oui-inclut-50-5bdf38e1",
-                "libelle": "Oui : ≥ inclut 50"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-il-faut-depasser-50-047505d2",
-                "libelle": "Non : il faut dépasser 50"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           },
@@ -4785,12 +4701,12 @@
             "enonce": "« Chaque élève a un tuteur » et « un tuteur suit chaque élève » : même sens ?",
             "options": [
               {
-                "id": "oui-ce-sont-les-memes-mots-8a98242b",
-                "libelle": "Oui : ce sont les mêmes mots"
+                "id": "oui-0a904076",
+                "libelle": "Oui"
               },
               {
-                "id": "non-la-seconde-affirme-un-tuteur-unique-286e5676",
-                "libelle": "Non : la seconde affirme un tuteur unique pour tous"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -4991,10 +4907,6 @@
                   {
                     "rubrique": "Le contrôle",
                     "contenu": "« Si un client est abonné au club, alors sa livraison est offerte. »"
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« Le site accorde des remises à des clients qui n’y ont pas droit. Qui a écrit les règles, et comment les vérifier ? »"
                   }
                 ]
               }
@@ -5035,14 +4947,8 @@
                 "image": "/assets/cours/b1-05/v1/serrures-portes.webp",
                 "imageAlt": "Dessin : à gauche, une porte fermée par un cadenas rouge et un cadenas bleu, un enfant tient une clé de chaque couleur ; à droite, une salle de jeux à deux portes ouvertes, une rouge et une bleue, trois enfants y entrent.",
                 "paragraphs": [
-                  "À gauche, une porte fermée par deux cadenas : il faut les deux clés pour entrer. À droite, une salle à deux portes ouvertes : on entre par l’une, par l’autre, ou en passant la tête par les deux."
-                ],
-                "items": [
-                  "Les deux cadenas → « P et Q » : les deux conditions sont exigées",
-                  "Les deux portes ouvertes → « P ou Q » : une seule suffit",
-                  "Celui qui passe par les deux portes → « ou » reste vrai quand les deux sont vraies"
-                ],
-                "conclusion": "En maths, on écrit : les connecteurs « et », « ou » et « non » relient des conditions. « P et Q » est vraie si les deux le sont ; « P ou Q » si au moins une l’est, les deux comprises ; « non P » est le contraire de P. La table de vérité donne toutes les combinaisons."
+                  "En maths, on écrit : les connecteurs « et », « ou » et « non » relient des conditions. « P et Q » est vraie si les deux le sont ; « P ou Q » si au moins une l’est, les deux comprises ; « non P » est le contraire de P. La table de vérité donne toutes les combinaisons."
+                ]
               }
             },
             "metadonnees": {
@@ -5128,15 +5034,8 @@
                 "image": "/assets/cours/b1-05/v1/pluie-arrosoir.webp",
                 "imageAlt": "Dessin : à gauche, il pleut sur un jardin, le chemin est mouillé, un enfant sous un parapluie ; à droite, grand soleil sur le même jardin, le chemin est mouillé aussi, un enfant l’arrose avec un tuyau.",
                 "paragraphs": [
-                  "Quand il pleut, le chemin est mouillé. Mais un chemin mouillé sous le soleil peut venir d’un tuyau d’arrosage : la pluie n’est pas la seule raison."
-                ],
-                "items": [
-                  "La pluie → la condition P",
-                  "Le chemin mouillé → la conséquence Q",
-                  "Le chemin mouillé au soleil → P fausse, Q vraie : l’implication reste vraie",
-                  "Le tuyau d’arrosage → la réciproque Q ⇒ P n’est pas affirmée"
-                ],
-                "conclusion": "En maths, on écrit : l’implication « si P alors Q », P ⇒ Q, n’est fausse que si P est vraie et Q fausse. L’équivalence P ⇔ Q, « P si et seulement si Q », est vraie quand P et Q ont la même valeur : elle affirme aussi la réciproque."
+                  "En maths, on écrit : l’implication « si P alors Q », P ⇒ Q, n’est fausse que si P est vraie et Q fausse. L’équivalence P ⇔ Q, « P si et seulement si Q », est vraie quand P et Q ont la même valeur : elle affirme aussi la réciproque."
+                ]
               }
             },
             "metadonnees": {
@@ -5262,14 +5161,8 @@
                 "image": "/assets/cours/b1-05/v1/portillon-casque.webp",
                 "imageAlt": "Dessin : l’entrée d’un karting pour enfants fermée par un portillon ; un enfant avec billet et casque entre ; trois enfants refusés attendent : un avec billet sans casque, un avec casque sans billet, un sans rien.",
                 "paragraphs": [
-                  "Au karting, on entre avec un billet et un casque. Restent dehors celui qui n’a pas de billet, celui qui n’a pas de casque, et celui qui n’a ni l’un ni l’autre."
-                ],
-                "items": [
-                  "Entrer → « billet et casque »",
-                  "Rester dehors → « pas de billet ou pas de casque »",
-                  "Les trois refusés → les trois cas du « ou », dont celui des deux manques"
-                ],
-                "conclusion": "En maths, on écrit : les lois de Morgan nient deux conditions. Le contraire de « P et Q » est « non P ou non Q » ; le contraire de « P ou Q » est « non P et non Q ». On nie chaque condition et on échange le connecteur."
+                  "En maths, on écrit : les lois de Morgan nient deux conditions. Le contraire de « P et Q » est « non P ou non Q » ; le contraire de « P ou Q » est « non P et non Q ». On nie chaque condition et on échange le connecteur."
+                ]
               }
             },
             "metadonnees": {
@@ -5355,15 +5248,8 @@
                 "image": "/assets/cours/b1-05/v1/toise-manege.webp",
                 "imageAlt": "Dessin : l’entrée d’un manège avec une toise en forme de girafe et une barre horizontale ; un enfant dépasse la barre, un autre la touche pile du haut de la tête, un troisième est trop petit et regarde le manège.",
                 "paragraphs": [
-                  "À l’entrée du manège, une girafe en bois porte une barre : on passe si on la touche ou si on la dépasse. Celui qui la touche tout juste du haut de la tête entre aussi ; seul le plus petit reste dehors."
-                ],
-                "items": [
-                  "La barre → la borne 120 cm",
-                  "Toucher ou dépasser la barre → le prédicat « x ≥ 120 »",
-                  "Celui qui touche pile la barre → x = 120 vérifie P(x)",
-                  "Le plus petit → la négation « x < 120 »"
-                ],
-                "conclusion": "En maths, on écrit : un prédicat P(x), comme « x ≥ 120 », devient vrai ou faux quand on remplace x par une valeur. Sa négation non P(x) est « x < 120 » : la valeur de la borne change de camp."
+                  "En maths, on écrit : un prédicat P(x), comme « x ≥ 120 », devient vrai ou faux quand on remplace x par une valeur. Sa négation non P(x) est « x < 120 » : la valeur de la borne change de camp."
+                ]
               }
             },
             "metadonnees": {
@@ -5489,14 +5375,8 @@
                 "image": "/assets/cours/b1-05/v1/panier-pommes.webp",
                 "imageAlt": "Dessin : un grand panier d’osier plein de pommes rouges sur une table de marché ; au milieu, une seule pomme brune avec un petit ver ; un enfant la montre du doigt, un autre tient une belle pomme.",
                 "paragraphs": [
-                  "Pour dire que les pommes du panier ne sont pas toutes belles, il suffit de montrer la pomme abîmée. Inutile qu’elles soient toutes gâtées."
-                ],
-                "items": [
-                  "« Toutes les pommes sont belles » → pour tout x, P(x)",
-                  "La pomme abîmée → un contre-exemple",
-                  "Une pomme suffit → il existe x tel que non P(x)"
-                ],
-                "conclusion": "En maths, on écrit : « pour tout x, P(x) » se nie en « il existe x tel que non P(x) » : un seul contre-exemple suffit. « Il existe x tel que P(x) » se nie en « pour tout x, non P(x) »."
+                  "En maths, on écrit : « pour tout x, P(x) » se nie en « il existe x tel que non P(x) » : un seul contre-exemple suffit. « Il existe x tel que P(x) » se nie en « pour tout x, non P(x) »."
+                ]
               }
             },
             "metadonnees": {
@@ -5582,14 +5462,8 @@
                 "image": "/assets/cours/b1-05/v1/cles-cadenas.webp",
                 "imageAlt": "Dessin : à gauche, quatre casiers colorés, devant chacun un enfant avec une clé de la même couleur ; à droite, les mêmes casiers ouverts et un seul enfant qui tient une grosse clé dorée.",
                 "paragraphs": [
-                  "À gauche, devant quatre casiers, quatre amis tiennent chacun leur clé, toutes différentes. À droite, devant les mêmes casiers, un seul tient une clé dorée qui les ouvre tous."
-                ],
-                "items": [
-                  "Une clé par casier → pour tout casier, il existe une clé",
-                  "La clé dorée → il existe une clé pour tous les casiers",
-                  "Les deux scènes → les mêmes mots, dans un autre ordre"
-                ],
-                "conclusion": "En maths, on écrit : l’ordre des quantificateurs compte. « Pour tout casier, il existe une clé qui l’ouvre » permet une clé par casier ; « il existe une clé qui ouvre tous les casiers » exige un passe-partout."
+                  "En maths, on écrit : l’ordre des quantificateurs compte. « Pour tout casier, il existe une clé qui l’ouvre » permet une clé par casier ; « il existe une clé qui ouvre tous les casiers » exige un passe-partout."
+                ]
               }
             },
             "metadonnees": {

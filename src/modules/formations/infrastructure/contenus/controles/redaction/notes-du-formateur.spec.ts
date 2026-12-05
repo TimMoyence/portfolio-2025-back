@@ -1,5 +1,7 @@
-import { CONTENUS } from '..';
-import { sansEspacesTypographiques } from '../../../../../common/domain/texte/nettoyage/sans-espaces-typographiques';
+import { CONTENUS } from '../..';
+import { estObjet } from '../../../../../../common/domain/objets/est-objet';
+import { cueillirDansArbre } from '../../../../domain/cours/confidentialite/ArbreDeValeurs';
+import { sansEspacesTypographiques } from '../../../../../../common/domain/texte/nettoyage/sans-espaces-typographiques';
 
 const NOTES_AUTOMATIQUES = [
   /^• Temps : réflexion \d+ min/mu,
@@ -23,6 +25,37 @@ const NOTES_AUTOMATIQUES = [
   /La consigne écrite ici sert telle quelle à l’écran suivant/u,
   /Transition : « Votre IA au travail\. »/u,
 ] as const;
+
+const RUBRIQUE_DE_QUESTIONS = /question/iu;
+const RENVOI_AUX_QUESTIONS_DU_DOSSIER =
+  /questions? d’(?:Hélène|Inès)|question de la banque|question du dossier/u;
+
+const rubriquesDe = (noeud: unknown): string[] =>
+  cueillirDansArbre(noeud, (_, element) =>
+    estObjet(element) &&
+    typeof element.rubrique === 'string' &&
+    'contenu' in element
+      ? [element.rubrique]
+      : null,
+  );
+
+describe('MIS-1 · le dossier ne double pas les questions de la mission', () => {
+  it.each(CONTENUS.map((contenu) => [contenu.slug, contenu] as const))(
+    'MIS-1 · %s ne sert ni rubrique ni renvoi aux questions du dossier',
+    (_slug, contenu) => {
+      expect([
+        ...contenu.ecrans.flatMap(({ screenId, proprietes }) =>
+          rubriquesDe(proprietes)
+            .filter((rubrique) => RUBRIQUE_DE_QUESTIONS.test(rubrique))
+            .map((rubrique) => `${screenId} rubrique : ${rubrique}`),
+        ),
+        ...contenu.ecrans
+          .filter(({ notes }) => RENVOI_AUX_QUESTIONS_DU_DOSSIER.test(notes))
+          .map(({ screenId }) => `${screenId} note`),
+      ]).toEqual([]);
+    },
+  );
+});
 
 describe('Les notes du formateur, sans consigne automatique', () => {
   it.each(CONTENUS.map((contenu) => [contenu.slug, contenu] as const))(

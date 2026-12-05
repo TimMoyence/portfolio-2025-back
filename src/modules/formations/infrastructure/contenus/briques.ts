@@ -457,7 +457,7 @@ const INTITULE_DU_RAPPEL = 'Rappel : de mémoire, sans vos notes';
 
 export function ecranDeRappel(
   { screenId, concepts }: Pick<SocleDEcran, 'screenId' | 'concepts'>,
-  obligatoiresEnNote: string,
+  notes: readonly string[],
   rappelId: string,
   banque: EcranDeRappel['proprietes']['banque'],
 ): EcranDeRappel {
@@ -468,7 +468,7 @@ export function ecranDeRappel(
     brique: 'fp-spaced',
     dureeMinutes: 6,
     concepts,
-    notes: puces(obligatoiresEnNote),
+    notes: puces(...notes),
     proprietes: {
       rappel: { id: rappelId, intitule: INTITULE_DU_RAPPEL },
       banque,
@@ -480,8 +480,9 @@ export function rappelDeToutLeCours(
   socle: Pick<SocleDEcran, 'screenId' | 'concepts'>,
   rappelId: string,
   questions: AuMoinsUnModifiable<VoteDuCours>,
+  ...notes: readonly string[]
 ): EcranDeRappel {
-  return ecranDeRappel(socle, '', rappelId, {
+  return ecranDeRappel(socle, notes, rappelId, {
     questions,
     obligatoires: questions.map((question) => question.id),
   });
@@ -518,7 +519,7 @@ export interface ImageDIllustration {
 
 type Correspondance = readonly [dansLImage: string, dansLeCours: string];
 
-export type Correspondances = readonly [
+type Correspondances = readonly [
   Correspondance,
   Correspondance,
   Correspondance,
@@ -534,9 +535,7 @@ function enListe(correspondances: Correspondances): string[] {
 }
 
 export interface ScenePourComprendre extends ImageDIllustration {
-  readonly scene: string;
   readonly regle: string;
-  readonly correspondances: Correspondances;
 }
 
 const REGLE_DE_LA_NOTION = 'En maths, on écrit : ';
@@ -658,16 +657,14 @@ export const pourComprendreDans =
   (dossier: string) =>
   (
     socle: SocleNomme,
-    { fichier, imageAlt, scene, regle, correspondances }: ScenePourComprendre,
+    { fichier, imageAlt, regle }: ScenePourComprendre,
     ...relance: readonly string[]
   ): EcranDeRecit =>
     ecranDImage(socle, relance, 'image-left', {
       title: socle.titre,
       image: `${dossier}/${fichier}`,
       imageAlt,
-      paragraphs: [scene],
-      items: enListe(correspondances),
-      conclusion: `${REGLE_DE_LA_NOTION}${regle}`,
+      paragraphs: [`${REGLE_DE_LA_NOTION}${regle}`],
     });
 
 export function mediasDesIllustrations(

@@ -129,17 +129,6 @@ describe('B2-07 — le récapitulatif du cours 6 et de la boucle, en images', ()
     expect(recap.notees).toEqual([]);
   });
 
-  it('B207-M2 · la scène de la plante multiplie par 1,5, comme sa flèche et son pont, sans lui ajouter une fois et demie sa taille', () => {
-    const { paragraphs } = feuille.proprietesV2(
-      COURS_B2_07,
-      'B2-07-A1-02-ENFANT-MULTIPLIER',
-    );
-    const [scene] = paragraphs as string[];
-
-    expect(scene).not.toMatch(/d’une fois et demie sa taille/u);
-    expect(scene).toContain('une fois et demie plus haute');
-  });
-
   it('B207-M2 · montre sur chaque écran d’image une image du cours, décrite pour qui ne la voit pas', () => {
     expect(imagesMalDecrites(COURS, COURS_B2_07)).toEqual([]);
   });
@@ -161,12 +150,11 @@ const figureDe = (screenId: string) =>
 
 describe('B2-07 — retours de Tim du 2026-11-19', () => {
   it('RET-01 · nomme chaque lettre de a e^(kx), une idée par ligne', () => {
-    const { conclusion } = feuille.texteDeLImage(
-      COURS_B2_07,
-      'B2-07-A1-03-ENFANT-A-ET-K',
-    );
+    const {
+      paragraphes: [regle = ''],
+    } = feuille.texteDeLImage(COURS_B2_07, 'B2-07-A1-03-ENFANT-A-ET-K');
 
-    expect(conclusion.split('\n')).toEqual([
+    expect(regle.split('\n')).toEqual([
       'En maths, on écrit : f(x) = a e^(kx).',
       'a est la valeur de départ : f(0) = a × e⁰ = a × 1 = a.',
       'k règle le sens : k > 0, f croît ; k < 0, f décroît.',
@@ -176,17 +164,16 @@ describe('B2-07 — retours de Tim du 2026-11-19', () => {
   });
 
   it('RET-02 · retire l’écran des deux chemins et fait écrire la boucle de la plante dans l’écran de Tant que', () => {
-    const { conclusion } = feuille.texteDeLImage(
-      COURS_B2_07,
-      'B2-07-A1-08-ENFANT-TANT-QUE',
-    );
+    const {
+      paragraphes: [regle = ''],
+    } = feuille.texteDeLImage(COURS_B2_07, 'B2-07-A1-08-ENFANT-TANT-QUE');
 
     expect(identifiants()).not.toContain('B2-07-A1-09-ENFANT-DEUX-CHEMINS');
     expect(JSON.stringify(COURS_B2_07)).not.toContain('deux-chemins');
-    expect(conclusion).toContain(
+    expect(regle).toContain(
       'u ← 1 ; n ← 0 ; Tant que u < 10 : n ← n + 1, u ← u × 1,5 ; Afficher n, soit 6.',
     );
-    expect(conclusion).toContain('ln 10 ÷ ln 1,5 ≈ 5,68');
+    expect(regle).toContain('ln 10 ÷ ln 1,5 ≈ 5,68');
   });
 
   it('RET-03 · remplace le plongeoir par la colline −x² + 6x, pente après pente, jusqu’à la dérivée', () => {

@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "d1539c038b999230f47b07bfd79e8d6ebc47c0fcd2fd0703eade10912acd525d",
+  "empreinte": "8907989f1bb9f26f6fd4f44f2813e30311774c6779026e82a3600b0bdd3103af",
   "sujet": {
     "id": "b1-02-evolutions-coefficients-indices",
     "titre": "Évolutions : taux, coefficients, indices",
@@ -174,10 +174,6 @@
                   {
                     "rubrique": "Le fournisseur",
                     "contenu": "Une hausse de 8 % annoncée au 1ᵉʳ janvier 2027."
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« Quels coefficients pour la grille 2027 ? »"
                   }
                 ]
               }
@@ -2020,10 +2016,6 @@
                   {
                     "rubrique": "Le fournisseur",
                     "contenu": "Une hausse de 8 % annoncée au 1ᵉʳ janvier 2027."
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« Quels coefficients pour la grille 2027 ? »"
                   }
                 ]
               }
@@ -4311,14 +4303,14 @@
             }
           }
         },
-        "notes": "",
+        "notes": "• Correction de « + 15 % » : 30 ÷ 200 = 0,15.\n• Correction de « 0,88 » : 1 − 0,12.\n• Correction de « 80 € » : 100 ÷ 1,25.\n• Correction de « 120 € TTC » : 100 × 1,20.\n• Correction de « 200 € HT » : 240 ÷ 1,20.\n• Correction de « 30 € » : 40 × 0,75.\n• Correction de « + 56 % » : 1,20 × 1,30 = 1,56.\n• Correction de « − 25 % » : 1,5 × 0,5 = 0,75.\n• Correction de « + 25 % » : 1 ÷ 0,8 = 1,25.\n• Correction de « + 25 % depuis 2020 » : 125 − 100 = 25.\n• Correction de « + 20 % par an » : 1,44^(1/2) = 1,2.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b1-02-r-taux",
-            "bonneReponse": "30 ÷ 200 = 0,15, soit + 15 %",
-            "optionId": "30-200-0-15-soit-plus-15-pct-baf026f5",
+            "bonneReponse": "+ 15 %",
+            "optionId": "plus-15-pct-5eff42a0",
             "confusions": [
               {
                 "id": "base-arrivee",
@@ -4328,8 +4320,8 @@
           },
           {
             "questionId": "b1-02-r-coefficient",
-            "bonneReponse": "1 − 0,12 = 0,88",
-            "optionId": "1-moins-0-12-0-88-9eb88c4f",
+            "bonneReponse": "0,88",
+            "optionId": "0-88-db1d12ff",
             "confusions": [
               {
                 "id": "sens-de-variation",
@@ -4339,8 +4331,8 @@
           },
           {
             "questionId": "b1-02-r-depart",
-            "bonneReponse": "100 ÷ 1,25 = 80 €",
-            "optionId": "100-1-25-80-eur-26e769d4",
+            "bonneReponse": "80 €",
+            "optionId": "80-eur-b769a78d",
             "confusions": [
               {
                 "id": "reciproque-meme-taux",
@@ -4350,8 +4342,8 @@
           },
           {
             "questionId": "b1-02-r-ttc",
-            "bonneReponse": "100 × 1,20 = 120 € TTC",
-            "optionId": "100-1-20-120-eur-ttc-74e10783",
+            "bonneReponse": "120 € TTC",
+            "optionId": "120-eur-ttc-94f39cb7",
             "confusions": [
               {
                 "id": "tva-calculee-sur-ttc",
@@ -4361,8 +4353,8 @@
           },
           {
             "questionId": "b1-02-r-ht",
-            "bonneReponse": "240 ÷ 1,20 = 200 € HT",
-            "optionId": "240-1-20-200-eur-ht-7d25d61b",
+            "bonneReponse": "200 € HT",
+            "optionId": "200-eur-ht-25b86623",
             "confusions": [
               {
                 "id": "tva-calculee-sur-ttc",
@@ -4372,8 +4364,8 @@
           },
           {
             "questionId": "b1-02-r-remise",
-            "bonneReponse": "40 × 0,75 = 30 €",
-            "optionId": "40-0-75-30-eur-aa5db6a8",
+            "bonneReponse": "30 €",
+            "optionId": "30-eur-f8721423",
             "confusions": [
               {
                 "id": "ecart-absolu-au-lieu-du-taux",
@@ -4383,8 +4375,8 @@
           },
           {
             "questionId": "b1-02-r-successives",
-            "bonneReponse": "1,20 × 1,30 = 1,56, soit + 56 %",
-            "optionId": "1-20-1-30-1-56-soit-plus-56-pct-5be26977",
+            "bonneReponse": "+ 56 %",
+            "optionId": "plus-56-pct-436817c0",
             "confusions": [
               {
                 "id": "taux-successifs-additionnes",
@@ -4394,8 +4386,8 @@
           },
           {
             "questionId": "b1-02-r-symetrie",
-            "bonneReponse": "1,5 × 0,5 = 0,75, soit − 25 %",
-            "optionId": "1-5-0-5-0-75-soit-moins-25-pct-ea10aaac",
+            "bonneReponse": "− 25 %",
+            "optionId": "moins-25-pct-350a4f0c",
             "confusions": [
               {
                 "id": "hausse-baisse-symetriques",
@@ -4405,8 +4397,8 @@
           },
           {
             "questionId": "b1-02-r-reciproque",
-            "bonneReponse": "1 ÷ 0,8 = 1,25, soit + 25 %",
-            "optionId": "1-0-8-1-25-soit-plus-25-pct-1d31c87f",
+            "bonneReponse": "+ 25 %",
+            "optionId": "plus-25-pct-7ae83f12",
             "confusions": [
               {
                 "id": "reciproque-meme-taux",
@@ -4416,8 +4408,8 @@
           },
           {
             "questionId": "b1-02-r-indice",
-            "bonneReponse": "125 − 100 = 25 : + 25 % depuis 2020",
-            "optionId": "125-moins-100-25-plus-25-pct-depuis-2020-92a0d623",
+            "bonneReponse": "+ 25 % depuis 2020",
+            "optionId": "plus-25-pct-depuis-2020-76b333b9",
             "confusions": [
               {
                 "id": "indice-lu-comme-taux",
@@ -4427,8 +4419,8 @@
           },
           {
             "questionId": "b1-02-r-taux-moyen",
-            "bonneReponse": "1,44^(1/2) = 1,2, soit + 20 % par an",
-            "optionId": "1-44-1-2-1-2-soit-plus-20-pct-par-an-15b22b59",
+            "bonneReponse": "+ 20 % par an",
+            "optionId": "plus-20-pct-par-an-5ffa3160",
             "confusions": [
               {
                 "id": "taux-moyen-arithmetique",
@@ -4454,12 +4446,12 @@
             "enonce": "Un prix passe de 200 € à 230 €. Quel est son taux d’évolution ?",
             "options": [
               {
-                "id": "30-200-0-15-soit-plus-15-pct-baf026f5",
-                "libelle": "30 ÷ 200 = 0,15, soit + 15 %"
+                "id": "plus-15-pct-5eff42a0",
+                "libelle": "+ 15 %"
               },
               {
-                "id": "30-230-0-13-soit-plus-13-pct-98495f1c",
-                "libelle": "30 ÷ 230 ≈ 0,13, soit + 13 %"
+                "id": "plus-13-pct-f809c198",
+                "libelle": "+ 13 %"
               }
             ]
           },
@@ -4468,12 +4460,12 @@
             "enonce": "Quel coefficient traduit une baisse de 12 % ?",
             "options": [
               {
-                "id": "1-moins-0-12-0-88-9eb88c4f",
-                "libelle": "1 − 0,12 = 0,88"
+                "id": "0-88-db1d12ff",
+                "libelle": "0,88"
               },
               {
-                "id": "1-plus-0-12-1-12-90b2d9d2",
-                "libelle": "1 + 0,12 = 1,12"
+                "id": "1-12-ac1e5322",
+                "libelle": "1,12"
               }
             ]
           },
@@ -4482,12 +4474,12 @@
             "enonce": "Après une hausse de 25 %, un prix vaut 100 €. Quel était le prix de départ ?",
             "options": [
               {
-                "id": "100-1-25-80-eur-26e769d4",
-                "libelle": "100 ÷ 1,25 = 80 €"
+                "id": "80-eur-b769a78d",
+                "libelle": "80 €"
               },
               {
-                "id": "100-0-75-75-eur-d41877f0",
-                "libelle": "100 × 0,75 = 75 €"
+                "id": "75-eur-f1731676",
+                "libelle": "75 €"
               }
             ]
           },
@@ -4496,12 +4488,12 @@
             "enonce": "Un article vaut 100 € HT, TVA à 20 %. Quel est son prix TTC ?",
             "options": [
               {
-                "id": "100-0-80-125-eur-ttc-d5498ab9",
-                "libelle": "100 ÷ 0,80 = 125 € TTC"
+                "id": "125-eur-ttc-237679b0",
+                "libelle": "125 € TTC"
               },
               {
-                "id": "100-1-20-120-eur-ttc-74e10783",
-                "libelle": "100 × 1,20 = 120 € TTC"
+                "id": "120-eur-ttc-94f39cb7",
+                "libelle": "120 € TTC"
               }
             ]
           },
@@ -4510,12 +4502,12 @@
             "enonce": "Un article vaut 240 € TTC, TVA à 20 %. Quel est son prix HT ?",
             "options": [
               {
-                "id": "240-0-80-192-eur-ht-ef8d5b91",
-                "libelle": "240 × 0,80 = 192 € HT"
+                "id": "192-eur-ht-7169ad00",
+                "libelle": "192 € HT"
               },
               {
-                "id": "240-1-20-200-eur-ht-7d25d61b",
-                "libelle": "240 ÷ 1,20 = 200 € HT"
+                "id": "200-eur-ht-25b86623",
+                "libelle": "200 € HT"
               }
             ]
           },
@@ -4524,12 +4516,12 @@
             "enonce": "Un prix de 40 € bénéficie d’une remise de 25 %. Quel est le nouveau prix ?",
             "options": [
               {
-                "id": "40-0-75-30-eur-aa5db6a8",
-                "libelle": "40 × 0,75 = 30 €"
+                "id": "30-eur-f8721423",
+                "libelle": "30 €"
               },
               {
-                "id": "40-moins-25-15-eur-8754862e",
-                "libelle": "40 − 25 = 15 €"
+                "id": "15-eur-c4afcc8f",
+                "libelle": "15 €"
               }
             ]
           },
@@ -4538,12 +4530,12 @@
             "enonce": "Un prix augmente de 20 %, puis de 30 %. Quelle est l’évolution globale ?",
             "options": [
               {
-                "id": "1-20-1-30-1-56-soit-plus-56-pct-5be26977",
-                "libelle": "1,20 × 1,30 = 1,56, soit + 56 %"
+                "id": "plus-56-pct-436817c0",
+                "libelle": "+ 56 %"
               },
               {
-                "id": "20-pct-plus-30-pct-plus-50-pct-b40539df",
-                "libelle": "20 % + 30 % = + 50 %"
+                "id": "plus-50-pct-03bc0289",
+                "libelle": "+ 50 %"
               }
             ]
           },
@@ -4552,12 +4544,12 @@
             "enonce": "Un prix augmente de 50 %, puis baisse de 50 %. Quelle est l’évolution globale ?",
             "options": [
               {
-                "id": "1-5-0-5-0-75-soit-moins-25-pct-ea10aaac",
-                "libelle": "1,5 × 0,5 = 0,75, soit − 25 %"
+                "id": "moins-25-pct-350a4f0c",
+                "libelle": "− 25 %"
               },
               {
-                "id": "aucune-on-revient-au-depart-7a0b7d61",
-                "libelle": "Aucune : on revient au départ"
+                "id": "aucune-290106c8",
+                "libelle": "Aucune"
               }
             ]
           },
@@ -4566,12 +4558,12 @@
             "enonce": "Un prix baisse de 20 %. Quelle hausse le ramène au départ ?",
             "options": [
               {
-                "id": "1-0-8-1-25-soit-plus-25-pct-1d31c87f",
-                "libelle": "1 ÷ 0,8 = 1,25, soit + 25 %"
+                "id": "plus-25-pct-7ae83f12",
+                "libelle": "+ 25 %"
               },
               {
-                "id": "la-meme-plus-20-pct-86827438",
-                "libelle": "La même : + 20 %"
+                "id": "plus-20-pct-7431fd3a",
+                "libelle": "+ 20 %"
               }
             ]
           },
@@ -4580,8 +4572,8 @@
             "enonce": "Un indice vaut 125, base 100 en 2020. Que signifie-t-il ?",
             "options": [
               {
-                "id": "125-moins-100-25-plus-25-pct-depuis-2020-92a0d623",
-                "libelle": "125 − 100 = 25 : + 25 % depuis 2020"
+                "id": "plus-25-pct-depuis-2020-76b333b9",
+                "libelle": "+ 25 % depuis 2020"
               },
               {
                 "id": "plus-125-pct-depuis-2020-322e9bc4",
@@ -4594,12 +4586,12 @@
             "enonce": "Une valeur augmente de 44 % en 2 ans. Quel est le taux annuel moyen ?",
             "options": [
               {
-                "id": "44-pct-2-plus-22-pct-par-an-52abbdb7",
-                "libelle": "44 % ÷ 2 = + 22 % par an"
+                "id": "plus-22-pct-par-an-18f28fa4",
+                "libelle": "+ 22 % par an"
               },
               {
-                "id": "1-44-1-2-1-2-soit-plus-20-pct-par-an-15b22b59",
-                "libelle": "1,44^(1/2) = 1,2, soit + 20 % par an"
+                "id": "plus-20-pct-par-an-5ffa3160",
+                "libelle": "+ 20 % par an"
               }
             ]
           },
@@ -4824,10 +4816,6 @@
                   {
                     "rubrique": "Le fournisseur",
                     "contenu": "Une hausse de 8 % annoncée au 1ᵉʳ janvier 2027."
-                  },
-                  {
-                    "rubrique": "La question d’Inès",
-                    "contenu": "« Quels coefficients pour la grille 2027 ? »"
                   }
                 ]
               }

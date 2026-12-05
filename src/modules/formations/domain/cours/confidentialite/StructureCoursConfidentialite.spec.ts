@@ -60,7 +60,22 @@ function atelierAvec(numerique: Partial<NumeriqueStockee>): Ecran {
 
 const VOTE = 'B2-01-A1-04-VOTE';
 
-function rappelConsignant(consigne?: string): Ecran {
+interface VoteDuRappel {
+  readonly enonce: string;
+  readonly bonne: string;
+  readonly piege: string;
+  readonly segments: readonly string[];
+}
+
+const VOTE_DU_POINT: VoteDuRappel = {
+  enonce:
+    'Le taux de retour des colis passe de 4 % à 5 %. Quelle phrase est exacte ?',
+  bonne: 'Il gagne un point',
+  piege: 'Il gagne 1 %',
+  segments: ['gagne', 'point'],
+};
+
+function rappelDuVote(vote: VoteDuRappel, consigne?: string): Ecran {
   return lireEcranStocke(
     buildEcranDeBrique('fp-recall', {
       screenId: VOTE,
@@ -72,21 +87,24 @@ function rappelConsignant(consigne?: string): Ecran {
           buildVoteStocke({
             id: 'b2-01-a1-vote',
             concept: 'point-de-pourcentage',
-            enonce:
-              'Le taux de retour des colis passe de 4 % à 5 %. Quelle phrase est exacte ?',
+            enonce: vote.enonce,
             options: [
-              buildOptionStockee('Il gagne un point', null),
+              buildOptionStockee(vote.bonne, null),
               buildOptionStockee(
-                'Il gagne 1 %',
+                vote.piege,
                 'points-confondus-avec-pourcentage',
               ),
             ],
-            segments: ['gagne', 'point'],
+            segments: [...vote.segments],
           }),
         ],
       },
     }),
   );
+}
+
+function rappelConsignant(consigne?: string): Ecran {
+  return rappelDuVote(VOTE_DU_POINT, consigne);
 }
 
 const AVANT = 'B2-01-A1-02-AVANT';
@@ -249,6 +267,41 @@ describe('garde confidentialite — volet exact', () => {
     ]);
 
     expect(fuites(cours)).toEqual([VOTE]);
+  });
+
+  function voteDont(bonne: string): Ecran {
+    return rappelDuVote({
+      enonce: 'Quelle réponse ?',
+      bonne,
+      piege: 'Une autre réponse',
+      segments: [],
+    });
+  }
+
+  it.each([
+    ['Oui', 'Oui / Non, parce que…'],
+    ['5', 'Me : rang 5, la note 12.'],
+    ['30 %', 'Inès vise 30 % d’alternants.'],
+    ['La médiane', 'La médiane'],
+    ['u′v + uv′', '(uv)′ = u′v + uv′'],
+  ])(
+    'QCM-1 · ne cherche pas le libellé « %s », trop court pour désigner la réponse',
+    (bonne, texte) => {
+      expect(
+        fuites(autourDeLAtelier(texteDe(AVANT, texte), voteDont(bonne))),
+      ).toEqual([]);
+    },
+  );
+
+  it.each([
+    ['Rien sur une cause', 'Le lien seul ne dit Rien sur une cause.'],
+    ['24,3 %', 'Part du canal : 24,3 %'],
+    ['q = 1,06', 'vₙ = 826 × 1,06ⁿ'],
+    ['12 mois au plus tard', 'Le délai : 12 mois au plus tard.'],
+  ])('QCM-1 · cherche le libellé distinctif « %s »', (bonne, texte) => {
+    expect(
+      fuites(autourDeLAtelier(texteDe(AVANT, texte), voteDont(bonne))),
+    ).toEqual([AVANT]);
   });
 
   function graphiqueAvant(

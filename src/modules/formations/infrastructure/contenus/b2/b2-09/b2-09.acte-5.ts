@@ -19,7 +19,13 @@ export const ACTE_5: moteur.Acte = [
       screenId: 'B2-09-A5-01-RAPPEL',
       concepts: [...CONCEPTS_DU_COURS],
     },
-    'Tous reçoivent les deux questions obligatoires (lire P_A(B), pondérer les probabilités totales), en plus de leurs points faibles.',
+    [
+      'Tous reçoivent les deux questions obligatoires (lire P_A(B), pondérer les probabilités totales), en plus de leurs points faibles.',
+      'Correction de « P(A) + P(B) − P(A ∩ B) » : la part commune est comptée deux fois, on la retire une fois.',
+      'Correction de « P(A) × P_A(B) + P(Ā) × P_Ā(B) » : chaque chemin est multiplié par la probabilité de sa première branche.',
+      'Correction de « P_achat(lettre) » : la condition est l’achat.',
+      'Correction de « Ils sont indépendants » : B ne dépend pas de A.',
+    ],
     'b2-09-a5-rappel',
     {
       questions: [
@@ -34,8 +40,8 @@ export const ACTE_5: moteur.Acte = [
           'b2-09-r-reunion',
           'probabilite-d-un-evenement',
           'Que vaut P(A ∪ B) ?',
-          'P(A) plus P(B), moins la part commune P(A ∩ B)',
-          [['P(A) plus P(B), sans rien retirer', REUNION]],
+          'P(A) + P(B) − P(A ∩ B)',
+          [['P(A) + P(B)', REUNION]],
         ),
         moteur.rappel(
           'b2-09-r-chemin',
@@ -74,8 +80,8 @@ export const ACTE_5: moteur.Acte = [
           'b2-09-r-sens',
           'probabilite-conditionnelle',
           '« Parmi les clients qui achètent, la part venue de la lettre. » Quelle probabilité est-ce ?',
-          'P_achat(lettre) : la condition est l’achat',
-          [['P_lettre(achat) : la condition est la lettre', INVERSEE]],
+          'P_achat(lettre)',
+          [['P_lettre(achat)', INVERSEE]],
         ),
         moteur.rappel(
           'b2-09-r-partition',
@@ -88,8 +94,8 @@ export const ACTE_5: moteur.Acte = [
           'b2-09-r-ponderation',
           'probabilites-totales',
           'P(B) par les probabilités totales sur la partition A, Ā ?',
-          'P(A) × P_A(B) + P(Ā) × P_Ā(B), chaque chemin multiplié',
-          [['P_A(B) + P_Ā(B), sans les pondérer', SANS_PONDERATION]],
+          'P(A) × P_A(B) + P(Ā) × P_Ā(B)',
+          [['P_A(B) + P_Ā(B)', SANS_PONDERATION]],
         ),
         moteur.rappel(
           'b2-09-r-remonter',
@@ -114,7 +120,7 @@ export const ACTE_5: moteur.Acte = [
           'b2-09-r-independance-arbre',
           'independance',
           'Sur un arbre, P_A(B) = P_Ā(B). Que peut-on dire de A et B ?',
-          'Ils sont indépendants : B ne dépend pas de A',
+          'Ils sont indépendants',
           [['Rien, sans un tableau des effectifs', SANS_CALCUL]],
         ),
       ],

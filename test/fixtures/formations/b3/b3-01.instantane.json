@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "86b4994aec51088573df26cfa83013477681c13594a1fb7c402cc89278bdbb16",
+  "empreinte": "0d40771ce76df7687a946ae35286c7fa8efbea7401423ae4bd54e374eb037b26",
   "sujet": {
     "id": "b3-01-donnee-brute-decision",
     "titre": "Expert Data : de la donnée brute à la décision",
@@ -176,19 +176,19 @@
           },
           "questionJumelle": {
             "id": "b3-01-a1-cle-client",
-            "enonce": "« Dupont – Bordeaux » suffit-il à identifier un client de Norvane ?",
+            "enonce": "Que faut-il pour identifier un client de Norvane ?",
             "options": [
               {
-                "id": "non-il-faut-un-identifiant-attribue-par-0a64eae8",
-                "libelle": "Non : il faut un identifiant attribué par le système"
+                "id": "un-identifiant-attribue-par-le-systeme-f7c6a582",
+                "libelle": "Un identifiant attribué par le système"
               },
               {
-                "id": "non-il-faut-aussi-le-code-postal-8cd68c2a",
-                "libelle": "Non : il faut aussi le code postal"
+                "id": "le-nom-la-ville-et-le-code-postal-ba8fbff1",
+                "libelle": "Le nom, la ville et le code postal"
               },
               {
-                "id": "oui-le-nom-et-la-ville-suffisent-80487545",
-                "libelle": "Oui : le nom et la ville suffisent"
+                "id": "le-nom-et-la-ville-923d487f",
+                "libelle": "Le nom et la ville"
               }
             ]
           }
@@ -1440,8 +1440,8 @@
                 "libelle": "Oui"
               },
               {
-                "id": "non-l-axe-est-tronque-21b46954",
-                "libelle": "Non : l’axe est tronqué"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -2133,19 +2133,19 @@
           },
           "questionJumelle": {
             "id": "b3-01-a1-cle-client",
-            "enonce": "« Dupont – Bordeaux » suffit-il à identifier un client de Norvane ?",
+            "enonce": "Que faut-il pour identifier un client de Norvane ?",
             "options": [
               {
-                "id": "non-il-faut-un-identifiant-attribue-par-0a64eae8",
-                "libelle": "Non : il faut un identifiant attribué par le système"
+                "id": "un-identifiant-attribue-par-le-systeme-f7c6a582",
+                "libelle": "Un identifiant attribué par le système"
               },
               {
-                "id": "non-il-faut-aussi-le-code-postal-8cd68c2a",
-                "libelle": "Non : il faut aussi le code postal"
+                "id": "le-nom-la-ville-et-le-code-postal-ba8fbff1",
+                "libelle": "Le nom, la ville et le code postal"
               },
               {
-                "id": "oui-le-nom-et-la-ville-suffisent-80487545",
-                "libelle": "Oui : le nom et la ville suffisent"
+                "id": "le-nom-et-la-ville-923d487f",
+                "libelle": "Le nom et la ville"
               }
             ]
           }
@@ -2167,8 +2167,8 @@
           },
           {
             "questionId": "b3-01-a1-cle-client",
-            "bonneReponse": "Non : il faut un identifiant attribué par le système",
-            "optionId": "non-il-faut-un-identifiant-attribue-par-0a64eae8",
+            "bonneReponse": "Un identifiant attribué par le système",
+            "optionId": "un-identifiant-attribue-par-le-systeme-f7c6a582",
             "confusions": [
               {
                 "id": "libelle-pris-pour-cle",
@@ -2202,19 +2202,19 @@
           },
           {
             "id": "b3-01-a1-cle-client",
-            "enonce": "« Dupont – Bordeaux » suffit-il à identifier un client de Norvane ?",
+            "enonce": "Que faut-il pour identifier un client de Norvane ?",
             "options": [
               {
-                "id": "non-il-faut-un-identifiant-attribue-par-0a64eae8",
-                "libelle": "Non : il faut un identifiant attribué par le système"
+                "id": "un-identifiant-attribue-par-le-systeme-f7c6a582",
+                "libelle": "Un identifiant attribué par le système"
               },
               {
-                "id": "non-il-faut-aussi-le-code-postal-8cd68c2a",
-                "libelle": "Non : il faut aussi le code postal"
+                "id": "le-nom-la-ville-et-le-code-postal-ba8fbff1",
+                "libelle": "Le nom, la ville et le code postal"
               },
               {
-                "id": "oui-le-nom-et-la-ville-suffisent-80487545",
-                "libelle": "Oui : le nom et la ville suffisent"
+                "id": "le-nom-et-la-ville-923d487f",
+                "libelle": "Le nom et la ville"
               }
             ]
           }
@@ -4251,8 +4251,8 @@
                 "libelle": "Oui"
               },
               {
-                "id": "non-l-axe-est-tronque-21b46954",
-                "libelle": "Non : l’axe est tronqué"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }
@@ -4261,14 +4261,14 @@
           "libelle": "Classeur de reprise de l’acte 3",
           "reservee": true
         },
-        "notes": "• Ouvrir d’abord le classeur de reprise de l’acte 3, tous, y compris ceux qui ont tout réussi.\n• Révélation : redessiner au tableau les deux barres depuis zéro.",
+        "notes": "• Ouvrir d’abord le classeur de reprise de l’acte 3, tous, y compris ceux qui ont tout réussi.\n• Révélation : redessiner au tableau les deux barres depuis zéro.\n• Correction de « Non » : l’axe est tronqué.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
           {
             "questionId": "b3-01-a3-graphique",
-            "bonneReponse": "Non : l’axe est tronqué",
-            "optionId": "non-l-axe-est-tronque-21b46954",
+            "bonneReponse": "Non",
+            "optionId": "non-7f62496b",
             "confusions": [
               {
                 "id": "axe-tronque-lu-comme-ecart",
@@ -4291,8 +4291,8 @@
                 "libelle": "Oui"
               },
               {
-                "id": "non-l-axe-est-tronque-21b46954",
-                "libelle": "Non : l’axe est tronqué"
+                "id": "non-7f62496b",
+                "libelle": "Non"
               }
             ]
           }

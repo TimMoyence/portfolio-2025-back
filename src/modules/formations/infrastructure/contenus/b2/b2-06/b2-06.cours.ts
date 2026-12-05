@@ -193,8 +193,7 @@ const ACTE_1: moteur.Acte = [
       ],
       notes: moteur.puces(
         '1 min de lecture silencieuse ; ne rien calculer.',
-        'Faire dire les trois questions d’Hélène : croître, viser, ajuster.',
-        'Relier aux notions du jour : une question du dossier par notion.',
+        'Relier aux notions du jour : une ligne du dossier par notion.',
       ),
     },
     'table',
@@ -223,11 +222,6 @@ const ACTE_1: moteur.Acte = [
           rubrique: 'L’étude de prix',
           contenu:
             'Six prix de gros testés auprès des boutiques nautiques, de 20 € à 45 € le sac, et la demande mensuelle relevée pour chacun.',
-        },
-        {
-          rubrique: 'Les questions d’Hélène',
-          contenu:
-            'À quel rythme croissent les ventes en ligne ? Quand dépasseront-elles la capacité de l’atelier ? Quel modèle décrit la demande des boutiques selon le prix ?',
         },
       ],
       note: moteur.DONNEES_FICTIVES_DU_B2,
@@ -508,7 +502,7 @@ const ACTE_1: moteur.Acte = [
             'fonction-exponentielle',
             true,
             'Quel calcul donne les ventes de juin 2026, V(5) ?',
-            '400 × e^(0,06 × 5), soit 400 × e^0,3',
+            '400 × e^(0,06 × 5)',
             [
               ['400 × e × 0,06 × 5', LUE_COMME_PRODUIT],
               ['400 × 1,06⁵', K_POUR_TAUX],
@@ -532,13 +526,8 @@ const ACTE_1: moteur.Acte = [
             'fonction-exponentielle',
             true,
             'Les ventes en boutique d’un ancien modèle de sac suivent B(x) = 900e^(−0,04x). Comment évoluent-elles ?',
-            'Elles baissent chaque mois, car k = −0,04 est négatif',
-            [
-              [
-                'Elles augmentent : une exponentielle croît toujours',
-                SIGNE_DE_K,
-              ],
-            ],
+            'Elles baissent chaque mois',
+            [['Elles augmentent', SIGNE_DE_K]],
           ),
           moteur.numerique(
             'b2-06-a1-taux',
@@ -1399,7 +1388,7 @@ const ACTE_3: moteur.Acte = [
             'ajustement-exponentiel',
             true,
             'Le modèle s’écrit y = a e^(−0,05x). Que vaut a ?',
-            'a = e⁸, soit environ 2 981',
+            'a = e⁸',
             [
               ['a = 8', ORDONNEE_NON_EXPONENTIEE],
               ['a = −0,05', SERIES_INVERSEES],

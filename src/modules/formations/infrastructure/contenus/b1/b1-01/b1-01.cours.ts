@@ -177,10 +177,6 @@ const ACTE_1: moteur.Acte = [
           contenu:
             'Elle est détenue par 45 % des clients à Nantes, 60 % à Angers, 50 % à Tours et 75 % au Mans.',
         },
-        {
-          rubrique: 'La question d’Inès',
-          contenu: '« Quelles parts, de quoi, pour le bilan ? »',
-        },
       ],
       note: DONNEES_FICTIVES,
     },
@@ -901,13 +897,8 @@ const ACTE_2: moteur.Acte = [
             'moyenne-ponderee',
             true,
             'Le taux global, 54 %, est plus bas que la moyenne des quatre taux, 57,5 %. Pourquoi ?',
-            'Nantes, la boutique qui a le plus de clients, a le taux le plus bas : il pèse le plus',
-            [
-              [
-                'La moyenne des quatre taux est le bon calcul : 54 % est une erreur',
-                MOYENNE_SIMPLE,
-              ],
-            ],
+            'Nantes, la boutique qui a le plus de clients, a le taux le plus bas',
+            [['La moyenne des quatre taux est le bon calcul', MOYENNE_SIMPLE]],
           ),
           moteur.numerique(
             'b1-01-a2-part-reservation',

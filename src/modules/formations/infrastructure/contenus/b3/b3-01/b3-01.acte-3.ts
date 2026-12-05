@@ -55,6 +55,7 @@ export const ACTE_3: moteur.Acte = [
       notes: moteur.puces(
         'Ouvrir d’abord le classeur de reprise de l’acte 3, tous, y compris ceux qui ont tout réussi.',
         'Révélation : redessiner au tableau les deux barres depuis zéro.',
+        'Correction de « Non » : l’axe est tronqué.',
       ),
     },
     [
@@ -63,7 +64,7 @@ export const ACTE_3: moteur.Acte = [
         'choix-du-graphique',
         false,
         'D’après le graphique de l’écran précédent, Rennes a-t-elle vendu trois fois moins que Nantes en 2025 ?',
-        'Non : l’axe est tronqué',
+        'Non',
         [
           ['Oui', 'axe-tronque-lu-comme-ecart'],
           ['Impossible à dire', 'axe-tronque-lu-comme-ecart'],

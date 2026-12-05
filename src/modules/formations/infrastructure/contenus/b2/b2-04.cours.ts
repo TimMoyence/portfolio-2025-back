@@ -300,6 +300,7 @@ const ACTE_1: moteur.Acte = [
       'Annoncer « seule la participation compte ». Chacun répond sans calculatrice.',
       'Piège : prendre le taux (0,06) pour le coefficient ; tout l’acte 2 repose sur cette distinction.',
       'Papier : la question est en tête du livret ; vote à main levée.',
+      'Correction de « Par 1,06 » : le coefficient multiplicateur 1 + 6 ÷ 100.',
     ),
     proprietes: {
       modalite: 'solo',
@@ -309,10 +310,10 @@ const ACTE_1: moteur.Acte = [
           'coefficient-multiplicateur',
           true,
           'Pour augmenter un montant de 6 %, par quel nombre le multiplie-t-on ?',
-          'Par 1,06 : le coefficient multiplicateur 1 + 6 ÷ 100',
+          'Par 1,06',
           [
-            ['Par 0,06 : le taux écrit en décimal', TAUX_POUR_RAISON],
-            ['Par 6 : le taux lu tel quel', TAUX_POUR_RAISON],
+            ['Par 0,06', TAUX_POUR_RAISON],
+            ['Par 6', TAUX_POUR_RAISON],
           ],
         ),
       ],
@@ -719,13 +720,8 @@ const ACTE_1: moteur.Acte = [
             'suite-arithmetique',
             true,
             'Quelle est la nature de la suite (uₙ) ?',
-            'Arithmétique : on ajoute 44 k€ chaque année',
-            [
-              [
-                'Géométrique : on multiplie par 44 chaque année',
-                'nature-de-suite-confondue',
-              ],
-            ],
+            'Arithmétique',
+            [['Géométrique', 'nature-de-suite-confondue']],
           ),
           moteur.numerique(
             'b2-04-a1-u3',
@@ -742,16 +738,10 @@ const ACTE_1: moteur.Acte = [
             'suite-arithmetique',
             true,
             'Quelle formule donne uₙ en fonction de n ?',
-            'uₙ = 826 + 44n : le départ, plus n fois la raison',
+            'uₙ = 826 + 44n',
             [
-              [
-                'uₙ = 44 + 826n : la raison, plus n fois le départ',
-                'pente-ordonnee-inversees',
-              ],
-              [
-                'uₙ = 826 × 44ⁿ : le départ, multiplié n fois par 44',
-                'nature-de-suite-confondue',
-              ],
+              ['uₙ = 44 + 826n', 'pente-ordonnee-inversees'],
+              ['uₙ = 826 × 44ⁿ', 'nature-de-suite-confondue'],
             ],
           ),
           moteur.numerique(
@@ -1042,9 +1032,9 @@ const ACTE_2: moteur.Acte = [
             'b2-04-a2-raison',
             'suite-geometrique',
             true,
-            'Quelle est la raison de la suite (vₙ) ?',
-            'q = 1,06 : on multiplie par 1 + 0,06',
-            [['q = 0,06 : le taux écrit en décimal', TAUX_POUR_RAISON]],
+            'Quel calcul donne la raison de la suite (vₙ) ?',
+            '1 + 6 ÷ 100',
+            [['6 ÷ 100', TAUX_POUR_RAISON]],
           ),
           moteur.numerique(
             'b2-04-a2-v3',
@@ -1228,7 +1218,10 @@ const ACTE_3: moteur.Acte = [
       titre: 'Vote : s’arrêter et additionner',
       dureeMinutes: 4,
       concepts: ['algorithme-de-seuil', 'somme-de-termes'],
-      notes: '',
+      notes: moteur.puces(
+        'Correction de « Sur 220 » : la première valeur qui n’est plus inférieure à 200.',
+        'Correction de « Cinq nombres » : un par année, de 2026 à 2030.',
+      ),
     },
     [
       moteur.vote(
@@ -1236,21 +1229,16 @@ const ACTE_3: moteur.Acte = [
         'algorithme-de-seuil',
         false,
         'Un compteur part de 100. On lui ajoute 30 tant qu’il est strictement inférieur à 200. Sur quelle valeur s’arrête-t-il ?',
-        'Sur 220 : la première valeur qui n’est plus inférieure à 200',
-        [
-          [
-            'Sur 190 : la dernière valeur encore inférieure à 200',
-            'seuil-mal-arrondi',
-          ],
-        ],
+        'Sur 220',
+        [['Sur 190', 'seuil-mal-arrondi']],
       ),
       moteur.vote(
         'b2-04-a3-nombre-de-termes',
         'somme-de-termes',
         false,
         'On additionne les chiffres d’affaires des années 2026 à 2030 incluses. Combien de nombres additionne-t-on ?',
-        'Cinq nombres : un par année, de 2026 à 2030',
-        [['Quatre nombres : 2030 − 2026 = 4', 'nombre-de-termes-decale']],
+        'Cinq nombres',
+        [['Quatre nombres', 'nombre-de-termes-decale']],
       ),
     ],
   ),
@@ -1638,30 +1626,25 @@ const QUESTIONS_DU_RAPPEL: AuMoinsUnModifiable<moteur.VoteDuCours> = [
     'b2-04-r-nature',
     'suite-geometrique',
     'Un effectif vaut 200, puis 220, puis 242. Quelle est la nature de la suite ?',
-    'Géométrique : chaque terme est le précédent multiplié par 1,1',
-    [
-      [
-        'Arithmétique : on ajoute 20 à chaque fois',
-        'nature-de-suite-confondue',
-      ],
-    ],
+    'Géométrique',
+    [['Arithmétique', 'nature-de-suite-confondue']],
   ),
   moteur.rappel(
     'b2-04-r-baisse',
     'suite-geometrique',
     'Un prix baisse de 20 % par an. Quelle est la raison de la suite ?',
-    'q = 0,80, soit 1 − 0,20',
+    'q = 0,80',
     [
-      ['q = 0,20, le taux de la baisse', TAUX_POUR_RAISON],
-      ['q = 1,20, soit 1 + 0,20', 'sens-de-variation'],
+      ['q = 0,20', TAUX_POUR_RAISON],
+      ['q = 1,20', 'sens-de-variation'],
     ],
   ),
   moteur.rappel(
     'b2-04-r-geometrique',
     'suite-geometrique',
     'Un capital de 1 000 € est placé à 2 % par an. Que vaut-il après deux ans ?',
-    '1 040,40 €, soit 1 000 × 1,02 × 1,02',
-    [['1 040 €, soit 1 000 + 2 × 20', 'taux-successifs-additionnes']],
+    '1 040,40 €',
+    [['1 040 €', 'taux-successifs-additionnes']],
   ),
   moteur.rappel(
     'b2-04-r-terme-general',
@@ -1674,8 +1657,8 @@ const QUESTIONS_DU_RAPPEL: AuMoinsUnModifiable<moteur.VoteDuCours> = [
     'b2-04-r-rang',
     'algorithme-de-seuil',
     'Le rang 0 est l’année 2025. À quelle année correspond le rang 4 ?',
-    'À 2029 : quatre années après 2025',
-    [['À 2028 : la quatrième année', 'rang-decale']],
+    'À 2029',
+    [['À 2028', 'rang-decale']],
   ),
   moteur.rappel(
     'b2-04-r-tant-que',
@@ -1688,22 +1671,22 @@ const QUESTIONS_DU_RAPPEL: AuMoinsUnModifiable<moteur.VoteDuCours> = [
     'b2-04-r-affichage',
     'algorithme-de-seuil',
     'u ← 10 ; n ← 0. Tant que u < 25 : n ← n + 1 ; u ← u + 10. Qu’affiche « Afficher n » ?',
-    'Il affiche 2 : u vaut alors 30',
-    [['Il affiche 1 : u vaut alors 20', 'seuil-mal-arrondi']],
+    'Il affiche 2',
+    [['Il affiche 1', 'seuil-mal-arrondi']],
   ),
   moteur.rappel(
     'b2-04-r-nombre-de-termes',
     'somme-de-termes',
     'Combien de termes additionne-t-on du rang 3 au rang 9 inclus ?',
-    'Sept termes : 9 − 3 + 1',
-    [['Six termes : 9 − 3', 'nombre-de-termes-decale']],
+    'Sept termes',
+    [['Six termes', 'nombre-de-termes-decale']],
   ),
   moteur.rappel(
     'b2-04-r-somme',
     'somme-de-termes',
     'Des ventes mensuelles valent 10, 12 et 14 k€. Quel est leur cumul ?',
-    '36 k€ : la somme des trois mois',
-    [['14 k€ : la valeur du dernier mois', 'terme-pris-pour-somme']],
+    '36 k€',
+    [['14 k€', 'terme-pris-pour-somme']],
   ),
   moteur.rappel(
     'b2-04-r-dollar',
@@ -1716,8 +1699,8 @@ const QUESTIONS_DU_RAPPEL: AuMoinsUnModifiable<moteur.VoteDuCours> = [
     'b2-04-r-sens',
     'suite-geometrique',
     'Une suite géométrique a pour raison 0,97 et un premier terme positif. Comment varie-t-elle ?',
-    'Elle décroît : chaque terme perd 3 %',
-    [['Elle croît : sa raison est positive', 'sens-de-variation']],
+    'Elle décroît',
+    [['Elle croît', 'sens-de-variation']],
   ),
 ];
 
@@ -1972,6 +1955,14 @@ const ACTE_4: moteur.Acte = [
     { screenId: 'B2-04-A4-04-RAPPEL', concepts: [...CONCEPTS_DES_SUITES] },
     'b2-04-a4-rappel',
     QUESTIONS_DU_RAPPEL,
+    'Correction de « Géométrique » : chaque terme est le précédent multiplié par 1,1.',
+    'Correction de « q = 0,80 » : 1 − 0,20.',
+    'Correction de « 1 040,40 € » : 1 000 × 1,02 × 1,02.',
+    'Correction de « À 2029 » : quatre années après 2025.',
+    'Correction de « Il affiche 2 » : u vaut alors 30.',
+    'Correction de « Sept termes » : 9 − 3 + 1.',
+    'Correction de « 36 k€ » : la somme des trois mois.',
+    'Correction de « Elle décroît » : chaque terme perd 3 %.',
   ),
   moteur.ficheMemo(
     {
