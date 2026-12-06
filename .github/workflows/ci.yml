@@ -321,3 +321,5 @@ jobs:
               docker compose -p "$PROJECT" -f "$COMPOSE_FILE" --env-file "$WORKDIR/backend.env" logs --no-color --tail=200 api
               exit 1
             fi
+
+            docker exec reverse-proxy-nginx-1 nginx -s reload
