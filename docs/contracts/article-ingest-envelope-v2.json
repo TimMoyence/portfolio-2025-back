@@ -175,7 +175,7 @@
             "histoires": {
               "type": "array",
               "minItems": 2,
-              "maxItems": 4,
+              "maxItems": 6,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -316,7 +316,7 @@
             "breves": {
               "type": "array",
               "minItems": 1,
-              "maxItems": 5,
+              "maxItems": 10,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
