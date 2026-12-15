@@ -19,6 +19,10 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY patches ./patches
 RUN pnpm install --frozen-lockfile --prod --ignore-scripts
 
+FROM base AS villes
+COPY scripts/telecharger-la-base-de-villes.mts ./
+RUN node --experimental-strip-types telecharger-la-base-de-villes.mts /app/dbip-city-lite.mmdb
+
 FROM node:22-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production
@@ -47,6 +51,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+ENV DBIP_CITY_MMDB=/app/dbip-city-lite.mmdb
 
 # 1) Créer user + group explicitement (évite le souci "group missing")
 RUN groupadd --gid 1001 nodeuser \
@@ -56,6 +61,7 @@ RUN groupadd --gid 1001 nodeuser \
 COPY --from=production-deps --chown=nodeuser:nodeuser /app/node_modules ./node_modules
 COPY --chown=nodeuser:nodeuser package.json pnpm-lock.yaml ./
 COPY --from=build --chown=nodeuser:nodeuser /app/dist ./dist
+COPY --from=villes --chown=nodeuser:nodeuser /app/dbip-city-lite.mmdb ./dbip-city-lite.mmdb
 
 USER nodeuser
 

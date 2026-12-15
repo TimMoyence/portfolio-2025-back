@@ -4,6 +4,7 @@ import type { EntityTarget, ObjectLiteral } from 'typeorm';
 import { DataSource, IsNull, Not } from 'typeorm';
 import { MOIS_DE_CONSERVATION_DE_LA_PROVENANCE } from '../../../domain/liens/provenance';
 import { ColonnesDeRequete } from './ColonnesDeProvenance';
+import { ColonnesEphemeres } from './ColonnesEphemeres';
 import { poseeIlYAPlusDeMois } from '../horloge-de-la-base';
 
 const COLONNES_DE_PROVENANCE = ['ip', 'userAgent', 'referer'] as const;
@@ -16,20 +17,28 @@ export class EffacementDesProvenancesService {
 
   @Cron(CronExpression.EVERY_DAY_AT_4AM)
   async effacer(): Promise<number> {
+    const perimee = poseeIlYAPlusDeMois(MOIS_DE_CONSERVATION_DE_LA_PROVENANCE);
     let effacees = 0;
-    for (const entite of this.entitesDeRequete()) {
+    for (const entite of this.entitesHeritantDe(ColonnesDeRequete)) {
       const { affected } = await this.dataSource
         .createQueryBuilder()
         .update(entite)
         .set({ ip: null, userAgent: null, referer: null })
         .where(
           COLONNES_DE_PROVENANCE.map((colonne) => ({
-            createdAt: poseeIlYAPlusDeMois(
-              MOIS_DE_CONSERVATION_DE_LA_PROVENANCE,
-            ),
+            createdAt: perimee,
             [colonne]: Not(IsNull()),
           })),
         )
+        .execute();
+      effacees += affected ?? 0;
+    }
+    for (const entite of this.entitesHeritantDe(ColonnesEphemeres)) {
+      const { affected } = await this.dataSource
+        .createQueryBuilder()
+        .delete()
+        .from(entite)
+        .where({ createdAt: perimee })
         .execute();
       effacees += affected ?? 0;
     }
@@ -39,11 +48,11 @@ export class EffacementDesProvenancesService {
     return effacees;
   }
 
-  private entitesDeRequete(): EntityTarget<ObjectLiteral>[] {
+  private entitesHeritantDe(
+    ancetre: abstract new () => object,
+  ): EntityTarget<ObjectLiteral>[] {
     return this.dataSource.entityMetadatas
-      .filter(({ inheritanceTree }) =>
-        inheritanceTree.includes(ColonnesDeRequete),
-      )
+      .filter(({ inheritanceTree }) => inheritanceTree.includes(ancetre))
       .map(({ target }) => target);
   }
 }

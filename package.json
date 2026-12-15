@@ -84,6 +84,7 @@
     "helmet": "^8.1.0",
     "ioredis": "^5.10.1",
     "jose": "^6.2.2",
+    "maxmind": "^5.1.1",
     "nestjs-pino": "^4.6.1",
     "nodemailer": "^9.1.1",
     "pg": "^8.20.0",

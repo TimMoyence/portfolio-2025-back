@@ -6,6 +6,7 @@ export function prefixerLesRoutes(app: INestApplication): void {
     exclude: [
       { path: 'api/articles', method: RequestMethod.ALL },
       { path: 'api/articles/(.*)', method: RequestMethod.ALL },
+      { path: 'p/(.*)', method: RequestMethod.ALL },
     ],
   });
 }

@@ -1,8 +1,8 @@
 import { BadRequestException } from '@nestjs/common';
 import { lookup as resoudreParRappel } from 'dns';
 import { lookup } from 'dns/promises';
+import { isBlockedIpAddress } from '../../../../../../common/infrastructure/reseau/adresses-non-publiques';
 import {
-  isBlockedIpAddress,
   assertPublicHostname,
   assertSafeHttpUrl,
   resoudreVersUneAdressePublique,
