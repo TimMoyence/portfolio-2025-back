@@ -1,18 +1,19 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
 import { IsOptional, IsString, ValidateBy } from 'class-validator';
 import { estRenseigne } from '../../../../common/domain/validation/est-renseigne';
 import { MOTIF_D_UNE_ADRESSE_EMAIL } from '../../../../common/domain/value-objects/EmailAddress';
 import { Motif } from '../../../../common/interfaces/dto/bornes-annoncees.decorator';
-import {
-  Rogne,
-  TexteSaisi,
-} from '../../../../common/interfaces/dto/champs/longueur-de-texte.decorator';
+import { TexteSaisi } from '../../../../common/interfaces/dto/champs/longueur-de-texte.decorator';
 import { TelephoneOptionnel } from '../../../../common/interfaces/dto/champs/telephone.decorator';
 import { ChampsAntiRobotDto } from '../../../../common/interfaces/security/anti-robot/champs-anti-robot.dto';
 
 const SANS_COORDONNEE = 'Indiquez un téléphone ou un e-mail';
 
-const EMAIL_OU_RIEN = new RegExp(`^$|${MOTIF_D_UNE_ADRESSE_EMAIL.source}`);
+const RogneOuNul = (): PropertyDecorator =>
+  Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() || null : value,
+  );
 
 const CoordonneeExigee = (): PropertyDecorator =>
   ValidateBy({
@@ -32,10 +33,10 @@ export class MessageDuProspectRequestDto extends ChampsAntiRobotDto {
   nom: string;
 
   @ApiPropertyOptional({ type: String, nullable: true })
+  @RogneOuNul()
   @IsOptional()
-  @Rogne()
   @IsString()
-  @Motif(EMAIL_OU_RIEN, {
+  @Motif(MOTIF_D_UNE_ADRESSE_EMAIL, {
     message: ({ property }) => `${property} must be an email`,
   })
   email?: string | null;
