@@ -4,7 +4,7 @@ import { empreinteSha256 } from '../../../../common/domain/crypto/empreintes';
 import { RACINE } from '../../../../../test/helpers/depot/racine';
 
 const EMPREINTE =
-  'd809b5a7347252916c0a744d3557fab03ecc58c0449df7c102d3d309e3e5d39c';
+  '84380c6cfe30ce78cdabc231e1ea3e4405e539717d5a513d899477c3850cac97';
 
 const SCHEMA = join(RACINE, 'docs/contracts/article-ingest-envelope-v2.json');
 

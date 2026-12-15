@@ -136,7 +136,7 @@ const shotSchema = z
           .strict(),
       )
       .min(2)
-      .max(4),
+      .max(6),
   })
   .strict();
 
@@ -202,7 +202,7 @@ const aPartCaSchema = z
     breves: z
       .array(z.object({ texte: texte(400), source: sourceSchema }).strict())
       .min(1)
-      .max(5),
+      .max(10),
   })
   .strict();
 
