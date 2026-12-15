@@ -98,31 +98,37 @@ function findDuplicateCryptographicSecret(
   return null;
 }
 
+function signaler(
+  ctx: z.RefinementCtx,
+  variable: string,
+  message: string,
+): void {
+  ctx.addIssue({ code: 'custom', path: [variable], message });
+}
+
 const RELAIS_SMTP = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS'] as const;
 
 function addSmtpIssues(env: EnvLue, ctx: z.RefinementCtx): void {
   if (estEnProduction(env)) {
     for (const variable of RELAIS_SMTP.filter((nom) => !env[nom]?.trim())) {
-      ctx.addIssue({
-        code: 'custom',
-        path: [variable],
-        message:
-          'est requis en production : sans relais SMTP, la diffusion ' +
+      signaler(
+        ctx,
+        variable,
+        'est requis en production : sans relais SMTP, la diffusion ' +
           'marquerait servis des abonnes jamais ecrits',
-      });
+      );
     }
   }
   const smtpConfigured = Boolean(
     env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS,
   );
   if (smtpConfigured && !env.SMTP_FROM?.trim()) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['SMTP_FROM'],
-      message:
-        'requis des lors que SMTP_HOST, SMTP_USER et SMTP_PASS sont definis ' +
+    signaler(
+      ctx,
+      'SMTP_FROM',
+      'requis des lors que SMTP_HOST, SMTP_USER et SMTP_PASS sont definis ' +
         '(sinon les emails partent avec un expediteur vide)',
-    });
+    );
   }
 }
 
@@ -136,26 +142,24 @@ function addEmplacementSauvegardeIssues(
   const base = env.POSTGRES_DB?.trim();
   const parUrl = Boolean(env.DATABASE_URL?.trim());
   if (!base) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['POSTGRES_DB'],
-      message:
-        'est requise en production, c est la base que le deploiement sauvegarde avant migrate',
-    });
+    signaler(
+      ctx,
+      'POSTGRES_DB',
+      'est requise en production, c est la base que le deploiement sauvegarde avant migrate',
+    );
   } else if (env.DB_NAME !== base) {
-    ctx.addIssue({
-      code: 'custom',
-      path: [parUrl ? 'DATABASE_URL' : 'DB_NAME'],
-      message:
-        'doit nommer la base POSTGRES_DB, la seule que db-backup sauvegarde',
-    });
+    signaler(
+      ctx,
+      parUrl ? 'DATABASE_URL' : 'DB_NAME',
+      'doit nommer la base POSTGRES_DB, la seule que db-backup sauvegarde',
+    );
   }
   if (env.DB_HOST !== HOTE_SAUVEGARDE_EN_PRODUCTION) {
-    ctx.addIssue({
-      code: 'custom',
-      path: [parUrl ? 'DATABASE_URL' : 'DB_HOST'],
-      message: `doit designer le service ${HOTE_SAUVEGARDE_EN_PRODUCTION}, le seul que db-backup sauvegarde`,
-    });
+    signaler(
+      ctx,
+      parUrl ? 'DATABASE_URL' : 'DB_HOST',
+      `doit designer le service ${HOTE_SAUVEGARDE_EN_PRODUCTION}, le seul que db-backup sauvegarde`,
+    );
   }
 }
 
@@ -308,6 +312,7 @@ const formeDeLEnv = z.object({
   MORNING_BRIEF_HMAC_SECRET: secretFacultatif('MORNING_BRIEF_HMAC_SECRET'),
 
   PUPPETEER_EXECUTABLE_PATH: z.string().optional(),
+  DBIP_CITY_MMDB: z.string().optional(),
 
   SECURITY_SUSPICIOUS_SCORE_THRESHOLD: z.coerce
     .number()
@@ -329,21 +334,21 @@ export const VARIABLES_DE_L_ENV = Object.keys(
 const envSchema = formeDeLEnv.superRefine((env, ctx) => {
   const duplicateSecret = findDuplicateCryptographicSecret(env);
   if (duplicateSecret) {
-    ctx.addIssue({
-      code: 'custom',
-      path: [duplicateSecret.key],
-      message: `doit etre distinct de ${duplicateSecret.previousKey}`,
-    });
+    signaler(
+      ctx,
+      duplicateSecret.key,
+      `doit etre distinct de ${duplicateSecret.previousKey}`,
+    );
   }
 
   addSmtpIssues(env, ctx);
 
   if (env.NEWSLETTER_RESERVE_DU_JOUR >= env.NEWSLETTER_PLAFOND_DU_JOUR) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['NEWSLETTER_RESERVE_DU_JOUR'],
-      message: 'doit rester sous NEWSLETTER_PLAFOND_DU_JOUR',
-    });
+    signaler(
+      ctx,
+      'NEWSLETTER_RESERVE_DU_JOUR',
+      'doit rester sous NEWSLETTER_PLAFOND_DU_JOUR',
+    );
   }
 
   addEmplacementSauvegardeIssues(env, ctx);
@@ -354,33 +359,31 @@ const envSchema = formeDeLEnv.superRefine((env, ctx) => {
   const hmacPairConfigured = hmacKeyIdConfigured && hmacSecretConfigured;
   const hmacPartialPair = hmacKeyIdConfigured !== hmacSecretConfigured;
   if (estEnProduction(env) && !hmacRingConfigured && !hmacPairConfigured) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['MORNING_BRIEF_HMAC_KEYS'],
-      message:
-        'MORNING_BRIEF_HMAC_KEYS ou le couple MORNING_BRIEF_HMAC_KEY_ID / ' +
+    signaler(
+      ctx,
+      'MORNING_BRIEF_HMAC_KEYS',
+      'MORNING_BRIEF_HMAC_KEYS ou le couple MORNING_BRIEF_HMAC_KEY_ID / ' +
         'MORNING_BRIEF_HMAC_SECRET est requis en production',
-    });
+    );
   }
   if (
     trousseauHmac(env).some(
       ({ id, secret }) => !id || !estUnSecretValable(secret),
     )
   ) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['MORNING_BRIEF_HMAC_KEYS'],
-      message: `chaque cle s'ecrit identifiant:secret, et son secret ${SECRET_TROP_COURT}`,
-    });
+    signaler(
+      ctx,
+      'MORNING_BRIEF_HMAC_KEYS',
+      `chaque cle s'ecrit identifiant:secret, et son secret ${SECRET_TROP_COURT}`,
+    );
   }
   if (!hmacRingConfigured && hmacPartialPair) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['MORNING_BRIEF_HMAC_SECRET'],
-      message:
-        'MORNING_BRIEF_HMAC_KEY_ID et MORNING_BRIEF_HMAC_SECRET doivent être ' +
+    signaler(
+      ctx,
+      'MORNING_BRIEF_HMAC_SECRET',
+      'MORNING_BRIEF_HMAC_KEY_ID et MORNING_BRIEF_HMAC_SECRET doivent être ' +
         'renseignés ensemble',
-    });
+    );
   }
 
   // Une valeur presente mais malformee franchirait le demarrage pour
@@ -395,13 +398,12 @@ const envSchema = formeDeLEnv.superRefine((env, ctx) => {
   for (const key of ['SMTP_FROM', 'SMTP_REPLY_TO'] as const) {
     const value = env[key];
     if (value?.trim() && !isValidMailbox(value)) {
-      ctx.addIssue({
-        code: 'custom',
-        path: [key],
-        message:
-          'doit etre une adresse email valide, seule ou sous la forme ' +
+      signaler(
+        ctx,
+        key,
+        'doit etre une adresse email valide, seule ou sous la forme ' +
           '`Nom <adresse@domaine>`',
-      });
+      );
     }
   }
 
@@ -412,11 +414,11 @@ const envSchema = formeDeLEnv.superRefine((env, ctx) => {
     env.FORMATION_TEACHER_NOTIFICATION_TO?.trim() &&
     !isValidMailbox(env.FORMATION_TEACHER_NOTIFICATION_TO)
   ) {
-    ctx.addIssue({
-      code: 'custom',
-      path: ['FORMATION_TEACHER_NOTIFICATION_TO'],
-      message: 'doit etre une adresse email valide',
-    });
+    signaler(
+      ctx,
+      'FORMATION_TEACHER_NOTIFICATION_TO',
+      'doit etre une adresse email valide',
+    );
   }
 });
 

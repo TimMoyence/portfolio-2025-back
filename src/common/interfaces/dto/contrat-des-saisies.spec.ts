@@ -111,6 +111,11 @@ const motif = (expression: RegExp): Ecarts =>
 
 const sansAnnonce: Ecarts = () => [];
 
+const decrite: Ecarts = (champ) =>
+  typeof champ.description === 'string' && champ.description.trim() !== ''
+    ? []
+    : ['regle entre champs sans description au contrat'];
+
 const auxBornes =
   (echantillons: (contrainte: Contrainte) => readonly Echantillon[]) =>
   (contrainte: Contrainte): Ecarts =>
@@ -154,6 +159,7 @@ const ANNONCES: Readonly<Record<string, (contrainte: Contrainte) => Ecarts>> = {
   isOptional: () => facultatif,
   nestedValidation: () => reference,
   conditionalValidation: () => sansAnnonce,
+  coordonneeExigee: () => decrite,
   whitelistValidation: () => sansAnnonce,
   dictionnaireDeTextes: auxBornes(({ constraints: [longueurMax] }) => {
     const texteMax = Number(longueurMax);
@@ -473,12 +479,14 @@ describe('contrat OpenAPI des saisies', () => {
           const succes = Object.entries({
             ...reponsesDe(controleur),
             ...reponsesDe(gestionnaire),
-          }).filter(([statut]) => /^2\d\d$/.test(statut));
+          }).filter(([statut]) => /^[23]\d\d$/.test(statut));
           const nom = `${controleur.name}.${action}`;
           return succes.length === 0
-            ? [`${nom} : aucune reponse 2xx documentee`]
+            ? [`${nom} : aucune reponse 2xx ou 3xx documentee`]
             : succes
-                .filter(([statut]) => statut !== '204')
+                .filter(
+                  ([statut]) => /^2\d\d$/.test(statut) && statut !== '204',
+                )
                 .flatMap(([statut, { type, schema }]) => {
                   const ecart = ecartDuCorps(type, schema);
                   return ecart === null ? [] : [`${nom} ${statut} : ${ecart}`];

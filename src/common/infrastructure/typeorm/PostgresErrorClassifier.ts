@@ -9,13 +9,20 @@ interface PostgresDriverError {
 }
 
 export abstract class PostgresErrorClassifier {
-  protected async enregistrerSansDoublon<E extends ObjectLiteral>(
+  protected enregistrerSansDoublon<E extends ObjectLiteral>(
     repo: Repository<E>,
     entite: E,
     erreurSiDoublon: () => Error,
   ): Promise<E> {
+    return this.sansDoublon(() => repo.save(entite), erreurSiDoublon);
+  }
+
+  protected async sansDoublon<T>(
+    ecriture: () => Promise<T>,
+    erreurSiDoublon: () => Error,
+  ): Promise<T> {
     try {
-      return await repo.save(entite);
+      return await ecriture();
     } catch (error) {
       if (this.isUniqueViolation(error)) {
         throw erreurSiDoublon();

@@ -1,17 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DataSource } from 'typeorm';
-
-const JOUR_A_PARIS = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Europe/Paris',
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-});
-
-function jourAParis(instant: Date): string {
-  return JOUR_A_PARIS.format(instant);
-}
+import { jourAParis } from '../../../domain/dates/jour-a-paris';
 
 @Injectable()
 export class CompteurDesEnvoisTypeOrm {

@@ -3527,6 +3527,238 @@
         ]
       }
     },
+    "/p/{code}": {
+      "get": {
+        "operationId": "LienCourtController_passer",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirection vers la maquette"
+          },
+          "404": {
+            "description": "Code court inconnu"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "prospection"
+        ]
+      }
+    },
+    "/p/{code}/v": {
+      "post": {
+        "operationId": "LienCourtController_recevoir",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvenementDeLaMaquetteRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Événement enregistré"
+          },
+          "404": {
+            "description": "Code court inconnu"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "prospection"
+        ]
+      }
+    },
+    "/p/{code}/message": {
+      "post": {
+        "operationId": "LienCourtController_ecrire",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageDuProspectRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageTransmisResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Code court inconnu"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "prospection"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/prospection/admin/prospects": {
+      "post": {
+        "operationId": "AdministrationDesProspectsController_publier",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicationDuProspectRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeDuProspectResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "409": {
+            "description": "Slug déjà pris par un autre SIREN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "prospection-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/prospection/admin/prospects/{siren}/envoi": {
+      "post": {
+        "operationId": "AdministrationDesProspectsController_marquerEnvoyee",
+        "parameters": [
+          {
+            "name": "siren",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvoiDeLaLettreResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "404": {
+            "description": "Prospect non publié"
+          },
+          "409": {
+            "description": "Lettre déjà marquée envoyée"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "prospection-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/prospection/admin/suivi": {
+      "get": {
+        "operationId": "AdministrationDesProspectsController_suivi",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LigneDeSuiviResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "prospection-admin"
+        ]
+      }
+    },
     "/api/v1/portfolio25/health": {
       "get": {
         "operationId": "HealthController_check",
@@ -10867,6 +11099,351 @@
           "version",
           "sujet",
           "corrige"
+        ]
+      },
+      "EvenementVisiteDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "visite"
+            ]
+          },
+          "duree_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200
+          }
+        },
+        "required": [
+          "type",
+          "duree_s"
+        ]
+      },
+      "EvenementFinVideoDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "fin_video"
+            ]
+          },
+          "duree_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200
+          }
+        },
+        "required": [
+          "type",
+          "duree_s"
+        ]
+      },
+      "EvenementSectionVueDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "section_vue"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "duree_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200
+          }
+        },
+        "required": [
+          "type",
+          "section",
+          "duree_s"
+        ]
+      },
+      "EvenementClicCtaDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "clic_cta"
+            ]
+          },
+          "canal": {
+            "type": "string",
+            "enum": [
+              "formulaire",
+              "appel",
+              "whatsapp",
+              "email"
+            ]
+          },
+          "duree_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200
+          }
+        },
+        "required": [
+          "type",
+          "canal",
+          "duree_s"
+        ]
+      },
+      "EvenementDeLaMaquetteRequestDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "visite",
+              "fin_video",
+              "section_vue",
+              "clic_cta"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Obligatoire pour section_vue"
+          },
+          "canal": {
+            "type": "string",
+            "enum": [
+              "formulaire",
+              "appel",
+              "whatsapp",
+              "email"
+            ],
+            "description": "Obligatoire pour clic_cta"
+          },
+          "duree_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7200
+          }
+        },
+        "description": "Événement envoyé par la maquette, discriminé par type",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EvenementVisiteDto"
+          },
+          {
+            "$ref": "#/components/schemas/EvenementFinVideoDto"
+          },
+          {
+            "$ref": "#/components/schemas/EvenementSectionVueDto"
+          },
+          {
+            "$ref": "#/components/schemas/EvenementClicCtaDto"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "visite": "#/components/schemas/EvenementVisiteDto",
+            "fin_video": "#/components/schemas/EvenementFinVideoDto",
+            "section_vue": "#/components/schemas/EvenementSectionVueDto",
+            "clic_cta": "#/components/schemas/EvenementClicCtaDto"
+          }
+        },
+        "required": [
+          "type",
+          "duree_s"
+        ]
+      },
+      "MessageDuProspectRequestDto": {
+        "type": "object",
+        "properties": {
+          "website": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Champ piège anti-robot, doit rester vide"
+          },
+          "formFillDurationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Durée de saisie en ms, mesurée par le poste sur une horloge monotone"
+          },
+          "nom": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "example": "Marie"
+          },
+          "email": {
+            "type": "string",
+            "pattern": "^(?=[^@]{1,64}@)(?=.{1,254}$)[A-Za-z0-9!#$%&'*+/=?^_`{|}~\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFEFE\\uFF00-\\uFFEF-]+(?:\\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFEFE\\uFF00-\\uFFEF-]+)*@(?:[A-Za-z0-9\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFEFE\\uFF00\\uFF5F-\\uFFF8\\uFFFC-\\uFFFF](?:[A-Za-z0-9\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFEFE\\uFF00\\uFF5F-\\uFFF8\\uFFFC-\\uFFFF-]{0,61}[A-Za-z0-9\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFEFE\\uFF00\\uFF5F-\\uFFF8\\uFFFC-\\uFFFF])?\\.)+(?:[A-Za-z\\u00A1-\\u00A8\\u00AA-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFEFE\\uFF00\\uFF5F-\\uFFEF]{2,63}|xn--[A-Za-z0-9-]{2,59})$",
+            "nullable": true
+          },
+          "telephone": {
+            "type": "string",
+            "example": "06 12 34 56 78",
+            "nullable": true,
+            "pattern": "^$|^[\\s().-]*(?:\\+[\\s().-]*(?:\\d[\\s().-]*){6,15}|0[\\s().-]*0[\\s().-]*(?:\\d[\\s().-]*){6,15}|(?!0[\\s().-]*0)(?:\\d[\\s().-]*){6,15})$"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "example": "Rappelez-moi",
+            "description": "Indiquez un téléphone ou un e-mail"
+          }
+        },
+        "required": [
+          "nom",
+          "message"
+        ]
+      },
+      "MessageTransmisResponseDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Message transmis"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "PublicationDuProspectRequestDto": {
+        "type": "object",
+        "properties": {
+          "siren": {
+            "type": "string",
+            "pattern": "^\\d{9}$"
+          },
+          "nom": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "example": "Jardinerie Val de l'Eyre"
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "url_page": {
+            "type": "string",
+            "pattern": "^https:\\/\\/[^\\s?#]+$"
+          }
+        },
+        "required": [
+          "siren",
+          "nom",
+          "slug",
+          "url_page"
+        ]
+      },
+      "CodeDuProspectResponseDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "jve7"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "EnvoiDeLaLettreResponseDto": {
+        "type": "object",
+        "properties": {
+          "envoye_le": {
+            "type": "string",
+            "example": "2026-12-16",
+            "format": "date"
+          }
+        },
+        "required": [
+          "envoye_le"
+        ]
+      },
+      "DernierCtaDto": {
+        "type": "object",
+        "properties": {
+          "canal": {
+            "type": "string",
+            "enum": [
+              "formulaire",
+              "appel",
+              "whatsapp",
+              "email"
+            ]
+          },
+          "le": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "canal",
+          "le"
+        ]
+      },
+      "LigneDeSuiviResponseDto": {
+        "type": "object",
+        "properties": {
+          "siren": {
+            "type": "string"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "url_courte": {
+            "type": "string"
+          },
+          "envoye_le": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "premier_scan": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "nb_visites": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dernier_cta": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DernierCtaDto"
+              }
+            ]
+          },
+          "a_rappeler_le": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "required": [
+          "siren",
+          "nom",
+          "code",
+          "url_courte",
+          "envoye_le",
+          "premier_scan",
+          "nb_visites",
+          "dernier_cta",
+          "a_rappeler_le"
         ]
       },
       "StatutDeSante": {

@@ -3,7 +3,7 @@ import {
   ADRESSE_IPV4_MAPPEE,
 } from '../../../../test/helpers/base/provenance';
 import type { Request } from 'express';
-import { JETON_DE_PAGE } from '../../../../test/helpers/http/referents-des-pages-a-jeton';
+import { JETON_DE_PAGE } from '../../../../test/helpers/http/acces/referents-des-pages-a-jeton';
 import {
   lireEnTete,
   provenanceDeLaRequete,

@@ -2,7 +2,7 @@ import {
   JETON_DE_PAGE,
   REFERENTS_DES_PAGES_A_JETON,
   REFERENTS_SANS_JETON,
-} from '../../../../../test/helpers/http/referents-des-pages-a-jeton';
+} from '../../../../../test/helpers/http/acces/referents-des-pages-a-jeton';
 import {
   CENSURE,
   referentJournalisable,

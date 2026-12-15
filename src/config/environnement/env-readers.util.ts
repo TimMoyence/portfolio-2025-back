@@ -2,6 +2,7 @@ import {
   estEntierDansLesBornes,
   type Bornes,
 } from '../../common/domain/nombres/dans-les-bornes';
+import { estRenseigne } from '../../common/domain/validation/est-renseigne';
 import type { VariableDEnv } from './env.validation';
 
 export type SourceDEnv = Readonly<Record<string, unknown>>;
@@ -16,7 +17,7 @@ export function envBrut(
   source: SourceDEnv = process.env,
 ): string | undefined {
   const brut = source[name];
-  return typeof brut === 'string' && brut.trim().length > 0 ? brut : undefined;
+  return estRenseigne(brut) ? brut : undefined;
 }
 
 export function envString(

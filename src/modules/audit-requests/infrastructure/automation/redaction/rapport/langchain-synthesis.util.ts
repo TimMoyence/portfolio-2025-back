@@ -1,4 +1,5 @@
 import { estObjet } from '../../../../../../common/domain/objets/est-objet';
+import { estRenseigne } from '../../../../../../common/domain/validation/est-renseigne';
 import { textesUniquesBornes } from '../../../../../../common/domain/texte/formats/textes-uniques-bornes';
 import type { ReportSeverity } from '../../../../domain/score/AuditReportTiers';
 import type {
@@ -90,11 +91,9 @@ export function buildExpertSynthesis(
   adminReport: Record<string, unknown>,
   input: LangchainAuditInput,
 ): ExpertReportSynthesis {
-  const executiveSummary =
-    typeof adminReport.executiveSummary === 'string' &&
-    adminReport.executiveSummary.trim().length > 0
-      ? adminReport.executiveSummary
-      : summaryText;
+  const executiveSummary = estRenseigne(adminReport.executiveSummary)
+    ? adminReport.executiveSummary
+    : summaryText;
 
   const perPageAnalysis = avecLesMesuresDesPages(
     projectPerPageAnalysis(adminReport.perPageAnalysis),
@@ -127,11 +126,9 @@ export function buildExpertSynthesis(
     normalizeClientEmailDraft(adminReport.clientEmailDraft) ??
     buildFallbackClientEmailDraft(input);
 
-  const internalNotes =
-    typeof adminReport.internalNotes === 'string' &&
-    adminReport.internalNotes.trim().length > 0
-      ? adminReport.internalNotes.trim()
-      : buildFallbackInternalNotes(input);
+  const internalNotes = estRenseigne(adminReport.internalNotes)
+    ? adminReport.internalNotes.trim()
+    : buildFallbackInternalNotes(input);
 
   return {
     executiveSummary,

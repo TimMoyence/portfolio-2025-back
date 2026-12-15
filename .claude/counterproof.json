@@ -1,0 +1,19 @@
+{
+  "profil": {
+    "cible": "`pnpm exec jest <fichiers>`, `pnpm exec eslint <fichiers>`",
+    "typecheck": "`pnpm exec tsc -p tsconfig.json --noEmit`",
+    "scriptsCibles": [
+      "test:e2e",
+      "test:e2e:http",
+      "test:integration:db",
+      "db:integration:up",
+      "db:integration:down",
+      "test:integration:db:run",
+      "test:integration:db:local"
+    ],
+    "migrations": {
+      "dossier": "src/migrations",
+      "scripts": ["migration:generate", "migration:new", "migration:run:dev"]
+    }
+  }
+}

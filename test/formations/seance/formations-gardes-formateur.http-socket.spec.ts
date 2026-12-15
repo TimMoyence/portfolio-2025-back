@@ -1,15 +1,10 @@
 import type { INestApplication } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
 import { ThrottlerModule } from '@nestjs/throttler';
 import request from 'supertest';
 import type { Test as RequeteTest } from 'supertest';
-import { JwtAuthGuard } from '../../../src/common/interfaces/auth/jwt-auth.guard';
 import { ROLES_KEY } from '../../../src/common/interfaces/auth/roles.decorator';
 import { PREFIXE_API_PAR_DEFAUT } from '../../../src/config/prefixe-api';
-import { JwtTokenService } from '../../../src/modules/users/application/services/jetons/JwtTokenService';
-import type { JwtPayload } from '../../../src/modules/users/application/services/jetons/JwtPayload';
-import { USERS_REPOSITORY } from '../../../src/modules/users/domain/token';
 import { EN_TETE_JETON } from '../../../src/modules/formations/interfaces/etudiant/ParticipantToken.service';
 import {
   buildCoursDeTest,
@@ -17,15 +12,12 @@ import {
 } from '../../factories/formations/cours/cours.factory';
 import { createMockDepotsFormations } from '../../factories/formations/formation.factory';
 import {
-  buildUser,
-  createMockUsersRepo,
-} from '../../factories/comptes/user.factory';
-import {
   CONTROLEURS_FORMATIONS,
   fournisseursFormations,
   routeFormations,
   serveurHttpDe,
 } from '../../helpers/formations/seance/formations-harness';
+import { authentificationTemoin } from '../../helpers/http/acces/authentification-temoin';
 import { routesDuControleur } from '../../helpers/http/metadonnees-de-route';
 import {
   fermerApplication,
@@ -94,18 +86,6 @@ const EN_TETES_REFUSES = [
   },
 ] as const;
 
-function payload(sub: string, roles: readonly string[]): JwtPayload {
-  return {
-    sub,
-    email: 'formateur@example.test',
-    iat: 0,
-    exp: 0,
-    iss: 'portfolio-2025',
-    aud: 'portfolio-2025-api',
-    roles: [...roles],
-  };
-}
-
 describe('Gardes reelles des routes formateur (e2e http socket)', () => {
   let app: INestApplication;
 
@@ -115,23 +95,6 @@ describe('Gardes reelles des routes formateur (e2e http socket)', () => {
     request(serveur())[route.methode](routeFormations(`/${route.chemin}`));
 
   beforeAll(async () => {
-    const jwt = {
-      verify: jest.fn((jeton: string) => {
-        if (jeton === JETON_FORMATEUR) {
-          return Promise.resolve(payload(FORMATEUR_ID, ['teacher']));
-        }
-        if (jeton === JETON_ETUDIANT_SANS_ROLE) {
-          return Promise.resolve(payload(SANS_ROLE_ID, []));
-        }
-        return Promise.reject(new Error('jeton inconnu'));
-      }),
-    };
-    const comptes = createMockUsersRepo();
-    comptes.findById.mockImplementation((id: string) =>
-      Promise.resolve(
-        buildUser({ id, roles: id === FORMATEUR_ID ? ['teacher'] : [] }),
-      ),
-    );
     const moduleRef = await Test.createTestingModule({
       imports: [ThrottlerModule.forRoot([{ ttl: 60000, limit: 1000 }])],
       controllers: CONTROLEURS_FORMATIONS,
@@ -140,9 +103,10 @@ describe('Gardes reelles des routes formateur (e2e http socket)', () => {
           createMockDepotsFormations(),
           creerCatalogueDeTest(COURS),
         ),
-        { provide: JwtTokenService, useValue: jwt },
-        { provide: USERS_REPOSITORY, useValue: comptes },
-        { provide: APP_GUARD, useClass: JwtAuthGuard },
+        ...authentificationTemoin({
+          [JETON_FORMATEUR]: { id: FORMATEUR_ID, roles: ['teacher'] },
+          [JETON_ETUDIANT_SANS_ROLE]: { id: SANS_ROLE_ID, roles: [] },
+        }),
       ],
     }).compile();
 
