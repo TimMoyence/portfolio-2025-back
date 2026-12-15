@@ -1,5 +1,5 @@
 import { estObjet } from '../../../../../../common/domain/objets/est-objet';
-import { estRenseigne } from '../../../../../../common/domain/texte/formats/est-renseigne';
+import { estRenseigne } from '../../../../../../common/domain/validation/est-renseigne';
 import { textesUniquesBornes } from '../../../../../../common/domain/texte/formats/textes-uniques-bornes';
 import type { ReportSeverity } from '../../../../domain/score/AuditReportTiers';
 import type {

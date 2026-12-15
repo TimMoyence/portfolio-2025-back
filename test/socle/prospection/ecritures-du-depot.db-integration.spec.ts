@@ -3,12 +3,12 @@ import {
   describeDb,
   TOUTES_LES_ENTITES,
   TOUTES_LES_MIGRATIONS,
-} from '../helpers/base/db-integration-datasource';
-import { ProspectEntity } from '../../src/modules/prospection/infrastructure/entities/Prospect.entity';
-import { EvenementDeProspectEntity } from '../../src/modules/prospection/infrastructure/entities/EvenementDeProspect.entity';
-import { MessageDeProspectEntity } from '../../src/modules/prospection/infrastructure/entities/MessageDeProspect.entity';
-import { ProspectionRepositoryTypeORM } from '../../src/modules/prospection/infrastructure/Prospection.repository.typeORM';
-import { ResourceConflictError } from '../../src/common/domain/errors/ResourceConflictError';
+} from '../../helpers/base/db-integration-datasource';
+import { ProspectEntity } from '../../../src/modules/prospection/infrastructure/entities/Prospect.entity';
+import { EvenementDeProspectEntity } from '../../../src/modules/prospection/infrastructure/entities/EvenementDeProspect.entity';
+import { MessageDeProspectEntity } from '../../../src/modules/prospection/infrastructure/entities/MessageDeProspect.entity';
+import { ProspectionRepositoryTypeORM } from '../../../src/modules/prospection/infrastructure/Prospection.repository.typeORM';
+import { ResourceConflictError } from '../../../src/common/domain/errors/ResourceConflictError';
 
 const SIREN = '479342875';
 const PREMIER = new Date('2026-12-01T09:00:00.000Z');

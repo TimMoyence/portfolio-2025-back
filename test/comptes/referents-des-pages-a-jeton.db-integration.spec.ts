@@ -8,7 +8,7 @@ import {
 import {
   REFERENTS_DES_PAGES_A_JETON,
   REFERENTS_SANS_JETON,
-} from '../helpers/http/referents-des-pages-a-jeton';
+} from '../helpers/http/acces/referents-des-pages-a-jeton';
 
 const INSERTIONS = {
   cookie_consents: `INSERT INTO "cookie_consents"

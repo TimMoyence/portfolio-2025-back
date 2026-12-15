@@ -1,13 +1,13 @@
 import type { Provider } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
-import { JwtAuthGuard } from '../../../src/common/interfaces/auth/jwt-auth.guard';
-import { JwtTokenService } from '../../../src/modules/users/application/services/jetons/JwtTokenService';
-import type { JwtPayload } from '../../../src/modules/users/application/services/jetons/JwtPayload';
-import { USERS_REPOSITORY } from '../../../src/modules/users/domain/token';
+import { JwtAuthGuard } from '../../../../src/common/interfaces/auth/jwt-auth.guard';
+import { JwtTokenService } from '../../../../src/modules/users/application/services/jetons/JwtTokenService';
+import type { JwtPayload } from '../../../../src/modules/users/application/services/jetons/JwtPayload';
+import { USERS_REPOSITORY } from '../../../../src/modules/users/domain/token';
 import {
   buildUser,
   createMockUsersRepo,
-} from '../../factories/comptes/user.factory';
+} from '../../../factories/comptes/user.factory';
 
 export interface CompteTemoin {
   readonly id: string;

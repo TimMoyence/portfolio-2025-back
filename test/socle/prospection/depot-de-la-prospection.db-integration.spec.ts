@@ -1,14 +1,14 @@
-import type { Evenement } from '../../src/modules/prospection/domain/evenements';
-import { EvenementDeProspectEntity } from '../../src/modules/prospection/infrastructure/entities/EvenementDeProspect.entity';
-import { MessageDeProspectEntity } from '../../src/modules/prospection/infrastructure/entities/MessageDeProspect.entity';
-import { ProspectEntity } from '../../src/modules/prospection/infrastructure/entities/Prospect.entity';
-import { ProspectionRepositoryTypeORM } from '../../src/modules/prospection/infrastructure/Prospection.repository.typeORM';
+import type { Evenement } from '../../../src/modules/prospection/domain/evenements';
+import { EvenementDeProspectEntity } from '../../../src/modules/prospection/infrastructure/entities/EvenementDeProspect.entity';
+import { MessageDeProspectEntity } from '../../../src/modules/prospection/infrastructure/entities/MessageDeProspect.entity';
+import { ProspectEntity } from '../../../src/modules/prospection/infrastructure/entities/Prospect.entity';
+import { ProspectionRepositoryTypeORM } from '../../../src/modules/prospection/infrastructure/Prospection.repository.typeORM';
 import {
   baseMigreeDeLaSuite,
   describeDb,
   TOUTES_LES_ENTITES,
   TOUTES_LES_MIGRATIONS,
-} from '../helpers/base/db-integration-datasource';
+} from '../../helpers/base/db-integration-datasource';
 
 const JARDINERIE = {
   siren: '479342875',

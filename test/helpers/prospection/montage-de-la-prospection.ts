@@ -33,7 +33,7 @@ import {
   CONTROLEURS_DE_LA_PROSPECTION,
   SERVICES_DE_LA_PROSPECTION,
 } from '../../../src/modules/prospection/Prospection.module';
-import { authentificationTemoin } from '../http/authentification-temoin';
+import { authentificationTemoin } from '../http/acces/authentification-temoin';
 import {
   fermerApplication,
   ouvrirApplication,

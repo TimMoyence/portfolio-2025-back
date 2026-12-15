@@ -17,7 +17,7 @@ import {
   routeFormations,
   serveurHttpDe,
 } from '../../helpers/formations/seance/formations-harness';
-import { authentificationTemoin } from '../../helpers/http/authentification-temoin';
+import { authentificationTemoin } from '../../helpers/http/acces/authentification-temoin';
 import { routesDuControleur } from '../../helpers/http/metadonnees-de-route';
 import {
   fermerApplication,

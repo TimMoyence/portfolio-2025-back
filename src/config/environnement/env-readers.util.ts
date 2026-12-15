@@ -2,7 +2,7 @@ import {
   estEntierDansLesBornes,
   type Bornes,
 } from '../../common/domain/nombres/dans-les-bornes';
-import { estRenseigne } from '../../common/domain/texte/formats/est-renseigne';
+import { estRenseigne } from '../../common/domain/validation/est-renseigne';
 import type { VariableDEnv } from './env.validation';
 
 export type SourceDEnv = Readonly<Record<string, unknown>>;

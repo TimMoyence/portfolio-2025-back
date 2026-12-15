@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsOptional, IsString, ValidateBy } from 'class-validator';
-import { estRenseigne } from '../../../../common/domain/texte/formats/est-renseigne';
+import { estRenseigne } from '../../../../common/domain/validation/est-renseigne';
 import { MOTIF_D_UNE_ADRESSE_EMAIL } from '../../../../common/domain/value-objects/EmailAddress';
 import { Motif } from '../../../../common/interfaces/dto/bornes-annoncees.decorator';
 import {

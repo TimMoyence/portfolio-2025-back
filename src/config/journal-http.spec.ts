@@ -18,7 +18,7 @@ import {
   attendreUnNavigateurEtUnReferentBornes,
   PROVENANCE_DEMESUREE,
 } from '../../test/helpers/base/provenance';
-import { JETON_DE_PAGE } from '../../test/helpers/http/referents-des-pages-a-jeton';
+import { JETON_DE_PAGE } from '../../test/helpers/http/acces/referents-des-pages-a-jeton';
 import { EN_TETE_JETON } from '../modules/formations/interfaces/etudiant/ParticipantToken.service';
 import { optionsJournalHttp } from './journal-http';
 
