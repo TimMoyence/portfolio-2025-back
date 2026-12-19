@@ -5,6 +5,7 @@ import type { SupportedLocale } from '../../../common/domain/value-objects/Local
 import {
   buildArticleDeliveryRecord,
   buildArticleRecord,
+  buildArticlesService,
   createMockArticlesRepository,
 } from '../../../../test/factories/diffusion/article.factory';
 import { readFileSync } from 'node:fs';
@@ -13,7 +14,7 @@ import { validArticleIngestEnvelope as payload } from '../../../../test/factorie
 import { RACINE } from '../../../../test/helpers/depot/racine';
 import type { ArticleIngere } from '../domain/contrat/article-contract';
 import type { ArticleRecord } from './articles.repository';
-import { ArticlesService } from './articles.service';
+import type { ArticlesService } from './articles.service';
 
 const articleId = payload.article.article_id;
 const articleRecord = (): ArticleRecord =>
@@ -33,7 +34,7 @@ describe('ArticlesService', () => {
       .mockResolvedValueOnce(deliveryRecord());
     repository.findDeliveryByNonce.mockResolvedValue(null);
     repository.findArticleByRecordId.mockResolvedValue(articleRecord());
-    const service = new ArticlesService(repository);
+    const service = buildArticlesService(repository);
 
     const first = await service.ingest(payload, 'idempotency-1', 'nonce-1');
     const duplicate = await service.ingest(payload, 'idempotency-1', 'nonce-1');
@@ -49,7 +50,7 @@ describe('ArticlesService', () => {
       deliveryRecord(),
     );
     repository.findArticleByRecordId.mockResolvedValue(articleRecord());
-    const service = new ArticlesService(repository);
+    const service = buildArticlesService(repository);
     const otherPayload = {
       ...payload,
       article: {
@@ -64,7 +65,7 @@ describe('ArticlesService', () => {
   });
 
   it('refuse une livraison hors contrat ou sans clé d idempotence par une erreur de domaine', async () => {
-    const service = new ArticlesService(createMockArticlesRepository());
+    const service = buildArticlesService(createMockArticlesRepository());
 
     await expect(
       service.ingest({ article: {} }, 'idempotency-1', 'nonce-1'),
@@ -78,7 +79,7 @@ describe('ArticlesService', () => {
     const repository = createMockArticlesRepository();
     repository.findDelivery.mockResolvedValue(null);
     repository.findPublishedBySlug.mockResolvedValue(null);
-    const service = new ArticlesService(repository);
+    const service = buildArticlesService(repository);
 
     await expect(
       service.getDelivery(payload.delivery_id),
@@ -109,7 +110,7 @@ describe('ArticlesService', () => {
       const repository = createMockArticlesRepository();
 
       await expect(
-        lire(new ArticlesService(repository)),
+        lire(buildArticlesService(repository)),
       ).rejects.toBeInstanceOf(ResourceNotFoundError);
       expect(repository[lecture].mock.calls).toHaveLength(0);
     },
@@ -167,7 +168,7 @@ describe('ArticlesService — lecture publique', () => {
         articleStockeAvecDecalage(),
       ]);
 
-      const articles = await lire(new ArticlesService(repository));
+      const articles = await lire(buildArticlesService(repository));
 
       expect(articles).toHaveLength(servis);
       const dates = datesServies(articles);
@@ -180,7 +181,7 @@ describe('ArticlesService.listPublished', () => {
   const decalageLuPour = async (decalage: string): Promise<unknown> => {
     const repository = createMockArticlesRepository();
     repository.listPublished.mockResolvedValue([]);
-    await new ArticlesService(repository).listPublished({
+    await buildArticlesService(repository).listPublished({
       locale: 'fr',
       limit: 10,
       cursor: Buffer.from(decalage, 'utf8').toString('base64url'),
@@ -207,7 +208,7 @@ describe('ArticlesService.feed', () => {
   ): Promise<string> => {
     const repository = createMockArticlesRepository();
     repository.listPublished.mockResolvedValue(records);
-    return new ArticlesService(repository).feed(locale);
+    return buildArticlesService(repository).feed(locale);
   };
 
   it('déclare le flux, sa langue, son auto-lien et sa date de génération', async () => {

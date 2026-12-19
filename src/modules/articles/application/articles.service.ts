@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { enArrierePlan } from '../../../common/application/en-arriere-plan';
 import {
   escapeHtml,
   htmlEmis,
@@ -27,11 +28,15 @@ import {
   ARTICLES_REPOSITORY,
   type ArticlesRepository,
   type DiffusionProgrammee,
+  type LanguePubliee,
 } from './articles.repository';
 import { DELAI_AVANT_ENVOI_MS } from './diffusion/diffusions.repository';
-import { Inject } from '@nestjs/common';
 import { urlDuSite, urlPubliqueDeLApi } from '../../../config/urls-publiques';
 import { articlePageUrl } from './article-settings';
+import {
+  ANNONCES_D_INDEXATION,
+  type AnnoncesDIndexation,
+} from './indexation/annonces-d-indexation';
 
 const FRAICHEUR_MAX_MS = 24 * 60 * 60_000;
 
@@ -49,6 +54,17 @@ const FEED_DESCRIPTION = {
   fr: 'Veille IA quotidienne, sourcée et vérifiable, par Asili Design.',
   en: 'Daily sourced AI briefing by Asili Design.',
 } as const;
+
+function languesDe(
+  slug: string,
+  publiees: readonly LanguePubliee[],
+): SupportedLocale[] {
+  return LOCALES_SUPPORTEES.filter((locale) =>
+    publiees.some(
+      (publiee) => publiee.slug === slug && publiee.locale === locale,
+    ),
+  );
+}
 
 function texteXml(valeur: string): string {
   return htmlEmis(escapeHtml(valeur));
@@ -80,9 +96,13 @@ export interface ArticleIngestResult {
 
 @Injectable()
 export class ArticlesService {
+  private readonly logger = new Logger(ArticlesService.name);
+
   constructor(
     @Inject(ARTICLES_REPOSITORY)
     private readonly articles: ArticlesRepository,
+    @Inject(ANNONCES_D_INDEXATION)
+    private readonly annonces: AnnoncesDIndexation,
   ) {}
 
   async ingest(
@@ -142,6 +162,11 @@ export class ArticlesService {
       delivery,
       diffusionALaReception(article.publishedAt, receivedAt),
     );
+    enArrierePlan(
+      this.annoncer(article.slug),
+      'Annonce aux moteurs échouée',
+      this.logger,
+    );
 
     return {
       delivery_id: envelope.delivery_id,
@@ -150,6 +175,13 @@ export class ArticlesService {
       duplicate: false,
       received_at: receivedAt.toISOString(),
     };
+  }
+
+  private async annoncer(slug: string): Promise<void> {
+    const publiees = await this.articles.languesPubliees([slug]);
+    await this.annonces.annoncer(
+      languesDe(slug, publiees).map((locale) => articlePageUrl(locale, slug)),
+    );
   }
 
   async getDelivery(
@@ -212,12 +244,7 @@ export class ArticlesService {
     );
     return articles.map((article) => ({
       ...article,
-      locales: LOCALES_SUPPORTEES.filter((locale) =>
-        publiees.some(
-          (publiee) =>
-            publiee.slug === article.slug && publiee.locale === locale,
-        ),
-      ),
+      locales: languesDe(article.slug, publiees),
     }));
   }
 

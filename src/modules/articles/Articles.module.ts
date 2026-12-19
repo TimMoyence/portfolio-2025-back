@@ -8,6 +8,8 @@ import {
   MAILER_DES_ARTICLES,
 } from './application/diffusion/diffusions.repository';
 import { EnvoyerLesDiffusionsDuesUseCase } from './application/diffusion/EnvoyerLesDiffusionsDues.useCase';
+import { ANNONCES_D_INDEXATION } from './application/indexation/annonces-d-indexation';
+import { AnnoncesIndexNowService } from './infrastructure/AnnoncesIndexNow.service';
 import { TypeOrmArticlesRepository } from './infrastructure/articles.repository';
 import { TypeOrmDiffusionsRepository } from './infrastructure/diffusions.repository.typeorm';
 import { ArticleBroadcastRecipientEntity } from './infrastructure/entities/article-broadcast-recipient.entity';
@@ -41,6 +43,7 @@ import { ArticlesController } from './interfaces/articles.controller';
       useClass: TypeOrmArticlesRepository,
     },
     { provide: DIFFUSIONS_REPOSITORY, useClass: TypeOrmDiffusionsRepository },
+    { provide: ANNONCES_D_INDEXATION, useClass: AnnoncesIndexNowService },
     { provide: MAILER_DES_ARTICLES, useClass: MailerDesArticlesService },
   ],
 })

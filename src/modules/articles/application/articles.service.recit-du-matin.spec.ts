@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createMockArticlesRepositorySansLivraison } from '../../../../test/factories/diffusion/article.factory';
+import {
+  buildArticlesService,
+  createMockArticlesRepositorySansLivraison,
+} from '../../../../test/factories/diffusion/article.factory';
 import { validArticleIngestEnvelope } from '../../../../test/factories/diffusion/article-ingest.factory';
 import { RACINE } from '../../../../test/helpers/depot/racine';
-import { ArticlesService } from './articles.service';
 
 const RECIT = JSON.parse(
   readFileSync(
@@ -14,7 +16,7 @@ const RECIT = JSON.parse(
 
 async function stocker(enveloppe: unknown) {
   const repository = createMockArticlesRepositorySansLivraison();
-  await new ArticlesService(repository).ingest(enveloppe, 'cle-1', 'nonce-1');
+  await buildArticlesService(repository).ingest(enveloppe, 'cle-1', 'nonce-1');
   return repository.saveArticleAndDelivery.mock.calls[0][0];
 }
 

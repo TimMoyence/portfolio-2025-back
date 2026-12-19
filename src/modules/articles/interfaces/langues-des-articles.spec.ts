@@ -1,9 +1,9 @@
 import {
   buildArticleRecord,
+  buildArticlesService,
   createMockArticlesRepository,
 } from '../../../../test/factories/diffusion/article.factory';
 import type { SupportedLocale } from '../../../common/domain/value-objects/LocaleCode';
-import { ArticlesService } from '../application/articles.service';
 import { ArticlesController } from './articles.controller';
 
 const BILINGUE = 'morning-brief-2026-12-20';
@@ -16,7 +16,7 @@ describe('ArticlesController — langues où un article est publié', () => {
   function monter(langues: ReturnType<typeof publiees>) {
     const depot = createMockArticlesRepository();
     depot.languesPubliees.mockResolvedValue(langues);
-    const controleur = new ArticlesController(new ArticlesService(depot));
+    const controleur = new ArticlesController(buildArticlesService(depot));
     return { depot, controleur };
   }
 

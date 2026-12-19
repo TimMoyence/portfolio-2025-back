@@ -1,7 +1,9 @@
 import { figerLHeureAChaqueTest } from '../../../../test/helpers/temps/horloge';
-import { createMockArticlesRepositorySansLivraison } from '../../../../test/factories/diffusion/article.factory';
+import {
+  buildArticlesService,
+  createMockArticlesRepositorySansLivraison,
+} from '../../../../test/factories/diffusion/article.factory';
 import { validArticleIngestEnvelope } from '../../../../test/factories/diffusion/article-ingest.factory';
-import { ArticlesService } from './articles.service';
 
 const RECU_LE = new Date('2026-09-09T07:00:00.000Z');
 const QUATRE_VINGT_DIX_MINUTES_PLUS_TARD = new Date('2026-09-09T08:30:00.000Z');
@@ -11,7 +13,7 @@ describe('ArticlesService · diffusion à la réception', () => {
 
   async function recevoir(publieLe: string) {
     const depot = createMockArticlesRepositorySansLivraison();
-    await new ArticlesService(depot).ingest(
+    await buildArticlesService(depot).ingest(
       {
         ...validArticleIngestEnvelope,
         article: {
