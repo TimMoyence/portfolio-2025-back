@@ -7,14 +7,14 @@
 - `users` (authentification et gestion d'utilisateurs)
 - `contacts` (formulaire de contact + notification email)
 - `audit-requests` (demande d'audit + pipeline async + SSE)
-- `lead-magnets` (capture email + PDF toolkit)
-- `presentations` (interactions slides in-memory)
+- `ateliers` (epreuve anti-robot et correction par l'IA des ateliers des formations en ligne)
 - `articles` (articles publics servis par l'API)
 - `formations` (cours servis, seances en direct, correction et notation)
 
 ### Contextes retires
 
 - `services`, `projects`, `courses`, `redirects` : CMS herite, jamais appele par le front ni servi en production ; code, drapeau `ENABLE_LEGACY_CMS_CONTEXTS` et tables retires par la migration `1792300000000-RetireLeCmsHerite` (LEG-01).
+- `lead-magnets`, `presentations` : toolkit et sondages des anciennes formations ; code retire, table `lead_magnet_requests` supprimee par la migration `1797715037295-RetireLesDemandesDuToolkit`.
 
 ## Matrice de coherence
 

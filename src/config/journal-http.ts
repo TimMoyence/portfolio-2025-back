@@ -8,7 +8,6 @@ import {
 } from '../common/domain/liens/provenance';
 import {
   CENSURE,
-  referentJournalisable,
   urlJournalisable,
 } from '../common/interfaces/http/requete/url-journalisable';
 import { EN_TETE_JETON } from '../modules/formations/interfaces/etudiant/ParticipantToken.service';
@@ -61,7 +60,7 @@ function enTetesJournalisables(
     ...enTeteConsignable(
       'referer',
       typeof referer === 'string'
-        ? referentConsignable(referentJournalisable(referer))
+        ? referentConsignable(urlJournalisable(referer))
         : null,
     ),
     ...enTeteConsignable('user-agent', navigateurConsignable(navigateur)),
@@ -72,7 +71,7 @@ function requeteJournalisee(req: SerializedRequest): Record<string, unknown> {
   return {
     id: req.id,
     method: req.method,
-    url: urlJournalisable(req.url, req.params),
+    url: urlJournalisable(req.url),
     headers: enTetesJournalisables(req.headers),
     remoteAddress: req.remoteAddress,
     remotePort: req.remotePort,

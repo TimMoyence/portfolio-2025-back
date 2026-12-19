@@ -1,4 +1,4 @@
-import { Param, type PipeTransform, Query } from '@nestjs/common';
+import { type PipeTransform, Query } from '@nestjs/common';
 import { ApiNotFoundResponse } from '@nestjs/swagger';
 import { FORME_D_UN_JETON_EMIS } from '../../domain/crypto/TokenHash';
 import { MESSAGE_DE_LIEN_INVALIDE } from '../../domain/errors/auth/LienInvalideError';
@@ -6,8 +6,6 @@ import {
   jetonDeLien,
   PARAMETRE_DU_JETON,
 } from '../../domain/liens/lien-avec-jeton';
-
-export const SEGMENT_DU_JETON = `:${PARAMETRE_DU_JETON}`;
 
 export const DOCUMENTATION_D_UN_JETON_DE_LIEN = {
   type: String,
@@ -28,10 +26,6 @@ export class JetonDeLienPipe implements PipeTransform<unknown, string> {
 
 export function JetonDuLienEnRequete(forme?: RegExp): ParameterDecorator {
   return Query(PARAMETRE_DU_JETON, new JetonDeLienPipe(forme));
-}
-
-export function JetonDuLienEnChemin(): ParameterDecorator {
-  return Param(PARAMETRE_DU_JETON, new JetonDeLienPipe());
 }
 
 export function RefusDeLienDocumente(): MethodDecorator {

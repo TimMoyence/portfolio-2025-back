@@ -2,8 +2,6 @@ import { LienInvalideError } from '../errors/auth/LienInvalideError';
 
 export const PARAMETRE_DU_JETON = 'token';
 
-export const PAGE_PRIVEE_DU_TOOLKIT = '/formations/ia-solopreneurs/toolkit/';
-
 export function lienAvecJeton(base: string, jeton: string): string {
   if (!URL.canParse(base)) {
     const separateur = base.includes('?') ? '&' : '?';

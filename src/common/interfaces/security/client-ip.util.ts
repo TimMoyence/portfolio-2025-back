@@ -1,5 +1,5 @@
 import type { Request } from 'express';
-import { referentJournalisable } from '../http/requete/url-journalisable';
+import { urlJournalisable } from '../http/requete/url-journalisable';
 
 /**
  * `req.ip` est calcule par Express en fonction de `trust proxy`
@@ -30,7 +30,7 @@ export function provenanceDeLaRequete(req: Request): {
   return {
     ip: resolveClientIp(req),
     userAgent: lireEnTete(req, 'user-agent'),
-    referer: referer === null ? null : referentJournalisable(referer),
+    referer: referer === null ? null : urlJournalisable(referer),
   };
 }
 

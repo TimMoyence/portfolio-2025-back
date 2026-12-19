@@ -43,7 +43,6 @@ const SEGMENTS_D_ECRITURE_SENSIBLE: readonly string[] = [
   'auth',
   'users',
   'contacts',
-  'lead-magnets',
 ];
 
 function cheminRoute(path: string): string {

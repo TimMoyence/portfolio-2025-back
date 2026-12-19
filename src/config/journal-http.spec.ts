@@ -26,15 +26,14 @@ const JETON_FORMATEUR = 'Bearer jeton-formateur-secret';
 const JETON_PARTICIPANT = 'participant.empreinte-secrete';
 const COOKIE_REQUETE = 'refresh=cookie-secret';
 const COOKIE_REPONSE = 'refresh=cookie-renouvele-secret';
-const PAGE_DU_TOOLKIT =
-  'https://asilidesign.fr/fr/formations/ia-solopreneurs/toolkit';
+const PAGE_DE_VERIFICATION = 'https://asilidesign.fr/fr/verify-email';
 const CENSURE = '[REDACTED]';
 
 const EN_TETES_SECRETS: OutgoingHttpHeaders = {
   authorization: JETON_FORMATEUR,
   [EN_TETE_JETON]: JETON_PARTICIPANT,
   cookie: COOKIE_REQUETE,
-  referer: `${PAGE_DU_TOOLKIT}/${JETON_DE_PAGE}`,
+  referer: `${PAGE_DE_VERIFICATION}?token=${JETON_DE_PAGE}`,
 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -117,7 +116,7 @@ describe('optionsJournalHttp', () => {
       authorization: CENSURE,
       participant: CENSURE,
       cookie: CENSURE,
-      referer: `${PAGE_DU_TOOLKIT}/${CENSURE}`,
+      referer: `${PAGE_DE_VERIFICATION}?token=${CENSURE}`,
       setCookie: CENSURE,
     });
     for (const secret of [

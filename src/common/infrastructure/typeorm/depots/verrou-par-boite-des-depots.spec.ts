@@ -5,7 +5,6 @@ import {
 } from '../../../../../test/factories/formations/formation-entities.factory';
 import type { VerrouParBoite } from '../../../domain/liens/verrou-par-boite';
 import { AuditRequestsRepositoryTypeORM } from '../../../../modules/audit-requests/infrastructure/AuditRequests.repository.typeORM';
-import { LeadMagnetRequestRepositoryTypeORM } from '../../../../modules/lead-magnets/infrastructure/LeadMagnetRequest.repository.typeorm';
 
 const VERROU = 'SELECT pg_advisory_xact_lock(hashtext($1))';
 
@@ -17,13 +16,6 @@ const DEPOTS_DE_FORMULAIRE: readonly [
     'des demandes d audit',
     (manager) =>
       new AuditRequestsRepositoryTypeORM(
-        mockTypeOrmRepositoryAvecManager({}, manager),
-      ),
-  ],
-  [
-    'des demandes de boite a outils',
-    (manager) =>
-      new LeadMagnetRequestRepositoryTypeORM(
         mockTypeOrmRepositoryAvecManager({}, manager),
       ),
   ],
