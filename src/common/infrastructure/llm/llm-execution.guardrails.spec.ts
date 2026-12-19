@@ -5,7 +5,7 @@ import {
   LlmInFlightLimiter,
   withHardTimeout,
 } from './llm-execution.guardrails';
-import { simulerLHorlogeAChaqueTest } from '../../../../../../../test/helpers/temps/plancher-de-latence';
+import { simulerLHorlogeAChaqueTest } from '../../../../test/helpers/temps/plancher-de-latence';
 
 describe('llm-execution.guardrails', () => {
   describe('sur une horloge simulee', () => {

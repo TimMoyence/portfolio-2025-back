@@ -9,7 +9,7 @@ import type { AuditAutomationConfig } from '../../pipeline/audit.config';
 import {
   CHAT_OPENAI_FACTORY,
   type ChatOpenAIFactory,
-} from '../llm/chat-openai.factory';
+} from '../../../../../../common/infrastructure/llm/chat-openai.factory';
 import type {
   LangchainAuditGenerateOptions,
   LangchainAuditInput,
@@ -28,7 +28,7 @@ import {
 import {
   DeadlineBudget,
   withHardTimeout,
-} from '../llm/llm-execution.guardrails';
+} from '../../../../../../common/infrastructure/llm/llm-execution.guardrails';
 import { PROMPT_VERSION } from '../prompts/v1/audit-system-prompts';
 import { GENERATEURS_DE_SECTION } from '../section-generators/cacheable-section.generators';
 import {

@@ -9,12 +9,16 @@ import {
   resoudreConnexionRedis,
   type ConnexionRedis,
 } from '../../../../../common/infrastructure/redis/connexion-redis';
+import {
+  lireReglagesOpenAi,
+  type ReglagesOpenAi,
+} from '../../../../../common/infrastructure/llm/reglages-openai';
 
 export type AuditLlmProfile =
   | 'stability_first_sequential'
   | 'parallel_sections_v1';
 
-export interface AuditAutomationConfig {
+export interface AuditAutomationConfig extends ReglagesOpenAi {
   queueEnabled: boolean;
   queueName: string;
   queueConcurrency: number;
@@ -31,7 +35,6 @@ export interface AuditAutomationConfig {
   pageAnalyzeLimit: number;
   pageAiConcurrency: number;
   pageAiTimeoutMs: number;
-  llmModel: string;
   llmTimeoutMs: number;
   llmSummaryTimeoutMs: number;
   llmExpertTimeoutMs: number;
@@ -41,14 +44,12 @@ export interface AuditAutomationConfig {
   llmSectionTimeoutMs: number;
   llmSectionRetryMax: number;
   llmSectionRetryMinRemainingMs: number;
-  llmInflightMax: number;
   llmLanguage: string;
   pageAiCircuitBreakerMinSamples: number;
   pageAiCircuitBreakerFailureRatio: number;
   rateHourlyMin: number;
   rateHourlyMax: number;
   rateCurrency: string;
-  openAiApiKey?: string;
   anthropicApiKey?: string;
   anthropicModel: string;
   enableAnthropicCaching: boolean;
@@ -90,7 +91,6 @@ export function loadAuditAutomationConfig(): AuditAutomationConfig {
     1000,
     envInt('AUDIT_LLM_SECTION_RETRY_MIN_REMAINING_MS', 8_000),
   );
-  const llmInflightMax = Math.max(1, envInt('AUDIT_LLM_INFLIGHT_MAX', 8));
   const llmProfileCanaryPercent = borner(
     envInt('AUDIT_LLM_PROFILE_CANARY_PERCENT', 100),
     0,
@@ -107,6 +107,7 @@ export function loadAuditAutomationConfig(): AuditAutomationConfig {
   );
 
   return {
+    ...lireReglagesOpenAi(),
     queueEnabled: envBool('AUDIT_QUEUE_ENABLED', true),
     queueName: envString('AUDIT_QUEUE_NAME') ?? 'audit_requests',
     queueConcurrency: Math.max(1, envInt('AUDIT_QUEUE_CONCURRENCY', 1)),
@@ -126,7 +127,6 @@ export function loadAuditAutomationConfig(): AuditAutomationConfig {
     pageAnalyzeLimit: Math.max(1, envInt('AUDIT_PAGE_ANALYZE_LIMIT', 30)),
     pageAiConcurrency: Math.max(1, envInt('AUDIT_PAGE_AI_CONCURRENCY', 3)),
     pageAiTimeoutMs: Math.max(1000, envInt('AUDIT_PAGE_AI_TIMEOUT_MS', 8000)),
-    llmModel: envString('AUDIT_LLM_MODEL') ?? 'gpt-4o-mini',
     llmTimeoutMs,
     llmSummaryTimeoutMs,
     llmExpertTimeoutMs,
@@ -136,14 +136,12 @@ export function loadAuditAutomationConfig(): AuditAutomationConfig {
     llmSectionTimeoutMs,
     llmSectionRetryMax,
     llmSectionRetryMinRemainingMs,
-    llmInflightMax,
     llmLanguage: envString('AUDIT_LLM_LANGUAGE') ?? 'fr',
     pageAiCircuitBreakerMinSamples,
     pageAiCircuitBreakerFailureRatio,
     rateHourlyMin,
     rateHourlyMax,
     rateCurrency: envString('AUDIT_RATE_CURRENCY') ?? 'EUR',
-    openAiApiKey: envString('OPENAI_API_KEY'),
     anthropicApiKey: envString('AUDIT_ANTHROPIC_API_KEY'),
     anthropicModel: envString('AUDIT_ANTHROPIC_MODEL') ?? 'claude-sonnet-4-6',
     enableAnthropicCaching: envBool('AUDIT_ENABLE_ANTHROPIC_CACHING', true),

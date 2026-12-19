@@ -1,6 +1,6 @@
 import type { ChatOpenAI } from '@langchain/openai';
 import type { AuditLocale } from '../../../src/modules/audit-requests/domain/traitement/audit-locale.util';
-import type { ChatOpenAIFactory } from '../../../src/modules/audit-requests/infrastructure/automation/redaction/llm/chat-openai.factory';
+import type { ChatOpenAIFactory } from '../../../src/common/infrastructure/llm/chat-openai.factory';
 
 export interface SectionGeneratorArgs {
   llm: ChatOpenAI;

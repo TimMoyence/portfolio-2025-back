@@ -32,7 +32,8 @@ import { loadAuditAutomationConfig } from './infrastructure/automation/pipeline/
 import {
   CHAT_OPENAI_FACTORY,
   DefaultChatOpenAIFactory,
-} from './infrastructure/automation/redaction/llm/chat-openai.factory';
+} from '../../common/infrastructure/llm/chat-openai.factory';
+import { REGLAGES_OPENAI } from '../../common/infrastructure/llm/reglages-openai';
 import {
   ANTHROPIC_CHAT_FACTORY,
   DefaultAnthropicChatFactory,
@@ -89,6 +90,10 @@ const AUDIT_SYNTHESIS_SERVICES = [
 ];
 
 const AUDIT_LLM_ABSTRACTIONS = [
+  {
+    provide: REGLAGES_OPENAI,
+    useExisting: AUDIT_AUTOMATION_CONFIG,
+  },
   {
     provide: CHAT_OPENAI_FACTORY,
     useClass: DefaultChatOpenAIFactory,

@@ -1561,6 +1561,105 @@
         ]
       }
     },
+    "/api/v1/portfolio25/ateliers/{atelier}/epreuve": {
+      "get": {
+        "operationId": "AteliersController_demanderUneEpreuve",
+        "parameters": [
+          {
+            "name": "atelier",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpreuveResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Atelier inconnu"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "ateliers"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/ateliers/{atelier}/corrections": {
+      "post": {
+        "operationId": "AteliersController_corrigerUneReponse",
+        "parameters": [
+          {
+            "name": "atelier",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrigerUnAtelierRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/CorrectionRendueDto"
+                    },
+                    {
+                      "$ref": "#/components/schemas/CorrectionIndisponibleDto"
+                    }
+                  ],
+                  "discriminator": {
+                    "propertyName": "statut",
+                    "mapping": {
+                      "corrigee": "#/components/schemas/CorrectionRendueDto",
+                      "indisponible": "#/components/schemas/CorrectionIndisponibleDto"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Épreuve de calcul absente, fausse, expirée, déjà utilisée ou d’un autre atelier"
+          },
+          "404": {
+            "description": "Atelier inconnu"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "ateliers"
+        ]
+      }
+    },
     "/api/v1/portfolio25/formations/catalogue/{slug}": {
       "get": {
         "operationId": "FormationsCatalogController_get",
@@ -5976,6 +6075,212 @@
         "required": [
           "items",
           "next_cursor"
+        ]
+      },
+      "CritereReussiDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifiant, le même dans les deux langues"
+          },
+          "intitule": {
+            "type": "string",
+            "description": "Intitulé dans la langue de la page"
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "reussi"
+            ]
+          },
+          "citation": {
+            "type": "string",
+            "description": "Passage de la réponse, tel qu’il a été écrit"
+          }
+        },
+        "required": [
+          "id",
+          "intitule",
+          "etat",
+          "citation"
+        ]
+      },
+      "CritereARevoirDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifiant, le même dans les deux langues"
+          },
+          "intitule": {
+            "type": "string",
+            "description": "Intitulé dans la langue de la page"
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "a_revoir"
+            ]
+          },
+          "conseil": {
+            "type": "string",
+            "description": "Ce qui manque, dans la langue de la page"
+          }
+        },
+        "required": [
+          "id",
+          "intitule",
+          "etat",
+          "conseil"
+        ]
+      },
+      "CritereAVerifierDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifiant, le même dans les deux langues"
+          },
+          "intitule": {
+            "type": "string",
+            "description": "Intitulé dans la langue de la page"
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "a_verifier"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "intitule",
+          "etat"
+        ]
+      },
+      "CorrectionRendueDto": {
+        "type": "object",
+        "properties": {
+          "statut": {
+            "type": "string",
+            "enum": [
+              "corrigee"
+            ]
+          },
+          "criteres": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CritereReussiDto"
+                },
+                {
+                  "$ref": "#/components/schemas/CritereARevoirDto"
+                },
+                {
+                  "$ref": "#/components/schemas/CritereAVerifierDto"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "etat",
+                "mapping": {
+                  "reussi": "#/components/schemas/CritereReussiDto",
+                  "a_revoir": "#/components/schemas/CritereARevoirDto",
+                  "a_verifier": "#/components/schemas/CritereAVerifierDto"
+                }
+              }
+            }
+          },
+          "passagesEcartes": {
+            "description": "Phrases adressées au correcteur, non lues par l’IA",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "statut",
+          "criteres",
+          "passagesEcartes"
+        ]
+      },
+      "CorrectionIndisponibleDto": {
+        "type": "object",
+        "properties": {
+          "statut": {
+            "type": "string",
+            "enum": [
+              "indisponible"
+            ]
+          }
+        },
+        "required": [
+          "statut"
+        ]
+      },
+      "EpreuveResponseDto": {
+        "type": "object",
+        "properties": {
+          "jeton": {
+            "type": "string",
+            "description": "Jeton signé, valable dix minutes et une seule fois, à renvoyer tel quel"
+          },
+          "difficulte": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32,
+            "description": "Nombre de bits à zéro attendus en tête de SHA-256(« jeton:solution »)"
+          }
+        },
+        "required": [
+          "jeton",
+          "difficulte"
+        ]
+      },
+      "CorrigerUnAtelierRequestDto": {
+        "type": "object",
+        "properties": {
+          "website": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Champ piège anti-robot, doit rester vide"
+          },
+          "formFillDurationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Durée de saisie en ms, mesurée par le poste sur une horloge monotone"
+          },
+          "langue": {
+            "example": "fr",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Locale"
+              }
+            ]
+          },
+          "reponse": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 2000
+          },
+          "epreuve": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Jeton de l’épreuve de calcul, renvoyé tel quel"
+          },
+          "solution": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Entier n tel que SHA-256(« epreuve:n ») commence par assez de bits à zéro"
+          }
+        },
+        "required": [
+          "langue",
+          "reponse"
         ]
       },
       "PieceJointePubliqueResponseDto": {

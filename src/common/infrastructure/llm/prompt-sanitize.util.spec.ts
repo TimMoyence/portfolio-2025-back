@@ -1,7 +1,7 @@
 import {
   attendreUnSeulBlocDeDonnees,
   BALISE_FERMANTE_INJECTEE,
-} from '../../../../../../../test/helpers/appels-llm';
+} from '../../../../test/helpers/appels-llm';
 import {
   sanitizePromptInput,
   wrapUntrustedUserPayload,

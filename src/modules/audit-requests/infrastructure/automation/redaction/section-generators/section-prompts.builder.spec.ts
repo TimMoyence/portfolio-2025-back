@@ -13,7 +13,7 @@ import {
 import {
   UNTRUSTED_DATA_DISCLAIMER_EN,
   UNTRUSTED_DATA_DISCLAIMER_FR,
-} from '../../shared/texte/prompt-sanitize.util';
+} from '../../../../../../common/infrastructure/llm/prompt-sanitize.util';
 import {
   buildExpertReportSystemBlocks,
   buildSystemBlocks,

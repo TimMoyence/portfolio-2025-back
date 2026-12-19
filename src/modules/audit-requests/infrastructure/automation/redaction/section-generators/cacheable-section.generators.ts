@@ -15,7 +15,7 @@ import {
   executionSectionSchema,
   prioritySectionSchema,
 } from '../schemas/audit-report.schemas';
-import { wrapUntrustedUserPayload } from '../../shared/texte/prompt-sanitize.util';
+import { invoquerOpenAi } from '../../../../../../common/infrastructure/llm/invoquer-openai';
 import { CachingSectionRunner } from './caching-section.runner';
 import {
   buildSystemBlocks,
@@ -37,34 +37,6 @@ interface CacheableSectionArgs {
 export type ArgsDeGeneration = Omit<CacheableSectionArgs, 'retryMode'> & {
   retryMode?: boolean;
 };
-
-function buildOpenAiMessages(
-  systemBlocks: string[],
-  payload: Record<string, unknown>,
-): Array<{ role: 'system' | 'user'; content: string }> {
-  return [
-    ...systemBlocks.map((content) => ({ role: 'system' as const, content })),
-    { role: 'user' as const, content: wrapUntrustedUserPayload(payload) },
-  ];
-}
-
-export function invoquerOpenAi<T extends Record<string, unknown>>(
-  llm: ChatOpenAI,
-  schema: ZodType<T>,
-  {
-    systemBlocks,
-    payload,
-    signal,
-  }: {
-    systemBlocks: string[];
-    payload: Record<string, unknown>;
-    signal?: AbortSignal;
-  },
-): Promise<T> {
-  return llm
-    .withStructuredOutput<T>(schema)
-    .invoke(buildOpenAiMessages(systemBlocks, payload), { signal });
-}
 
 type GenerateurDeSection<T> = (
   deps: CacheableSectionDeps,

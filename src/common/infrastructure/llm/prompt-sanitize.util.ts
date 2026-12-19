@@ -1,4 +1,4 @@
-import { compacterBlancs } from '../../../../../../common/domain/texte/nettoyage/compacter-blancs';
+import { compacterBlancs } from '../../domain/texte/nettoyage/compacter-blancs';
 
 const MAX_PROMPT_INPUT_LENGTH = 500;
 

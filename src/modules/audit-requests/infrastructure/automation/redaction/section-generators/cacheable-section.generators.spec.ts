@@ -8,7 +8,7 @@ import {
   executionSectionSchema,
   prioritySectionSchema,
 } from '../schemas/audit-report.schemas';
-import { wrapUntrustedUserPayload } from '../../shared/texte/prompt-sanitize.util';
+import { wrapUntrustedUserPayload } from '../../../../../../common/infrastructure/llm/prompt-sanitize.util';
 import { GENERATEURS_DE_SECTION } from './cacheable-section.generators';
 import type { CachingSectionRunner } from './caching-section.runner';
 import { buildSystemBlocks } from './section-prompts.builder';

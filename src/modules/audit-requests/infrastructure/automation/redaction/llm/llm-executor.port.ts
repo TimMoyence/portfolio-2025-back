@@ -4,11 +4,11 @@ import type { AuditAutomationConfig } from '../../pipeline/audit.config';
 import {
   CHAT_OPENAI_FACTORY,
   type ChatOpenAIFactory,
-} from './chat-openai.factory';
+} from '../../../../../../common/infrastructure/llm/chat-openai.factory';
 import {
   getSharedLlmInFlightLimiter,
   type LlmInFlightLimiter,
-} from './llm-execution.guardrails';
+} from '../../../../../../common/infrastructure/llm/llm-execution.guardrails';
 
 export const LLM_EXECUTOR = Symbol('LLM_EXECUTOR');
 

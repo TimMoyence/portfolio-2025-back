@@ -7,13 +7,13 @@ import type { AuditAutomationConfig } from '../../pipeline/audit.config';
 import {
   type ChatOpenAIFactory,
   DefaultChatOpenAIFactory,
-} from '../llm/chat-openai.factory';
+} from '../../../../../../common/infrastructure/llm/chat-openai.factory';
 import {
   type ExpertReport,
   LangchainAuditInput,
   LangchainAuditReportService,
 } from './langchain-audit-report.service';
-import { DeadlineBudget } from '../llm/llm-execution.guardrails';
+import { DeadlineBudget } from '../../../../../../common/infrastructure/llm/llm-execution.guardrails';
 import { SharedLlmExecutor } from '../llm/llm-executor.port';
 import { ReportQualityGateService } from './report-quality-gate.service';
 import { CachingSectionRunner } from '../section-generators';

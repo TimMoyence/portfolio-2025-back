@@ -26,9 +26,9 @@ import {
 import {
   DeadlineExceededError,
   withHardTimeout,
-} from '../../redaction/llm/llm-execution.guardrails';
+} from '../../../../../../common/infrastructure/llm/llm-execution.guardrails';
 import { LlmOpenAiParLaConfig } from '../../redaction/llm/llm-executor.port';
-import { invoquerOpenAi } from '../../redaction/section-generators/cacheable-section.generators';
+import { invoquerOpenAi } from '../../../../../../common/infrastructure/llm/invoquer-openai';
 import { untrustedDataDisclaimer } from '../../redaction/section-generators/section-prompts.builder';
 import { isTimeoutError } from '../../shared/texte/error.util';
 import { localizedText } from '../../shared/texte/locale-text.util';

@@ -8,6 +8,34 @@ export function figerLHeureAChaqueTest(maintenant: Date): void {
   });
 }
 
+export function dateSeuleSimulee(depart: Date): void {
+  beforeEach(() => {
+    jest.useFakeTimers({
+      now: depart.getTime(),
+      doNotFake: [
+        'hrtime',
+        'nextTick',
+        'performance',
+        'queueMicrotask',
+        'setImmediate',
+        'clearImmediate',
+        'setInterval',
+        'clearInterval',
+        'setTimeout',
+        'clearTimeout',
+      ],
+    });
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+}
+
+export function avancerLaDateDe(dureeMs: number): void {
+  jest.setSystemTime(Date.now() + dureeMs);
+}
+
 export async function sousUneDureeDe(
   dureeMs: number,
   action: () => Promise<unknown>,
