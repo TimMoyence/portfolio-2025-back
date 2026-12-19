@@ -28,7 +28,7 @@ import { RolesGuard } from '../../../common/interfaces/auth/roles.guard';
 import { referenceAuContrat } from '../../../common/interfaces/http/schemas-du-contrat';
 import { RoutePublique } from '../../../common/interfaces/security/anti-robot/formulaire-public.decorator';
 import { ArticleContract } from '../domain/contrat/article-contract';
-import type { ArticleRecord } from '../application/articles.repository';
+import type { ArticlePublie } from '../application/articles.repository';
 import { ArticlesService } from '../application/articles.service';
 import { ArticleHmacGuard } from './article-hmac.guard';
 import {
@@ -142,11 +142,12 @@ export class ArticlesController {
     );
   }
 
-  private publicArticle(article: ArticleRecord): PublishedArticleResponseDto {
+  private publicArticle(article: ArticlePublie): PublishedArticleResponseDto {
     return {
       article_id: article.articleId,
       slug: article.slug,
       locale: article.locale,
+      locales: article.locales,
       title: article.title,
       excerpt: article.excerpt,
       content_markdown: article.contentMarkdown,

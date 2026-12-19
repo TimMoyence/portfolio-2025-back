@@ -1,30 +1,18 @@
-import { ArticleBroadcastEntity } from '../../../src/modules/articles/infrastructure/entities/article-broadcast.entity';
-import { ArticleDeliveryEntity } from '../../../src/modules/articles/infrastructure/entities/article-delivery.entity';
-import { ArticleEntity } from '../../../src/modules/articles/infrastructure/entities/article.entity';
-import { TypeOrmArticlesRepository } from '../../../src/modules/articles/infrastructure/articles.repository';
 import {
   buildArticleDeliveryWrite,
   buildArticleWrite,
 } from '../../factories/diffusion/article.factory';
+import { describeDb } from '../../helpers/base/db-integration-datasource';
 import {
-  baseMigreeDeLaSuite,
-  describeDb,
-  TOUTES_LES_MIGRATIONS,
-} from '../../helpers/base/db-integration-datasource';
+  depotDesArticles,
+  suiteDeLaDiffusion,
+} from '../../helpers/base/diffusion-en-base';
 
 const LIVRAISON = buildArticleDeliveryWrite();
 
 describeDb('Diffusion programmée à la réception (Postgres)', () => {
-  const base = baseMigreeDeLaSuite(
-    [ArticleEntity, ArticleDeliveryEntity, ArticleBroadcastEntity],
-    [TOUTES_LES_MIGRATIONS],
-  );
-  const depot = () =>
-    new TypeOrmArticlesRepository(
-      base().getRepository(ArticleEntity),
-      base().getRepository(ArticleDeliveryEntity),
-      base(),
-    );
+  const { base } = suiteDeLaDiffusion();
+  const depot = () => depotDesArticles(base());
 
   beforeEach(async () => {
     await base().query(

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { DataSource, Repository } from 'typeorm';
+import { DataSource, In, Repository } from 'typeorm';
 import { ResourceConflictError } from '../../../common/domain/errors/ResourceConflictError';
 import type { SupportedLocale } from '../../../common/domain/value-objects/LocaleCode';
 import {
@@ -11,6 +11,7 @@ import {
   type ArticleStatus,
   type ArticleWrite,
   type ArticlesRepository,
+  type LanguePubliee,
   type PagePubliee,
 } from '../application/articles.repository';
 import { ArticleBroadcastEntity } from './entities/article-broadcast.entity';
@@ -110,6 +111,13 @@ export class TypeOrmArticlesRepository
   ): Promise<ArticleRecord | null> {
     return this.articles.findOne({
       where: { slug, locale, status: 'published' },
+    });
+  }
+
+  languesPubliees(slugs: readonly string[]): Promise<LanguePubliee[]> {
+    return this.articles.find({
+      select: { slug: true, locale: true },
+      where: { slug: In(slugs), status: 'published' },
     });
   }
 

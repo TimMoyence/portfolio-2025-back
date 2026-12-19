@@ -290,6 +290,15 @@ export class PublishedArticleResponseDto {
   })
   locale: SupportedLocale;
 
+  @ApiProperty({
+    description: 'Langues où la même édition est publiée, français d’abord',
+    enum: [...LOCALES_SUPPORTEES],
+    enumName: 'Locale',
+    isArray: true,
+    example: ['fr', 'en'],
+  })
+  locales: SupportedLocale[];
+
   @ApiProperty({ example: 'L’IA à dix centimes' })
   title: string;
 

@@ -7,7 +7,10 @@ import { estEntierPositif } from '../../../common/domain/nombres/est-entier-posi
 import { InvalidInputError } from '../../../common/domain/errors/InvalidInputError';
 import { ResourceConflictError } from '../../../common/domain/errors/ResourceConflictError';
 import { ResourceNotFoundError } from '../../../common/domain/errors/ResourceNotFoundError';
-import type { SupportedLocale } from '../../../common/domain/value-objects/LocaleCode';
+import {
+  LOCALES_SUPPORTEES,
+  type SupportedLocale,
+} from '../../../common/domain/value-objects/LocaleCode';
 import {
   ArticleContract,
   type ArticleIngestEnvelope,
@@ -18,6 +21,7 @@ import { avecDatesCanoniques } from '../domain/dates-canoniques';
 import { enTexteSuivi } from '../domain/texte-suivi';
 import {
   type ArticleDeliveryRecord,
+  type ArticlePublie,
   type ArticleRecord,
   type ArticleWrite,
   ARTICLES_REPOSITORY,
@@ -59,6 +63,11 @@ export interface ArticleListQuery {
   tag?: string;
   cursor?: string;
   limit: number;
+}
+
+interface PageDArticles<T extends ArticleRecord> {
+  items: T[];
+  nextCursor: string | null;
 }
 
 export interface ArticleIngestResult {
@@ -157,10 +166,16 @@ export class ArticlesService {
     return { ...delivery, articleId: article.articleId };
   }
 
-  async listPublished(query: ArticleListQuery): Promise<{
-    items: ArticleRecord[];
-    nextCursor: string | null;
-  }> {
+  async listPublished(
+    query: ArticleListQuery,
+  ): Promise<PageDArticles<ArticlePublie>> {
+    const { items, nextCursor } = await this.lirePage(query);
+    return { items: await this.avecLangues(items), nextCursor };
+  }
+
+  private async lirePage(
+    query: ArticleListQuery,
+  ): Promise<PageDArticles<ArticleRecord>> {
     const offset = this.decodeCursor(query.cursor);
     const rows = await this.articles.listPublished({
       locale: query.locale,
@@ -179,16 +194,35 @@ export class ArticlesService {
   async getPublishedBySlug(
     slug: string,
     locale: SupportedLocale,
-  ): Promise<ArticleRecord> {
+  ): Promise<ArticlePublie> {
     const article = ArticleSlug.safeParse(slug).success
       ? await this.articles.findPublishedBySlug(slug, locale)
       : null;
     if (!article) throw new ResourceNotFoundError('Article not found');
-    return avecDatesCanoniques(article);
+    const [publie] = await this.avecLangues([avecDatesCanoniques(article)]);
+    return publie;
+  }
+
+  private async avecLangues(
+    articles: ArticleRecord[],
+  ): Promise<ArticlePublie[]> {
+    if (articles.length === 0) return [];
+    const publiees = await this.articles.languesPubliees(
+      articles.map(({ slug }) => slug),
+    );
+    return articles.map((article) => ({
+      ...article,
+      locales: LOCALES_SUPPORTEES.filter((locale) =>
+        publiees.some(
+          (publiee) =>
+            publiee.slug === article.slug && publiee.locale === locale,
+        ),
+      ),
+    }));
   }
 
   async feed(locale: SupportedLocale): Promise<string> {
-    const { items } = await this.listPublished({ locale, limit: 24 });
+    const { items } = await this.lirePage({ locale, limit: 24 });
     const xml = items
       .map(
         (article) =>

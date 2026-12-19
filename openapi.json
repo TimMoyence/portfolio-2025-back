@@ -5863,6 +5863,17 @@
               }
             ]
           },
+          "locales": {
+            "type": "array",
+            "description": "Langues où la même édition est publiée, français d’abord",
+            "example": [
+              "fr",
+              "en"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Locale"
+            }
+          },
           "title": {
             "type": "string",
             "example": "L’IA à dix centimes"
@@ -5946,6 +5957,7 @@
           "article_id",
           "slug",
           "locale",
+          "locales",
           "title",
           "excerpt",
           "content_markdown",

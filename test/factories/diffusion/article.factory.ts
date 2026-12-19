@@ -95,6 +95,7 @@ export function createMockArticlesRepository(): jest.Mocked<ArticlesRepository> 
     saveArticleAndDelivery: jest.fn(),
     listPublished: jest.fn(),
     findPublishedBySlug: jest.fn(),
+    languesPubliees: jest.fn().mockResolvedValue([]),
     findByArticleId: jest.fn(),
     listLatest: jest.fn(),
     setArticleStatus: jest.fn(),
