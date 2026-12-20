@@ -55,6 +55,13 @@ export const FORME_DES_COURS_B1 = {
   rythme: { expositionContinueMax: 6, interactives: 95, exposition: 26 },
 } as const;
 
+export const FORME_DES_COURS_B1_DE_33_ECRANS = {
+  ...FORME_DES_COURS_B1,
+  ecrans: 33,
+  minutesParActe: [45, 36, 32, 8, 0, 0],
+  rythme: { expositionContinueMax: 6, interactives: 93, exposition: 28 },
+} as const;
+
 export const CATALOGUE_ILLUSTRE_A_CINQ_PAGES = [
   'A1-02',
   'A1-04',
