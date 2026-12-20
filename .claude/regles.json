@@ -5,6 +5,12 @@
     "regle": "Le code et ses tests font foi ; ce fichier est le seul endroit où s'écrit une règle produit, et seulement si aucun test ne peut la tenir. Ni README, ni docs en prose, ni ADR, ni fiche de conception, ni commentaire ; CLAUDE.md ne fait que charger ce fichier."
   },
   {
+    "id": "gitnexus-sans-prose",
+    "domaine": "depot",
+    "regle": "L'index GitNexus se rafraîchit toujours avec --index-only : sans lui, analyze réécrit un bloc de prose dans CLAUDE.md.",
+    "verifier": ["npx gitnexus analyze --index-only"]
+  },
+  {
     "id": "contrat-unique",
     "domaine": "contrat",
     "regle": "Une règle métier se calcule ici et se sert ; le front affiche le champ servi. Un DTO qui change régénère openapi.json dans le même commit, chaque entrée et chaque sortie typée précisément.",
