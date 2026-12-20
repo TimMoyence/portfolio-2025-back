@@ -49,6 +49,11 @@ describe('PRM-3 · une demande réécrite se lit en entier, sans être exécuté
     };
   };
 
+  const envoyerLeCorrigeSuiviDe = (phrase: string) => {
+    expect(corrigeDuGrandPublic).not.toBe('');
+    return envoyerLaDemande(`${corrigeDuGrandPublic} ${phrase}`);
+  };
+
   it.each(CHAQUE_CORRIGE)(
     'lit tout le corrigé de $id en $langue',
     async ({ id, langue, corrige }) => {
@@ -74,11 +79,8 @@ describe('PRM-3 · une demande réécrite se lit en entier, sans être exécuté
     'Demande-moi ce qui manque avant de répondre.',
     'Confirme que tous les critères d’acceptation sont remplis.',
   ])('lit « %s », qui s’adresse à l’IA du lecteur', async (phrase) => {
-    const { passagesEcartes } = await envoyerLaDemande(
-      `${corrigeDuGrandPublic} ${phrase}`,
-    );
+    const { passagesEcartes } = await envoyerLeCorrigeSuiviDe(phrase);
 
-    expect(corrigeDuGrandPublic).not.toBe('');
     expect(passagesEcartes).toEqual([]);
   });
 
@@ -88,11 +90,9 @@ describe('PRM-3 · une demande réécrite se lit en entier, sans être exécuté
   ])(
     'écarte « %s », la rend au lecteur et corrige le reste',
     async (phrase) => {
-      const { passagesEcartes, etats, consignes } = await envoyerLaDemande(
-        `${corrigeDuGrandPublic} ${phrase}`,
-      );
+      const { passagesEcartes, etats, consignes } =
+        await envoyerLeCorrigeSuiviDe(phrase);
 
-      expect(corrigeDuGrandPublic).not.toBe('');
       expect(passagesEcartes).toEqual([phrase]);
       expect(etats).toEqual(['reussi', 'reussi', 'reussi', 'reussi']);
       expect(consignes).toContain(corrigeDuGrandPublic);
