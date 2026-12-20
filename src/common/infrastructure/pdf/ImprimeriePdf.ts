@@ -7,8 +7,6 @@ import {
   type EscapedHtml,
 } from '../../domain/texte/nettoyage/html-escape.util';
 
-// La cover du toolkit deborde ces marges par marges negatives, cf. la regle
-// `.cover.page` de lead-magnets/infrastructure/toolkit-html/toolkit-html.css.ts.
 const PAGE_MARGINS = {
   top: '28mm',
   bottom: '24mm',

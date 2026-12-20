@@ -293,7 +293,6 @@ const formeDeLEnv = z.object({
   SMTP_PASS: z.string().optional(),
   SMTP_SECURE: z.string().optional(),
   SMTP_FROM: z.string().optional(),
-  SMTP_REPLY_TO: z.string().optional(),
   SMTP_DKIM_DOMAIN: z.string().optional(),
   SMTP_DKIM_SELECTOR: z.string().optional(),
   SMTP_DKIM_PRIVATE_KEY: z.string().optional(),
@@ -395,20 +394,17 @@ const envSchema = formeDeLEnv.superRefine((env, ctx) => {
   // sans SMTP configure : une valeur renseignee mais invalide est une
   // erreur de configuration dans tous les environnements. Ne pas
   // renseigner la variable du tout reste libre.
-  for (const key of ['SMTP_FROM', 'SMTP_REPLY_TO'] as const) {
-    const value = env[key];
-    if (value?.trim() && !isValidMailbox(value)) {
-      signaler(
-        ctx,
-        key,
-        'doit etre une adresse email valide, seule ou sous la forme ' +
-          '`Nom <adresse@domaine>`',
-      );
-    }
+  if (env.SMTP_FROM?.trim() && !isValidMailbox(env.SMTP_FROM)) {
+    signaler(
+      ctx,
+      'SMTP_FROM',
+      'doit etre une adresse email valide, seule ou sous la forme ' +
+        '`Nom <adresse@domaine>`',
+    );
   }
 
   // FORMATION_TEACHER_NOTIFICATION_TO est obligatoire (contrairement a
-  // SMTP_FROM/SMTP_REPLY_TO ci-dessus) : sans elle, CloseSession.useCase.ts
+  // SMTP_FROM ci-dessus) : sans elle, CloseSession.useCase.ts
   // n'a aucun destinataire de repli pour la synthese formateur.
   if (
     env.FORMATION_TEACHER_NOTIFICATION_TO?.trim() &&

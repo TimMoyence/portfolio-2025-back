@@ -4,7 +4,6 @@ import {
   questionsDuCours,
 } from '../../../../src/modules/formations/domain/cours/structure/Cours';
 import type { ContenuDeCours } from '../../../../src/modules/formations/domain/cours/stockage/CoursStocke';
-import { piecesJointesDuDocument } from './conception-de-cours';
 import {
   formulesAltereesALaPublication,
   type PiegesParQuestion,
@@ -37,23 +36,6 @@ export function piecesJointesDuCours(cours: Cours): PieceJointeDuCours[] {
           },
         ],
   );
-}
-
-export function attendreLesPiecesJointesDuDocument(
-  cours: Cours,
-  document: string,
-  fichiers: readonly string[],
-): void {
-  const jointes = piecesJointesDuCours(cours);
-  const attendues = piecesJointesDuDocument(document);
-
-  expect(jointes.map(({ fichier }) => fichier)).toEqual(fichiers);
-  expect(jointes.map(({ ecran, diffusion }) => ({ ecran, diffusion }))).toEqual(
-    attendues.map(({ ecran, diffusion }) => ({ ecran, diffusion })),
-  );
-  attendues.forEach(({ motif }, rang) => {
-    expect(jointes[rang].fichier.split('/').at(-1)).toMatch(motif);
-  });
 }
 
 export function tolerancesDuCours(cours: Cours): Record<string, unknown> {

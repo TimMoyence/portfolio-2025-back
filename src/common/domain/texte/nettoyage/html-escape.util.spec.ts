@@ -94,14 +94,12 @@ describe('escapeUrl — schemas admis', () => {
     );
   });
 
-  it.each([
-    '/formations/ia-solopreneurs/toolkit',
-    '../x',
-    '#ancre',
-    'page.html',
-  ])('laisse passer la reference relative %s', (url) => {
-    expect(lienVers(url)).toBe(ancre(url));
-  });
+  it.each(['/formations/automatiser-avec-ia', '../x', '#ancre', 'page.html'])(
+    'laisse passer la reference relative %s',
+    (url) => {
+      expect(lienVers(url)).toBe(ancre(url));
+    },
+  );
 
   it("echappe les metacaracteres d'une URL admise (pas de sortie d'attribut)", () => {
     expect(lienVers('https://asilidesign.fr/?a="onmouseover="alert(1)')).toBe(

@@ -13,9 +13,6 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   sonarjs.configs.recommended,
-  // --- Garde-fou C2 : no-extraneous-dependencies --------------------------
-  // Detecte tout import valeur depuis un package absent de
-  // dependencies/devDependencies (cf bug express cdf24cb).
   {
     plugins: { 'import-x': importPlugin },
     settings: {
@@ -86,17 +83,6 @@ export default tseslint.config(
       '@typescript-eslint/no-unsafe-return': 'off',
     },
   },
-  // --- Guardrails C4b : split langchain-audit-report ---------------------
-  // Les fichiers `automation/langchain-*` autres que l'orchestrateur ne
-  // doivent pas importer depuis l'orchestrateur (evite les cycles et
-  // garde une dependance unidirectionnelle helpers -> orchestrateur).
-  //
-  // Exemption `langchain-fallback-report.builder.ts` : ce builder genere
-  // des rapports deterministes quand le LLM echoue, et a besoin du type
-  // `ExpertReport` derive de Zod (`z.infer<typeof expertReportSchema>`)
-  // qui vit dans l'orchestrateur. Le deplacer vers `contracts/` casserait
-  // l'invariant "contracts Zod-free" (Pass 2 NF-1). Le builder est donc
-  // exempte volontairement.
   {
     files: [
       'src/modules/audit-requests/infrastructure/automation/redaction/rapport/langchain-*.ts',

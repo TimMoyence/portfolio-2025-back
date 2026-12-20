@@ -2,7 +2,7 @@ import { compacterBlancs } from '../../../../../../common/domain/texte/nettoyage
 import { tronquer } from '../../../../../../common/domain/texte/formats/tronquer';
 import type { LangchainAuditInput } from '../rapport/langchain-audit-report.service';
 import type { FanoutSectionName } from '../schemas/audit-report.schemas';
-import { sanitizePromptInput } from '../../shared/texte/prompt-sanitize.util';
+import { sanitizePromptInput } from '../../../../../../common/infrastructure/llm/prompt-sanitize.util';
 
 export type LlmPayloadProfile = 'summary' | 'expert' | 'expert_compact';
 

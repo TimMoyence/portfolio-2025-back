@@ -1,5 +1,4 @@
 import {
-  adresseDeReponse,
   destinataireDesNotifications,
   destinataireDesRapportsDAudit,
   expediteurDesCourriels,
@@ -11,14 +10,6 @@ describe('adresses de courriel', () => {
       'Asili <a@b.fr>',
     );
     expect(expediteurDesCourriels({ SMTP_FROM: '  ' })).toBeUndefined();
-  });
-
-  it('répond à SMTP_REPLY_TO ou, à défaut, au contact du site', () => {
-    expect(adresseDeReponse({ SMTP_REPLY_TO: 'r@b.fr' })).toBe('r@b.fr');
-    expect(adresseDeReponse({ SMTP_REPLY_TO: '' })).toBe(
-      'contact@asilidesign.fr',
-    );
-    expect(adresseDeReponse({})).toBe('contact@asilidesign.fr');
   });
 
   it('notifie CONTACT_NOTIFICATION_TO', () => {

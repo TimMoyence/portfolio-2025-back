@@ -763,81 +763,6 @@
         ]
       }
     },
-    "/api/v1/portfolio25/lead-magnets/formations-toolkit": {
-      "post": {
-        "operationId": "LeadMagnetsController_create",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RequestToolkitRequestDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LeadMagnetResponseDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Validation echouee"
-          },
-          "429": {
-            "description": "Trop de requetes"
-          }
-        },
-        "summary": "Demander la boite a outils IA par email (acces public, 3 req/h)",
-        "tags": [
-          "lead-magnets"
-        ]
-      }
-    },
-    "/api/v1/portfolio25/lead-magnets/toolkit/{token}": {
-      "get": {
-        "operationId": "LeadMagnetsController_getByToken",
-        "parameters": [
-          {
-            "name": "token",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ToolkitPageResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Lien invalide ou expiré."
-          },
-          "429": {
-            "description": "Trop de requetes"
-          }
-        },
-        "summary": "Recuperer le contenu personnalise du guide par token (acces public, 10 req/min)",
-        "tags": [
-          "lead-magnets"
-        ]
-      }
-    },
     "/api/v1/portfolio25/newsletter/subscribe": {
       "post": {
         "operationId": "NewsletterController_subscribe",
@@ -947,44 +872,6 @@
         "summary": "Se desabonner par son lien, depuis la page ou en un clic (RFC 8058)",
         "tags": [
           "newsletter"
-        ]
-      }
-    },
-    "/api/v1/portfolio25/presentations/{slug}/interactions": {
-      "get": {
-        "operationId": "PresentationsController_getInteractions",
-        "parameters": [
-          {
-            "name": "slug",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "example": "ia-solopreneurs",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PresentationInteractionsResponseDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Présentation introuvable"
-          },
-          "429": {
-            "description": "Trop de requetes"
-          }
-        },
-        "summary": "Récupérer les interactions d'une présentation par slug",
-        "tags": [
-          "presentations"
         ]
       }
     },
@@ -1558,6 +1445,105 @@
         "summary": "Lire un article publié",
         "tags": [
           "articles"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/ateliers/{atelier}/epreuve": {
+      "get": {
+        "operationId": "AteliersController_demanderUneEpreuve",
+        "parameters": [
+          {
+            "name": "atelier",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EpreuveResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Atelier inconnu"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "ateliers"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/ateliers/{atelier}/corrections": {
+      "post": {
+        "operationId": "AteliersController_corrigerUneReponse",
+        "parameters": [
+          {
+            "name": "atelier",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CorrigerUnAtelierRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/CorrectionRendueDto"
+                    },
+                    {
+                      "$ref": "#/components/schemas/CorrectionIndisponibleDto"
+                    }
+                  ],
+                  "discriminator": {
+                    "propertyName": "statut",
+                    "mapping": {
+                      "corrigee": "#/components/schemas/CorrectionRendueDto",
+                      "indisponible": "#/components/schemas/CorrectionIndisponibleDto"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Épreuve de calcul absente, fausse, expirée, déjà utilisée ou d’un autre atelier"
+          },
+          "404": {
+            "description": "Atelier inconnu"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "ateliers"
         ]
       }
     },
@@ -4693,309 +4679,6 @@
           "pillarScores"
         ]
       },
-      "FormationDeLaBoite": {
-        "type": "string",
-        "enum": [
-          "ia-solopreneurs"
-        ]
-      },
-      "RequestToolkitRequestDto": {
-        "type": "object",
-        "properties": {
-          "website": {
-            "type": "string",
-            "maxLength": 200,
-            "description": "Champ piège anti-robot, doit rester vide"
-          },
-          "formFillDurationMs": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Durée de saisie en ms, mesurée par le poste sur une horloge monotone"
-          },
-          "firstName": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 50,
-            "example": "Marie"
-          },
-          "email": {
-            "type": "string",
-            "pattern": "^(?=[^@]{1,64}@)(?=.{1,254}$)[A-Za-z0-9!#$%&'*+/=?^_`{|}~\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFEFE\\uFF00-\\uFFEF-]+(?:\\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFEFE\\uFF00-\\uFFEF-]+)*@(?:[A-Za-z0-9\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFEFE\\uFF00\\uFF5F-\\uFFF8\\uFFFC-\\uFFFF](?:[A-Za-z0-9\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFEFE\\uFF00\\uFF5F-\\uFFF8\\uFFFC-\\uFFFF-]{0,61}[A-Za-z0-9\\u00A1-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFEFE\\uFF00\\uFF5F-\\uFFF8\\uFFFC-\\uFFFF])?\\.)+(?:[A-Za-z\\u00A1-\\u00A8\\u00AA-\\u00AC\\u00AE-\\u05FF\\u0606-\\u061B\\u061D-\\u06DC\\u06DE-\\u070E\\u0710-\\u088F\\u0892-\\u08E1\\u08E3-\\u167F\\u1681-\\u180D\\u180F-\\u1FFF\\u2010-\\u2027\\u2030-\\u205E\\u2065\\u2070-\\u2FFF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFEFE\\uFF00\\uFF5F-\\uFFEF]{2,63}|xn--[A-Za-z0-9-]{2,59})$",
-            "example": "marie@example.com"
-          },
-          "formationSlug": {
-            "example": "ia-solopreneurs",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FormationDeLaBoite"
-              }
-            ]
-          },
-          "termsVersion": {
-            "type": "string",
-            "example": "2026-04-10",
-            "minLength": 1,
-            "maxLength": 50
-          },
-          "termsLocale": {
-            "example": "fr",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Locale"
-              }
-            ]
-          },
-          "termsAcceptedAt": {
-            "format": "date-time",
-            "type": "string",
-            "example": "2026-04-10T10:00:00.000Z"
-          }
-        },
-        "required": [
-          "firstName",
-          "email",
-          "formationSlug",
-          "termsVersion",
-          "termsLocale",
-          "termsAcceptedAt"
-        ]
-      },
-      "LeadMagnetResponseDto": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string",
-            "example": "Votre boite a outils a ete envoyee a marie@example.com"
-          },
-          "accessToken": {
-            "type": "string",
-            "example": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-            "description": "Token d'acces a la page personnalisee du guide"
-          }
-        },
-        "required": [
-          "message"
-        ]
-      },
-      "ToolkitRecapDto": {
-        "type": "object",
-        "properties": {
-          "firstName": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "firstName"
-        ]
-      },
-      "CheatsheetEntryDto": {
-        "type": "object",
-        "properties": {
-          "tool": {
-            "type": "string"
-          },
-          "category": {
-            "type": "string"
-          },
-          "price": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string"
-          },
-          "tip": {
-            "type": "string"
-          },
-          "decision": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "tool",
-          "category",
-          "price",
-          "url",
-          "tip",
-          "decision"
-        ]
-      },
-      "NiveauIa": {
-        "type": "string",
-        "enum": [
-          "debutant",
-          "intermediaire",
-          "avance"
-        ]
-      },
-      "PromptEntryDto": {
-        "type": "object",
-        "properties": {
-          "category": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "level": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/NiveauIa"
-              }
-            ]
-          },
-          "prompt": {
-            "type": "string"
-          },
-          "tool": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "example": {
-            "type": "string"
-          },
-          "tip": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "category",
-          "title",
-          "level",
-          "prompt",
-          "tool",
-          "description",
-          "example",
-          "tip"
-        ]
-      },
-      "WorkflowStepDto": {
-        "type": "object",
-        "properties": {
-          "step": {
-            "type": "integer"
-          },
-          "action": {
-            "type": "string"
-          },
-          "tool": {
-            "type": "string"
-          },
-          "detail": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "step",
-          "action",
-          "tool",
-          "detail"
-        ]
-      },
-      "WorkflowEntryDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "setupTime": {
-            "type": "string"
-          },
-          "monthlyCost": {
-            "type": "number"
-          },
-          "steps": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WorkflowStepDto"
-            }
-          },
-          "tools": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "title",
-          "description",
-          "setupTime",
-          "monthlyCost",
-          "steps",
-          "tools"
-        ]
-      },
-      "TemplateEntryDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "platform": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "minBudget": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "name",
-          "platform",
-          "url",
-          "description",
-          "minBudget"
-        ]
-      },
-      "ToolkitPageResponseDto": {
-        "type": "object",
-        "properties": {
-          "recap": {
-            "$ref": "#/components/schemas/ToolkitRecapDto"
-          },
-          "cheatsheet": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CheatsheetEntryDto"
-            }
-          },
-          "prompts": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PromptEntryDto"
-            }
-          },
-          "workflows": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WorkflowEntryDto"
-            }
-          },
-          "templates": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TemplateEntryDto"
-            }
-          }
-        },
-        "required": [
-          "recap",
-          "cheatsheet",
-          "prompts",
-          "workflows",
-          "templates"
-        ]
-      },
       "SubscribeNewsletterRequestDto": {
         "type": "object",
         "properties": {
@@ -5082,111 +4765,6 @@
         },
         "required": [
           "status"
-        ]
-      },
-      "PollInteractionDto": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "poll"
-            ]
-          },
-          "question": {
-            "type": "string"
-          },
-          "options": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "multiSelect": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "type",
-          "question",
-          "options"
-        ]
-      },
-      "ReflectionInteractionDto": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "reflection"
-            ]
-          },
-          "question": {
-            "type": "string"
-          },
-          "placeholder": {
-            "type": "string"
-          },
-          "rows": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "type",
-          "question",
-          "placeholder"
-        ]
-      },
-      "SlideInteractionsDto": {
-        "type": "object",
-        "properties": {
-          "present": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PollInteractionDto"
-            }
-          },
-          "scroll": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ReflectionInteractionDto"
-            }
-          }
-        }
-      },
-      "PresentationInteractionsResponseDto": {
-        "type": "object",
-        "properties": {
-          "slug": {
-            "type": "string",
-            "example": "ia-solopreneurs"
-          },
-          "interactions": {
-            "type": "object",
-            "additionalProperties": {
-              "$ref": "#/components/schemas/SlideInteractionsDto"
-            },
-            "description": "Map slideId → SlideInteractions (present + scroll)",
-            "example": {
-              "accroche": {
-                "present": [
-                  {
-                    "type": "poll",
-                    "question": "Qui utilise déjà l'IA ?",
-                    "options": [
-                      "ChatGPT",
-                      "Claude",
-                      "Gemini"
-                    ]
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "required": [
-          "slug",
-          "interactions"
         ]
       },
       "StatutDArticle": {
@@ -5988,6 +5566,212 @@
         "required": [
           "items",
           "next_cursor"
+        ]
+      },
+      "CritereReussiDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifiant, le même dans les deux langues"
+          },
+          "intitule": {
+            "type": "string",
+            "description": "Intitulé dans la langue de la page"
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "reussi"
+            ]
+          },
+          "citation": {
+            "type": "string",
+            "description": "Passage de la réponse, tel qu’il a été écrit"
+          }
+        },
+        "required": [
+          "id",
+          "intitule",
+          "etat",
+          "citation"
+        ]
+      },
+      "CritereARevoirDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifiant, le même dans les deux langues"
+          },
+          "intitule": {
+            "type": "string",
+            "description": "Intitulé dans la langue de la page"
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "a_revoir"
+            ]
+          },
+          "conseil": {
+            "type": "string",
+            "description": "Ce qui manque, dans la langue de la page"
+          }
+        },
+        "required": [
+          "id",
+          "intitule",
+          "etat",
+          "conseil"
+        ]
+      },
+      "CritereAVerifierDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identifiant, le même dans les deux langues"
+          },
+          "intitule": {
+            "type": "string",
+            "description": "Intitulé dans la langue de la page"
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "a_verifier"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "intitule",
+          "etat"
+        ]
+      },
+      "CorrectionRendueDto": {
+        "type": "object",
+        "properties": {
+          "statut": {
+            "type": "string",
+            "enum": [
+              "corrigee"
+            ]
+          },
+          "criteres": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CritereReussiDto"
+                },
+                {
+                  "$ref": "#/components/schemas/CritereARevoirDto"
+                },
+                {
+                  "$ref": "#/components/schemas/CritereAVerifierDto"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "etat",
+                "mapping": {
+                  "reussi": "#/components/schemas/CritereReussiDto",
+                  "a_revoir": "#/components/schemas/CritereARevoirDto",
+                  "a_verifier": "#/components/schemas/CritereAVerifierDto"
+                }
+              }
+            }
+          },
+          "passagesEcartes": {
+            "description": "Phrases adressées au correcteur, non lues par l’IA",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "statut",
+          "criteres",
+          "passagesEcartes"
+        ]
+      },
+      "CorrectionIndisponibleDto": {
+        "type": "object",
+        "properties": {
+          "statut": {
+            "type": "string",
+            "enum": [
+              "indisponible"
+            ]
+          }
+        },
+        "required": [
+          "statut"
+        ]
+      },
+      "EpreuveResponseDto": {
+        "type": "object",
+        "properties": {
+          "jeton": {
+            "type": "string",
+            "description": "Jeton signé, valable dix minutes et une seule fois, à renvoyer tel quel"
+          },
+          "difficulte": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32,
+            "description": "Nombre de bits à zéro attendus en tête de SHA-256(« jeton:solution »)"
+          }
+        },
+        "required": [
+          "jeton",
+          "difficulte"
+        ]
+      },
+      "CorrigerUnAtelierRequestDto": {
+        "type": "object",
+        "properties": {
+          "website": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Champ piège anti-robot, doit rester vide"
+          },
+          "formFillDurationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Durée de saisie en ms, mesurée par le poste sur une horloge monotone"
+          },
+          "langue": {
+            "example": "fr",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Locale"
+              }
+            ]
+          },
+          "reponse": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 2000
+          },
+          "epreuve": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Jeton de l’épreuve de calcul, renvoyé tel quel"
+          },
+          "solution": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Entier n tel que SHA-256(« epreuve:n ») commence par assez de bits à zéro"
+          }
+        },
+        "required": [
+          "langue",
+          "reponse"
         ]
       },
       "PieceJointePubliqueResponseDto": {

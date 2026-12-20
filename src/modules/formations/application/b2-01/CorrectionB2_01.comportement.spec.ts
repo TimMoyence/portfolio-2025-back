@@ -70,7 +70,7 @@ function confusionsDe(envoi: Record<string, string>): Record<string, string> {
 }
 
 describe('A4-02 — correction serveur de la tâche de tableur 1 (AC-11)', () => {
-  it('recalcule les 17 valeurs du § 5.6 depuis le plan et les formules de référence', () => {
+  it('recalcule les 17 valeurs depuis le plan et les formules de référence', () => {
     const plan = FEUILLE.plan;
     const cellules = { ...plan.cellules, ...envoiDeReference() };
 
@@ -176,7 +176,7 @@ describe('A4-05 — correction serveur de la tâche de tableur 2', () => {
     { prix: 20.7, indice: 103.5 },
   ];
 
-  it('accepte les huit saisies attendues du § 5.6', () => {
+  it('accepte les huit saisies attendues', () => {
     attendreProductionReussie(corrigerTableau(TABLEAU, attendues), 8);
   });
 

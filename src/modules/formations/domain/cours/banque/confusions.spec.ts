@@ -637,7 +637,7 @@ describe('CONCEPTS', () => {
     ]);
   });
 
-  it('ajoute aux sept concepts existants les sept concepts de la V3 (§ 5.9)', () => {
+  it('ajoute aux sept concepts existants les sept concepts de la V3', () => {
     expect(CONCEPTS_DU_B2_01).toEqual([
       'proportion',
       'pourcentage',
@@ -989,7 +989,7 @@ describe('CONFUSIONS', () => {
     attendreDansLaBanque(CONFUSIONS_DU_B2_05);
   });
 
-  it('conserve les huit confusions existantes et ajoute les vingt-neuf de la V3 (§ 5.9)', () => {
+  it('conserve les huit confusions existantes et ajoute les vingt-neuf de la V3', () => {
     attendreDansLaBanque(CONFUSIONS_AJOUTEES_PAR_LA_V3);
     expect(Object.keys(CONFUSIONS).slice(0, 8)).toEqual([
       'hausse-baisse-symetriques',

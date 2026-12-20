@@ -57,11 +57,7 @@ const MOTS_DU_COURS =
   /connecteur|vérité|vrai|faux|implication|équivalen|négation|contraire|prédicat|quantificateur|pour tout|il existe|morgan|condition|proposition|\d/i;
 
 fiche.decrireLaFicheDuCours('B1-05', COURS, {
-  ...fiche.FORME_DES_COURS_B1,
-  conception: 'b1/cours-b1-05-conception.md',
-  ecrans: 33,
-  minutesParActe: [45, 36, 32, 8, 0, 0],
-  rythme: { expositionContinueMax: 6, interactives: 93, exposition: 28 },
+  ...fiche.FORME_DES_COURS_B1_DE_33_ECRANS,
   noteesParType: [12, 2, 0, 1, 0],
   enigmes: 0,
   rappels: 12,

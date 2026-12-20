@@ -163,16 +163,6 @@ describe('validateEnv', () => {
         expect(() => validateEnv(env)).not.toThrow();
       },
     );
-
-    it('devrait rejeter un SMTP_REPLY_TO malforme', () => {
-      const env = buildValidEnv({
-        ...SMTP_CONFIGURED,
-        SMTP_FROM: 'contact@asilidesign.fr',
-        SMTP_REPLY_TO: 'pas-une-adresse',
-      });
-
-      expect(() => validateEnv(env)).toThrow('SMTP_REPLY_TO');
-    });
   });
 
   it('devrait lancer une erreur si DB_HOST est manquant (aucun alias)', () => {

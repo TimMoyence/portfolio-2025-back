@@ -17,13 +17,13 @@ import {
 } from '../../../../domain/traitement/audit-locale.util';
 import { nonVerifiable } from '../../../../domain/score/non-verifiable';
 import { PILLAR_KEYS } from '../../../../domain/score/Piliers';
-import { withHardTimeout } from '../llm/llm-execution.guardrails';
+import { withHardTimeout } from '../../../../../../common/infrastructure/llm/llm-execution.guardrails';
 import { LlmOpenAiParLaConfig } from '../llm/llm-executor.port';
 import { validateClientReport } from '../report-quality-gate/tier-validators';
 import { reportSeveritySchema } from '../schemas/audit-report.schemas';
-import { invoquerOpenAi } from '../section-generators/cacheable-section.generators';
+import { invoquerOpenAi } from '../../../../../../common/infrastructure/llm/invoquer-openai';
 import { untrustedDataDisclaimer } from '../section-generators/section-prompts.builder';
-import { sanitizePromptInput } from '../../shared/texte/prompt-sanitize.util';
+import { sanitizePromptInput } from '../../../../../../common/infrastructure/llm/prompt-sanitize.util';
 import { impactLocalise } from '../../shared/texte/finding-priority.util';
 import { localizedText } from '../../shared/texte/locale-text.util';
 import { parGraviteDecroissante } from '../../shared/texte/severity.util';

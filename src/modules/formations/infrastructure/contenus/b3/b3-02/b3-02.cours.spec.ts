@@ -1,4 +1,3 @@
-import { lireConception } from '../../../../../../../test/helpers/formations/cours/conception-de-cours';
 import * as fiche from '../../../../../../../test/helpers/formations/cours/fiche-de-cours';
 import * as feuille from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
 import * as relecture from '../../../../../../../test/helpers/formations/cours/gardes-de-relecture';
@@ -38,7 +37,6 @@ import {
 } from './b3-02.briques';
 
 const COURS = buildCoursDuContenu(COURS_B3_02);
-const DOCUMENT = lireConception('b3/cours-b3-02-conception.md');
 const QUESTIONS = Object.keys(SOURCES_B3_02) as QuestionChiffreeB302[];
 const SEUIL_D_UNE_VALEUR_RECONNAISSABLE = 10;
 const FICHES_RECAP = ['B3-02-A2-18-FICHE-RECAP-1', 'B3-02-A2-19-FICHE-RECAP-2'];
@@ -90,7 +88,6 @@ function pagesDeFormules() {
 }
 
 fiche.decrireLaFicheDuCours('B3-02', COURS, {
-  conception: 'b3/cours-b3-02-conception.md',
   ecrans: 36,
   dureeMinutes: 156,
   minutesParActe: [57, 57, 42, 0, 0, 0],
@@ -142,7 +139,7 @@ fiche.decrireLaFicheDuCours('B3-02', COURS, {
 });
 
 describe('B3-02 — les valeurs du B3-01, servies telles quelles', () => {
-  it('B302-M3 · sert à chaque question chiffrée la valeur et les pièges de sa question source du § 5.1', () => {
+  it('B302-M3 · sert à chaque question chiffrée la valeur et les pièges de sa question source', () => {
     fiche.attendreLesNumeriques(
       COURS,
       Object.fromEntries(
@@ -163,26 +160,6 @@ describe('B3-02 — les valeurs du B3-01, servies telles quelles', () => {
         QUESTIONS.map((id) => [id, TOLERANCES_B3_01[SOURCES_B3_02[id]]]),
       ),
     );
-  });
-
-  it('B302-M3 · associe chaque question du § 5.1 à la question source qu’il nomme', () => {
-    const lignes = DOCUMENT.split('\n').filter((ligne) =>
-      /^\| `b3-02-a\d-[^`]+` +\| `b3-01-/.test(ligne),
-    );
-
-    expect(
-      Object.fromEntries(
-        lignes.map((ligne) => {
-          const [question, source] = [...ligne.matchAll(/`([^`]+)`/g)].map(
-            ([, code]) => code,
-          );
-          return [question, source];
-        }),
-      ),
-    ).toEqual({
-      ...SOURCES_B3_02,
-      [MEILLEUR_TRIMESTRE_B3_02]: 'b3-01-a2-meilleur-trimestre',
-    });
   });
 
   it('B302-M3 · fait voter le meilleur trimestre sur le trimestre du jeu', () => {
@@ -344,11 +321,11 @@ describe('B3-02 — les pages de formules', () => {
   });
 });
 
-describe('B3-02 — pièces jointes du § 8.2', () => {
+describe('B3-02 — pièces jointes', () => {
   const jointes = relecture.piecesJointesDuCours(COURS);
 
-  it('B302-M4 · joint chaque classeur du B3-01 à son écran, dans la diffusion prévue', () => {
-    relecture.attendreLesPiecesJointesDuDocument(COURS, DOCUMENT, [
+  it('B302-M4 · joint les classeurs du B3-01 et les fiches récap dans l’ordre des écrans', () => {
+    expect(jointes.map(({ fichier }) => fichier)).toEqual([
       CLASSEURS_B3_01.brut,
       CLASSEURS_B3_01.repriseActe2,
       CLASSEURS_B3_01.repriseActe3,

@@ -1,1 +1,1 @@
-@AGENTS.md
+@.claude/regles.json

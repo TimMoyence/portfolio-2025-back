@@ -19,7 +19,7 @@ import {
   ClientReportContext,
   LangchainClientReportService,
 } from './langchain-client-report.service';
-import { UNTRUSTED_DATA_DISCLAIMER_FR } from '../../shared/texte/prompt-sanitize.util';
+import { UNTRUSTED_DATA_DISCLAIMER_FR } from '../../../../../../common/infrastructure/llm/prompt-sanitize.util';
 
 interface ClientReportTestable {
   generate: LangchainClientReportService['generate'];

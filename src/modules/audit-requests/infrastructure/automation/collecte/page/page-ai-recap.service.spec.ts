@@ -19,7 +19,7 @@ import type { AuditLocale } from '../../../../domain/traitement/audit-locale.uti
 import { nonVerifiable } from '../../../../domain/score/non-verifiable';
 import type { AuditAutomationConfig } from '../../pipeline/audit.config';
 import { PageAiRecapService } from './page-ai-recap.service';
-import { UNTRUSTED_DATA_DISCLAIMER_EN } from '../../shared/texte/prompt-sanitize.util';
+import { UNTRUSTED_DATA_DISCLAIMER_EN } from '../../../../../../common/infrastructure/llm/prompt-sanitize.util';
 import type { UrlIndexabilityResult } from '../ia/url-indexability.service';
 
 describe('PageAiRecapService', () => {

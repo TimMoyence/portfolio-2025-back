@@ -36,8 +36,6 @@ const colonne = (onglet: OngletCanonique, nom: string) =>
   onglet.lignes.map((ligne) => ligne[onglet.colonnes.indexOf(nom)]);
 
 fiche.decrireLaFicheDuCours('B3-04', COURS, {
-  conception: 'b3/cours-b3-04-conception.md',
-  valeurs: VALEURS_B3_04,
   comptages: QUESTIONS_CHIFFREES_B3_04,
   ecrans: 34,
   dureeMinutes: 180,

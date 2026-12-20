@@ -28,7 +28,6 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
 
-# Chromium + dependances graphiques pour Puppeteer (generation PDF)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     chromium \
     fonts-liberation \
@@ -53,11 +52,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 ENV DBIP_CITY_MMDB=/app/dbip-city-lite.mmdb
 
-# 1) Créer user + group explicitement (évite le souci "group missing")
 RUN groupadd --gid 1001 nodeuser \
  && useradd  --uid 1001 --gid 1001 --system --create-home nodeuser
 
-# 2) Copier en assignant le owner directement (pas de chown récursif)
 COPY --from=production-deps --chown=nodeuser:nodeuser /app/node_modules ./node_modules
 COPY --chown=nodeuser:nodeuser package.json pnpm-lock.yaml ./
 COPY --from=build --chown=nodeuser:nodeuser /app/dist ./dist

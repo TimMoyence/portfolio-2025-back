@@ -7,7 +7,7 @@ import {
 } from '../llm/anthropic-chat.factory';
 import { invokeAnthropicStructuredSection } from '../llm/anthropic-section-synthesis.util';
 import type { AuditAutomationConfig } from '../../pipeline/audit.config';
-import { wrapUntrustedUserPayload } from '../../shared/texte/prompt-sanitize.util';
+import { wrapUntrustedUserPayload } from '../../../../../../common/infrastructure/llm/prompt-sanitize.util';
 
 export interface CachingSectionParams<T> {
   section: string;

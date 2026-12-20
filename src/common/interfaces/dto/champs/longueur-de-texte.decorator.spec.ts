@@ -115,7 +115,6 @@ describe('bornes de longueur des saisies', () => {
       expect.arrayContaining([
         'ContactRequestDto.firstName maxLength 50',
         'JoinSessionRequestDto.prenom maxLength 80',
-        'RequestToolkitRequestDto.firstName maxLength 50',
       ]),
     );
   });

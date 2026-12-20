@@ -109,7 +109,6 @@ describe('Renderers HTML — garanties non observables par le compilateur', () =
         'src/common/infrastructure/mail/corps/section-header.ts',
         'src/common/infrastructure/pdf/couverture-de-pdf.ts',
         'src/modules/contacts/infrastructure/ContactMailer.service.ts',
-        'src/modules/lead-magnets/infrastructure/ToolkitHtmlRenderer.service.ts',
         'src/modules/users/infrastructure/PasswordResetMailer.service.ts',
         'src/modules/users/infrastructure/VerificationMailer.service.ts',
       ]),
@@ -1123,22 +1122,4 @@ describe('Etiquettes et puits — lus par le verificateur de types', () => {
   it('n emploie safeHtml et safeCss que comme etiquette d un gabarit litteral, et n atteint nodemailer et puppeteer que dans leurs proprietaires, dont l unique ecriture HTML passe par htmlEmis', () => {
     expect(defautsDuDepot).toEqual([]);
   });
-});
-
-const FEUILLES_DE_STYLE = [
-  'src/modules/lead-magnets/infrastructure/toolkit-html/toolkit-html.css.ts',
-];
-
-describe('Feuilles de style — seul safeCss emet un contenu admis dans <style>', () => {
-  it.each(FEUILLES_DE_STYLE)(
-    '%s assemble sa feuille via le tag safeCss, sans gabarit nu',
-    (file) => {
-      const content = read(file);
-
-      expect(content).toMatch(/\bsafeCss`/);
-      expect(content).not.toMatch(/\bsafeHtml`/);
-      expect(content).not.toMatch(/return\s+`/);
-      expect(content).not.toMatch(/=>\s*`/);
-    },
-  );
 });

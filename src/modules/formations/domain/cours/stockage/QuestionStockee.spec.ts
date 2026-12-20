@@ -22,7 +22,7 @@ describe('slugOption', () => {
       'Inférieur de 1 % au prix de départ',
       'inferieur-de-1-pct-au-prix-de-depart-7b7f8a6e',
     ],
-  ])('rend l identifiant stable du § 9.2 pour « %s »', (libelle, attendu) => {
+  ])('rend l identifiant stable pour « %s »', (libelle, attendu) => {
     expect(slugOption(libelle)).toBe(attendu);
   });
 
@@ -66,7 +66,7 @@ describe('slugOption', () => {
 });
 
 describe('voteStocke', () => {
-  it('accepte un vote stocke au format du § 9.3.2', () => {
+  it('accepte un vote stocke', () => {
     expect(voteStocke.safeParse(buildVoteStocke()).success).toBe(true);
   });
 
@@ -130,7 +130,7 @@ describe('voteStocke', () => {
 });
 
 describe('numeriqueStockee', () => {
-  it('accepte une question numerique stockee au format du § 9.3.2', () => {
+  it('accepte une question numerique stockee', () => {
     expect(numeriqueStockee.safeParse(buildNumeriqueStockee()).success).toBe(
       true,
     );

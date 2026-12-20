@@ -15,12 +15,11 @@ import { optionsJournalHttp } from './config/journal-http';
 
 import { optionsTypeOrmDeLApi } from './database/options-typeorm';
 import { ArticlesModule } from './modules/articles/Articles.module';
+import { AteliersModule } from './modules/ateliers/Ateliers.module';
 import { AuditRequestsModule } from './modules/audit-requests/AuditRequests.module';
 import { ContactsModule } from './modules/contacts/Contacts.module';
 import { FormationsModule } from './modules/formations/Formations.module';
-import { LeadMagnetsModule } from './modules/lead-magnets/LeadMagnets.module';
 import { NewsletterModule } from './modules/newsletter/Newsletter.module';
-import { PresentationsModule } from './modules/presentations/Presentations.module';
 import { ProspectionModule } from './modules/prospection/Prospection.module';
 import { UsersModule } from './modules/users/Users.module';
 import { logBootstrapStep } from './runtime/log-bootstrap-step';
@@ -52,10 +51,9 @@ import { logBootstrapStep } from './runtime/log-bootstrap-step';
     UsersModule,
     ContactsModule,
     AuditRequestsModule,
-    LeadMagnetsModule,
     NewsletterModule,
-    PresentationsModule,
     ArticlesModule,
+    AteliersModule,
     FormationsModule,
     ProspectionModule,
     HealthModule,

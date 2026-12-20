@@ -1,32 +1,21 @@
 /* eslint-disable @typescript-eslint/unbound-method */
 import { RateLimitExceededError } from '../../src/common/domain/errors/RateLimitExceededError';
-import { boiteDeLivraison } from '../../src/common/domain/value-objects/boite-de-livraison';
 import { CreateAuditRequestsUseCase } from '../../src/modules/audit-requests/application/CreateAuditRequests.useCase';
 import type { CreateAuditRequestCommand } from '../../src/modules/audit-requests/application/dto/CreateAuditRequest.command';
 import { SelfAuditGuard } from '../../src/modules/audit-requests/domain/demande/SelfAuditGuard';
 import { AuditRequestsRepositoryTypeORM } from '../../src/modules/audit-requests/infrastructure/AuditRequests.repository.typeORM';
 import { AuditRequestEntity } from '../../src/modules/audit-requests/infrastructure/entities/AuditRequest.entity';
-import { RequestToolkitUseCase } from '../../src/modules/lead-magnets/application/RequestToolkit.useCase';
-import { LeadMagnetRequestEntity } from '../../src/modules/lead-magnets/infrastructure/entities/LeadMagnetRequest.entity';
-import { LeadMagnetRequestRepositoryTypeORM } from '../../src/modules/lead-magnets/infrastructure/LeadMagnetRequest.repository.typeorm';
 import {
   buildAuditRequest,
   createMockAuditNotifier,
   createMockAuditQueue,
 } from '../factories/audits/audit-requests.factory';
 import {
-  createMockLeadMagnetNotifier,
-  createMockToolkitContentAssembler,
-  createMockToolkitPdfGenerator,
-} from '../factories/lead-magnet-request.factory';
-import { ADRESSE_A_BOITE_PLUS_LONGUE_QUE_255 } from '../factories/comptes/verrou-par-boite.factory';
-import {
   baseMigreeDeLaSuite,
   describeDb,
   TOUTES_LES_ENTITES,
   TOUTES_LES_MIGRATIONS,
 } from '../helpers/base/db-integration-datasource';
-import { flushPromises } from '../helpers/temps/flush-promises';
 
 const MINUTE_MS = 60 * 1000;
 const HEURE_MS = 60 * MINUTE_MS;
@@ -221,84 +210,6 @@ describeDb('Plafonds par destinataire sur une base migree', () => {
 
       await refusDe(useCase.execute(demande(cible)));
       await expect(adressesSaisiesVers(cible)).resolves.toHaveLength(3);
-    });
-  });
-
-  describe('boite a outils', () => {
-    const boiteAOutilsSurLaBase = () => {
-      const notifier = createMockLeadMagnetNotifier();
-      return {
-        notifier,
-        useCase: new RequestToolkitUseCase(
-          new LeadMagnetRequestRepositoryTypeORM(
-            base().getRepository(LeadMagnetRequestEntity),
-          ),
-          notifier,
-          createMockToolkitPdfGenerator(),
-          createMockToolkitContentAssembler(),
-        ),
-      };
-    };
-
-    const demande = (email: string) => ({
-      firstName: 'Ines',
-      email,
-      formationSlug: 'ia-solopreneurs',
-      termsVersion: '2026-04-10',
-      termsLocale: 'fr',
-      termsAcceptedAt: new Date(),
-    });
-
-    const demandesVers = async (boite: string) => {
-      const [{ n }]: { n: string }[] = await base().query(
-        `SELECT count(*)::text AS n FROM lead_magnet_requests WHERE boite = $1`,
-        [boite],
-      );
-      return Number(n);
-    };
-
-    it('ne cree qu une demande et un envoi pour 5 demandes simultanees vers une boite, puis aucune pour une variante dans les 24 h', async () => {
-      const { useCase, notifier } = boiteAOutilsSurLaBase();
-
-      await Promise.all(
-        Array.from({ length: 5 }, () =>
-          useCase.execute(demande('ines@gmail.com')),
-        ),
-      );
-      await useCase.execute(demande('i.nes+outils@googlemail.com'));
-      await flushPromises();
-
-      await expect(demandesVers('ines@gmail.com')).resolves.toBe(1);
-      expect(notifier.sendToolkitEmail).toHaveBeenCalledTimes(1);
-    });
-
-    it('ne cree qu une demande et un envoi pour 4 demandes simultanees de variantes d une boite', async () => {
-      const { useCase, notifier } = boiteAOutilsSurLaBase();
-
-      await Promise.all(
-        [
-          'outils@gmail.com',
-          'o.utils@gmail.com',
-          'OUTILS+1@googlemail.com',
-          'ou.tils+2@gmail.com',
-        ].map((variante) => useCase.execute(demande(variante))),
-      );
-      await flushPromises();
-
-      await expect(demandesVers('outils@gmail.com')).resolves.toBe(1);
-      expect(notifier.sendToolkitEmail).toHaveBeenCalledTimes(1);
-    });
-
-    it('cree la demande et l envoi d une adresse dont la boite en punycode depasse 255 caracteres', async () => {
-      const { useCase, notifier } = boiteAOutilsSurLaBase();
-
-      await useCase.execute(demande(ADRESSE_A_BOITE_PLUS_LONGUE_QUE_255));
-      await flushPromises();
-
-      await expect(
-        demandesVers(boiteDeLivraison(ADRESSE_A_BOITE_PLUS_LONGUE_QUE_255)),
-      ).resolves.toBe(1);
-      expect(notifier.sendToolkitEmail).toHaveBeenCalledTimes(1);
     });
   });
 });

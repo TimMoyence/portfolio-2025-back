@@ -349,7 +349,7 @@ describe('contrat OpenAPI des saisies', () => {
   it('charge les interfaces de chaque module, reponses et dictionnaires bornes compris', () => {
     expect(modeles.map(({ name }) => name)).toEqual(
       expect.arrayContaining([
-        'ToolkitPageResponseDto',
+        'EpreuveResponseDto',
         'AuditSummaryResponseDto',
         'SubmitAnswerResponseDto',
         'IncidentEntryDto',

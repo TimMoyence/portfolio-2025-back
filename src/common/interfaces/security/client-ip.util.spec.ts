@@ -132,12 +132,12 @@ describe('provenanceDeLaRequete', () => {
   it('censure le jeton du referer envoye depuis une page ouverte par un lien a jeton', () => {
     const req = buildRequest({
       headers: {
-        referer: `https://asilidesign.fr/fr/formations/ia-solopreneurs/toolkit/${JETON_DE_PAGE}`,
+        referer: `https://asilidesign.fr/fr/verify-email?token=${JETON_DE_PAGE}`,
       },
     });
 
     expect(provenanceDeLaRequete(req).referer).toBe(
-      'https://asilidesign.fr/fr/formations/ia-solopreneurs/toolkit/[REDACTED]',
+      'https://asilidesign.fr/fr/verify-email?token=[REDACTED]',
     );
   });
 

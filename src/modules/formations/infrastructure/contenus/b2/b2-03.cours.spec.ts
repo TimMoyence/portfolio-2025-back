@@ -84,7 +84,6 @@ const aViser: Regle = (facture) =>
   grosMontant(facture) || horsDeFrance(facture);
 
 decrireLaFicheDuCours('B2-03', COURS, {
-  conception: 'b2/cours-b2-03-conception.md',
   ecrans: 31,
   dureeMinutes: 136,
   minutesParActe: [36, 33, 23, 44, 0, 0],

@@ -3,8 +3,6 @@ import { once } from 'node:events';
 import { LoggerModule } from 'nestjs-pino';
 import request from 'supertest';
 import { optionsJournalHttp } from '../../src/config/journal-http';
-import { GetToolkitByTokenUseCase } from '../../src/modules/lead-magnets/application/queries/GetToolkitByToken.useCase';
-import { LeadMagnetsController } from '../../src/modules/lead-magnets/interfaces/LeadMagnets.controller';
 import { ResetPasswordUseCase } from '../../src/modules/users/application/mot-de-passe/ResetPassword.useCase';
 import { VerifyEmailUseCase } from '../../src/modules/users/application/inscription/VerifyEmail.useCase';
 import {
@@ -33,22 +31,15 @@ interface Lien {
   readonly operation: readonly ['get' | 'post', string];
   readonly inconnu: string;
   readonly lecture: jest.Mock;
-  readonly cleCherchee: (jeton: string) => string;
   readonly appeler: (serveur: Serveur, jeton: Jeton) => request.Test;
-  readonly jetonDansLeChemin: boolean;
   readonly refusPropres?: readonly (readonly [string, Requete])[];
 }
 
-const depot = {
-  findByToken: jest.fn(),
-  findActiveByTokenHash: jest.fn(),
-};
+const depot = { findActiveByTokenHash: jest.fn() };
 
 const journal = fluxDeJournal();
-const UUID_INCONNU = '550e8400-e29b-41d4-a716-446655440000';
 const JETON_EMIS_INCONNU = 'a'.repeat(64);
 const NOUVEAU_MOT_DE_PASSE = 'NouveauMotDePasse1!';
-const tel = (jeton: string) => jeton;
 const empreinte = (jeton: string) => TokenHash.fromRaw(jeton).value;
 
 function parQuery(methode: 'get' | 'post', chemin: string) {
@@ -84,32 +75,18 @@ const reinitialiserParFormulaire =
 
 const LIENS: readonly Lien[] = [
   {
-    nom: 'la page du toolkit',
-    operation: ['get', '/api/lead-magnets/toolkit/{token}'],
-    inconnu: UUID_INCONNU,
-    lecture: depot.findByToken,
-    cleCherchee: tel,
-    appeler: (serveur, jeton) =>
-      request(serveur).get(`/api/lead-magnets/toolkit/${String(jeton)}`),
-    jetonDansLeChemin: true,
-  },
-  {
     nom: 'la verification d adresse',
     operation: ['get', '/api/auth/verify-email'],
     inconnu: JETON_EMIS_INCONNU,
     lecture: depot.findActiveByTokenHash,
-    cleCherchee: empreinte,
     appeler: parQuery('get', 'auth/verify-email'),
-    jetonDansLeChemin: false,
   },
   {
     nom: 'la reinitialisation du mot de passe',
     operation: ['post', '/api/auth/reset-password'],
     inconnu: JETON_EMIS_INCONNU,
     lecture: depot.findActiveByTokenHash,
-    cleCherchee: empreinte,
     appeler: (serveur, jeton) => reinitialiserAvec(jeton)(serveur),
-    jetonDansLeChemin: false,
     refusPropres: [
       ['un jeton null', reinitialiserAvec(null)],
       ['un jeton numerique', reinitialiserAvec(12345)],
@@ -145,10 +122,7 @@ const PARAMETRES_INVALIDES: readonly (readonly [
 ];
 
 const CAS_REFUSES = LIENS.flatMap((lien) => [
-  ...[
-    ...MAL_FORMES,
-    ...(lien.jetonDansLeChemin ? [] : PARAMETRES_INVALIDES),
-  ].map(
+  ...[...MAL_FORMES, ...PARAMETRES_INVALIDES].map(
     ([cas, jeton]) =>
       [
         lien.nom,
@@ -177,12 +151,8 @@ describe('Liens a jeton envoyes par courriel — un jeton refuse ne se distingue
           pinoHttp: [optionsJournalHttp({ NODE_ENV: 'production' }), journal],
         }),
       ],
-      controllers: [LeadMagnetsController, AuthController],
-      providers: [
-        GetToolkitByTokenUseCase,
-        VerifyEmailUseCase,
-        ResetPasswordUseCase,
-      ],
+      controllers: [AuthController],
+      providers: [VerifyEmailUseCase, ResetPasswordUseCase],
     })
       .useMocker(() => depot)
       .compile();
@@ -203,7 +173,7 @@ describe('Liens a jeton envoyes par courriel — un jeton refuse ne se distingue
     async (_nom, lien) => {
       await lien.appeler(serveur(), lien.inconnu).expect(404);
 
-      expect(lien.lecture).toHaveBeenCalledWith(lien.cleCherchee(lien.inconnu));
+      expect(lien.lecture).toHaveBeenCalledWith(empreinte(lien.inconnu));
     },
   );
 

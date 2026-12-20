@@ -79,7 +79,7 @@ export class SuspiciousRequestInterceptor implements NestInterceptor {
           return;
         }
 
-        const path = urlJournalisable(urlBrute, req.params);
+        const path = urlJournalisable(urlBrute);
         const navigateur = navigateurConsignable(userAgent) ?? '';
 
         this.logger.warn(

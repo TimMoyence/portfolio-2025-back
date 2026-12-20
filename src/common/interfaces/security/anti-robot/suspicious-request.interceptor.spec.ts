@@ -317,40 +317,27 @@ describe('SuspiciousRequestInterceptor', () => {
     expect(trace.ip).toBe(clientIp);
   });
 
-  it.each([
-    [
-      'en requete',
-      `/api/v1/portfolio25/auth/verify-email?token=${JETON_DE_LIEN}`,
-      {},
-      `/api/v1/portfolio25/auth/verify-email?token=${CENSURE}`,
-    ],
-    [
-      'en chemin',
-      `/api/v1/portfolio25/lead-magnets/toolkit/${JETON_DE_LIEN}`,
-      { token: JETON_DE_LIEN },
-      `/api/v1/portfolio25/lead-magnets/toolkit/${CENSURE}`,
-    ],
-  ])(
-    'n ecrit pas le jeton d un lien porte %s',
-    async (_cas, url, params, cheminCensure) => {
-      await intercept(
-        {
-          method: 'GET',
-          url,
-          originalUrl: url,
-          params,
-          headers: HEADLESS_CHROME_HEADERS,
-          ip: '203.0.113.42',
-        },
-        404,
-      );
+  it('n ecrit pas le jeton d un lien porte en requete', async () => {
+    const url = `/api/v1/portfolio25/auth/verify-email?token=${JETON_DE_LIEN}`;
 
-      expect(tracesJournalisees()[0]?.path).toBe(cheminCensure);
-      expect(JSON.stringify(avertissements().mock.calls)).not.toContain(
-        JETON_DE_LIEN,
-      );
-    },
-  );
+    await intercept(
+      {
+        method: 'GET',
+        url,
+        originalUrl: url,
+        headers: HEADLESS_CHROME_HEADERS,
+        ip: '203.0.113.42',
+      },
+      404,
+    );
+
+    expect(tracesJournalisees()[0]?.path).toBe(
+      `/api/v1/portfolio25/auth/verify-email?token=${CENSURE}`,
+    );
+    expect(JSON.stringify(avertissements().mock.calls)).not.toContain(
+      JETON_DE_LIEN,
+    );
+  });
 
   it('journalise la duree de la requete en millisecondes', async () => {
     await sousUneDureeDe(2.5, () =>

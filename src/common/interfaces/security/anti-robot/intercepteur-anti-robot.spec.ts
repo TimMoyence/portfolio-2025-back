@@ -6,7 +6,6 @@ import { methodeDe } from '../../../../../test/helpers/http/metadonnees-de-route
 import { AuditsController } from '../../../../modules/audit-requests/interfaces/Audits.controller';
 import { ContactsController } from '../../../../modules/contacts/interfaces/Contacts.controller';
 import { FormationsStudentController } from '../../../../modules/formations/interfaces/etudiant/FormationsStudent.controller';
-import { LeadMagnetsController } from '../../../../modules/lead-magnets/interfaces/LeadMagnets.controller';
 import { IntercepteurAntiRobot } from './intercepteur-anti-robot';
 
 const intercepteur = new IntercepteurAntiRobot();
@@ -57,7 +56,6 @@ const FORMULAIRES_PUBLICS = [
   methodeDe(AuditsController, 'create'),
   methodeDe(ContactsController, 'create'),
   methodeDe(FormationsStudentController, 'join'),
-  methodeDe(LeadMagnetsController, 'create'),
 ];
 
 describe('Formulaires publics', () => {

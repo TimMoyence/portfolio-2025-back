@@ -18,8 +18,6 @@ const pagesDessinees = () => pagesDessineesDe(COURS_B3_03);
 const enMinuscules = (texte: string): string => texte.toLocaleLowerCase('fr');
 
 fiche.decrireLaFicheDuCours('B3-03', COURS, {
-  conception: 'b3/cours-b3-03-conception.md',
-  valeurs: VALEURS_B3_03,
   comptages: QUESTIONS_CHIFFREES_B3_03,
   ecrans: 35,
   dureeMinutes: 180,

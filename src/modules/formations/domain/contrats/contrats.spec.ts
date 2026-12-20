@@ -415,8 +415,8 @@ const COURS_PUBLIC = {
   ecrans: [ECRAN_PUBLIC],
 } satisfies CoursPublic;
 
-describe('Contrats figés du cours B2-01 V3 (§ 9, lot 0)', () => {
-  describe('§ 9.3.1 et § 9.3.2 — écrans, cours et questions', () => {
+describe('Contrats figés du cours B2-01 V3', () => {
+  describe('écrans, cours et questions', () => {
     it('accepte chaque famille d’écran de l’union finale', () => {
       const ecrans = [
         EXPOSITION,
@@ -650,7 +650,7 @@ describe('Contrats figés du cours B2-01 V3 (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.3.3 — corrigés', () => {
+  describe('corrigés', () => {
     it('couvre les quatre corrigés de production, le défi et la révélation', () => {
       const pieges: PiegeNumerique[] = [
         { valeur: -17.805383, confusion: 'taux-valeur-facteur-cent' },
@@ -681,7 +681,7 @@ describe('Contrats figés du cours B2-01 V3 (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.3.4 — barème', () => {
+  describe('barème', () => {
     it('accepte un barème v1 inchangé et un barème v2 à solutions communes', () => {
       const v1 = {
         version: 1,
@@ -740,7 +740,7 @@ describe('Contrats figés du cours B2-01 V3 (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.3.5 — tirage et projection publique', () => {
+  describe('tirage et projection publique', () => {
     it('tient la banque de rappel hors du sujet', () => {
       const tirage = {
         sujet: COURS_PUBLIC,
@@ -775,7 +775,7 @@ describe('Contrats figés du cours B2-01 V3 (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.3.6 — déroulé formateur', () => {
+  describe('déroulé formateur', () => {
     it('sert au pupitre le corrigé de chaque famille d’écran', () => {
       const corriges = [
         {
@@ -843,7 +843,7 @@ describe('Contrats figés du cours B2-01 V3 (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.3.7 — réponses, productions et résultats', () => {
+  describe('réponses, productions et résultats', () => {
     it('distingue les quatre formes de production et « je ne sais pas »', () => {
       const valeurs = [
         PRODUCTION_FEUILLE,
@@ -934,7 +934,7 @@ describe('Contrats figés du cours B2-01 V3 (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.3.9 — pilotage, état en direct et état du participant', () => {
+  describe('pilotage, état en direct et état du participant', () => {
     it('persiste le pilotage par écran et sa révision', () => {
       const phases: VotePhase[] = ['question-1', 'question-2'];
       const etat = {
@@ -1018,7 +1018,7 @@ describe('Contrats figés du cours B2-01 V3 (§ 9, lot 0)', () => {
     });
   });
 
-  describe('§ 9.4 — données publiques par brique', () => {
+  describe('données publiques par brique', () => {
     it('sert chaque brique sans solution, fragment ni stratégie', () => {
       const exemple = {
         id: 'b2-01-a2-worked-points',

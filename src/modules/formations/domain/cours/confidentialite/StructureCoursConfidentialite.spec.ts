@@ -142,7 +142,7 @@ describe('garde confidentialite — volet exact', () => {
     expect(fuites(cours)).toEqual(attendu);
   });
 
-  it('rejoue le volet catalogue sur le titre d un ecran verrouille, visible au catalogue (§ 6.4, point 3)', () => {
+  it('rejoue le volet catalogue sur le titre d un ecran verrouille, visible au catalogue', () => {
     const verrouille = autourDeLAtelier(
       buildEcranDeCas(APRES, 1, { titre: 'Pourquoi 45,5 % ?' }),
     );

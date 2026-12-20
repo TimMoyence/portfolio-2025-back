@@ -176,7 +176,7 @@ describe('solutionsIdentiques', () => {
   });
 });
 
-describe('barème v2 (§ 9.3.4)', () => {
+describe('barème v2', () => {
   const v2 = buildBaremeV2();
 
   it('rend l écart de la graine avant la solution commune', () => {

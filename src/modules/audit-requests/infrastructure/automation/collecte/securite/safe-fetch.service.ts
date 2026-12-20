@@ -7,7 +7,7 @@ import {
   resoudreVersUneAdressePublique,
 } from './ssrf-guard.util';
 import type { AuditAutomationConfig } from '../../pipeline/audit.config';
-import { withHardTimeout } from '../../redaction/llm/llm-execution.guardrails';
+import { withHardTimeout } from '../../../../../../common/infrastructure/llm/llm-execution.guardrails';
 
 const REDIRECT_STATUS_CODES = new Set([301, 302, 303, 307, 308]);
 
