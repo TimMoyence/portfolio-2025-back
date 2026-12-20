@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { enArrierePlan } from '../../../common/application/en-arriere-plan';
 import {
   escapeHtml,
   htmlEmis,
@@ -7,7 +8,10 @@ import { estEntierPositif } from '../../../common/domain/nombres/est-entier-posi
 import { InvalidInputError } from '../../../common/domain/errors/InvalidInputError';
 import { ResourceConflictError } from '../../../common/domain/errors/ResourceConflictError';
 import { ResourceNotFoundError } from '../../../common/domain/errors/ResourceNotFoundError';
-import type { SupportedLocale } from '../../../common/domain/value-objects/LocaleCode';
+import {
+  LOCALES_SUPPORTEES,
+  type SupportedLocale,
+} from '../../../common/domain/value-objects/LocaleCode';
 import {
   ArticleContract,
   type ArticleIngestEnvelope,
@@ -18,16 +22,21 @@ import { avecDatesCanoniques } from '../domain/dates-canoniques';
 import { enTexteSuivi } from '../domain/texte-suivi';
 import {
   type ArticleDeliveryRecord,
+  type ArticlePublie,
   type ArticleRecord,
   type ArticleWrite,
   ARTICLES_REPOSITORY,
   type ArticlesRepository,
   type DiffusionProgrammee,
+  type LanguePubliee,
 } from './articles.repository';
 import { DELAI_AVANT_ENVOI_MS } from './diffusion/diffusions.repository';
-import { Inject } from '@nestjs/common';
 import { urlDuSite, urlPubliqueDeLApi } from '../../../config/urls-publiques';
 import { articlePageUrl } from './article-settings';
+import {
+  ANNONCES_D_INDEXATION,
+  type AnnoncesDIndexation,
+} from './indexation/annonces-d-indexation';
 
 const FRAICHEUR_MAX_MS = 24 * 60 * 60_000;
 
@@ -46,6 +55,17 @@ const FEED_DESCRIPTION = {
   en: 'Daily sourced AI briefing by Asili Design.',
 } as const;
 
+function languesDe(
+  slug: string,
+  publiees: readonly LanguePubliee[],
+): SupportedLocale[] {
+  return LOCALES_SUPPORTEES.filter((locale) =>
+    publiees.some(
+      (publiee) => publiee.slug === slug && publiee.locale === locale,
+    ),
+  );
+}
+
 function texteXml(valeur: string): string {
   return htmlEmis(escapeHtml(valeur));
 }
@@ -61,6 +81,11 @@ export interface ArticleListQuery {
   limit: number;
 }
 
+interface PageDArticles<T extends ArticleRecord> {
+  items: T[];
+  nextCursor: string | null;
+}
+
 export interface ArticleIngestResult {
   delivery_id: string;
   status: 'accepted';
@@ -71,9 +96,13 @@ export interface ArticleIngestResult {
 
 @Injectable()
 export class ArticlesService {
+  private readonly logger = new Logger(ArticlesService.name);
+
   constructor(
     @Inject(ARTICLES_REPOSITORY)
     private readonly articles: ArticlesRepository,
+    @Inject(ANNONCES_D_INDEXATION)
+    private readonly annonces: AnnoncesDIndexation,
   ) {}
 
   async ingest(
@@ -133,6 +162,11 @@ export class ArticlesService {
       delivery,
       diffusionALaReception(article.publishedAt, receivedAt),
     );
+    enArrierePlan(
+      this.annoncer(article.slug),
+      'Annonce aux moteurs échouée',
+      this.logger,
+    );
 
     return {
       delivery_id: envelope.delivery_id,
@@ -141,6 +175,13 @@ export class ArticlesService {
       duplicate: false,
       received_at: receivedAt.toISOString(),
     };
+  }
+
+  private async annoncer(slug: string): Promise<void> {
+    const publiees = await this.articles.languesPubliees([slug]);
+    await this.annonces.annoncer(
+      languesDe(slug, publiees).map((locale) => articlePageUrl(locale, slug)),
+    );
   }
 
   async getDelivery(
@@ -157,10 +198,16 @@ export class ArticlesService {
     return { ...delivery, articleId: article.articleId };
   }
 
-  async listPublished(query: ArticleListQuery): Promise<{
-    items: ArticleRecord[];
-    nextCursor: string | null;
-  }> {
+  async listPublished(
+    query: ArticleListQuery,
+  ): Promise<PageDArticles<ArticlePublie>> {
+    const { items, nextCursor } = await this.lirePage(query);
+    return { items: await this.avecLangues(items), nextCursor };
+  }
+
+  private async lirePage(
+    query: ArticleListQuery,
+  ): Promise<PageDArticles<ArticleRecord>> {
     const offset = this.decodeCursor(query.cursor);
     const rows = await this.articles.listPublished({
       locale: query.locale,
@@ -179,16 +226,30 @@ export class ArticlesService {
   async getPublishedBySlug(
     slug: string,
     locale: SupportedLocale,
-  ): Promise<ArticleRecord> {
+  ): Promise<ArticlePublie> {
     const article = ArticleSlug.safeParse(slug).success
       ? await this.articles.findPublishedBySlug(slug, locale)
       : null;
     if (!article) throw new ResourceNotFoundError('Article not found');
-    return avecDatesCanoniques(article);
+    const [publie] = await this.avecLangues([avecDatesCanoniques(article)]);
+    return publie;
+  }
+
+  private async avecLangues(
+    articles: ArticleRecord[],
+  ): Promise<ArticlePublie[]> {
+    if (articles.length === 0) return [];
+    const publiees = await this.articles.languesPubliees(
+      articles.map(({ slug }) => slug),
+    );
+    return articles.map((article) => ({
+      ...article,
+      locales: languesDe(article.slug, publiees),
+    }));
   }
 
   async feed(locale: SupportedLocale): Promise<string> {
-    const { items } = await this.listPublished({ locale, limit: 24 });
+    const { items } = await this.lirePage({ locale, limit: 24 });
     const xml = items
       .map(
         (article) =>

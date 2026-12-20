@@ -7,6 +7,8 @@ import type {
   ArticleStatus,
   ArticleWrite,
 } from '../../../src/modules/articles/application/articles.repository';
+import { ArticlesService } from '../../../src/modules/articles/application/articles.service';
+import type { AnnoncesDIndexation } from '../../../src/modules/articles/application/indexation/annonces-d-indexation';
 import { validArticleIngestEnvelope } from './article-ingest.factory';
 
 export function buildArticleWrite(
@@ -95,10 +97,22 @@ export function createMockArticlesRepository(): jest.Mocked<ArticlesRepository> 
     saveArticleAndDelivery: jest.fn(),
     listPublished: jest.fn(),
     findPublishedBySlug: jest.fn(),
+    languesPubliees: jest.fn().mockResolvedValue([]),
     findByArticleId: jest.fn(),
     listLatest: jest.fn(),
     setArticleStatus: jest.fn(),
   };
+}
+
+export function createMockAnnoncesDIndexation(): jest.Mocked<AnnoncesDIndexation> {
+  return { annoncer: jest.fn().mockResolvedValue(undefined) };
+}
+
+export function buildArticlesService(
+  depot: ArticlesRepository,
+  annonces: AnnoncesDIndexation = createMockAnnoncesDIndexation(),
+): ArticlesService {
+  return new ArticlesService(depot, annonces);
 }
 
 export class ArticlesEnMemoire implements ArticleModerationRepository {

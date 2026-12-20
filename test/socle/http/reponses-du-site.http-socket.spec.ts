@@ -12,11 +12,14 @@ import { AuditsController } from '../../../src/modules/audit-requests/interfaces
 import { ARTICLES_REPOSITORY } from '../../../src/modules/articles/application/articles.repository';
 import type { ArticleWrite } from '../../../src/modules/articles/application/articles.repository';
 import { ArticlesService } from '../../../src/modules/articles/application/articles.service';
+import { ANNONCES_D_INDEXATION } from '../../../src/modules/articles/application/indexation/annonces-d-indexation';
 import type { ArticleIngestEnvelope } from '../../../src/modules/articles/domain/contrat/article-contract';
 import { ArticleHmacGuard } from '../../../src/modules/articles/interfaces/article-hmac.guard';
 import { ArticlesController } from '../../../src/modules/articles/interfaces/articles.controller';
 import {
   buildArticleRecord,
+  buildArticlesService,
+  createMockAnnoncesDIndexation,
   createMockArticlesRepository,
   createMockArticlesRepositorySansLivraison,
 } from '../../factories/diffusion/article.factory';
@@ -100,7 +103,11 @@ async function ecritureDeLArticle(
   envelope: ArticleIngestEnvelope,
 ): Promise<ArticleWrite> {
   const depot = createMockArticlesRepositorySansLivraison();
-  await new ArticlesService(depot).ingest(envelope, 'idempotence-1', 'nonce-1');
+  await buildArticlesService(depot).ingest(
+    envelope,
+    'idempotence-1',
+    'nonce-1',
+  );
   const [ecrite] = depot.saveArticleAndDelivery.mock.calls[0];
   return ecrite;
 }
@@ -114,6 +121,10 @@ describe('Reponses du site public servies par les vrais controleurs', () => {
       ArticlesService,
       ArticleHmacGuard,
       { provide: ARTICLES_REPOSITORY, useValue: articles },
+      {
+        provide: ANNONCES_D_INDEXATION,
+        useValue: createMockAnnoncesDIndexation(),
+      },
     ],
   });
 
@@ -124,6 +135,7 @@ describe('Reponses du site public servies par les vrais controleurs', () => {
       buildArticleRecord({ ...ecrite, id: 'record-2' }),
     ]);
     articles.findPublishedBySlug.mockResolvedValue(buildArticleRecord(ecrite));
+    articles.languesPubliees.mockResolvedValue([ecrite]);
   });
 
   it('GET /api/articles sert une page d articles complets et le curseur de la suivante', async () => {
@@ -132,7 +144,7 @@ describe('Reponses du site public servies par les vrais controleurs', () => {
       .expect(200);
 
     expect(reponse.body).toMatchObject({
-      items: [{ slug: 'morning-brief-2026-09-09' }],
+      items: [{ slug: 'morning-brief-2026-09-09', locales: ['fr'] }],
       next_cursor: expect.any(String) as string,
     });
   });

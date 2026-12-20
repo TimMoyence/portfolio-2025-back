@@ -42,6 +42,14 @@ export function suiteDeLaDiffusion() {
   };
 }
 
+export function depotDesArticles(base: DataSource): TypeOrmArticlesRepository {
+  return new TypeOrmArticlesRepository(
+    base.getRepository(ArticleEntity),
+    base.getRepository(ArticleDeliveryEntity),
+    base,
+  );
+}
+
 export async function articleProgramme(
   base: DataSource,
   locale: SupportedLocale,
@@ -49,11 +57,7 @@ export async function articleProgramme(
   await base.query(
     'TRUNCATE article_broadcast_recipients, article_broadcasts, article_deliveries, articles, newsletter_subscribers CASCADE',
   );
-  await new TypeOrmArticlesRepository(
-    base.getRepository(ArticleEntity),
-    base.getRepository(ArticleDeliveryEntity),
-    base,
-  ).saveArticleAndDelivery(
+  await depotDesArticles(base).saveArticleAndDelivery(
     buildArticleWrite({ locale }),
     buildArticleDeliveryWrite({ deliveryId: `mb-2026-09-23-${locale}` }),
     { envoiApres: ENVOI_PREVU },

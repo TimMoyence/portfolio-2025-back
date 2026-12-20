@@ -65,6 +65,12 @@ export interface PagePubliee {
   limit: number;
 }
 
+export type LanguePubliee = Pick<ArticleRecord, 'slug' | 'locale'>;
+
+export interface ArticlePublie extends ArticleRecord {
+  locales: SupportedLocale[];
+}
+
 export interface ArticlesRepository {
   findDelivery(deliveryId: string): Promise<ArticleDeliveryRecord | null>;
   findDeliveryByDeliveryOrIdempotency(
@@ -83,6 +89,7 @@ export interface ArticlesRepository {
     slug: string,
     locale: SupportedLocale,
   ): Promise<ArticleRecord | null>;
+  languesPubliees(slugs: readonly string[]): Promise<LanguePubliee[]>;
   findByArticleId(articleId: string): Promise<ArticleRecord | null>;
   listLatest(limit: number): Promise<ArticleRecord[]>;
   setArticleStatus(
