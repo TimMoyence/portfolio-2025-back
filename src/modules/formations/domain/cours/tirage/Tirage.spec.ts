@@ -229,7 +229,7 @@ describe('tirer', () => {
     expect(sujet).not.toContain(explication);
   });
 
-  it('range les donnees de chaque brique sous la propriete de la table partagee avec le front, soeurs du § 9.4 comprises', () => {
+  it('range les donnees de chaque brique sous la propriete de la table partagee avec le front, soeurs comprises', () => {
     const SOEURS_DU_CONTRAT = ['delaiMs', 'questionJumelle', 'etayage'];
     const ecrans = tirer(cours, 5).sujet.ecrans.filter(
       (ecran) => ecran.type !== 'questionnaire',
@@ -355,7 +355,7 @@ describe('tirer (briques de la V3)', () => {
     }
   });
 
-  it('projette chaque brique selon le § 9.4', () => {
+  it('projette chaque brique', () => {
     const tirage = tirer(TOUTES, 7);
 
     expect(donneesDe(tirage, 'fp-challenge').probleme).toMatchObject({

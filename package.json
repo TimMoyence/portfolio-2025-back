@@ -11,7 +11,7 @@
     "prepare": "husky",
     "build": "rm -rf dist && ./node_modules/.bin/tsc -p tsconfig.build.json --outDir dist && node scripts/copier-classeurs.mjs",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"docs/**/*.md\" \"README.md\" \"CONTRIBUTING.md\" \"AGENTS.md\" \".github/**/*.{md,yml,yaml}\" \"*.{json,mjs,cjs,yml,yaml}\" \"config/*.{json,cjs}\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \".claude/*.json\" \".github/**/*.{yml,yaml}\" \"*.{json,mjs,cjs,yml,yaml}\" \"config/*.{json,cjs}\"",
     "start": "node -r tsconfig-paths/register -r ts-node/register src/main.ts",
     "start:dev": "node -r tsconfig-paths/register -r ts-node/register src/main.ts",
     "start:debug": "node --inspect -r tsconfig-paths/register -r ts-node/register src/main.ts",

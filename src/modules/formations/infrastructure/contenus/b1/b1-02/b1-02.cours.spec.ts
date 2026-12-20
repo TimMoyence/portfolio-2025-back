@@ -110,7 +110,6 @@ function verdictDe(
 
 decrireLaFicheDuCours('B1-02', COURS, {
   ...FORME_DES_COURS_B1,
-  conception: 'b1/cours-b1-02-conception.md',
   noteesParType: [3, 6, 0, 2, 1],
   enigmes: 0,
   rappels: 12,

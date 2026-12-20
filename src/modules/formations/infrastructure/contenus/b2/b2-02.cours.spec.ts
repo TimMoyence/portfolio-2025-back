@@ -69,7 +69,6 @@ const premierRangAtteignant = (
 ): number => Math.ceil((seuil - ordonnee) / pente);
 
 decrireLaFicheDuCours('B2-02', COURS, {
-  conception: 'b2/cours-b2-02-conception.md',
   ecrans: 35,
   dureeMinutes: 166,
   minutesParActe: [44, 47, 31, 44, 0, 0],

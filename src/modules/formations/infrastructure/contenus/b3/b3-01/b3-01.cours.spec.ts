@@ -1,4 +1,3 @@
-import { lireConception } from '../../../../../../../test/helpers/formations/cours/conception-de-cours';
 import { ANOMALIES_SEMEES } from '../../../../../../../test/helpers/formations/b3/b3-01/generateur';
 import * as fiche from '../../../../../../../test/helpers/formations/cours/fiche-de-cours';
 import * as feuille from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
@@ -26,7 +25,6 @@ import {
   VALEURS_B3_01_PAR_QUESTION as VALEURS,
 } from '../../../../../../../test/helpers/formations/b3/b3-01/cours-servi';
 
-const DOCUMENT = lireConception('b3/cours-b3-01-conception.md');
 const UNITES_ARRONDIES = new Set(['€', '%']);
 
 interface NumeriqueStockee {
@@ -106,7 +104,6 @@ function explicationsDe(screenId: string): string[] {
 }
 
 fiche.decrireLaFicheDuCours('B3-01', COURS, {
-  conception: 'b3/cours-b3-01-conception.md',
   ecrans: 36,
   dureeMinutes: 176,
   minutesParActe: [60, 61, 55, 0, 0, 0],
@@ -159,7 +156,7 @@ fiche.decrireLaFicheDuCours('B3-01', COURS, {
 });
 
 describe('B3-01 — valeurs servies face au jeu Norvane', () => {
-  it('sert les quinze valeurs attendues et leurs pièges, dans l’ordre du § 5.1', () => {
+  it('sert les quinze valeurs attendues et leurs pièges, dans l’ordre', () => {
     fiche.attendreLesNumeriques(
       COURS,
       fiche.comptagesDe(QUESTIONS_CHIFFREES_B3_01, VALEURS_B3_01, PIEGES_B3_01),
@@ -200,7 +197,7 @@ describe('B3-01 — valeurs servies face au jeu Norvane', () => {
     expect(debut).toBeLessThan(rennes);
   });
 
-  it('dévoile aux recommandations les quatre histoires du § 4.4, chiffrées', () => {
+  it('dévoile aux recommandations les quatre histoires, chiffrées', () => {
     const textes = explicationsDe('B3-01-A3-10-RECOMMANDATIONS');
     const histoires = [
       [
@@ -227,13 +224,11 @@ describe('B3-01 — valeurs servies face au jeu Norvane', () => {
   });
 });
 
-describe('B3-01 — pièces jointes du § 8.2', () => {
+describe('B3-01 — pièces jointes', () => {
   const jointes = relecture.piecesJointesDuCours(COURS);
 
-  it('joint chaque classeur à son écran, dans la diffusion prévue', () => {
-    relecture.attendreLesPiecesJointesDuDocument(
-      COURS,
-      DOCUMENT,
+  it('joint chaque classeur dans l’ordre des écrans', () => {
+    expect(jointes.map(({ fichier }) => fichier)).toEqual(
       Object.values(CLASSEURS_B3_01),
     );
   });

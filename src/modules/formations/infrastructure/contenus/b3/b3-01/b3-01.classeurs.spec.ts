@@ -271,7 +271,7 @@ const CORRIGE_RECALCULE_PAR_EXCEL = process.env.CORRIGE_RECALCULE_PAR_EXCEL;
   () => {
     const chemin = CORRIGE_RECALCULE_PAR_EXCEL ?? '';
 
-    it('rend chaque valeur attendue du § 5.1 avec des formules équivalentes aux gestes enseignés', async () => {
+    it('rend chaque valeur attendue avec des formules équivalentes aux gestes enseignés', async () => {
       const recalcule = await lireLeCorrigeRecalcule(chemin);
 
       expect(recalcule.valeurs).toEqual(VALEURS_B3_01);

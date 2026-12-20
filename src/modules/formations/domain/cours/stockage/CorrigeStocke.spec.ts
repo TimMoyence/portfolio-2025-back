@@ -17,7 +17,7 @@ import {
 
 const [ATTENDU_D2, ATTENDU_D3] = buildCorrigeFeuille().attendus;
 
-describe('schémas zod des corrigés (§ 9.3.3)', () => {
+describe('schémas zod des corrigés', () => {
   it.each([
     ['feuille', corrigeFeuille, buildCorrigeFeuille()],
     ['tableau', corrigeTableau, buildCorrigeTableau()],

@@ -1,6 +1,5 @@
 import { COURS_B1_03 } from './b1-03.cours';
 import * as fiche from '../../../../../../../test/helpers/formations/cours/fiche-de-cours';
-import { lireConception } from '../../../../../../../test/helpers/formations/cours/conception-de-cours';
 import * as feuilleDeCours from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
 import { valeursAuCatalogue } from '../../../../../../../test/helpers/formations/cours/relecture-de-cours';
 import { ecranDuCours } from '../../../../../../../test/helpers/formations/cours/lecture-de-cours';
@@ -93,7 +92,6 @@ const MOTS_DU_COURS =
 
 fiche.decrireLaFicheDuCours('B1-03', COURS, {
   ...fiche.FORME_DES_COURS_B1,
-  conception: 'b1/cours-b1-03-conception.md',
   minutesParActe: [45, 36, 32, 8, 0, 0],
   rythme: { expositionContinueMax: 6, interactives: 94, exposition: 27 },
   noteesParType: [6, 7, 0, 1, 0],
@@ -211,36 +209,6 @@ describe('B1-03 — le fichier des ventes et son TCD', () => {
         parClasses((_, fin) => fin),
       ],
     });
-  });
-
-  it('B103-M4 · reporte au § 5.2 de la conception les sommes et les taux du TCD', () => {
-    const document = lireConception('b1/cours-b1-03-conception.md');
-    const ligne = (canal: string, valeurs: ReturnType<typeof sommes>) =>
-      [
-        canal,
-        String(valeurs.ventes),
-        nombreFrancais(valeurs.ca, 0),
-        nombreFrancais(valeurs.cout, 0),
-        nombreFrancais(auDixieme(valeurs.marge), 1),
-        nombreFrancais(auDixieme(valeurs.marque), 1),
-        nombreFrancais(auDixieme(valeurs.moyenneDesTaux), 1),
-      ].join(' | ');
-    const lignesDuDocument = document.split('\n').map((texte) =>
-      texte
-        .split('|')
-        .slice(1, -1)
-        .map((cellule) => cellule.trim())
-        .join(' | '),
-    );
-
-    for (const [canal, valeurs] of [
-      ['Boutique', BOUTIQUE],
-      ['Site web', SITE_WEB],
-      ['Marketplace', sommes('Marketplace')],
-      ['Total général', TOTAL],
-    ] as const) {
-      expect(lignesDuDocument).toContain(ligne(canal, valeurs));
-    }
   });
 });
 

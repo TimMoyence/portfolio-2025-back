@@ -51,7 +51,6 @@ const corrigeDuTableau = () => {
 };
 
 fiche.decrireLaFicheDuCours('B2-09', COURS, {
-  conception: 'b2/cours-b2-09-conception.md',
   ...recit.TRAME_DE_135_MINUTES,
   ateliersNotes: [
     'A2-07 (10)',

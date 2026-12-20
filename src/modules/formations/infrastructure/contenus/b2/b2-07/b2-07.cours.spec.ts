@@ -70,7 +70,6 @@ const ECRANS_D_IMAGE_DU_RECAP = [
 const identifiants = (): string[] => COURS.ecrans.map((ecran) => ecran.id);
 
 fiche.decrireLaFicheDuCours('B2-07', COURS, {
-  conception: 'b2/cours-b2-07-conception.md',
   ecrans: 35,
   dureeMinutes: 132,
   minutesParActe: [11, 46, 24, 43, 8, 0],

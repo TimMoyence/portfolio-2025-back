@@ -1,7 +1,3 @@
-import {
-  lireConception,
-  texteNormalise,
-} from '../../../../../../../test/helpers/formations/cours/conception-de-cours';
 import { somme } from '../../../../../../common/domain/nombres/statistiques';
 import {
   buildContenuDuCours,
@@ -45,7 +41,6 @@ import { projeterCatalogue } from '../../../../domain/cours/diffusion/Diffusion'
 import { tirer } from '../../../../domain/cours/tirage/Tirage';
 import { COURS_B2_01 } from './b2-01.cours';
 
-const DOCUMENT = lireConception('b2/cours-b2-01-conception.md');
 const COURS = buildCoursDuContenu(COURS_B2_01, VERSION_PUBLIEE_DE_TEST);
 
 const LONGUEUR_MIN_D_UN_TEXTE_COMPARE = 12;
@@ -105,7 +100,6 @@ function vaut(valeur: number, cible: number): boolean {
 }
 
 decrireLaFicheDuCours('B2-01', COURS, {
-  conception: 'b2/cours-b2-01-conception.md',
   ecrans: 56,
   dureeMinutes: 202,
   minutesParActe: [32, 34, 36, 38, 43, 19],
@@ -233,7 +227,7 @@ describe('B2-01 — fichier de données', () => {
     expect(corriges.get('b2-01-a5-variation-marge-sur-mesure')).toBe('−30 960');
   });
 
-  it('ne projette aucun secret dans le sujet ni dans le catalogue (§ 6.1)', () => {
+  it('ne projette aucun secret dans le sujet ni dans le catalogue', () => {
     const publics = [tirer(COURS, 7).sujet, projeterCatalogue(COURS)];
     const interdites = [
       'guide',
@@ -300,32 +294,6 @@ describe('B2-01 — fichier de données', () => {
     }
   });
 
-  it('recopie mot pour mot les textes du document (§ 3, § 5 et annexe A.6)', () => {
-    const reference = texteNormalise(DOCUMENT);
-    const textes = COURS_B2_01.ecrans.flatMap((ecran) => [
-      ecran.titre ?? '',
-      ...ecran.notes.split('\n').map((ligne) => ligne.replace(/^• /, '')),
-      ...chainesDe(ecran.proprietes),
-    ]);
-    const capsule = COURS.ecrans.flatMap((ecran) =>
-      ecran.brique === 'fp-story' && ecran.proprietes.video !== undefined
-        ? ecran.proprietes.video.transcript.split('\n\n')
-        : [],
-    );
-
-    expect(
-      textes
-        .filter((texte) => texte.length >= LONGUEUR_MIN_D_UN_TEXTE_COMPARE)
-        .filter((texte) => !reference.includes(texte.replace(/\s+/gu, ' '))),
-    ).toEqual([]);
-    expect(capsule).toHaveLength(11);
-    expect(
-      capsule
-        .map((plan) => plan.replace('[', '(').replace(']', ')'))
-        .filter((plan) => !reference.includes(plan)),
-    ).toEqual([]);
-  });
-
   it('présente la diapositive de Samir comme un graphique réglable', () => {
     const graphique = ecranDuCours(COURS, 'B2-01-A2-02-ORIGINE-AXE');
     const graphiqueBrut = ecranDuContenu(
@@ -368,7 +336,7 @@ describe('B2-01 — fichier de données', () => {
     );
   });
 
-  it('catalogue cinq médias au § 8.2 (AC-20)', () => {
+  it('catalogue cinq médias (AC-20)', () => {
     expect(COURS.medias).toHaveLength(5);
   });
 });

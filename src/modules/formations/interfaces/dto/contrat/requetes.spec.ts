@@ -15,7 +15,7 @@ function production(valeur: unknown): Record<string, unknown> {
   return { questionId: QUESTION_FEUILLE, valeur, dureeMs: DUREE_MS };
 }
 
-describe('DTO de requête du contrat V3 (§ 9.5, sans route active)', () => {
+describe('DTO de requête du contrat V3 (sans route active)', () => {
   describe('POST sessions/:id/productions', () => {
     it.each([
       ['une feuille', { type: 'feuille', cellules: { E2: '=C2/$C$5' } }],

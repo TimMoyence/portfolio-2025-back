@@ -7,7 +7,6 @@ import type {
 } from '../../../../src/modules/formations/domain/contrats/cours';
 import {
   estInteractif,
-  presentationDe,
   questionsDe,
   questionsDuCours,
 } from '../../../../src/modules/formations/domain/cours/structure/Cours';
@@ -17,7 +16,6 @@ import {
   rangDeLEcran,
 } from '../../../../src/modules/formations/domain/cours/diffusion/EcranServi';
 import { tirer } from '../../../../src/modules/formations/domain/cours/tirage/Tirage';
-import type { LigneDeVueDEnsemble } from './conception-de-cours';
 
 const RANG_DU_NUMERO_D_ACTE = 'B2-01-A'.length;
 const MOTS_HORS_PROGRAMME = ['limite', 'asymptote'] as const;
@@ -59,34 +57,17 @@ export function rangDuCours(
   return rang;
 }
 
-export function renduDe(ecran: Ecran): string | null {
-  return presentationDe(ecran)?.renderer ?? null;
-}
-
 export function ecransCorrigesSurPlace(cours: Cours): readonly string[] {
   return cours.ecrans
     .filter((ecran) => ecran.correctionSurPlace !== undefined)
     .map((ecran) => ecran.id);
 }
 
-export function estFermeeNotee(question: Question): boolean {
+function estFermeeNotee(question: Question): boolean {
   return (
     question.noteCompte &&
     ['vote', 'numeric', 'classement'].includes(question.type)
   );
-}
-
-export function vueDuCours(cours: Cours): LigneDeVueDEnsemble[] {
-  return cours.ecrans.map((ecran, rang) => ({
-    rang: rang + 1,
-    id: ecran.id,
-    minutes: ecran.dureeMinutes,
-    brique: ecran.brique,
-    rendu: renduDe(ecran),
-    interactif: estInteractif(ecran),
-    questionsNotees: questionsDe(ecran).filter(estFermeeNotee).length,
-    diffusion: ecran.diffusion,
-  }));
 }
 
 export function acteDe(ecran: Ecran): number {

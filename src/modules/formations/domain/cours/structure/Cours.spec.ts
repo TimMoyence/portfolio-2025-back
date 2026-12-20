@@ -85,7 +85,7 @@ describe('questionVote', () => {
   });
 });
 
-describe('estInteractif (§ 2.6.1)', () => {
+describe('estInteractif', () => {
   it('deduit l interactivite de la brique', () => {
     const cours = buildCoursDeTest();
     expect(cours.ecrans.map((ecran) => estInteractif(ecran))).toEqual([

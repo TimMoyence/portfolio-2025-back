@@ -1,9 +1,7 @@
-# compiled output
 /dist
 /node_modules
 /build
 
-# Logs
 logs
 *.log
 npm-debug.log*
@@ -12,17 +10,13 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
-# OS
 .DS_Store
 
-# Tests
 /coverage
 /.nyc_output
 
-# Rapports d'outils qualite (jscpd) : artefacts regeneres a chaque run
 /reports
 
-# IDEs and editors
 /.idea
 .project
 .classpath
@@ -31,31 +25,26 @@ lerna-debug.log*
 .settings/
 *.sublime-workspace
 
-# IDE - VSCode
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# dotenv environment variable files
 .env
 .env.development.local
 .env.test.local
 .env.production.local
 .env.local
 
-# temp directory
 .temp
 .tmp
 
-# Runtime data
 pids
 *.pid
 *.seed
 *.pid.lock
 
-# Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 help.md
 deploy/backend.env
@@ -63,14 +52,9 @@ deploy/.env
 generate-architecture.mjs
 .gitnexus
 
-# Claude Code workspaces
 .claude/worktrees
 
-# Skills de cluster regenerees par GitNexus a chaque commit (hook post-commit) :
-# artefacts locaux, non versionnes pour eviter le churn.
 .claude/skills/generated/
 .claude/skills/gitnexus*/
 
-# Hook local de re-index GitNexus : chemin absolu machine + script cible non
-# versionne, donc inutilisable sur un autre clone.
 .husky/post-commit

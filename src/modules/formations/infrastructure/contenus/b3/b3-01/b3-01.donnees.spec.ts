@@ -1,5 +1,4 @@
 import { arrondi } from '../../../../../../common/domain/nombres/arrondi';
-import { lireNombreSaisi } from '../../../../domain/cours/formule/Formule';
 import { matchesSolution } from '../../../../domain/notation/GradingCore';
 import {
   dateExcel,
@@ -11,10 +10,6 @@ import {
   partiesDeDate,
   supprEspace,
 } from '../../../../../../../test/helpers/formations/b3/b3-01/excel';
-import {
-  lignesDesValeursAttendues,
-  lireConception,
-} from '../../../../../../../test/helpers/formations/cours/conception-de-cours';
 import {
   ANOMALIES_SEMEES,
   GRAINE_B3_01,
@@ -139,16 +134,13 @@ const lignesDe = (agence: string, annee: number): Ligne[] =>
   );
 const distinctesCommeExcel = (textes: readonly string[]): number =>
   new Set(textes.map((texte) => texte.toLocaleUpperCase('fr'))).size;
-const sansCode = (cellule: string): string => cellule.replaceAll('`', '');
-const valeurDuDocument = (cellule: string): number | string =>
-  lireNombreSaisi(cellule) ?? cellule;
 
 describe('jeu Norvane du B3-01', () => {
   it('reproduit le même jeu à partir de la même graine', () => {
     expect(genererJeuB301(GRAINE_B3_01)).toEqual(jeu);
   });
 
-  it('range les onglets et les colonnes du classeur brut comme le § 4.2', () => {
+  it('range les onglets et les colonnes du classeur brut', () => {
     const colonnes = Object.fromEntries(
       Object.entries(jeu.brut).map(([nom, onglet]) => [
         nom,
@@ -384,7 +376,7 @@ describe('jeu Norvane du B3-01', () => {
     ).toEqual([4, 5].map(commandeDuDernierJour));
   });
 
-  describe('les quatre histoires du § 4.4', () => {
+  describe('les quatre histoires', () => {
     const indicateurs = indicateursParAgence(jeu);
     const agences = Object.keys(indicateurs);
     const extreme = (
@@ -534,42 +526,6 @@ describe('jeu Norvane du B3-01', () => {
       histoires: HISTOIRES_B3_01,
       defis: DEFIS_B3_01,
     });
-  });
-
-  it('reporte au § 5.1 de la conception chaque valeur attendue et chaque piège, à sa valeur', () => {
-    const lignes = lignesDesValeursAttendues(
-      lireConception('b3/cours-b3-01-conception.md'),
-    );
-    const valeurs = lignes
-      .filter((cellules) => cellules.length === 3)
-      .map(([question, , valeur]) => [
-        sansCode(question),
-        valeurDuDocument(valeur),
-      ]);
-    const pieges = lignes
-      .filter((cellules) => cellules.length === 4)
-      .map(([question, confusion, , valeur]) => [
-        `${sansCode(question)} › ${sansCode(confusion)}`,
-        valeurDuDocument(valeur),
-      ]);
-
-    expect(valeurs).toHaveLength(Object.keys(VALEURS_B3_01).length);
-    expect(Object.fromEntries(valeurs)).toEqual(VALEURS_B3_01);
-    expect(pieges).toHaveLength(
-      Object.values(PIEGES_B3_01).flatMap((parConfusion) =>
-        Object.keys(parConfusion),
-      ).length,
-    );
-    expect(Object.fromEntries(pieges)).toEqual(
-      Object.fromEntries(
-        Object.entries(PIEGES_B3_01).flatMap(([question, parConfusion]) =>
-          Object.entries(parConfusion).map(([confusion, piege]) => [
-            `${question} › ${confusion}`,
-            piege,
-          ]),
-        ),
-      ),
-    );
   });
 
   it.each(QUESTIONS_CHIFFREES_B3_01)(

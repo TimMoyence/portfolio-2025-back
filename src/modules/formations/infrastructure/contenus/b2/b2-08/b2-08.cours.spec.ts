@@ -62,7 +62,6 @@ const coutDExemple = (q: number): number =>
   q ** 3 / 12 - 1.5 * q ** 2 + 20 * q + 72;
 
 fiche.decrireLaFicheDuCours('B2-08', COURS, {
-  conception: 'b2/cours-b2-08-conception.md',
   ...recit.TRAME_DE_135_MINUTES,
   ateliersNotes: [
     'A2-06 (10)',

@@ -1,7 +1,3 @@
-# Configuration gitleaks — étend les règles par défaut.
-# But : éviter les faux positifs sur les fixtures de test qui contiennent
-# de FAUX secrets (valeurs factices ≥32 caractères imposées par la validation
-# min(32) des secrets). Ces valeurs ne sont pas sensibles.
 [extend]
 useDefault = true
 
