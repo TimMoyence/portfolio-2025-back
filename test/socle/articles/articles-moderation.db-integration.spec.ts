@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { DataSource } from 'typeorm';
-import { TypeOrmArticlesRepository } from '../../../src/modules/articles/infrastructure/articles.repository';
+import type { TypeOrmArticlesRepository } from '../../../src/modules/articles/infrastructure/articles.repository';
 import { ArticleDeliveryEntity } from '../../../src/modules/articles/infrastructure/entities/article-delivery.entity';
 import { ArticleEntity } from '../../../src/modules/articles/infrastructure/entities/article.entity';
 import { buildArticleWrite } from '../../factories/diffusion/article.factory';
@@ -9,6 +9,7 @@ import {
   destroyDbIntegrationDataSource,
   initDbIntegrationDataSource,
 } from '../../helpers/base/db-integration-datasource';
+import { depotDesArticles } from '../../helpers/base/diffusion-en-base';
 
 const NOW = new Date('2026-09-23T07:45:00.000Z');
 const DELAI_MS = 60_000;
@@ -22,11 +23,7 @@ describeDb('moderation des articles (Postgres)', () => {
       ArticleEntity,
       ArticleDeliveryEntity,
     ]);
-    articles = new TypeOrmArticlesRepository(
-      dataSource.getRepository(ArticleEntity),
-      dataSource.getRepository(ArticleDeliveryEntity),
-      dataSource,
-    );
+    articles = depotDesArticles(dataSource);
   }, DELAI_MS);
 
   afterAll(async () => destroyDbIntegrationDataSource(dataSource));
