@@ -10,10 +10,12 @@ export interface Critere {
   readonly id: string;
   readonly intitule: string;
   readonly attendu: string;
+  readonly depart?: string;
 }
 
 export interface Atelier {
   readonly consigne: string;
+  readonly demandeDeDepart?: string;
   readonly matiere: readonly PieceDeMatiere[];
   readonly criteres: readonly Critere[];
   readonly corrige: string;

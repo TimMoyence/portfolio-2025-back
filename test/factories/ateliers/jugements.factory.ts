@@ -10,6 +10,12 @@ export const PASSAGE = 'Une source sans lien est écartée';
 
 export const IDS_DES_ATELIERS = [...ATELIERS.keys()];
 
+export const ATELIERS_DU_PROMPT: readonly string[] = [
+  'prompt-grand-public',
+  'prompt-decideurs',
+  'prompt-developpeurs',
+];
+
 export function buildJugement(
   surcharge: Partial<JugementDUnCritere> = {},
 ): JugementDUnCritere {
