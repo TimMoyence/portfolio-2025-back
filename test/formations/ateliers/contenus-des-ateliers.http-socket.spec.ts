@@ -30,7 +30,7 @@ const CHAQUE_ATELIER = [...ATELIERS].flatMap(([id, parLangue]) =>
   })),
 );
 
-describe('ATL-8 · trois ateliers, écrits au back, en fr et en en', () => {
+describe('ATL-8 · PRM-1 · six ateliers, écrits au back, en fr et en en', () => {
   const { invoke, lIARend, envoyer, corpsValide } = applicationDesAteliers();
 
   beforeAll(() => {
@@ -57,11 +57,14 @@ describe('ATL-8 · trois ateliers, écrits au back, en fr et en en', () => {
     }
   });
 
-  it('écrit les trois ateliers, hors des cours en séance', () => {
+  it('écrit les six ateliers, hors des cours en séance', () => {
     expect(IDS_DES_ATELIERS).toEqual([
       'automatiser-avec-ia',
       'audit-seo-diy',
       'prouver-son-code-avec-une-ia',
+      'prompt-grand-public',
+      'prompt-decideurs',
+      'prompt-developpeurs',
     ]);
     expect(CONTENUS.length).toBeGreaterThan(0);
     expect(
@@ -143,11 +146,14 @@ describe('ATL-8 · trois ateliers, écrits au back, en fr et en en', () => {
     });
   });
 
-  it('répond 404 à un atelier inconnu', async () => {
-    const { status } = await envoyer(corpsValide(), { atelier: 'inconnu' });
+  it.each(['inconnu', 'prompt'])(
+    'répond 404 à l’atelier %s',
+    async (atelier) => {
+      const { status } = await envoyer(corpsValide(), { atelier });
 
-    expect(status).toBe(404);
-  });
+      expect(status).toBe(404);
+    },
+  );
 
   it.each([undefined, 'de', 'FR'])(
     'répond 400 à la langue %p',

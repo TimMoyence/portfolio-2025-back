@@ -9,10 +9,21 @@ export const CHEMIN_DU_CONTRAT_DES_ATELIERS = join(
   'test/fixtures/ateliers/ateliers-servis.json',
 );
 
-const servi = ({ consigne, matiere, criteres, corrige }: Atelier) => ({
+const servi = ({
   consigne,
+  demandeDeDepart,
   matiere,
-  criteres: criteres.map(({ id, intitule }) => ({ id, intitule })),
+  criteres,
+  corrige,
+}: Atelier) => ({
+  consigne,
+  demandeDeDepart: demandeDeDepart ?? null,
+  matiere,
+  criteres: criteres.map(({ id, intitule, depart }) => ({
+    id,
+    intitule,
+    depart: depart ?? null,
+  })),
   corrige,
 });
 
