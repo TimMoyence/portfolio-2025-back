@@ -1,22 +1,5 @@
-import { execFileSync } from 'node:child_process';
 import { LOCALES_SUPPORTEES } from '../../../../../common/domain/value-objects/LocaleCode';
-import { atelierDe } from '..';
-
-const sortieDu = (
-  atelier: string,
-  langue: (typeof LOCALES_SUPPORTEES)[number],
-  parcours: string,
-): unknown => {
-  const code = atelierDe(atelier, langue)?.matiere.find(
-    (piece) => piece.code,
-  )?.texte;
-  return JSON.parse(
-    execFileSync(process.execPath, ['--input-type=module', '-'], {
-      input: `${code ?? ''}\n${parcours}`,
-      encoding: 'utf8',
-    }),
-  );
-};
+import { sortieDuCodeServi as sortieDu } from '../../../../../../test/helpers/formations/ateliers/code-servi';
 
 describe('le code servi des ateliers neufs montre bien le bug décrit', () => {
   it.each(LOCALES_SUPPORTEES)(

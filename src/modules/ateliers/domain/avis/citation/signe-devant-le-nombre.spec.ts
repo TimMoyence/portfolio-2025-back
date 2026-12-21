@@ -1,15 +1,4 @@
-import { buildJugement } from '../../../../../../test/factories/ateliers/jugements.factory';
-import { ecarterLesConsignes } from '../ecarter-les-consignes';
-import { rendreLAvis } from '../rendre-l-avis';
-
-const CRITERE = { id: 'source', intitule: 'La source', attendu: 'Un lien' };
-
-const citationMontree = (reponse: string, citation: string) =>
-  rendreLAvis(
-    [CRITERE],
-    [buildJugement({ citation })],
-    ecarterLesConsignes(reponse),
-  );
+import { laSourceMontre } from '../../../../../../test/helpers/formations/ateliers/citations';
 
 describe('CIT-2 · le signe devant le nombre n’est gardé que collé au nombre', () => {
   it.each([
@@ -43,9 +32,5 @@ describe('CIT-2 · le signe devant le nombre n’est gardé que collé au nombre
       '5 %) baisse encore',
       '-5 %) baisse encore',
     ],
-  ])('dans « %s », « %s » montre « %s »', (reponse, citation, montre) => {
-    expect(citationMontree(reponse, citation)).toEqual([
-      { id: 'source', intitule: 'La source', etat: 'reussi', citation: montre },
-    ]);
-  });
+  ])('dans « %s », « %s » montre « %s »', laSourceMontre);
 });

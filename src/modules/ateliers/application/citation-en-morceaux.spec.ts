@@ -1,25 +1,18 @@
+import { REPONSE } from '../../../../test/factories/ateliers/jugements.factory';
 import {
-  buildJugement,
-  REPONSE,
-} from '../../../../test/factories/ateliers/jugements.factory';
+  A_VERIFIER,
+  CODE_PROUVE,
+  commeLeCorrige,
+  CORRIGE_DU_CODE_PROUVE as CORRIGE,
+  reussiSur,
+} from '../../../../test/helpers/formations/ateliers/citations';
 import { monterLesAteliers } from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
-import { atelierDe } from '../domain/contenus';
-
-const ATELIER = 'prouver-son-code-avec-une-ia';
-const CORRIGE = atelierDe(ATELIER, 'fr')?.corrige ?? '';
-const commeLeCorrige = (texte: string): string =>
-  texte.replaceAll(/(\d) h\b/gu, `$1${String.fromCodePoint(0xa0)}h`);
 
 describe('PRV-1 · une citation en morceaux est retrouvée', () => {
-  const { avisSurLeCritere } = monterLesAteliers();
+  const { avisSurLaCitation } = monterLesAteliers();
 
-  const avisDe = (reponse: string, citation: string, atelier = ATELIER) =>
-    avisSurLeCritere(
-      'exemple',
-      [buildJugement({ critere: 'exemple', citation })],
-      reponse,
-      { atelier },
-    );
+  const avisDe = (reponse: string, citation: string) =>
+    avisSurLaCitation('exemple', citation, reponse, { atelier: CODE_PROUVE });
 
   it.each([
     [
@@ -31,10 +24,7 @@ describe('PRV-1 · une citation en morceaux est retrouvée', () => {
     ['de 9 h à 12 h (...) rend 10 heures', 'de 9 h à 12 h … rend 10 heures'],
   ])('dans le corrigé, « %s » montre « %s »', async (citation, montre) => {
     expect(await avisDe(CORRIGE, citation)).toEqual(
-      expect.objectContaining({
-        etat: 'reussi',
-        citation: commeLeCorrige(montre),
-      }),
+      reussiSur(commeLeCorrige(montre)),
     );
   });
 
@@ -44,12 +34,7 @@ describe('PRV-1 · une citation en morceaux est retrouvée', () => {
         'Attends... puis relis tout le texte avant de me répondre.',
         'Attends... puis relis tout le texte',
       ),
-    ).toEqual(
-      expect.objectContaining({
-        etat: 'reussi',
-        citation: 'Attends... puis relis tout le texte',
-      }),
-    );
+    ).toEqual(reussiSur('Attends... puis relis tout le texte'));
   });
 
   it.each([
@@ -63,19 +48,17 @@ describe('PRV-1 · une citation en morceaux est retrouvée', () => {
   ])(
     'laisse à vérifier, dans « %s », la citation « %s »',
     async (reponse, citation) => {
-      expect(await avisDe(reponse, citation)).toEqual(
-        expect.objectContaining({ etat: 'a_verifier' }),
-      );
+      expect(await avisDe(reponse, citation)).toEqual(A_VERIFIER);
     },
   );
 
   it('laisse à vérifier une citation trouée de la réponse de l’atelier par défaut', async () => {
     expect(
-      await avisSurLeCritere(
+      await avisSurLaCitation(
         'source',
-        [buildJugement({ citation: 'Une source … en cas de doute' })],
+        'Une source … en cas de doute',
         REPONSE,
       ),
-    ).toEqual(expect.objectContaining({ etat: 'a_verifier' }));
+    ).toEqual(A_VERIFIER);
   });
 });

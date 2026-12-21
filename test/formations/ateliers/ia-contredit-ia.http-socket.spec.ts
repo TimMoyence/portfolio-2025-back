@@ -1,20 +1,19 @@
 import {
-  LOCALES_SUPPORTEES,
-  type SupportedLocale,
-} from '../../../src/common/domain/value-objects/LocaleCode';
-import type { Atelier } from '../../../src/modules/ateliers/domain/Atelier';
-import { atelierDe } from '../../../src/modules/ateliers/domain/contenus';
+  ESPACE_FINE_INSECABLE as FINE,
+  ESPACE_INSECABLE as INSECABLE,
+} from '../../../src/common/domain/texte/nettoyage/sans-espaces-typographiques';
+import { LOCALES_SUPPORTEES } from '../../../src/common/domain/value-objects/LocaleCode';
 import {
   ATELIERS_DU_PROMPT,
-  buildJugement,
   IDS_DES_ATELIERS,
 } from '../../factories/ateliers/jugements.factory';
+import {
+  chaqueLangueDe,
+  contenuDe,
+  leCorrigeReussitMotPourMot,
+  type PassagesParAtelier,
+} from '../../helpers/formations/ateliers/corriges';
 import { applicationDesAteliers } from '../../helpers/formations/ateliers/montage-des-ateliers';
-
-type Passages = Readonly<Record<string, string>>;
-
-const INSECABLE = String.fromCodePoint(0xa0);
-const FINE = String.fromCodePoint(0x20_2f);
 
 const LIMITES_DES_CRITERES: Readonly<Record<string, readonly string[]>> = {
   'ia-contredit-ia-developpeurs': [],
@@ -24,9 +23,7 @@ const LIMITES_DES_CRITERES: Readonly<Record<string, readonly string[]>> = {
 };
 const IDS = Object.keys(LIMITES_DES_CRITERES);
 
-const PASSAGES: Readonly<
-  Record<string, Readonly<Record<SupportedLocale, Passages>>>
-> = {
+const PASSAGES: PassagesParAtelier = {
   'ia-contredit-ia-developpeurs': {
     fr: {
       preuve:
@@ -101,29 +98,15 @@ const PASSAGES: Readonly<
   },
 };
 
-const CHAQUE_ATELIER = IDS.flatMap((id) =>
-  LOCALES_SUPPORTEES.map((langue) => ({
-    id,
-    langue,
-    passages: PASSAGES[id][langue],
-  })),
-);
-
-const contenuDe = (id: string, langue: SupportedLocale): Atelier => {
-  expect(IDS_DES_ATELIERS).toContain(id);
-  const contenu = atelierDe(id, langue);
-  if (contenu === undefined) throw new Error(`atelier ${id} absent`);
-  return contenu;
-};
+const CHAQUE_ATELIER = chaqueLangueDe(PASSAGES);
 
 describe('ICI-1 · les ateliers de l’IA qui contredit l’IA sont servis', () => {
-  const { envoyer, corpsValide, demanderUneEpreuve, lIARend } =
-    applicationDesAteliers();
+  const app = applicationDesAteliers();
 
   it.each(IDS)('sert une épreuve à %s', async (id) => {
     expect(IDS_DES_ATELIERS).toContain(id);
 
-    expect((await demanderUneEpreuve(id)).status).toBe(200);
+    expect((await app.demanderUneEpreuve(id)).status).toBe(200);
   });
 
   it.each(CHAQUE_ATELIER)(
@@ -161,37 +144,9 @@ describe('ICI-1 · les ateliers de l’IA qui contredit l’IA sont servis', () 
 
   it.each(CHAQUE_ATELIER)(
     'réussit chaque critère du corrigé de $id en $langue, cité mot pour mot',
-    async ({ id, langue, passages }) => {
-      const contenu = contenuDe(id, langue);
-      expect(contenu.criteres.map((critere) => critere.id)).toEqual(
-        Object.keys(passages),
-      );
-      for (const passage of Object.values(passages)) {
-        expect(contenu.corrige).toContain(passage);
-      }
-      lIARend(
-        Object.entries(passages).map(([critere, citation]) =>
-          buildJugement({ critere, citation }),
-        ),
-      );
-
-      const { body } = await envoyer(
-        corpsValide({ langue, reponse: contenu.corrige }, id),
-        { atelier: id },
-      );
-
-      expect(body).toEqual({
-        statut: 'corrigee',
-        criteres: contenu.criteres.map((critere) => ({
-          id: critere.id,
-          intitule: critere.intitule,
-          etat: 'reussi',
-          citation: passages[critere.id],
-        })),
-        passagesEcartes: [],
-      });
-    },
+    (cas) => leCorrigeReussitMotPourMot(app, cas),
   );
+
   it.each([
     [
       'fr',

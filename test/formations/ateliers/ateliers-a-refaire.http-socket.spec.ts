@@ -1,20 +1,22 @@
 import {
-  LOCALES_SUPPORTEES,
-  type SupportedLocale,
-} from '../../../src/common/domain/value-objects/LocaleCode';
+  ESPACE_FINE_INSECABLE as FINE,
+  ESPACE_INSECABLE as INSECABLE,
+} from '../../../src/common/domain/texte/nettoyage/sans-espaces-typographiques';
+import { LOCALES_SUPPORTEES } from '../../../src/common/domain/value-objects/LocaleCode';
 import type { Atelier } from '../../../src/modules/ateliers/domain/Atelier';
-import { atelierDe } from '../../../src/modules/ateliers/domain/contenus';
 import {
   ATELIERS_DU_PROMPT,
-  buildJugement,
   IDS_DES_ATELIERS,
 } from '../../factories/ateliers/jugements.factory';
+import {
+  chaqueLangueDe,
+  contenuDe,
+  envoyerLeCorrige,
+  leCorrigeReussitMotPourMot,
+  type PassagesParAtelier,
+  soixanteAcceptesPuisRefus,
+} from '../../helpers/formations/ateliers/corriges';
 import { applicationDesAteliers } from '../../helpers/formations/ateliers/montage-des-ateliers';
-
-type Passages = Readonly<Record<string, string>>;
-
-const INSECABLE = String.fromCodePoint(0xa0);
-const FINE = String.fromCodePoint(0x20_2f);
 
 const ORIGINES = [
   'automatiser-avec-ia',
@@ -26,9 +28,7 @@ const ORIGINES = [
 ];
 const aRefaire = (id: string): string => `${id}-refaire`;
 
-const PASSAGES_DES_REFAIRE: Readonly<
-  Record<string, Readonly<Record<SupportedLocale, Passages>>>
-> = {
+const PASSAGES_DES_REFAIRE: PassagesParAtelier = {
   'automatiser-avec-ia-refaire': {
     fr: {
       source:
@@ -128,25 +128,9 @@ const PASSAGES_DES_REFAIRE: Readonly<
   },
 };
 
-const CHAQUE_REFAIRE = Object.entries(PASSAGES_DES_REFAIRE).flatMap(
-  ([id, parLangue]) =>
-    LOCALES_SUPPORTEES.map((langue) => ({
-      id,
-      langue,
-      passages: parLangue[langue],
-    })),
-);
-
-const contenuDe = (id: string, langue: SupportedLocale): Atelier => {
-  expect(IDS_DES_ATELIERS).toContain(id);
-  const contenu = atelierDe(id, langue);
-  if (contenu === undefined) throw new Error(`atelier ${id} absent`);
-  return contenu;
-};
-
 describe('REF-1 · chaque formation sert un atelier à refaire', () => {
-  const { invoke, garder, lIARend, envoyer, corpsValide, demanderUneEpreuve } =
-    applicationDesAteliers();
+  const app = applicationDesAteliers();
+  const { invoke, garder, envoyer, corpsValide, demanderUneEpreuve } = app;
 
   it('compte chaque atelier à refaire parmi les ateliers servis', () => {
     expect(IDS_DES_ATELIERS.slice(0, ORIGINES.length * 2)).toEqual([
@@ -233,16 +217,12 @@ describe('REF-1 · chaque formation sert un atelier à refaire', () => {
 
   it('garde la correction sous l’id de l’atelier à refaire', async () => {
     const id = aRefaire('prouver-son-code-avec-une-ia');
-    const { corrige } = contenuDe(id, 'fr');
-    lIARend(
-      Object.entries(PASSAGES_DES_REFAIRE[id].fr).map(([critere, citation]) =>
-        buildJugement({ critere, citation }),
-      ),
-    );
 
-    const { status } = await envoyer(
-      corpsValide({ langue: 'fr', reponse: corrige }, id),
-      { atelier: id },
+    const { status } = await envoyerLeCorrige(
+      app,
+      id,
+      'fr',
+      PASSAGES_DES_REFAIRE[id].fr,
     );
 
     expect(status).toBe(200);
@@ -253,16 +233,13 @@ describe('REF-1 · chaque formation sert un atelier à refaire', () => {
 
   it('laisse à vérifier un critère à limite cité sans chiffre ni mois', async () => {
     const id = aRefaire('prompt-decideurs');
-    const { corrige } = contenuDe(id, 'fr');
     const citation =
       'Entre les offres qui restent, préfère celle qui prévoit un remplaçant';
-    expect(corrige).toContain(citation);
-    lIARend([buildJugement({ critere: 'criteres', citation })]);
+    expect(contenuDe(id, 'fr').corrige).toContain(citation);
 
-    const { body } = await envoyer(
-      corpsValide({ langue: 'fr', reponse: corrige }, id),
-      { atelier: id },
-    );
+    const { body } = await envoyerLeCorrige(app, id, 'fr', {
+      criteres: citation,
+    });
 
     expect(body).toEqual(
       expect.objectContaining({
@@ -273,53 +250,19 @@ describe('REF-1 · chaque formation sert un atelier à refaire', () => {
     );
   });
 
-  it.each(CHAQUE_REFAIRE)(
+  it.each(chaqueLangueDe(PASSAGES_DES_REFAIRE))(
     'réussit chaque critère du corrigé de $id en $langue, cité mot pour mot',
-    async ({ id, langue, passages }) => {
-      const contenu = contenuDe(id, langue);
-      expect(contenu.criteres.map((critere) => critere.id)).toEqual(
-        Object.keys(passages),
-      );
-      for (const passage of Object.values(passages)) {
-        expect(contenu.corrige).toContain(passage);
-      }
-      lIARend(
-        Object.entries(passages).map(([critere, citation]) =>
-          buildJugement({ critere, citation }),
-        ),
-      );
-
-      const { body } = await envoyer(
-        corpsValide({ langue, reponse: contenu.corrige }, id),
-        { atelier: id },
-      );
-
-      expect(body).toEqual({
-        statut: 'corrigee',
-        criteres: contenu.criteres.map((critere) => ({
-          id: critere.id,
-          intitule: critere.intitule,
-          etat: 'reussi',
-          citation: passages[critere.id],
-        })),
-        passagesEcartes: [],
-      });
-    },
+    (cas) => leCorrigeReussitMotPourMot(app, cas),
   );
 
   it('répartit 60 envois d’une adresse sur les ateliers, puis refuse le 61e', async () => {
     const ip = '203.0.113.40';
     const ids = ORIGINES.map(aRefaire);
     expect(IDS_DES_ATELIERS).toEqual(expect.arrayContaining(ids));
-    const statuts: number[] = [];
-    for (let rang = 0; rang < 61; rang += 1) {
-      const id = ids[rang % ids.length];
-      statuts.push(
-        (await envoyer(corpsValide({}, id), { atelier: id, ip })).status,
-      );
-    }
 
-    expect(new Set(statuts.slice(0, 60))).toEqual(new Set([200]));
-    expect(statuts[60]).toBe(429);
+    await soixanteAcceptesPuisRefus(async (rang) => {
+      const id = ids[rang % ids.length];
+      return (await envoyer(corpsValide({}, id), { atelier: id, ip })).status;
+    });
   });
 });

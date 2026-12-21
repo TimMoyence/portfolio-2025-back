@@ -1,32 +1,14 @@
-import { buildJugement } from '../../../../test/factories/ateliers/jugements.factory';
-import {
-  avisRendu,
-  monterLesAteliers,
-} from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
-import type { AvisSurUnCritere } from '../domain/Correction';
-
-const DEVIS = 'Compare les trois devis selon le prix et la livraison.';
-const INSECABLE = String.fromCodePoint(0xa0);
+import { ESPACE_INSECABLE as INSECABLE } from '../../../common/domain/texte/nettoyage/sans-espaces-typographiques';
+import { DEVIS } from '../../../../test/factories/ateliers/jugements.factory';
+import { monterLesAteliers } from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
 
 describe('CON-4 · une paire de guillemets dans une paire d’un autre type est essayée', () => {
-  const { lIARend, corrigerLaReponse } = monterLesAteliers();
+  const { avisSurLeConseil } = monterLesAteliers();
 
-  const avisDe = async (
-    conseil: string,
-  ): Promise<AvisSurUnCritere | undefined> => {
-    lIARend([
-      buildJugement({
-        critere: 'criteres',
-        rempli: false,
-        citation: '',
-        conseil,
-      }),
-    ]);
-    const avis = avisRendu(
-      await corrigerLaReponse(DEVIS, { atelier: 'prompt-decideurs' }),
-    );
-    return avis.criteres.find(({ id }) => id === 'criteres');
-  };
+  const avisDe = (conseil: string) =>
+    avisSurLeConseil('criteres', conseil, DEVIS, {
+      atelier: 'prompt-decideurs',
+    });
 
   it.each([
     [

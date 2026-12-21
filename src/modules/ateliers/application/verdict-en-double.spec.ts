@@ -1,11 +1,15 @@
-import { buildJugement } from '../../../../test/factories/ateliers/jugements.factory';
+import {
+  buildJugement,
+  DEVIS,
+} from '../../../../test/factories/ateliers/jugements.factory';
+import {
+  CODE_PROUVE as PROUVER,
+  CORRIGE_DU_CODE_PROUVE as CORRIGE_PROUVER,
+} from '../../../../test/helpers/formations/ateliers/citations';
 import { monterLesAteliers } from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
 import { atelierDe } from '../domain/contenus';
 
-const PROUVER = 'prouver-son-code-avec-une-ia';
-const CORRIGE_PROUVER = atelierDe(PROUVER, 'fr')?.corrige ?? '';
 const CORRIGE_DECIDEURS = atelierDe('prompt-decideurs', 'fr')?.corrige ?? '';
-const DEVIS = 'Compare les trois devis selon le prix et la livraison.';
 const ANCRE_1 =
   'Vous écrivez « selon le prix et la livraison » : il manque la limite.';
 const ANCRE_2 =

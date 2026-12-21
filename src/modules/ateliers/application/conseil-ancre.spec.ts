@@ -1,31 +1,20 @@
+import { ESPACE_INSECABLE } from '../../../common/domain/texte/nettoyage/sans-espaces-typographiques';
 import type { SupportedLocale } from '../../../common/domain/value-objects/LocaleCode';
-import { buildJugement } from '../../../../test/factories/ateliers/jugements.factory';
-import {
-  avisRendu,
-  monterLesAteliers,
-} from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
-import type { AvisSurUnCritere } from '../domain/Correction';
-
-const DEVIS = 'Compare les trois devis selon le prix et la livraison.';
-const ESPACE_INSECABLE = String.fromCodePoint(0xa0);
+import { DEVIS } from '../../../../test/factories/ateliers/jugements.factory';
+import { monterLesAteliers } from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
 
 describe('CON-1 · le conseil cite le lecteur', () => {
-  const { lIARend, corrigerLaReponse } = monterLesAteliers();
+  const { avisSurLeConseil } = monterLesAteliers();
 
-  const avisDe = async (
+  const avisDe = (
     reponse: string,
     conseil: string,
     { critere = 'criteres', langue = 'fr' as SupportedLocale } = {},
-  ): Promise<AvisSurUnCritere | undefined> => {
-    lIARend([buildJugement({ critere, rempli: false, citation: '', conseil })]);
-    const avis = avisRendu(
-      await corrigerLaReponse(reponse, {
-        atelier: 'prompt-decideurs',
-        langue,
-      }),
-    );
-    return avis.criteres.find(({ id }) => id === critere);
-  };
+  ) =>
+    avisSurLeConseil(critere, conseil, reponse, {
+      atelier: 'prompt-decideurs',
+      langue,
+    });
 
   const LIMITE =
     'Vous écrivez « selon le prix et la livraison » : il manque la limite, un montant ou une date.';

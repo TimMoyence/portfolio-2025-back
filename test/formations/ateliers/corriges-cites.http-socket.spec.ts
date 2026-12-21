@@ -1,16 +1,16 @@
-import type { SupportedLocale } from '../../../src/common/domain/value-objects/LocaleCode';
-import { atelierDe } from '../../../src/modules/ateliers/domain/contenus';
-import { buildJugement } from '../../factories/ateliers/jugements.factory';
+import {
+  ESPACE_FINE_INSECABLE as FINE,
+  ESPACE_INSECABLE as INSECABLE,
+} from '../../../src/common/domain/texte/nettoyage/sans-espaces-typographiques';
+import {
+  chaqueLangueDe,
+  envoyerLeCorrige,
+  leCorrigeReussitMotPourMot,
+  type PassagesParAtelier,
+} from '../../helpers/formations/ateliers/corriges';
 import { applicationDesAteliers } from '../../helpers/formations/ateliers/montage-des-ateliers';
 
-type Passages = Readonly<Record<string, string>>;
-
-const INSECABLE = String.fromCodePoint(0xa0);
-const FINE = String.fromCodePoint(0x20_2f);
-
-const PASSAGES_DES_CORRIGES: Readonly<
-  Record<string, Readonly<Record<SupportedLocale, Passages>>>
-> = {
+const PASSAGES_DES_CORRIGES: PassagesParAtelier = {
   'automatiser-avec-ia': {
     fr: {
       source: 'Garde un message seulement s’il porte un lien vers l’article',
@@ -111,64 +111,12 @@ const PASSAGES_DES_CORRIGES: Readonly<
   },
 };
 
-const CHAQUE_CORRIGE = Object.entries(PASSAGES_DES_CORRIGES).flatMap(
-  ([id, parLangue]) =>
-    (['fr', 'en'] as const).map((langue) => ({
-      id,
-      langue,
-      passages: parLangue[langue],
-    })),
-);
-
-const contenuDe = (id: string, langue: SupportedLocale) => {
-  const contenu = atelierDe(id, langue);
-  if (contenu === undefined) throw new Error(`atelier ${id} absent`);
-  return contenu;
-};
-
 describe('COR-1 · chaque corrigé, cité mot pour mot, est réussi', () => {
-  const { lIARend, envoyer, corpsValide } = applicationDesAteliers();
+  const app = applicationDesAteliers();
 
-  const corrigerLeCorrige = async (
-    id: string,
-    langue: SupportedLocale,
-    passages: Passages,
-  ) => {
-    lIARend(
-      Object.entries(passages).map(([critere, citation]) =>
-        buildJugement({ critere, citation }),
-      ),
-    );
-    const { corrige } = contenuDe(id, langue);
-    const { body } = await envoyer(
-      corpsValide({ langue, reponse: corrige }, id),
-      { atelier: id },
-    );
-    return body as unknown;
-  };
-
-  it.each(CHAQUE_CORRIGE)(
+  it.each(chaqueLangueDe(PASSAGES_DES_CORRIGES))(
     'le corrigé de $id en $langue est réussi sur chaque critère',
-    async ({ id, langue, passages }) => {
-      const contenu = contenuDe(id, langue);
-      expect(contenu.criteres.map((critere) => critere.id)).toEqual(
-        Object.keys(passages),
-      );
-      for (const passage of Object.values(passages)) {
-        expect(contenu.corrige).toContain(passage);
-      }
-
-      expect(await corrigerLeCorrige(id, langue, passages)).toEqual({
-        statut: 'corrigee',
-        criteres: contenu.criteres.map((critere) => ({
-          id: critere.id,
-          intitule: critere.intitule,
-          etat: 'reussi',
-          citation: passages[critere.id],
-        })),
-        passagesEcartes: [],
-      });
-    },
+    (cas) => leCorrigeReussitMotPourMot(app, cas),
   );
 
   it.each(['fr', 'en'] as const)(
@@ -176,12 +124,16 @@ describe('COR-1 · chaque corrigé, cité mot pour mot, est réussi', () => {
     async (langue) => {
       const passages = PASSAGES_DES_CORRIGES['prompt-decideurs'][langue];
 
-      const body = (await corrigerLeCorrige('prompt-decideurs', langue, {
+      const { body } = await envoyerLeCorrige(app, 'prompt-decideurs', langue, {
         ...passages,
         criteres: passages.decision,
-      })) as { criteres: { id: string; etat: string }[] };
+      });
 
-      expect(body.criteres.map(({ id, etat }) => [id, etat])).toEqual([
+      expect(
+        (body as { criteres: { id: string; etat: string }[] }).criteres.map(
+          ({ id, etat }) => [id, etat],
+        ),
+      ).toEqual([
         ['decision', 'reussi'],
         ['criteres', 'a_verifier'],
         ['absence', 'reussi'],

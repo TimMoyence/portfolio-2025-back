@@ -1,22 +1,8 @@
-import { buildJugement } from '../../../../../../test/factories/ateliers/jugements.factory';
-import { ecarterLesConsignes } from '../ecarter-les-consignes';
-import { rendreLAvis } from '../rendre-l-avis';
-
-const CRITERE = { id: 'source', intitule: 'La source', attendu: 'Un lien' };
-
-const avisSur = (reponse: string, citation: string) =>
-  rendreLAvis(
-    [CRITERE],
-    [buildJugement({ citation })],
-    ecarterLesConsignes(reponse),
-  );
-
-const reussi = (citation: string) => [
-  { id: 'source', intitule: 'La source', etat: 'reussi', citation },
-];
-const A_VERIFIER = [
-  { id: 'source', intitule: 'La source', etat: 'a_verifier' },
-];
+import {
+  avisDuCritere,
+  laSourceMontre,
+  SOURCE_A_VERIFIER,
+} from '../../../../../../test/helpers/formations/ateliers/citations';
 
 const AU_LIEU_DE_80 = 'Le site affiche toujours 72 € au lieu de 80 €.';
 
@@ -64,9 +50,7 @@ describe('CIT-1 · la citation garde l’unité du nombre', () => {
       'livraison le 31 mars',
       'livraison le 31 mars',
     ],
-  ])('dans « %s », « %s » montre « %s »', (reponse, citation, montre) => {
-    expect(avisSur(reponse, citation)).toEqual(reussi(montre));
-  });
+  ])('dans « %s », « %s » montre « %s »', laSourceMontre);
 
   it.each([
     [AU_LIEU_DE_80, 'affiche toujours 72 au lieu de 80'],
@@ -75,6 +59,6 @@ describe('CIT-1 · la citation garde l’unité du nombre', () => {
     ['affiche toujours 72 000 €', 'affiche toujours 72'],
     ['Devis A : 11 400 €, livraison le 15 mars', '400 €, livraison le 15 mars'],
   ])('dans « %s », « %s » reste à vérifier', (reponse, citation) => {
-    expect(avisSur(reponse, citation)).toEqual(A_VERIFIER);
+    expect(avisDuCritere(reponse, { citation })).toEqual([SOURCE_A_VERIFIER]);
   });
 });

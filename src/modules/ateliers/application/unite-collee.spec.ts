@@ -1,22 +1,14 @@
-import { buildJugement } from '../../../../test/factories/ateliers/jugements.factory';
+import {
+  A_VERIFIER,
+  commeLeCorrige,
+  CORRIGE_DU_CODE_PROUVE as CORRIGE,
+  reussiSur,
+  SUR_LE_CODE_PROUVE,
+} from '../../../../test/helpers/formations/ateliers/citations';
 import { monterLesAteliers } from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
-import { atelierDe } from '../domain/contenus';
-
-const ATELIER = 'prouver-son-code-avec-une-ia';
-const CORRIGE = atelierDe(ATELIER, 'fr')?.corrige ?? '';
-const commeLeCorrige = (texte: string): string =>
-  texte.replaceAll(/(\d) h\b/gu, `$1${String.fromCodePoint(0xa0)}h`);
 
 describe('PRV-2 · l’unité collée au nombre est retrouvée', () => {
-  const { avisSurLeCritere } = monterLesAteliers();
-
-  const avisDe = (reponse: string, citation: string) =>
-    avisSurLeCritere(
-      'exemple',
-      [buildJugement({ critere: 'exemple', citation })],
-      reponse,
-      { atelier: ATELIER },
-    );
+  const { avisSurLaCitation } = monterLesAteliers();
 
   it.each([
     [
@@ -51,9 +43,9 @@ describe('PRV-2 · l’unité collée au nombre est retrouvée', () => {
       'Range le message dans « à vérifier », sans trancher',
     ],
   ])('dans « %s », « %s » montre « %s »', async (reponse, citation, montre) => {
-    expect(await avisDe(reponse, citation)).toEqual(
-      expect.objectContaining({ etat: 'reussi', citation: montre }),
-    );
+    expect(
+      await avisSurLaCitation('exemple', citation, reponse, SUR_LE_CODE_PROUVE),
+    ).toEqual(reussiSur(montre));
   });
 
   it.each([
@@ -67,8 +59,8 @@ describe('PRV-2 · l’unité collée au nombre est retrouvée', () => {
       'ouverte de 9h à 22h',
     ],
   ])('laisse à vérifier, dans « %s », « %s »', async (reponse, citation) => {
-    expect(await avisDe(reponse, citation)).toEqual(
-      expect.objectContaining({ etat: 'a_verifier' }),
-    );
+    expect(
+      await avisSurLaCitation('exemple', citation, reponse, SUR_LE_CODE_PROUVE),
+    ).toEqual(A_VERIFIER);
   });
 });

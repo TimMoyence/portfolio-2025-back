@@ -1,15 +1,7 @@
-import { buildJugement } from '../../../../../../test/factories/ateliers/jugements.factory';
-import { ecarterLesConsignes } from '../ecarter-les-consignes';
-import { rendreLAvis } from '../rendre-l-avis';
-
-const CRITERE = { id: 'source', intitule: 'La source', attendu: 'Un lien' };
-
-const avisSur = (reponse: string, citation: string) =>
-  rendreLAvis(
-    [CRITERE],
-    [buildJugement({ citation })],
-    ecarterLesConsignes(reponse),
-  );
+import {
+  avisDuCritere,
+  reussiSur,
+} from '../../../../../../test/helpers/formations/ateliers/citations';
 
 describe('PRV-5 · un nombre suivi de son multiplicateur garde son unité', () => {
   it.each([
@@ -69,8 +61,6 @@ describe('PRV-5 · un nombre suivi de son multiplicateur garde son unité', () =
       'Le budget tient en 15k€',
     ],
   ])('dans « %s », « %s » montre « %s »', (reponse, citation, montre) => {
-    expect(avisSur(reponse, citation)).toEqual([
-      expect.objectContaining({ etat: 'reussi', citation: montre }),
-    ]);
+    expect(avisDuCritere(reponse, { citation })).toEqual([reussiSur(montre)]);
   });
 });

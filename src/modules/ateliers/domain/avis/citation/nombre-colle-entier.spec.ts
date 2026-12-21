@@ -1,6 +1,8 @@
-import { buildJugement } from '../../../../../../test/factories/ateliers/jugements.factory';
-import { ecarterLesConsignes } from '../ecarter-les-consignes';
-import { rendreLAvis } from '../rendre-l-avis';
+import {
+  A_VERIFIER,
+  avisDuCritere,
+  reussiSur,
+} from '../../../../../../test/helpers/formations/ateliers/citations';
 
 const CRITERE = {
   id: 'limite',
@@ -10,11 +12,7 @@ const CRITERE = {
 } as const;
 
 const avisSur = (reponse: string, citation: string) =>
-  rendreLAvis(
-    [CRITERE],
-    [buildJugement({ critere: 'limite', citation })],
-    ecarterLesConsignes(reponse),
-  );
+  avisDuCritere(reponse, { citation }, CRITERE);
 
 describe('PRV-4 · un nombre collé à son unité n’est jamais coupé par la citation', () => {
   it.each([
@@ -26,9 +24,7 @@ describe('PRV-4 · un nombre collé à son unité n’est jamais coupé par la c
     ['Le prix est 72€50 le kilo au marché du samedi.', 'Le prix est 72'],
     ['Le prix est 72€50 le kilo au marché du samedi.', '50 le kilo'],
   ])('dans « %s », « %s » reste à vérifier', (reponse, citation) => {
-    expect(avisSur(reponse, citation)).toEqual([
-      expect.objectContaining({ etat: 'a_verifier' }),
-    ]);
+    expect(avisSur(reponse, citation)).toEqual([A_VERIFIER]);
   });
 
   it.each([
@@ -63,8 +59,6 @@ describe('PRV-4 · un nombre collé à son unité n’est jamais coupé par la c
       '€50 per user',
     ],
   ])('dans « %s », « %s » montre « %s »', (reponse, citation, montre) => {
-    expect(avisSur(reponse, citation)).toEqual([
-      expect.objectContaining({ etat: 'reussi', citation: montre }),
-    ]);
+    expect(avisSur(reponse, citation)).toEqual([reussiSur(montre)]);
   });
 });

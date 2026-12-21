@@ -7,6 +7,7 @@ export const CRITERES_DE_L_ATELIER = ['source', 'rejet', 'doute', 'controle'];
 export const REPONSE =
   'Une source sans lien est écartée, et je relis en cas de doute.';
 export const PASSAGE = 'Une source sans lien est écartée';
+export const DEVIS = 'Compare les trois devis selon le prix et la livraison.';
 
 export const IDS_DES_ATELIERS = [...ATELIERS.keys()];
 

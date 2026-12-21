@@ -1,29 +1,20 @@
 import type { SupportedLocale } from '../../../common/domain/value-objects/LocaleCode';
-import { buildJugement } from '../../../../test/factories/ateliers/jugements.factory';
-import {
-  avisRendu,
-  monterLesAteliers,
-} from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
+import { monterLesAteliers } from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
 
 describe('CON-3 · un intitulé à guillemets repris par le conseil n’est pas à revoir', () => {
-  const { lIARend, corrigerLaReponse } = monterLesAteliers();
+  const { avisSurLeConseil } = monterLesAteliers();
 
   const etatDe = async (
     langue: SupportedLocale,
     reponse: string,
     conseil: string,
-  ): Promise<string | undefined> => {
-    lIARend([
-      buildJugement({ critere: 'fin', rempli: false, citation: '', conseil }),
-    ]);
-    const avis = avisRendu(
-      await corrigerLaReponse(reponse, {
+  ) =>
+    (
+      await avisSurLeConseil('fin', conseil, reponse, {
         atelier: 'prompt-developpeurs',
         langue,
-      }),
-    );
-    return avis.criteres.find(({ id }) => id === 'fin')?.etat;
-  };
+      })
+    )?.etat;
 
   it.each([
     [
