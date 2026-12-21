@@ -3,12 +3,16 @@ import { typographier } from '../../../formations/domain/cours/formule/Typograph
 import type { Atelier, AtelierParLangue } from '../Atelier';
 import { AUDIT_SEO_DIY } from './audit-seo-diy';
 import { AUTOMATISER_AVEC_IA } from './automatiser-avec-ia';
+import { IA_CONTREDIT_IA_DECIDEURS } from './ia-contredit-ia-decideurs';
+import { IA_CONTREDIT_IA_DEVELOPPEURS } from './ia-contredit-ia-developpeurs';
 import { PROMPT_DECIDEURS } from './prompt-decideurs';
 import { PROMPT_DEVELOPPEURS } from './prompt-developpeurs';
 import { PROMPT_GRAND_PUBLIC } from './prompt-grand-public';
 import { PROUVER_SON_CODE_AVEC_UNE_IA } from './prouver-son-code-avec-une-ia';
 import { AUDIT_SEO_DIY_REFAIRE } from './refaire/audit-seo-diy';
 import { AUTOMATISER_AVEC_IA_REFAIRE } from './refaire/automatiser-avec-ia';
+import { IA_CONTREDIT_IA_DECIDEURS_REFAIRE } from './refaire/ia-contredit-ia-decideurs';
+import { IA_CONTREDIT_IA_DEVELOPPEURS_REFAIRE } from './refaire/ia-contredit-ia-developpeurs';
 import { PROMPT_DECIDEURS_REFAIRE } from './refaire/prompt-decideurs';
 import { PROMPT_DEVELOPPEURS_REFAIRE } from './refaire/prompt-developpeurs';
 import { PROMPT_GRAND_PUBLIC_REFAIRE } from './refaire/prompt-grand-public';
@@ -65,6 +69,13 @@ export const ATELIERS: ReadonlyMap<string, AtelierParLangue> = new Map(
       ['prompt-grand-public-refaire', PROMPT_GRAND_PUBLIC_REFAIRE],
       ['prompt-decideurs-refaire', PROMPT_DECIDEURS_REFAIRE],
       ['prompt-developpeurs-refaire', PROMPT_DEVELOPPEURS_REFAIRE],
+      ['ia-contredit-ia-developpeurs', IA_CONTREDIT_IA_DEVELOPPEURS],
+      ['ia-contredit-ia-decideurs', IA_CONTREDIT_IA_DECIDEURS],
+      [
+        'ia-contredit-ia-developpeurs-refaire',
+        IA_CONTREDIT_IA_DEVELOPPEURS_REFAIRE,
+      ],
+      ['ia-contredit-ia-decideurs-refaire', IA_CONTREDIT_IA_DECIDEURS_REFAIRE],
     ] as const
   ).map(([id, atelier]) => [id, servi(atelier)]),
 );

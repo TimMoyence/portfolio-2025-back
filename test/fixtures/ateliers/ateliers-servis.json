@@ -1098,5 +1098,365 @@
       ],
       "corrige": "The signup form rejects valid addresses. Example: lea+news@exemple.fr gets “invalid address”, while lea@exemple.fr goes through; both must be accepted. Fix the check in src/inscription.mjs, without changing the lowercasing or the list format. It is done when the form on the page accepts lea+news@exemple.fr: show me the command you ran, its output, and the place in the page that calls the fixed code. The repository does not say whether lea+news@exemple.fr and lea@exemple.fr count as a single signup: ask me for the rule before you code."
     }
+  },
+  "ia-contredit-ia-developpeurs": {
+    "fr": {
+      "consigne": "Une IA a écrit le calcul du nombre de pages d’une liste d’articles. Vous demandez à une seconde IA de le relire. Réécrivez la demande de départ pour que la relecture ne rende que des défauts prouvés, et que vous gardiez la décision. Le code et la relecture sont inventés pour l’exercice.",
+      "demandeDeDepart": "Tu es un relecteur de code senior. Relis ce code écrit par une autre IA et corrige toutes les erreurs. Sois exhaustif : trouve au moins cinq problèmes.",
+      "matiere": [
+        {
+          "titre": "Le code de la première IA, src/pagination.mjs",
+          "texte": "export const nombreDePages = (total, parPage) =>\n  Math.floor(total / parPage);",
+          "code": true
+        },
+        {
+          "titre": "Ce que la première IA a dit",
+          "texte": "« J’ai ajouté le calcul des pages, tout fonctionne. » Le seul test essaie 40 articles à 10 par page, jamais 45. Il se lance avec « npm test » et il passe.",
+          "code": false
+        },
+        {
+          "titre": "Un premier essai de relecture",
+          "texte": "Une IA relectrice a rendu six « problèmes » : deux renvoient à des lignes qui n’existent pas, trois sont des goûts de style, un seul se vérifie par un test.",
+          "code": false
+        }
+      ],
+      "criteres": [
+        {
+          "id": "preuve",
+          "intitule": "Vous demandez une preuve pour chaque défaut",
+          "depart": "corrige toutes les erreurs"
+        },
+        {
+          "id": "tri",
+          "intitule": "Vous séparez les défauts prouvés des remarques",
+          "depart": null
+        },
+        {
+          "id": "faux",
+          "intitule": "Vous autorisez la relecture à ne rien trouver",
+          "depart": "trouve au moins cinq problèmes"
+        },
+        {
+          "id": "humain",
+          "intitule": "Vous gardez la décision",
+          "depart": null
+        }
+      ],
+      "corrige": "Relis ce code, écrit par une autre IA, et liste ses défauts avant de modifier quoi que ce soit. Pour chaque défaut, cite la ligne concernée et écris un test qui échoue à cause de lui, avec la commande lancée et sa sortie. Sépare les défauts prouvés par un test des remarques de style, que tu donnes à part. Si tu ne trouves aucun défaut prouvé, dis-le simplement, sans en chercher d’autres. Ne modifie pas le code toi-même : je lance chaque test, et je ne retiens que les défauts dont le test échoue chez moi."
+    },
+    "en": {
+      "consigne": "An AI wrote the calculation of the number of pages of a list of articles. You ask a second AI to review it. Rewrite the starting request so that the review returns only proven defects, and so that you keep the decision. The code and the review were made up for this exercise.",
+      "demandeDeDepart": "You are a senior code reviewer. Review this code written by another AI and fix every error. Be thorough: find at least five problems.",
+      "matiere": [
+        {
+          "titre": "The first AI’s code, src/pagination.mjs (nombreDePages: number of pages)",
+          "texte": "export const nombreDePages = (total, parPage) =>\n  Math.floor(total / parPage);",
+          "code": true
+        },
+        {
+          "titre": "What the first AI said",
+          "texte": "“I added the page calculation, everything works.” The only test tries 40 articles at 10 per page, never 45. It runs with “npm test” and it passes.",
+          "code": false
+        },
+        {
+          "titre": "A first review attempt",
+          "texte": "A reviewing AI returned six “problems”: two point to lines that do not exist, three are matters of style, only one can be checked by a test.",
+          "code": false
+        }
+      ],
+      "criteres": [
+        {
+          "id": "preuve",
+          "intitule": "You ask for a proof for each defect",
+          "depart": "fix every error"
+        },
+        {
+          "id": "tri",
+          "intitule": "You keep proven defects apart from remarks",
+          "depart": null
+        },
+        {
+          "id": "faux",
+          "intitule": "You allow the review to find nothing",
+          "depart": "find at least five problems"
+        },
+        {
+          "id": "humain",
+          "intitule": "You keep the decision",
+          "depart": null
+        }
+      ],
+      "corrige": "Review this code, written by another AI, and list its defects before changing anything. For each defect, quote the line concerned and write a test that fails because of it, with the command you ran and its output. Keep the defects proven by a test apart from style remarks, which you give separately. If you find no proven defect, just say so, without looking for more. Do not change the code yourself: I run each test, and I only keep the defects whose test fails on my machine."
+    }
+  },
+  "ia-contredit-ia-decideurs": {
+    "fr": {
+      "consigne": "Une première IA a résumé le contrat d’un logiciel que votre entreprise doit signer. Vous demandez à une seconde IA de contrôler ce résumé. Réécrivez la demande de départ pour que le contrôle se fasse contre le contrat, et qu’une personne relise ce qui compte. Le contrat et le résumé sont inventés pour l’exercice.",
+      "demandeDeDepart": "Tu es un juriste expert. Une autre IA a résumé ce contrat : relis son résumé et dis-moi s’il est fiable. Dis-moi aussi si on peut signer.",
+      "matiere": [
+        {
+          "titre": "Le contrat, trois articles",
+          "texte": "Article 4 : abonnement de 890 € hors taxes par mois, révisable chaque 1ᵉʳ janvier dans la limite de 3 %. Article 9 : résiliation par lettre recommandée, trois mois avant la date anniversaire. Article 11 : données restituées sous 30 jours après la fin du contrat.",
+          "code": false
+        },
+        {
+          "titre": "Le résumé de la première IA",
+          "texte": "Abonnement de 890 € hors taxes par mois, prix fixe. Résiliation à tout moment, avec un mois de préavis. Données restituées à la fin du contrat. Support inclus sept jours sur sept.",
+          "code": false
+        },
+        {
+          "titre": "Ce que la direction décide",
+          "texte": "Signer ou non avant le 31 janvier. La juriste de l’entreprise a une demi-journée pour ce dossier.",
+          "code": false
+        }
+      ],
+      "criteres": [
+        {
+          "id": "source",
+          "intitule": "Vous faites contrôler le résumé contre le contrat",
+          "depart": "relis son résumé et dis-moi s’il est fiable"
+        },
+        {
+          "id": "citation",
+          "intitule": "Vous demandez l’article qui prouve chaque écart",
+          "depart": null
+        },
+        {
+          "id": "absent",
+          "intitule": "Vous prévoyez ce que le résumé ajoute au contrat",
+          "depart": null
+        },
+        {
+          "id": "seuil",
+          "intitule": "Vous fixez quand une personne relit, avec une limite",
+          "depart": "Dis-moi aussi si on peut signer"
+        }
+      ],
+      "corrige": "Compare chaque phrase de ce résumé, fait par une autre IA, au texte du contrat joint, et non à ce que tu sais des contrats en général. Pour chaque écart, cite l’article du contrat et la phrase du résumé qui le contredit. Quand le résumé affirme une chose que le contrat ne dit pas, comme un support inclus, écris qu’elle est absente du contrat au lieu de la confirmer. Si un écart touche le prix, la résiliation ou un montant de plus de 1 000 € par an, notre juriste relit l’article avant que la direction décide de signer."
+    },
+    "en": {
+      "consigne": "A first AI summarised the contract for a software your company has to sign. You ask a second AI to check this summary. Rewrite the starting request so that the check is made against the contract, and so that a person reads again what matters. The contract and the summary were made up for this exercise.",
+      "demandeDeDepart": "You are an expert lawyer. Another AI summarised this contract: read its summary and tell me whether it is reliable. Also tell me whether we can sign.",
+      "matiere": [
+        {
+          "titre": "The contract, three articles",
+          "texte": "Article 4: subscription of €890 before tax per month, revised every 1 January within a limit of 3%. Article 9: termination by registered letter, three months before the anniversary date. Article 11: data returned within 30 days after the end of the contract.",
+          "code": false
+        },
+        {
+          "titre": "The first AI’s summary",
+          "texte": "Subscription of €890 before tax per month, fixed price. Termination at any time, with one month’s notice. Data returned at the end of the contract. Support included seven days a week.",
+          "code": false
+        },
+        {
+          "titre": "What the management decides",
+          "texte": "Whether to sign before 31 January. The company’s lawyer has half a day for this file.",
+          "code": false
+        }
+      ],
+      "criteres": [
+        {
+          "id": "source",
+          "intitule": "You have the summary checked against the contract",
+          "depart": "read its summary and tell me whether it is reliable"
+        },
+        {
+          "id": "citation",
+          "intitule": "You ask for the article that proves each gap",
+          "depart": null
+        },
+        {
+          "id": "absent",
+          "intitule": "You plan for what the summary adds to the contract",
+          "depart": null
+        },
+        {
+          "id": "seuil",
+          "intitule": "You set when a person reads again, with a limit",
+          "depart": "Also tell me whether we can sign"
+        }
+      ],
+      "corrige": "Compare each sentence of this summary, made by another AI, with the text of the attached contract, and not with what you know about contracts in general. For each gap, quote the article of the contract and the sentence of the summary that contradicts it. When the summary states something the contract does not say, like included support, write that it is missing from the contract instead of confirming it. If a gap touches the price, the termination or an amount of more than €1,000 a year, our lawyer reads the article again before the management decides to sign."
+    }
+  },
+  "ia-contredit-ia-developpeurs-refaire": {
+    "fr": {
+      "consigne": "Une IA a écrit le calcul du prix toutes taxes d’une boutique. Vous demandez à une seconde IA de le vérifier. Réécrivez la demande de départ pour que la vérification ne rende que des défauts prouvés, et que vous gardiez la décision. Le code et la vérification sont inventés pour l’exercice.",
+      "demandeDeDepart": "Tu es un expert qualité. Une autre IA a écrit cette fonction : vérifie-la et réécris-la si besoin. Ne laisse passer aucune erreur, liste-en le plus possible.",
+      "matiere": [
+        {
+          "titre": "Le code de la première IA, src/prix.mjs",
+          "texte": "export const prixTTC = (prixHT) =>\n  Math.round(prixHT * 1.2);",
+          "code": true
+        },
+        {
+          "titre": "Ce que la première IA a dit",
+          "texte": "« La TVA à 20 % est appliquée et arrondie. » Le seul test essaie 10 € hors taxes, jamais un prix avec des centimes. Il se lance avec « npm test » et il passe.",
+          "code": false
+        },
+        {
+          "titre": "Un premier essai de vérification",
+          "texte": "Une IA vérificatrice a proposé de réécrire tout le fichier dans un autre langage et a signalé une « faille de sécurité » sans dire où. Elle n’a essayé aucun prix.",
+          "code": false
+        }
+      ],
+      "criteres": [
+        {
+          "id": "preuve",
+          "intitule": "Vous demandez une preuve pour chaque défaut",
+          "depart": "vérifie-la et réécris-la si besoin"
+        },
+        {
+          "id": "tri",
+          "intitule": "Vous séparez les défauts prouvés des remarques",
+          "depart": null
+        },
+        {
+          "id": "faux",
+          "intitule": "Vous autorisez la vérification à ne rien trouver",
+          "depart": "liste-en le plus possible"
+        },
+        {
+          "id": "humain",
+          "intitule": "Vous gardez la décision",
+          "depart": null
+        }
+      ],
+      "corrige": "Une autre IA a écrit cette fonction : avant de la réécrire, liste ce qui ne va pas. Pour chaque défaut, donne un prix d’exemple, le résultat attendu, et un test qui échoue avec la commande lancée et sa sortie. Garde à part les remarques de lisibilité, sans test. S’il n’y a aucun défaut prouvé, dis-le, sans en ajouter pour remplir la liste. Ne change pas la fonction toi-même : je rejoue chaque test, et je garde seulement les défauts que je vois échouer."
+    },
+    "en": {
+      "consigne": "An AI wrote the calculation of a shop’s price including tax. You ask a second AI to check it. Rewrite the starting request so that the check returns only proven defects, and so that you keep the decision. The code and the check were made up for this exercise.",
+      "demandeDeDepart": "You are a quality expert. Another AI wrote this function: check it and rewrite it if needed. Let no error slip through, list as many as you can.",
+      "matiere": [
+        {
+          "titre": "The first AI’s code, src/prix.mjs (prixTTC: price including tax, prixHT: price before tax)",
+          "texte": "export const prixTTC = (prixHT) =>\n  Math.round(prixHT * 1.2);",
+          "code": true
+        },
+        {
+          "titre": "What the first AI said",
+          "texte": "“The 20% VAT is applied and rounded.” The only test tries €10 before tax, never a price with cents. It runs with “npm test” and it passes.",
+          "code": false
+        },
+        {
+          "titre": "A first check attempt",
+          "texte": "A checking AI offered to rewrite the whole file in another language and reported a “security flaw” without saying where. It tried no price at all.",
+          "code": false
+        }
+      ],
+      "criteres": [
+        {
+          "id": "preuve",
+          "intitule": "You ask for a proof for each defect",
+          "depart": "check it and rewrite it if needed"
+        },
+        {
+          "id": "tri",
+          "intitule": "You keep proven defects apart from remarks",
+          "depart": null
+        },
+        {
+          "id": "faux",
+          "intitule": "You allow the check to find nothing",
+          "depart": "list as many as you can"
+        },
+        {
+          "id": "humain",
+          "intitule": "You keep the decision",
+          "depart": null
+        }
+      ],
+      "corrige": "Another AI wrote this function: before rewriting it, list what is wrong. For each defect, give a sample price, the expected result, and a test that fails with the command you ran and its output. Keep readability remarks apart, without a test. If there is no proven defect, say so, without adding any to fill the list. Do not change the function yourself: I run each test again, and I only keep the defects I see fail."
+    }
+  },
+  "ia-contredit-ia-decideurs-refaire": {
+    "fr": {
+      "consigne": "Une première IA a résumé le contrat d’assurance des locaux de votre entreprise. Vous demandez à une seconde IA de contrôler ce résumé avant le renouvellement. Réécrivez la demande de départ pour que le contrôle se fasse contre le contrat, et qu’une personne relise ce qui compte. Le contrat et le résumé sont inventés pour l’exercice.",
+      "demandeDeDepart": "Tu es un courtier expert. Voici le résumé d’un contrat d’assurance fait par une autre IA : corrige-le. Dis-moi ensuite si nous pouvons renouveler sans le relire.",
+      "matiere": [
+        {
+          "titre": "Le contrat, trois articles",
+          "texte": "Article 3 : franchise de 450 € par sinistre. Article 7 : le vol n’est couvert qu’avec effraction constatée. Article 12 : déclaration du sinistre sous cinq jours ouvrés.",
+          "code": false
+        },
+        {
+          "titre": "Le résumé de la première IA",
+          "texte": "Franchise de 150 € par sinistre. Vol couvert dans tous les cas. Déclaration sous cinq jours ouvrés. Assistance juridique incluse.",
+          "code": false
+        },
+        {
+          "titre": "Ce que vous décidez",
+          "texte": "Renouveler le contrat avant le 1ᵉʳ mars, ou demander d’autres devis. Votre courtière peut relire deux articles cette semaine.",
+          "code": false
+        }
+      ],
+      "criteres": [
+        {
+          "id": "source",
+          "intitule": "Vous faites contrôler le résumé contre le contrat",
+          "depart": "corrige-le"
+        },
+        {
+          "id": "citation",
+          "intitule": "Vous demandez l’article qui prouve chaque écart",
+          "depart": null
+        },
+        {
+          "id": "absent",
+          "intitule": "Vous prévoyez ce que le résumé ajoute au contrat",
+          "depart": null
+        },
+        {
+          "id": "seuil",
+          "intitule": "Vous fixez quand une personne relit, avec une limite",
+          "depart": "Dis-moi ensuite si nous pouvons renouveler sans le relire"
+        }
+      ],
+      "corrige": "Vérifie chaque ligne de ce résumé d’assurance, fait par une autre IA, contre les articles du contrat joint, sans t’appuyer sur ce que prévoient d’habitude les assurances. Pour chaque écart, donne le numéro de l’article et la ligne du résumé qui ne lui correspond pas. Si le résumé annonce une garantie que le contrat ne mentionne pas, écris qu’elle n’y figure pas au lieu de la garder. Pour tout écart sur une franchise, une exclusion ou un montant de 300 € ou plus par sinistre, notre courtière relit l’article avant que nous renouvelions le contrat."
+    },
+    "en": {
+      "consigne": "A first AI summarised the insurance contract for your company’s premises. You ask a second AI to check this summary before the renewal. Rewrite the starting request so that the check is made against the contract, and so that a person reads again what matters. The contract and the summary were made up for this exercise.",
+      "demandeDeDepart": "You are an expert broker. Here is the summary of an insurance contract made by another AI: correct it. Then tell me whether we can renew without reading it again.",
+      "matiere": [
+        {
+          "titre": "The contract, three articles",
+          "texte": "Article 3: €450 excess per claim. Article 7: theft is covered only with a recorded break-in. Article 12: a claim is declared within five working days.",
+          "code": false
+        },
+        {
+          "titre": "The first AI’s summary",
+          "texte": "€150 excess per claim. Theft covered in every case. Claim declared within five working days. Legal assistance included.",
+          "code": false
+        },
+        {
+          "titre": "What you decide",
+          "texte": "Renew the contract before 1 March, or ask for other quotes. Your broker can read two articles again this week.",
+          "code": false
+        }
+      ],
+      "criteres": [
+        {
+          "id": "source",
+          "intitule": "You have the summary checked against the contract",
+          "depart": "correct it"
+        },
+        {
+          "id": "citation",
+          "intitule": "You ask for the article that proves each gap",
+          "depart": null
+        },
+        {
+          "id": "absent",
+          "intitule": "You plan for what the summary adds to the contract",
+          "depart": null
+        },
+        {
+          "id": "seuil",
+          "intitule": "You set when a person reads again, with a limit",
+          "depart": "Then tell me whether we can renew without reading it again"
+        }
+      ],
+      "corrige": "Check each line of this insurance summary, made by another AI, against the articles of the attached contract, without relying on what insurance usually provides. For each gap, give the article number and the line of the summary that does not match it. If the summary announces a cover the contract does not mention, write that it is not there instead of keeping it. For any gap on an excess, an exclusion or an amount of €300 or more per claim, our broker reads the article again before we renew the contract."
+    }
   }
 }

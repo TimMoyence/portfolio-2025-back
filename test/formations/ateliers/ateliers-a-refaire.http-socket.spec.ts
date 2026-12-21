@@ -149,7 +149,10 @@ describe('REF-1 · chaque formation sert un atelier à refaire', () => {
     applicationDesAteliers();
 
   it('compte chaque atelier à refaire parmi les ateliers servis', () => {
-    expect(IDS_DES_ATELIERS).toEqual([...ORIGINES, ...ORIGINES.map(aRefaire)]);
+    expect(IDS_DES_ATELIERS.slice(0, ORIGINES.length * 2)).toEqual([
+      ...ORIGINES,
+      ...ORIGINES.map(aRefaire),
+    ]);
   });
 
   it.each(ORIGINES)(

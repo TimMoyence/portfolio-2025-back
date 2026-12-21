@@ -17,6 +17,10 @@ export const ATELIERS_DU_PROMPT: readonly string[] = [
   'prompt-grand-public-refaire',
   'prompt-decideurs-refaire',
   'prompt-developpeurs-refaire',
+  'ia-contredit-ia-developpeurs',
+  'ia-contredit-ia-decideurs',
+  'ia-contredit-ia-developpeurs-refaire',
+  'ia-contredit-ia-decideurs-refaire',
 ];
 
 export function buildJugement(
