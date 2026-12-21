@@ -27,37 +27,41 @@ describe('CON-1 · le conseil cite le lecteur', () => {
     return avis.criteres.find(({ id }) => id === critere);
   };
 
+  const LIMITE =
+    'Vous écrivez « selon le prix et la livraison » : il manque la limite, un montant ou une date.';
+  const LIMITE_SERVIE = `Vous écrivez «${ESPACE_INSECABLE}selon le prix et la livraison${ESPACE_INSECABLE}»${ESPACE_INSECABLE}: il manque la limite, un montant ou une date.`;
+  const EN =
+    'You write “by price and delivery”: a limit, an amount or a date is missing.';
+
   it.each([
-    [
-      'fr',
-      'criteres',
-      DEVIS,
-      'Vous écrivez « selon le prix et la livraison » : il manque la limite, un montant ou une date.',
-    ],
+    ['fr', 'criteres', DEVIS, LIMITE, LIMITE_SERVIE],
     [
       'en',
       'criteres',
       'Compare the three quotes by price and delivery.',
-      'You write “by price and delivery”: a limit, an amount or a date is missing.',
+      EN,
+      EN,
     ],
     [
       'fr',
       'absence',
       'Quand une information manque, écris « non précisé » sans deviner.',
       'Vous écrivez « écris « non précisé » sans deviner » : il manque la question au fournisseur.',
+      `Vous écrivez «${ESPACE_INSECABLE}écris « non précisé » sans deviner${ESPACE_INSECABLE}»${ESPACE_INSECABLE}: il manque la question au fournisseur.`,
     ],
     [
       'fr',
       'criteres',
       `Compare les trois devis selon le prix et la${ESPACE_INSECABLE}livraison.`,
-      'Vous écrivez « selon le prix et la livraison » : il manque la limite, un montant ou une date.',
+      LIMITE,
+      LIMITE_SERVIE,
     ],
   ] as const)(
     'en %s, le conseil de %s ancré dans « %s » est à revoir',
-    async (langue, critere, reponse, conseil) => {
+    async (langue, critere, reponse, conseil, servi) => {
       expect(
         await avisDe(reponse, ` ${conseil} `, { critere, langue }),
-      ).toEqual(expect.objectContaining({ etat: 'a_revoir', conseil }));
+      ).toEqual(expect.objectContaining({ etat: 'a_revoir', conseil: servi }));
     },
   );
 

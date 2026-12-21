@@ -5,6 +5,9 @@ import { applicationDesAteliers } from '../../helpers/formations/ateliers/montag
 
 type Passages = Readonly<Record<string, string>>;
 
+const INSECABLE = String.fromCodePoint(0xa0);
+const FINE = String.fromCodePoint(0x20_2f);
+
 const PASSAGES_DES_CORRIGES: Readonly<
   Record<string, Readonly<Record<SupportedLocale, Passages>>>
 > = {
@@ -24,7 +27,7 @@ const PASSAGES_DES_CORRIGES: Readonly<
   },
   'audit-seo-diy': {
     fr: {
-      constat: '2 098 impressions et aucun clic',
+      constat: `2${FINE}098${INSECABLE}impressions et aucun clic`,
       blocage: 'Le rang y est pour beaucoup, vers la dixième place',
       titre: 'Trier ses mails avec une IA sans perdre la main',
       mesure: 'Dans 28 jours, je compare le taux de clic',
@@ -77,7 +80,7 @@ const PASSAGES_DES_CORRIGES: Readonly<
     fr: {
       decision:
         'Compare ces trois devis pour que nous choisissions lequel retenir ce mois-ci',
-      criteres: 'Deux limites d’abord : 12 000 € hors taxes au plus',
+      criteres: `Deux limites d’abord${INSECABLE}: 12${FINE}000${INSECABLE}€ hors taxes au plus`,
       absence: 'la question à poser au fournisseur, sans la deviner',
       controle:
         'Un collègue comparera le tableau à un ancien dossier déjà tranché',
@@ -93,10 +96,10 @@ const PASSAGES_DES_CORRIGES: Readonly<
   },
   'prompt-developpeurs': {
     fr: {
-      exemple: 'un article à 80 € et un code de −10 % donnent 72 €',
+      exemple: `un article à 80${INSECABLE}€ et un code de −10${INSECABLE}% donnent 72${INSECABLE}€`,
       limites:
         'sans changer le calcul de la remise ni le format de la sauvegarde',
-      fin: 'C’est fini quand la page du panier, rechargée, affiche encore 72 €',
+      fin: `C’est fini quand la page du panier, rechargée, affiche encore 72${INSECABLE}€`,
       question: 'pose-moi la question avant de coder',
     },
     en: {

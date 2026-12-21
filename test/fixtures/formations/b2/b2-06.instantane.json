@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "9173a1599da242d9bf9e14952b8ec281740188f99bff989f43ea6a52bff568dc",
+  "empreinte": "78ea3c2795a406f934fde75e159b1a5575a478c95c44c3553c6cd06cd1ac64e5",
   "sujet": {
     "id": "b2-06-exponentielle-logarithme",
     "titre": "Exponentielle et logarithme",
@@ -258,7 +258,7 @@
           "cas": {
             "id": "B2-06-A1-06-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « La gamme Sillage démarre bien : 400 sacs vendus en ligne en janvier, et l’expert-comptable modélise nos ventes par 400e^(0,06x). Pouvez-vous me dire à quel rythme elles croissent, quand elles dépasseront les 1 000 sacs que l’atelier sait coudre par mois, et quel prix de gros proposer aux boutiques ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention : 0,06 n’est pas le taux mensuel, et vérifiez le modèle de la demande des boutiques. »",
+            "situation": "Lundi, 9 h. Hélène Garnier écrit : « La gamme Sillage démarre bien : 400 sacs vendus en ligne en janvier, et l’expert-comptable modélise nos ventes par 400e^(0,06x). Pouvez-vous me dire à quel rythme elles croissent, quand elles dépasseront les 1 000 sacs que l’atelier sait coudre par mois, et quel prix de gros proposer aux boutiques ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention : 0,06 n’est pas le taux mensuel, et vérifiez le modèle de la demande des boutiques. »",
             "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
             "consequence": "Un seuil mal calculé, et l’atelier sature avant d’avoir recruté ; un prix mal choisi, et les boutiques n’achètent pas.",
             "questionsLibres": [
@@ -2273,7 +2273,7 @@
             }
           }
         },
-        "notes": "• 2 min : lire la dernière ligne de chaque colonne, c’est le fil du cours.\n• Question : « Lequel de ces acquis devient une fonction aujourd’hui ? » La puissance qⁿ, prolongée à tout x.\n• Ne pas refaire les cours : renvoyer à leurs fiches mémo.",
+        "notes": "• 2 min : lire la dernière ligne de chaque colonne, c’est le fil du cours.\n• Question : « Lequel de ces acquis devient une fonction aujourd’hui ? » La puissance qⁿ, prolongée à tout x.\n• Ne pas refaire les cours : renvoyer à leurs fiches mémo.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2341,7 +2341,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Relier aux notions du jour : une ligne du dossier par notion.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Relier aux notions du jour : une ligne du dossier par notion.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2359,7 +2359,7 @@
           "cas": {
             "id": "B2-06-A1-06-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « La gamme Sillage démarre bien : 400 sacs vendus en ligne en janvier, et l’expert-comptable modélise nos ventes par 400e^(0,06x). Pouvez-vous me dire à quel rythme elles croissent, quand elles dépasseront les 1 000 sacs que l’atelier sait coudre par mois, et quel prix de gros proposer aux boutiques ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention : 0,06 n’est pas le taux mensuel, et vérifiez le modèle de la demande des boutiques. »",
+            "situation": "Lundi, 9 h. Hélène Garnier écrit : « La gamme Sillage démarre bien : 400 sacs vendus en ligne en janvier, et l’expert-comptable modélise nos ventes par 400e^(0,06x). Pouvez-vous me dire à quel rythme elles croissent, quand elles dépasseront les 1 000 sacs que l’atelier sait coudre par mois, et quel prix de gros proposer aux boutiques ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention : 0,06 n’est pas le taux mensuel, et vérifiez le modèle de la demande des boutiques. »",
             "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
             "consequence": "Un seuil mal calculé, et l’atelier sature avant d’avoir recruté ; un prix mal choisi, et les boutiques n’achètent pas.",
             "questionsLibres": [
@@ -2392,7 +2392,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que les ventes gagnent de plus en plus de sacs chaque mois ; elles sont multipliées, pas augmentées d’un nombre fixe.\n• Question 2 : faire émerger qu’il faudrait « défaire » l’exponentielle ; c’est l’acte 2.\n• Question 3 : faire dire que la demande baisse de moins en moins vite ; c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que les ventes gagnent de plus en plus de sacs chaque mois ; elles sont multipliées, pas augmentées d’un nombre fixe.\n• Question 2 : faire émerger qu’il faudrait « défaire » l’exponentielle ; c’est l’acte 2.\n• Question 3 : faire dire que la demande baisse de moins en moins vite ; c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -3381,7 +3381,7 @@
             }
           }
         },
-        "notes": "• 2 min après les deux illustrations ; garder la réflexion précédente sous les yeux.\n• Faire vérifier e^(ln 5) = 5 à la calculatrice : ln défait l’exponentielle.\n• Faire taper log 5 puis ln 5 : deux touches, deux résultats ; seule ln sert aujourd’hui.",
+        "notes": "• 2 min après les deux illustrations ; garder la réflexion précédente sous les yeux.\n• Faire vérifier e^(ln 5) = 5 à la calculatrice : ln défait l’exponentielle.\n• Faire taper log 5 puis ln 5 : deux touches, deux résultats ; seule ln sert aujourd’hui.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3514,7 +3514,7 @@
             }
           }
         },
-        "notes": "• 2 min après les deux illustrations, enchaînées sur la page 1 : 8 min pour les deux pages et leurs quatre illustrations.\n• Relier au B2-04 : le seuil se trouvait en tâtonnant ; ln le donne en une ligne.\n• Question : « ln 0,8 est-il positif ? » Non : diviser par ln 0,8 change le sens.",
+        "notes": "• 2 min après les deux illustrations, enchaînées sur la page 1 : 8 min pour les deux pages et leurs quatre illustrations.\n• Relier au B2-04 : le seuil se trouvait en tâtonnant ; ln le donne en une ligne.\n• Question : « ln 0,8 est-il positif ? » Non : diviser par ln 0,8 change le sens.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4155,7 +4155,7 @@
             }
           }
         },
-        "notes": "• 2 min : faire décrire la courbe avant de lire la légende.\n• Question : « La demande perd-elle le même nombre de sacs à chaque hausse de 5 € ? » Non : de moins en moins.\n• Transition : « Quel modèle choisir ? »",
+        "notes": "• 2 min : faire décrire la courbe avant de lire la légende.\n• Question : « La demande perd-elle le même nombre de sacs à chaque hausse de 5 € ? » Non : de moins en moins.\n• Transition : « Quel modèle choisir ? »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],

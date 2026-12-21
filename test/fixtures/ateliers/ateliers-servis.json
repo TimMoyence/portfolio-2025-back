@@ -111,12 +111,12 @@
   },
   "audit-seo-diy": {
     "fr": {
-      "consigne": "En trois mois, Google a montré cette page 2 098 fois et personne n’a cliqué. Dites ce que ces chiffres montrent, ce qui retient le clic dans le titre ou la description, écrivez un nouveau titre de 60 caractères au plus, puis dites quel chiffre vous regarderez et quand.",
+      "consigne": "En trois mois, Google a montré cette page 2 098 fois et personne n’a cliqué. Dites ce que ces chiffres montrent, ce qui retient le clic dans le titre ou la description, écrivez un nouveau titre de 60 caractères au plus, puis dites quel chiffre vous regarderez et quand.",
       "demandeDeDepart": null,
       "matiere": [
         {
           "titre": "Les chiffres, Search Console, du 18/09 au 17/12/2026",
-          "texte": "Page anglaise de la formation sur l’automatisation : 2 098 impressions, 0 clic. Toutes les pages de formation réunies : 2 930 impressions, 3 clics, position moyenne 10,7.",
+          "texte": "Page anglaise de la formation sur l’automatisation : 2 098 impressions, 0 clic. Toutes les pages de formation réunies : 2 930 impressions, 3 clics, position moyenne 10,7.",
           "code": false
         },
         {
@@ -152,7 +152,7 @@
           "depart": null
         }
       ],
-      "corrige": "Google montre la page, mais personne ne la choisit : 2 098 impressions et aucun clic. Le rang y est pour beaucoup, vers la dixième place. Le titre n’aide pas : « 5 workflows » ne dit ni la tâche ni le résultat. Mon nouveau titre : « Trier ses mails avec une IA sans perdre la main ». Dans 28 jours, je compare le taux de clic et la position de cette page avec les 28 jours d’avant. Si la position n’a pas bougé, je reprends le contenu avant de toucher encore au titre."
+      "corrige": "Google montre la page, mais personne ne la choisit : 2 098 impressions et aucun clic. Le rang y est pour beaucoup, vers la dixième place. Le titre n’aide pas : « 5 workflows » ne dit ni la tâche ni le résultat. Mon nouveau titre : « Trier ses mails avec une IA sans perdre la main ». Dans 28 jours, je compare le taux de clic et la position de cette page avec les 28 jours d’avant. Si la position n’a pas bougé, je reprends le contenu avant de toucher encore au titre."
     },
     "en": {
       "consigne": "In three months, Google showed this page 2,098 times and nobody clicked. Say what these figures show, what holds the click back in the title or the description, write a new title of 60 characters at most, then say which figure you will look at and when.",
@@ -292,16 +292,16 @@
   "prompt-grand-public": {
     "fr": {
       "consigne": "Votre chauffage est en panne et vous demandez à une IA d’écrire à votre propriétaire. Réécrivez la demande de départ avec ce que vous savez, pour que le mail puisse partir sans retouche. La situation est inventée pour l’exercice.",
-      "demandeDeDepart": "Tu es un avocat expert en droit du logement. Réfléchis étape par étape. Écris un mail à mon propriétaire, mon chauffage est en panne. Je te donnerai un pourboire de 100 €.",
+      "demandeDeDepart": "Tu es un avocat expert en droit du logement. Réfléchis étape par étape. Écris un mail à mon propriétaire, mon chauffage est en panne. Je te donnerai un pourboire de 100 €.",
       "matiere": [
         {
           "titre": "Ce qui s’est passé",
-          "texte": "Le radiateur du séjour est froid depuis le lundi 7 décembre. Vous l’avez signalé par téléphone le mardi 8, sans suite. Il fait 14 °C le matin.",
+          "texte": "Le radiateur du séjour est froid depuis le lundi 7 décembre. Vous l’avez signalé par téléphone le mardi 8, sans suite. Il fait 14 °C le matin.",
           "code": false
         },
         {
           "titre": "Ce que vous voulez",
-          "texte": "Une date de réparation cette semaine, confirmée par écrit. Vous êtes chez vous jeudi et vendredi après 17 h. Vous tenez à rester en bons termes.",
+          "texte": "Une date de réparation cette semaine, confirmée par écrit. Vous êtes chez vous jeudi et vendredi après 17 h. Vous tenez à rester en bons termes.",
           "code": false
         }
       ],
@@ -318,7 +318,7 @@
         },
         {
           "id": "forme",
-          "intitule": "Vous fixez la forme : longueur, ton ou plan",
+          "intitule": "Vous fixez la forme : longueur, ton ou plan",
           "depart": "Écris un mail à mon propriétaire"
         },
         {
@@ -327,7 +327,7 @@
           "depart": null
         }
       ],
-      "corrige": "Écris un mail à mon propriétaire pour obtenir une date de réparation du chauffage cette semaine. Les faits : le radiateur du séjour est froid depuis le lundi 7 décembre, je l’ai signalé par téléphone le mardi 8, sans suite, et il fait 14 °C le matin. Je suis chez moi jeudi et vendredi après 17 h. Le mail tient en huit lignes, garde un ton cordial et se termine en demandant une date par écrit. N’invente ni loi, ni montant, ni date. S’il te manque une information, pose-moi la question avant d’écrire."
+      "corrige": "Écris un mail à mon propriétaire pour obtenir une date de réparation du chauffage cette semaine. Les faits : le radiateur du séjour est froid depuis le lundi 7 décembre, je l’ai signalé par téléphone le mardi 8, sans suite, et il fait 14 °C le matin. Je suis chez moi jeudi et vendredi après 17 h. Le mail tient en huit lignes, garde un ton cordial et se termine en demandant une date par écrit. N’invente ni loi, ni montant, ni date. S’il te manque une information, pose-moi la question avant d’écrire."
     },
     "en": {
       "consigne": "Your heating has broken down and you ask an AI to write to your landlord. Rewrite the starting request with what you know, so that the email can go out as it is. The situation was made up for this exercise.",
@@ -376,12 +376,12 @@
       "matiere": [
         {
           "titre": "Ce qu’il vous faut",
-          "texte": "Douze postes pour l’accueil. Budget de 12 000 € hors taxes au plus, livraison avant le 31 mars, la garantie la plus longue possible.",
+          "texte": "Douze postes pour l’accueil. Budget de 12 000 € hors taxes au plus, livraison avant le 31 mars, la garantie la plus longue possible.",
           "code": false
         },
         {
           "titre": "Les trois devis",
-          "texte": "Devis A : 11 400 €, livraison le 15 mars, garantie trois ans. Devis B : 9 900 €, livraison le 20 avril, garantie deux ans. Devis C : 10 800 €, livraison le 25 mars, garantie non précisée.",
+          "texte": "Devis A : 11 400 €, livraison le 15 mars, garantie trois ans. Devis B : 9 900 €, livraison le 20 avril, garantie deux ans. Devis C : 10 800 €, livraison le 25 mars, garantie non précisée.",
           "code": false
         },
         {
@@ -412,7 +412,7 @@
           "depart": null
         }
       ],
-      "corrige": "Compare ces trois devis pour que nous choisissions lequel retenir ce mois-ci. Deux limites d’abord : 12 000 € hors taxes au plus, et une livraison avant le 31 mars. Entre les devis qui restent, préfère la garantie la plus longue, puis le prix le plus bas. Rends un tableau, une ligne par devis, avec pour chaque valeur la phrase du devis d’où elle vient. Quand une information manque, écris « non précisé » et la question à poser au fournisseur, sans la deviner. Termine par ta recommandation en deux phrases. Un collègue comparera le tableau à un ancien dossier déjà tranché, et refera cet essai à chaque changement de modèle."
+      "corrige": "Compare ces trois devis pour que nous choisissions lequel retenir ce mois-ci. Deux limites d’abord : 12 000 € hors taxes au plus, et une livraison avant le 31 mars. Entre les devis qui restent, préfère la garantie la plus longue, puis le prix le plus bas. Rends un tableau, une ligne par devis, avec pour chaque valeur la phrase du devis d’où elle vient. Quand une information manque, écris « non précisé » et la question à poser au fournisseur, sans la deviner. Termine par ta recommandation en deux phrases. Un collègue comparera le tableau à un ancien dossier déjà tranché, et refera cet essai à chaque changement de modèle."
     },
     "en": {
       "consigne": "Your team gives this request to an AI to compare three quotes. Rewrite it so that two colleagues get comparable answers, and so that you can check them. The quotes were made up for this exercise.",
@@ -471,12 +471,12 @@
         },
         {
           "titre": "Ce que voit le client",
-          "texte": "Un article à 80 €, un code de −10 % : le panier affiche 72 €. Le client recharge la page : le panier affiche 64,80 €.",
+          "texte": "Un article à 80 €, un code de −10 % : le panier affiche 72 €. Le client recharge la page : le panier affiche 64,80 €.",
           "code": false
         },
         {
           "titre": "Ce que le dépôt contient, et ce qu’il ne dit pas",
-          "texte": "« npm test » passe, avec le bug : il essaie la remise seule, jamais la réouverture du panier. Rien ne dit si un article ajouté après le code profite de la remise.",
+          "texte": "« npm test » passe, avec le bug : il essaie la remise seule, jamais la réouverture du panier. Rien ne dit si un article ajouté après le code profite de la remise.",
           "code": false
         }
       ],
@@ -493,7 +493,7 @@
         },
         {
           "id": "fin",
-          "intitule": "Votre « fini quand » porte sur le produit, pas sur un test",
+          "intitule": "Votre « fini quand » porte sur le produit, pas sur un test",
           "depart": "Fini quand les tests passent"
         },
         {
@@ -502,7 +502,7 @@
           "depart": null
         }
       ],
-      "corrige": "Le total du panier est faux après un rechargement. Exemple : un article à 80 € et un code de −10 % donnent 72 € ; après rechargement, le panier affiche 64,80 € au lieu de 72 €. Corrige la réouverture dans src/panier.mjs, sans changer le calcul de la remise ni le format de la sauvegarde. C’est fini quand la page du panier, rechargée, affiche encore 72 € : montre-moi la commande lancée, sa sortie, et l’endroit du site qui appelle le code corrigé. Le dépôt ne dit pas si un article ajouté après le code profite de la remise : pose-moi la question avant de coder."
+      "corrige": "Le total du panier est faux après un rechargement. Exemple : un article à 80 € et un code de −10 % donnent 72 € ; après rechargement, le panier affiche 64,80 € au lieu de 72 €. Corrige la réouverture dans src/panier.mjs, sans changer le calcul de la remise ni le format de la sauvegarde. C’est fini quand la page du panier, rechargée, affiche encore 72 € : montre-moi la commande lancée, sa sortie, et l’endroit du site qui appelle le code corrigé. Le dépôt ne dit pas si un article ajouté après le code profite de la remise : pose-moi la question avant de coder."
     },
     "en": {
       "consigne": "A coding agent has to fix the total of a shopping cart. Rewrite the starting request so that it fixes the right place, stops at the right moment and asks you what the repository does not say. The code was made up for this exercise.",

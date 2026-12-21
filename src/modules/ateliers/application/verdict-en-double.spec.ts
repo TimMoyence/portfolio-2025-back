@@ -11,6 +11,8 @@ const ANCRE_1 =
 const ANCRE_2 =
   'Vous écrivez « Compare les trois devis » : il manque un montant.';
 const INSECABLE = String.fromCodePoint(0xa0);
+const FINE = String.fromCodePoint(0x20_2f);
+const ANCRE_1_SERVIE = `Vous écrivez «${INSECABLE}selon le prix et la livraison${INSECABLE}»${INSECABLE}: il manque la limite.`;
 
 describe('PRV-3 · le même verdict rendu deux fois tient', () => {
   const { avisSurLeCritere } = monterLesAteliers();
@@ -40,8 +42,8 @@ describe('PRV-3 · le même verdict rendu deux fois tient', () => {
   });
 
   it.each([
-    ['deux conseils ancrés', [ANCRE_1, ANCRE_2], ANCRE_1],
-    ['un conseil vague puis un ancré', ['Précisez.', ANCRE_1], ANCRE_1],
+    ['deux conseils ancrés', [ANCRE_1, ANCRE_2], ANCRE_1_SERVIE],
+    ['un conseil vague puis un ancré', ['Précisez.', ANCRE_1], ANCRE_1_SERVIE],
   ])(
     'garde, sur %s, le premier conseil ancré',
     async (_cas, conseils, garde) => {
@@ -77,10 +79,7 @@ describe('PRV-3 · le même verdict rendu deux fois tient', () => {
     ).toEqual(
       expect.objectContaining({
         etat: 'reussi',
-        citation:
-          /Deux limites d’abord.{0,12}12.000.€ hors taxes au plus/u.exec(
-            CORRIGE_DECIDEURS,
-          )?.[0],
+        citation: `Deux limites d’abord${INSECABLE}: 12${FINE}000${INSECABLE}€ hors taxes au plus`,
       }),
     );
   });

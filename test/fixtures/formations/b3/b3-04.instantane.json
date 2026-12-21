@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "e7d531d43a40fd3e37d7068ee599e4c440ad8e07f41d2aa13a0f460013e2c101",
+  "empreinte": "8016eea89e70526bfca0a523d525cca8db4e2b161e0b5d521dc7547b2d61ca05",
   "sujet": {
     "id": "b3-04-publipostage",
     "titre": "Publipostage et e-mailing",
@@ -81,7 +81,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Publipostage et e-mailing",
-                "subtitle": "Jeudi 10 décembre, 8 h 30. Nadia Ferrand veut écrire à chaque client du réseau le chiffre d’affaires qu’il a fait avec son agence depuis janvier : six cents lettres, une seule à écrire. Données fictives.",
+                "subtitle": "Jeudi 10 décembre, 8 h 30. Nadia Ferrand veut écrire à chaque client du réseau le chiffre d’affaires qu’il a fait avec son agence depuis janvier : six cents lettres, une seule à écrire. Données fictives.",
                 "bgImage": "/assets/cours/gravures/v1/facteur-1860.jpg",
                 "bgImageAlt": "Gravure sur bois d’après un dessin d’Henry Monnier, « Le facteur », 1860, conservée au musée Carnavalet"
               }
@@ -879,14 +879,14 @@
                           "text": "Insérer ce texte : "
                         },
                         {
-                          "text": "Livraison avant 7 h.",
+                          "text": "Livraison avant 7 h.",
                           "tone": "accent"
                         },
                         {
                           "text": " Sinon : "
                         },
                         {
-                          "text": "Livraison avant 8 h.",
+                          "text": "Livraison avant 8 h.",
                           "tone": "muted"
                         }
                       ],
@@ -907,7 +907,7 @@
                 "paragraphs": [
                   "Syntaxe : Publipostage › Règles › Si…Alors…Sinon : nom du champ, comparaison, valeur comparée, texte si vrai, texte sinon.",
                   "Le piège : écrire dans la case « Insérer ce texte » le texte du cas contraire : chaque lettre reçoit celui de l’autre cas.",
-                  "Exemple : le Fournil du Port annonce une livraison avant 7 h aux hôtels de la plage, avant 8 h aux autres, exemple inventé."
+                  "Exemple : le Fournil du Port annonce une livraison avant 7 h aux hôtels de la plage, avant 8 h aux autres, exemple inventé."
                 ],
                 "items": [
                   "Pastille 1 → la condition, sur une colonne",
@@ -1062,7 +1062,7 @@
                       "style": "normal",
                       "runs": [
                         {
-                          "text": "Livraison avant7 h.",
+                          "text": "Livraison avant7 h.",
                           "tone": "alert"
                         }
                       ],
@@ -1074,7 +1074,7 @@
                 "paragraphs": [
                   "Syntaxe : Publipostage › Aperçu des résultats, les flèches d’un destinataire à l’autre, Rechercher un destinataire ; Vérification des erreurs avant de terminer.",
                   "Le piège : ne regarder que le premier destinataire : le défaut d’une lettre longue ou d’une valeur vide se cache plus loin.",
-                  "Exemple : au deuxième destinataire inventé, « avant7 h » : l’espace manque dans la règle, pas dans la liste."
+                  "Exemple : au deuxième destinataire inventé, « avant7 h » : l’espace manque dans la règle, pas dans la liste."
                 ],
                 "items": [
                   "Pastille 1 → le rang du destinataire affiché",
@@ -2101,7 +2101,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Publipostage et e-mailing",
-                "subtitle": "Jeudi 10 décembre, 8 h 30. Nadia Ferrand veut écrire à chaque client du réseau le chiffre d’affaires qu’il a fait avec son agence depuis janvier : six cents lettres, une seule à écrire. Données fictives.",
+                "subtitle": "Jeudi 10 décembre, 8 h 30. Nadia Ferrand veut écrire à chaque client du réseau le chiffre d’affaires qu’il a fait avec son agence depuis janvier : six cents lettres, une seule à écrire. Données fictives.",
                 "bgImage": "/assets/cours/gravures/v1/facteur-1860.jpg",
                 "bgImageAlt": "Gravure sur bois d’après un dessin d’Henry Monnier, « Le facteur », 1860, conservée au musée Carnavalet"
               }
@@ -2268,7 +2268,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur la page suivante.\n• Sur Mac, l’onglet s’appelle aussi Publipostage ; le Gestionnaire de fusion des anciennes versions n’est plus utile.",
+        "notes": "• 2 min, enchaînées sur la page suivante.\n• Sur Mac, l’onglet s’appelle aussi Publipostage ; le Gestionnaire de fusion des anciennes versions n’est plus utile.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2356,7 +2356,7 @@
             }
           }
         },
-        "notes": "• 2 min ; montrer la fenêtre Sélectionner le tableau et sa case des en-têtes.\n• Transition : « La lettre type de Nadia et sa liste : exercice 1. »",
+        "notes": "• 2 min ; montrer la fenêtre Sélectionner le tableau et sa case des en-têtes.\n• Transition : « La lettre type de Nadia et sa liste : exercice 1. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2620,7 +2620,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur la page suivante.\n• Alt + F9 bascule entre les champs et leurs codes ; sur Mac, Option + F9.",
+        "notes": "• 2 min, enchaînées sur la page suivante.\n• Alt + F9 bascule entre les champs et leurs codes ; sur Mac, Option + F9.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2716,7 +2716,7 @@
             }
           }
         },
-        "notes": "• 2 min ; le format se règle dans le code du champ, pas dans le classeur : Word lit la valeur, pas son affichage.\n• Transition : « Pas à pas sur le bloc d’adresse. »",
+        "notes": "• 2 min ; le format se règle dans le code du champ, pas dans le classeur : Word lit la valeur, pas son affichage.\n• Transition : « Pas à pas sur le bloc d’adresse. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3220,7 +3220,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur la page suivante.\n• Le filtre se garde avec la lettre type ; Effacer tout dans la même fenêtre le retire.",
+        "notes": "• 2 min, enchaînées sur la page suivante.\n• Le filtre se garde avec la lettre type ; Effacer tout dans la même fenêtre le retire.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3271,14 +3271,14 @@
                           "text": "Insérer ce texte : "
                         },
                         {
-                          "text": "Livraison avant 7 h.",
+                          "text": "Livraison avant 7 h.",
                           "tone": "accent"
                         },
                         {
                           "text": " Sinon : "
                         },
                         {
-                          "text": "Livraison avant 8 h.",
+                          "text": "Livraison avant 8 h.",
                           "tone": "muted"
                         }
                       ],
@@ -3299,7 +3299,7 @@
                 "paragraphs": [
                   "Syntaxe : Publipostage › Règles › Si…Alors…Sinon : nom du champ, comparaison, valeur comparée, texte si vrai, texte sinon.",
                   "Le piège : écrire dans la case « Insérer ce texte » le texte du cas contraire : chaque lettre reçoit celui de l’autre cas.",
-                  "Exemple : le Fournil du Port annonce une livraison avant 7 h aux hôtels de la plage, avant 8 h aux autres, exemple inventé."
+                  "Exemple : le Fournil du Port annonce une livraison avant 7 h aux hôtels de la plage, avant 8 h aux autres, exemple inventé."
                 ],
                 "items": [
                   "Pastille 1 → la condition, sur une colonne",
@@ -3317,7 +3317,7 @@
             }
           }
         },
-        "notes": "• 2 min ; montrer la fenêtre de la règle, puis son code par Alt + F9 : { IF … }.\n• Transition : « Les lettres de Rennes : exercice 4. »",
+        "notes": "• 2 min ; montrer la fenêtre de la règle, puis son code par Alt + F9 : { IF … }.\n• Transition : « Les lettres de Rennes : exercice 4. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3546,7 +3546,7 @@
                       "style": "normal",
                       "runs": [
                         {
-                          "text": "Livraison avant7 h.",
+                          "text": "Livraison avant7 h.",
                           "tone": "alert"
                         }
                       ],
@@ -3558,7 +3558,7 @@
                 "paragraphs": [
                   "Syntaxe : Publipostage › Aperçu des résultats, les flèches d’un destinataire à l’autre, Rechercher un destinataire ; Vérification des erreurs avant de terminer.",
                   "Le piège : ne regarder que le premier destinataire : le défaut d’une lettre longue ou d’une valeur vide se cache plus loin.",
-                  "Exemple : au deuxième destinataire inventé, « avant7 h » : l’espace manque dans la règle, pas dans la liste."
+                  "Exemple : au deuxième destinataire inventé, « avant7 h » : l’espace manque dans la règle, pas dans la liste."
                 ],
                 "items": [
                   "Pastille 1 → le rang du destinataire affiché",
@@ -3576,7 +3576,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Vérification des erreurs simule la fusion et liste les champs manquants.",
+        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Vérification des erreurs simule la fusion et liste les champs manquants.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3664,7 +3664,7 @@
             }
           }
         },
-        "notes": "• 2 min ; le document fusionné ne garde plus aucun champ : c’est du texte.",
+        "notes": "• 2 min ; le document fusionné ne garde plus aucun champ : c’est du texte.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3756,7 +3756,7 @@
             }
           }
         },
-        "notes": "• 2 min ; Enregistrement en cours fusionne le seul destinataire affiché à l’aperçu.\n• Transition : « Fusionner et enregistrer : exercice 5. »",
+        "notes": "• 2 min ; Enregistrement en cours fusionne le seul destinataire affiché à l’aperçu.\n• Transition : « Fusionner et enregistrer : exercice 5. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4093,7 +4093,7 @@
             }
           }
         },
-        "notes": "• 2 min ; la fiche s’imprime.",
+        "notes": "• 2 min ; la fiche s’imprime.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4237,7 +4237,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur la page suivante.\n• Word envoie par Outlook classique pour Windows, compte configuré ; ni le nouvel Outlook, ni Word pour Mac, ni Word sur le web ne le font.",
+        "notes": "• 2 min, enchaînées sur la page suivante.\n• Word envoie par Outlook classique pour Windows, compte configuré ; ni le nouvel Outlook, ni Word pour Mac, ni Word sur le web ne le font.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4329,7 +4329,7 @@
             }
           }
         },
-        "notes": "• 2 min ; ce chemin marche avec toute messagerie, sur tout poste.\n• Transition : « À vous et à votre binôme : exercice 7. »",
+        "notes": "• 2 min ; ce chemin marche avec toute messagerie, sur tout poste.\n• Transition : « À vous et à votre binôme : exercice 7. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4461,7 +4461,7 @@
             }
           }
         },
-        "notes": "• 4 min : chacun ouvre sa boîte de réception et vérifie le courriel reçu point par point.\n• Un courriel absent : regarder les indésirables, puis la boîte d’envoi d’Outlook.",
+        "notes": "• 4 min : chacun ouvre sa boîte de réception et vérifie le courriel reçu point par point.\n• Un courriel absent : regarder les indésirables, puis la boîte d’envoi d’Outlook.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -4593,7 +4593,7 @@
             }
           }
         },
-        "notes": "• 3 min ; les contrôles servent à l’exercice 8.\n• Chacun utilise l’IA conversationnelle de son choix ; sans compte, on travaille en binôme.",
+        "notes": "• 3 min ; les contrôles servent à l’exercice 8.\n• Chacun utilise l’IA conversationnelle de son choix ; sans compte, on travaille en binôme.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4860,7 +4860,7 @@
             }
           }
         },
-        "notes": "• 10 min : 2 pour donner la consigne, 4 pour relire, 4 pour coller le texte seul et insérer les champs.\n• Sans compte, en binôme sur le poste du voisin ; si aucune IA ne répond, le formateur projette la sienne et la classe dicte la consigne.\n• Passer dans les rangs : faire montrer, pour chaque crochet, la colonne du classeur.",
+        "notes": "• 10 min : 2 pour donner la consigne, 4 pour relire, 4 pour coller le texte seul et insérer les champs.\n• Sans compte, en binôme sur le poste du voisin ; si aucune IA ne répond, le formateur projette la sienne et la classe dicte la consigne.\n• Passer dans les rangs : faire montrer, pour chaque crochet, la colonne du classeur.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -4922,7 +4922,7 @@
             }
           }
         },
-        "notes": "• 3 min ; la fiche s’imprime et s’agrafe à la fiche récap.",
+        "notes": "• 3 min ; la fiche s’imprime et s’agrafe à la fiche récap.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4989,7 +4989,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Publipostage et e-mailing",
-                "subtitle": "Jeudi 10 décembre, 8 h 30. Nadia Ferrand veut écrire à chaque client du réseau le chiffre d’affaires qu’il a fait avec son agence depuis janvier : six cents lettres, une seule à écrire. Données fictives.",
+                "subtitle": "Jeudi 10 décembre, 8 h 30. Nadia Ferrand veut écrire à chaque client du réseau le chiffre d’affaires qu’il a fait avec son agence depuis janvier : six cents lettres, une seule à écrire. Données fictives.",
                 "bgImage": "/assets/cours/gravures/v1/facteur-1860.jpg",
                 "bgImageAlt": "Gravure sur bois d’après un dessin d’Henry Monnier, « Le facteur », 1860, conservée au musée Carnavalet"
               }
@@ -5527,14 +5527,14 @@
                           "text": "Insérer ce texte : "
                         },
                         {
-                          "text": "Livraison avant 7 h.",
+                          "text": "Livraison avant 7 h.",
                           "tone": "accent"
                         },
                         {
                           "text": " Sinon : "
                         },
                         {
-                          "text": "Livraison avant 8 h.",
+                          "text": "Livraison avant 8 h.",
                           "tone": "muted"
                         }
                       ],
@@ -5555,7 +5555,7 @@
                 "paragraphs": [
                   "Syntaxe : Publipostage › Règles › Si…Alors…Sinon : nom du champ, comparaison, valeur comparée, texte si vrai, texte sinon.",
                   "Le piège : écrire dans la case « Insérer ce texte » le texte du cas contraire : chaque lettre reçoit celui de l’autre cas.",
-                  "Exemple : le Fournil du Port annonce une livraison avant 7 h aux hôtels de la plage, avant 8 h aux autres, exemple inventé."
+                  "Exemple : le Fournil du Port annonce une livraison avant 7 h aux hôtels de la plage, avant 8 h aux autres, exemple inventé."
                 ],
                 "items": [
                   "Pastille 1 → la condition, sur une colonne",
@@ -5654,7 +5654,7 @@
                       "style": "normal",
                       "runs": [
                         {
-                          "text": "Livraison avant7 h.",
+                          "text": "Livraison avant7 h.",
                           "tone": "alert"
                         }
                       ],
@@ -5666,7 +5666,7 @@
                 "paragraphs": [
                   "Syntaxe : Publipostage › Aperçu des résultats, les flèches d’un destinataire à l’autre, Rechercher un destinataire ; Vérification des erreurs avant de terminer.",
                   "Le piège : ne regarder que le premier destinataire : le défaut d’une lettre longue ou d’une valeur vide se cache plus loin.",
-                  "Exemple : au deuxième destinataire inventé, « avant7 h » : l’espace manque dans la règle, pas dans la liste."
+                  "Exemple : au deuxième destinataire inventé, « avant7 h » : l’espace manque dans la règle, pas dans la liste."
                 ],
                 "items": [
                   "Pastille 1 → le rang du destinataire affiché",

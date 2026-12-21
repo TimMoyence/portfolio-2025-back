@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "6239df3532d62f579338576b398ff9b0e81c3e6dfe5fdb6945cefdf0f9919339",
+  "empreinte": "891ae6540770c54f8fc006d44a9e756c1a0ed52abe8aff4b4a945ee8dbe592de",
   "sujet": {
     "id": "b2-03-logique",
     "titre": "Logique : écrire et contrôler une règle",
@@ -54,7 +54,7 @@
           "cas": {
             "id": "B2-03-A1-03-MISSION",
             "metier": "Assistant·e comptable — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Mardi, 9 h. Marc Lefèvre, l’expert-comptable d’Atelier Rivage, prépare la révision des comptes clients. Il écrit : « Avant la clôture, contrôlez les seize factures du trimestre avec trois règles. Relance : une facture impayée dont le délai dépasse 60 jours, le maximum prévu par vos conditions générales de vente ; chaque relance réclame l’indemnité forfaitaire de 40 € due pour tout retard. TVA : une facture à un client professionnel d’un autre pays de l’Union européenne porte son numéro de TVA intracommunautaire. Visa : Hélène vise toute facture d’au moins 5 000 € HT ou adressée hors de France. » Hélène Garnier, la dirigeante, ajoute : « F213, de Chantier Duval, est impayée depuis exactement 60 jours. Et toutes nos factures hors de France portent un numéro de TVA. »",
+            "situation": "Mardi, 9 h. Marc Lefèvre, l’expert-comptable d’Atelier Rivage, prépare la révision des comptes clients. Il écrit : « Avant la clôture, contrôlez les seize factures du trimestre avec trois règles. Relance : une facture impayée dont le délai dépasse 60 jours, le maximum prévu par vos conditions générales de vente ; chaque relance réclame l’indemnité forfaitaire de 40 € due pour tout retard. TVA : une facture à un client professionnel d’un autre pays de l’Union européenne porte son numéro de TVA intracommunautaire. Visa : Hélène vise toute facture d’au moins 5 000 € HT ou adressée hors de France. » Hélène Garnier, la dirigeante, ajoute : « F213, de Chantier Duval, est impayée depuis exactement 60 jours. Et toutes nos factures hors de France portent un numéro de TVA. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2623,7 +2623,7 @@
           "cas": {
             "id": "B2-03-A1-03-MISSION",
             "metier": "Assistant·e comptable — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Mardi, 9 h. Marc Lefèvre, l’expert-comptable d’Atelier Rivage, prépare la révision des comptes clients. Il écrit : « Avant la clôture, contrôlez les seize factures du trimestre avec trois règles. Relance : une facture impayée dont le délai dépasse 60 jours, le maximum prévu par vos conditions générales de vente ; chaque relance réclame l’indemnité forfaitaire de 40 € due pour tout retard. TVA : une facture à un client professionnel d’un autre pays de l’Union européenne porte son numéro de TVA intracommunautaire. Visa : Hélène vise toute facture d’au moins 5 000 € HT ou adressée hors de France. » Hélène Garnier, la dirigeante, ajoute : « F213, de Chantier Duval, est impayée depuis exactement 60 jours. Et toutes nos factures hors de France portent un numéro de TVA. »",
+            "situation": "Mardi, 9 h. Marc Lefèvre, l’expert-comptable d’Atelier Rivage, prépare la révision des comptes clients. Il écrit : « Avant la clôture, contrôlez les seize factures du trimestre avec trois règles. Relance : une facture impayée dont le délai dépasse 60 jours, le maximum prévu par vos conditions générales de vente ; chaque relance réclame l’indemnité forfaitaire de 40 € due pour tout retard. TVA : une facture à un client professionnel d’un autre pays de l’Union européenne porte son numéro de TVA intracommunautaire. Visa : Hélène vise toute facture d’au moins 5 000 € HT ou adressée hors de France. » Hélène Garnier, la dirigeante, ajoute : « F213, de Chantier Duval, est impayée depuis exactement 60 jours. Et toutes nos factures hors de France portent un numéro de TVA. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2647,7 +2647,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute du courriel (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que la relance et la TVA demandent deux conditions ensemble, le visa une seule des deux.\n• Question 2 : faire trancher par le mot « dépasse » ; écrire au tableau « dépasse 60 : > 60 ».\n• Papier : deux lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute du courriel (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que la relance et la TVA demandent deux conditions ensemble, le visa une seule des deux.\n• Question 2 : faire trancher par le mot « dépasse » ; écrire au tableau « dépasse 60 : > 60 ».\n• Papier : deux lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -2859,7 +2859,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire repérer F213 (impayée, 60 jours pile) et F209 (payée, 61 jours) : elles serviront à tester les bornes.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire repérer F213 (impayée, 60 jours pile) et F209 (payée, 61 jours) : elles serviront à tester les bornes.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3853,7 +3853,7 @@
             }
           }
         },
-        "notes": "• 2 min, après 1 min sur son illustration ; garder la réflexion précédente sous les yeux.\n• Faire dire pourquoi « < 3 » oublie Léo : il ne serait nulle part.",
+        "notes": "• 2 min, après 1 min sur son illustration ; garder la réflexion précédente sous les yeux.\n• Faire dire pourquoi « < 3 » oublie Léo : il ne serait nulle part.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4660,7 +4660,7 @@
             }
           }
         },
-        "notes": "• 2 min, après 1 min sur son illustration ; la trace écrite est imprimée dans le livret.\n• Relier au vote : « aucune » n’est pas le contraire de « toutes ».",
+        "notes": "• 2 min, après 1 min sur son illustration ; la trace écrite est imprimée dans le livret.\n• Relier au vote : « aucune » n’est pas le contraire de « toutes ».",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -5109,7 +5109,7 @@
             }
           }
         },
-        "notes": "• Mini-situation de 33 min (tableur 17, coffre 16), calculatrice, poste individuel ; barème sur 10 : tableur 3, énigmes 2, 2, 1,5 et 1,5.\n• Papier : la situation est en tête de la partie 4 du livret.",
+        "notes": "• Mini-situation de 33 min (tableur 17, coffre 16), calculatrice, poste individuel ; barème sur 10 : tableur 3, énigmes 2, 2, 1,5 et 1,5.\n• Papier : la situation est en tête de la partie 4 du livret.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -6379,7 +6379,7 @@
             }
           }
         },
-        "notes": "• Réflexion : écrire la négation de la règle de relance avant d’ouvrir le coffre.\n• Indices disponibles après 60 s. À 10 min, projeter l’énigme la moins résolue.\n• Papier : quatre questions rédigées du livret, sans code de coffre.\n• Dévoiler énigme par énigme, en s’attardant sur la moins résolue (pupitre).\n• Finir sur la requête : le même « et » s’écrit ET au tableur et AND en SQL.",
+        "notes": "• Réflexion : écrire la négation de la règle de relance avant d’ouvrir le coffre.\n• Indices disponibles après 60 s. À 10 min, projeter l’énigme la moins résolue.\n• Papier : quatre questions rédigées du livret, sans code de coffre.\n• Dévoiler énigme par énigme, en s’attardant sur la moins résolue (pupitre).\n• Finir sur la requête : le même « et » s’écrit ET au tableur et AND en SQL.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],

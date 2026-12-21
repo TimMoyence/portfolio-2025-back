@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "8a4e8c5450e6ba3e0c001400234775496c0f801a358ca927274d8f247c876f97",
+  "empreinte": "52e049806db1130c906abb475fbcc1ec53c6fefcfd0d4d1964cd7ec3179dcd77",
   "sujet": {
     "id": "b2-02-series-statistiques",
     "titre": "Séries statistiques : résumer, relier, prévoir",
@@ -94,7 +94,7 @@
           "cas": {
             "id": "B2-02-A1-03-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 8 h 40. Hélène Garnier, la dirigeante, vous transfère le courriel de la banque : « Pour dimensionner votre facilité de caisse, indiquez-nous le délai de paiement habituel de vos clients professionnels et sa régularité, puis une prévision argumentée de votre chiffre d’affaires 2028. » Elle y joint ses notes : « Au dernier trimestre, nos vingt factures ont été payées entre 18 et 75 jours, sauf F105, contestée par le client, payée en 146 jours. Notre chiffre d’affaires monte chaque année depuis 2020 : 610 k€ en 2020, 826 k€ en 2025, notre dernier exercice clos. »",
+            "situation": "Lundi, 8 h 40. Hélène Garnier, la dirigeante, vous transfère le courriel de la banque : « Pour dimensionner votre facilité de caisse, indiquez-nous le délai de paiement habituel de vos clients professionnels et sa régularité, puis une prévision argumentée de votre chiffre d’affaires 2028. » Elle y joint ses notes : « Au dernier trimestre, nos vingt factures ont été payées entre 18 et 75 jours, sauf F105, contestée par le client, payée en 146 jours. Notre chiffre d’affaires monte chaque année depuis 2020 : 610 k€ en 2020, 826 k€ en 2025, notre dernier exercice clos. »",
             "geste": "Sans rien calculer, répondez aux trois questions à partir du courriel et des notes d’Hélène.",
             "consequence": "Un délai trompeur ou une prévision sans réserve peut conduire la banque à sous-dimensionner la facilité de caisse, et Atelier Rivage à manquer de trésorerie.",
             "questionsLibres": [
@@ -2184,7 +2184,7 @@
           "cas": {
             "id": "B2-02-A1-03-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 8 h 40. Hélène Garnier, la dirigeante, vous transfère le courriel de la banque : « Pour dimensionner votre facilité de caisse, indiquez-nous le délai de paiement habituel de vos clients professionnels et sa régularité, puis une prévision argumentée de votre chiffre d’affaires 2028. » Elle y joint ses notes : « Au dernier trimestre, nos vingt factures ont été payées entre 18 et 75 jours, sauf F105, contestée par le client, payée en 146 jours. Notre chiffre d’affaires monte chaque année depuis 2020 : 610 k€ en 2020, 826 k€ en 2025, notre dernier exercice clos. »",
+            "situation": "Lundi, 8 h 40. Hélène Garnier, la dirigeante, vous transfère le courriel de la banque : « Pour dimensionner votre facilité de caisse, indiquez-nous le délai de paiement habituel de vos clients professionnels et sa régularité, puis une prévision argumentée de votre chiffre d’affaires 2028. » Elle y joint ses notes : « Au dernier trimestre, nos vingt factures ont été payées entre 18 et 75 jours, sauf F105, contestée par le client, payée en 146 jours. Notre chiffre d’affaires monte chaque année depuis 2020 : 610 k€ en 2020, 826 k€ en 2025, notre dernier exercice clos. »",
             "geste": "Sans rien calculer, répondez aux trois questions à partir du courriel et des notes d’Hélène.",
             "consequence": "Un délai trompeur ou une prévision sans réserve peut conduire la banque à sous-dimensionner la facilité de caisse, et Atelier Rivage à manquer de trésorerie.",
             "questionsLibres": [
@@ -2213,7 +2213,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute du courriel et des notes d’Hélène (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire séparer le passé (des factures déjà encaissées) et l’avenir (2028) : c’est le plan du cours, résumer puis prévoir.\n• Question 2 : faire dire que 146 jours est une exception, et que la banque demande aussi la « régularité » : un seul délai ne suffit pas.\n• Question 3 : faire émerger « rien ne garantit que la hausse continue » ; écrire au tableau « si la tendance se poursuit », repris à l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute du courriel et des notes d’Hélène (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire séparer le passé (des factures déjà encaissées) et l’avenir (2028) : c’est le plan du cours, résumer puis prévoir.\n• Question 2 : faire dire que 146 jours est une exception, et que la banque demande aussi la « régularité » : un seul délai ne suffit pas.\n• Question 3 : faire émerger « rien ne garantit que la hausse continue » ; écrire au tableau « si la tendance se poursuit », repris à l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -2357,7 +2357,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire repérer la facture F105, contestée par le client, et son délai qui dépasse de loin les autres.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire repérer la facture F105, contestée par le client, et son délai qui dépasse de loin les autres.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2469,7 +2469,7 @@
             }
           }
         },
-        "notes": "• 2 min, puis 1 min sur son illustration ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.\n• Avant de lire l’exemple, demander : « Un artisan est payé en 10, 14, 8, 12 et 56 jours. Quel délai annonceriez-vous à sa banque ? » Laisser venir 20.\n• Relance : « Combien de ces factures sont payées en moins de 20 jours ? » Quatre sur cinq : la moyenne ne dit pas le délai habituel.\n• Faire trouver le piège : demander le milieu de la liste non triée (8), puis faire corriger par le tri.\n• Lien au dossier : « Dans nos vingt délais, quelle facture joue le rôle des 56 jours ? » F105.",
+        "notes": "• 2 min, puis 1 min sur son illustration ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.\n• Avant de lire l’exemple, demander : « Un artisan est payé en 10, 14, 8, 12 et 56 jours. Quel délai annonceriez-vous à sa banque ? » Laisser venir 20.\n• Relance : « Combien de ces factures sont payées en moins de 20 jours ? » Quatre sur cinq : la moyenne ne dit pas le délai habituel.\n• Faire trouver le piège : demander le milieu de la liste non triée (8), puis faire corriger par le tri.\n• Lien au dossier : « Dans nos vingt délais, quelle facture joue le rôle des 56 jours ? » F105.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2504,7 +2504,7 @@
             }
           }
         },
-        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Montrer du doigt la facture de 56 jours : c’est elle qui sépare la moyenne de la médiane.",
+        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Montrer du doigt la facture de 56 jours : c’est elle qui sépare la moyenne de la médiane.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2567,7 +2567,7 @@
             }
           }
         },
-        "notes": "• 2 min, puis 1 min sur son illustration, enchaînées sur la page 1 : 6 min pour les deux pages de la trace écrite et leurs illustrations.\n• Question d’ouverture : « Les clients A et B ont la même moyenne. Si vous étiez la banque, lequel préféreriez-vous ? Pourquoi ? »\n• Faire additionner les écarts de A (−2 + 2 − 2 + 2 = 0) : c’est pour cela qu’on les élève au carré.\n• Piège à faire dire : 50 est en jours², ce n’est pas un délai ; l’écart-type, ≈ 7,07 jours, l’est.\n• Relance : « Nos vingt factures, est-ce toutes les factures ou un échantillon ? » Toutes : ECARTYPEP.",
+        "notes": "• 2 min, puis 1 min sur son illustration, enchaînées sur la page 1 : 6 min pour les deux pages de la trace écrite et leurs illustrations.\n• Question d’ouverture : « Les clients A et B ont la même moyenne. Si vous étiez la banque, lequel préféreriez-vous ? Pourquoi ? »\n• Faire additionner les écarts de A (−2 + 2 − 2 + 2 = 0) : c’est pour cela qu’on les élève au carré.\n• Piège à faire dire : 50 est en jours², ce n’est pas un délai ; l’écart-type, ≈ 7,07 jours, l’est.\n• Relance : « Nos vingt factures, est-ce toutes les factures ou un échantillon ? » Toutes : ECARTYPEP.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2602,7 +2602,7 @@
             }
           }
         },
-        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire comparer les deux rangées de points avant les calculs : on voit que B est plus dispersé, l’écart-type le chiffre.",
+        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire comparer les deux rangées de points avant les calculs : on voit que B est plus dispersé, l’écart-type le chiffre.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2997,7 +2997,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture : que montre le nuage ?\n• Relance : « Peut-on prolonger cette tendance jusqu’en 2028 ? » Pas de réponse : c’est la suite du cours.",
+        "notes": "• 1 min de lecture : que montre le nuage ?\n• Relance : « Peut-on prolonger cette tendance jusqu’en 2028 ? » Pas de réponse : c’est la suite du cours.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3172,7 +3172,7 @@
             }
           }
         },
-        "notes": "• 2 min, puis 1 min sur son illustration ; garder le nuage d’Atelier Rivage (A2-01) en tête pour situer x et y.\n• Avant l’exemple, demander : « Le point de la ligne du milieu du tableau est-il le centre du nuage ? » Vote à main levée, sans trancher.\n• Faire calculer ȳ de tête (18 ÷ 3), puis comparer (2 ; 6) à (2 ; 5) : le vote est tranché.\n• Piège à faire émerger : les sommes (6 ; 18) au lieu des moyennes.",
+        "notes": "• 2 min, puis 1 min sur son illustration ; garder le nuage d’Atelier Rivage (A2-01) en tête pour situer x et y.\n• Avant l’exemple, demander : « Le point de la ligne du milieu du tableau est-il le centre du nuage ? » Vote à main levée, sans trancher.\n• Faire calculer ȳ de tête (18 ÷ 3), puis comparer (2 ; 6) à (2 ; 5) : le vote est tranché.\n• Piège à faire émerger : les sommes (6 ; 18) au lieu des moyennes.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3207,7 +3207,7 @@
             }
           }
         },
-        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire placer G sur le nuage projeté : il tombe au-dessus du point du milieu, ce que le vote n’avait pas tranché.",
+        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire placer G sur le nuage projeté : il tombe au-dessus du point du milieu, ce que le vote n’avait pas tranché.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3270,7 +3270,7 @@
             }
           }
         },
-        "notes": "• 2 min, puis 1 min sur son illustration, enchaînées sur la page 1 ; le calcul à la main n’est jamais demandé : il montre ce que la touche r calcule.\n• Question : « Si un point était en haut à gauche de G, quel serait le signe de son produit d’écarts ? » Négatif : il ferait baisser r.\n• Relier au vote A2-02 : voiles et glaces montent ensemble, r élevé, et pourtant aucune cause.\n• Faire dire qu’un r de −0,98 autorise aussi une droite, qui descend.\n• Annoncer l’exercice 3 : on y refait les écarts au point moyen sur Atelier Rivage.",
+        "notes": "• 2 min, puis 1 min sur son illustration, enchaînées sur la page 1 ; le calcul à la main n’est jamais demandé : il montre ce que la touche r calcule.\n• Question : « Si un point était en haut à gauche de G, quel serait le signe de son produit d’écarts ? » Négatif : il ferait baisser r.\n• Relier au vote A2-02 : voiles et glaces montent ensemble, r élevé, et pourtant aucune cause.\n• Faire dire qu’un r de −0,98 autorise aussi une droite, qui descend.\n• Annoncer l’exercice 3 : on y refait les écarts au point moyen sur Atelier Rivage.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3305,7 +3305,7 @@
             }
           }
         },
-        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire repérer les deux produits positifs : les points en bas à gauche et en haut à droite de G font monter r.",
+        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire repérer les deux produits positifs : les points en bas à gauche et en haut à droite de G font monter r.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4116,7 +4116,7 @@
             }
           }
         },
-        "notes": "• 2 min, puis 1 min sur son illustration ; reprendre les sommes de l’exemple de r (5 et 2) : rien à recalculer.\n• Question : « Que veut dire a = 2,5 pour la boutique ? » Attendre « 2,5 milliers d’euros de plus par an, en tendance ».\n• Faire vérifier le passage par G avant d’accepter une équation : c’est le contrôle de toute droite d’ajustement.\n• Piège à faire dire : PENTE(plage des x;plage des y) donne une autre droite, celle de x en y.",
+        "notes": "• 2 min, puis 1 min sur son illustration ; reprendre les sommes de l’exemple de r (5 et 2) : rien à recalculer.\n• Question : « Que veut dire a = 2,5 pour la boutique ? » Attendre « 2,5 milliers d’euros de plus par an, en tendance ».\n• Faire vérifier le passage par G avant d’accepter une équation : c’est le contrôle de toute droite d’ajustement.\n• Piège à faire dire : PENTE(plage des x;plage des y) donne une autre droite, celle de x en y.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4151,7 +4151,7 @@
             }
           }
         },
-        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire lire les trois écarts verticaux : la droite passe entre les points, aucune autre ne rend la somme de leurs carrés plus petite.",
+        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire lire les trois écarts verticaux : la droite passe entre les points, aucune autre ne rend la somme de leurs carrés plus petite.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4214,7 +4214,7 @@
             }
           }
         },
-        "notes": "• 2 min, puis 1 min sur son illustration, enchaînées sur la page 1 : 6 min pour les deux pages et leurs illustrations.\n• Faire calculer à main levée 2,5 × 2026 + 1 : l’absurdité de 5 066 fixe la règle du rang.\n• Question : « À 6,8, on prend le rang 6 ou le rang 7 ? » Faire vérifier que le rang 6 donne 16, sous le seuil.\n• Relance : « Jusqu’à quelle année feriez-vous confiance à cette droite ? » Renvoyer aux réponses de la réflexion A3-01.\n• Insister : x est le rang de l’année, jamais l’année.",
+        "notes": "• 2 min, puis 1 min sur son illustration, enchaînées sur la page 1 : 6 min pour les deux pages et leurs illustrations.\n• Faire calculer à main levée 2,5 × 2026 + 1 : l’absurdité de 5 066 fixe la règle du rang.\n• Question : « À 6,8, on prend le rang 6 ou le rang 7 ? » Faire vérifier que le rang 6 donne 16, sous le seuil.\n• Relance : « Jusqu’à quelle année feriez-vous confiance à cette droite ? » Renvoyer aux réponses de la réflexion A3-01.\n• Insister : x est le rang de l’année, jamais l’année.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4249,7 +4249,7 @@
             }
           }
         },
-        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire dire pourquoi on prend le rang 7 et non 6,8 : une année est un rang entier, on arrondit à l’entier supérieur.",
+        "notes": "• 1 min ; l’image reprend l’exemple pour débuter de la page qui précède : la projeter pendant qu’on le refait au tableau.\n• Faire dire pourquoi on prend le rang 7 et non 6,8 : une année est un rang entier, on arrondit à l’entier supérieur.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4592,7 +4592,7 @@
             }
           }
         },
-        "notes": "• Mini-situation de 29 min (tableur 15, coffre 14), calculatrice, poste individuel ; barème sur 10 : tableur 3, énigmes 2, 2, 1,5 et 1,5.\n• Papier : la situation est en tête de la partie 4 du livret.",
+        "notes": "• Mini-situation de 29 min (tableur 15, coffre 14), calculatrice, poste individuel ; barème sur 10 : tableur 3, énigmes 2, 2, 1,5 et 1,5.\n• Papier : la situation est en tête de la partie 4 du livret.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4900,7 +4900,7 @@
             }
           }
         },
-        "notes": "• Réflexion : écrire les rangs de 2025 et de 2030 avant d’ouvrir le coffre.\n• Indices disponibles après 60 s. À 10 min, projeter l’énigme la moins résolue.\n• Papier : quatre questions rédigées du livret, sans code de coffre.\n• Dévoiler énigme par énigme, en s’attardant sur la moins résolue (pupitre).\n• Finir sur la comparaison au réel : c’est la réserve à écrire dans la réponse.",
+        "notes": "• Réflexion : écrire les rangs de 2025 et de 2030 avant d’ouvrir le coffre.\n• Indices disponibles après 60 s. À 10 min, projeter l’énigme la moins résolue.\n• Papier : quatre questions rédigées du livret, sans code de coffre.\n• Dévoiler énigme par énigme, en s’attardant sur la moins résolue (pupitre).\n• Finir sur la comparaison au réel : c’est la réserve à écrire dans la réponse.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],

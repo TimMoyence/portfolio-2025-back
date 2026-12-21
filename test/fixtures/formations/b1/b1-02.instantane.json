@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "8907989f1bb9f26f6fd4f44f2813e30311774c6779026e82a3600b0bdd3103af",
+  "empreinte": "979e136ae413d8a37e14a119d4925012e14658173ca4ea0d424007abf233aa8e",
   "sujet": {
     "id": "b1-02-evolutions-coefficients-indices",
     "titre": "Évolutions : taux, coefficients, indices",
@@ -198,7 +198,7 @@
           "cas": {
             "id": "B1-02-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Mardi, 14 h. Inès Marchal prépare la grille de prix 2027.\n« Nos achats montent de 8 % en janvier. Pouvez-vous vérifier les calculs de Théo avant que je valide ? »\nThéo a écrit : « Une console à 180 € TTC, c’est 144 € HT : j’enlève 20 %. »\nIl ajoute : « Une manette à 60 € TTC coûte 45 € avec la remise de 15 %. »",
+            "situation": "Mardi, 14 h. Inès Marchal prépare la grille de prix 2027.\n« Nos achats montent de 8 % en janvier. Pouvez-vous vérifier les calculs de Théo avant que je valide ? »\nThéo a écrit : « Une console à 180 € TTC, c’est 144 € HT : j’enlève 20 %. »\nIl ajoute : « Une manette à 60 € TTC coûte 45 € avec la remise de 15 %. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -1769,7 +1769,7 @@
           },
           "delaiMs": 0
         },
-        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du B1-01 : un taux se rapporte à la valeur de départ.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.",
+        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du B1-01 : un taux se rapporte à la valeur de départ.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2029,7 +2029,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire ce qui est HT et ce qui est TTC, ligne par ligne.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire ce qui est HT et ce qui est TTC, ligne par ligne.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2047,7 +2047,7 @@
           "cas": {
             "id": "B1-02-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Mardi, 14 h. Inès Marchal prépare la grille de prix 2027.\n« Nos achats montent de 8 % en janvier. Pouvez-vous vérifier les calculs de Théo avant que je valide ? »\nThéo a écrit : « Une console à 180 € TTC, c’est 144 € HT : j’enlève 20 %. »\nIl ajoute : « Une manette à 60 € TTC coûte 45 € avec la remise de 15 %. »",
+            "situation": "Mardi, 14 h. Inès Marchal prépare la grille de prix 2027.\n« Nos achats montent de 8 % en janvier. Pouvez-vous vérifier les calculs de Théo avant que je valide ? »\nThéo a écrit : « Une console à 180 € TTC, c’est 144 € HT : j’enlève 20 %. »\nIl ajoute : « Une manette à 60 € TTC coûte 45 € avec la remise de 15 %. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2076,7 +2076,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : une grille fausse s’affiche dans les quatre boutiques.\n• Question 2 : ajouter 20 % à 144 € ne redonne pas 180 € : Théo a retiré 20 % du mauvais prix.\n• Question 3 : ne pas donner le bon prix, c’est l’exercice 1.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : une grille fausse s’affiche dans les quatre boutiques.\n• Question 2 : ajouter 20 % à 144 € ne redonne pas 180 € : Théo a retiré 20 % du mauvais prix.\n• Question 3 : ne pas donner le bon prix, c’est l’exercice 1.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
