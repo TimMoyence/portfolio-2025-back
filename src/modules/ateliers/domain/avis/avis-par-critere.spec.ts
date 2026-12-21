@@ -119,15 +119,30 @@ describe('ATL-1 · un critère n’est réussi que sur un passage de la réponse
 
   it('laisse à revoir un critère non rempli, avec le conseil de l’IA', () => {
     expect(
-      avisSur({ rempli: false, citation: '', conseil: ' Dites qui relit. ' }),
+      avisSur({
+        rempli: false,
+        citation: '',
+        conseil:
+          ' Vous écrivez « je relis en cas de doute » : dites qui relit. ',
+      }),
     ).toEqual([
       {
         id: 'source',
         intitule: 'La source',
         etat: 'a_revoir',
-        conseil: 'Dites qui relit.',
+        conseil: 'Vous écrivez « je relis en cas de doute » : dites qui relit.',
       },
     ]);
+  });
+
+  it('laisse à vérifier un conseil qui reprend l’intitulé', () => {
+    expect(
+      avisSur({
+        rempli: false,
+        citation: '',
+        conseil: 'Vous écrivez « Une source sans lien » : il manque la source.',
+      }),
+    ).toEqual([A_VERIFIER]);
   });
 
   it.each([

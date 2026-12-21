@@ -137,6 +137,11 @@ function etendreAuxSignesDuNombre(
   return { debut: avant, fin: apres };
 }
 
+export const contientLaPhrase = (texte: string, phrase: string): boolean => {
+  const cherche = sansSignesAuxBords(comparer(phrase).texte);
+  return cherche !== '' && comparer(texte).texte.includes(cherche);
+};
+
 export function retrouverLePassage(
   reponse: string,
   citation: string,

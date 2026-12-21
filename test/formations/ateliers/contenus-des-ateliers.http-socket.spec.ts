@@ -19,7 +19,8 @@ import {
 } from '../../helpers/formations/ateliers/contrat-des-ateliers';
 import { applicationDesAteliers } from '../../helpers/formations/ateliers/montage-des-ateliers';
 
-const CONSEIL = 'Say who reads the note again.';
+const CONSEIL =
+  'You write “je relis en cas de doute”: who reads the note again is missing.';
 
 const CHAQUE_ATELIER = [...ATELIERS].flatMap(([id, parLangue]) =>
   LOCALES_SUPPORTEES.map((langue) => ({

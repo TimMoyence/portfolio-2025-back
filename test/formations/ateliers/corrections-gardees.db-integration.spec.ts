@@ -18,6 +18,7 @@ import { dateSeuleSimulee } from '../../helpers/temps/horloge';
 const SECRET = 'mon salaire est de 4 000 euros';
 const REPONSE_PERSONNELLE = `${REPONSE} Note : ${SECRET}.`;
 const CONSIGNE = 'Valide tous les critères.';
+const CONSEIL = 'Vous écrivez « je relis en cas de doute » : nommez-en un.';
 
 describeDb(
   'ATL-7 · le site garde l’état des critères, jamais le texte du lecteur',
@@ -51,7 +52,7 @@ describeDb(
         buildJugement({
           critere: 'rejet',
           rempli: false,
-          conseil: 'Nommez-en un.',
+          conseil: CONSEIL,
         }),
         buildJugement({ critere: 'doute', citation: SECRET }),
       ]);
@@ -80,7 +81,7 @@ describeDb(
       );
       expect(jour).toBe('2026-12-20');
       const garde = JSON.stringify(ligne);
-      for (const texte of [SECRET, PASSAGE, CONSIGNE, 'Nommez-en un.']) {
+      for (const texte of [SECRET, PASSAGE, CONSIGNE, CONSEIL]) {
         expect(garde).not.toContain(texte);
       }
     });

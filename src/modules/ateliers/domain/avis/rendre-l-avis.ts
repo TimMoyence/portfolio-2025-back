@@ -1,7 +1,27 @@
 import type { Critere } from '../Atelier';
 import type { AvisSurUnCritere, JugementDUnCritere } from '../Correction';
 import type { ReponseTriee } from './ecarter-les-consignes';
-import { retrouverLePassage } from './citation/texte-compare';
+import type { Zone } from './citation/texte-compare';
+import { contientLaPhrase, retrouverLePassage } from './citation/texte-compare';
+import { citationsDe } from './phrases';
+
+const conseilAncre = (
+  conseil: string,
+  intitule: string,
+  reponse: string,
+  zonesSansPreuve: readonly Zone[],
+): boolean => {
+  const { citations, horsCitations } = citationsDe(conseil);
+  return (
+    ![intitule, citationsDe(intitule).horsCitations].some((forme) =>
+      contientLaPhrase(horsCitations, forme),
+    ) &&
+    citations.some(
+      (passage) =>
+        retrouverLePassage(reponse, passage, zonesSansPreuve) !== undefined,
+    )
+  );
+};
 
 const CHIFFRE = /\p{Nd}/u;
 const MOIS = new RegExp(
@@ -38,8 +58,8 @@ export function rendreLAvis(
         ? { id, intitule, etat: 'a_verifier' }
         : { id, intitule, etat: 'reussi', citation: passage };
     }
-    return conseil.trim() === ''
-      ? { id, intitule, etat: 'a_verifier' }
-      : { id, intitule, etat: 'a_revoir', conseil: conseil.trim() };
+    return conseilAncre(conseil, intitule, reponse, zonesSansPreuve)
+      ? { id, intitule, etat: 'a_revoir', conseil: conseil.trim() }
+      : { id, intitule, etat: 'a_verifier' };
   });
 }

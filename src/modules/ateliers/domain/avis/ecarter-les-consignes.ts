@@ -1,4 +1,8 @@
-import { passagesEntreGuillemets, phrasesDe } from './phrases';
+import {
+  horsDesGuillemets,
+  passagesEntreGuillemets,
+  phrasesDe,
+} from './phrases';
 import {
   repererLesConsignes,
   resultatsPrononces,
@@ -22,9 +26,7 @@ export function ecarterLesConsignes(reponse: string): ReponseTriee {
     ...repererLesConsignes(reponse, phrases),
     ...resultatsPrononces(reponse).map((zone) => ({ ...zone, douteuse: true })),
   ];
-  const adressees = consignes.filter(
-    (consigne) => !guillemets.some((zone) => contient(zone, consigne)),
-  );
+  const adressees = horsDesGuillemets(consignes, guillemets, contient);
   const porteUneDemande =
     (douteuses: boolean) =>
     (phrase: Zone): boolean =>
