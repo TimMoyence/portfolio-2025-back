@@ -13,6 +13,7 @@ import {
   type EpreuveEmise,
 } from '../../../../src/modules/ateliers/application/EpreuvesDeCalcul';
 import type {
+  AvisSurUnCritere,
   Correction,
   CorrectionRendue,
   JugementDUnCritere,
@@ -113,7 +114,26 @@ export function monterLesAteliers({
     });
   };
 
-  return { invoke, garder, epreuves, corriger, lIARend, corrigerLaReponse };
+  const avisSurLeCritere = async (
+    critere: string,
+    jugements: readonly JugementDUnCritere[],
+    reponse: string,
+    surcharge: Partial<ReponseACorriger> = {},
+  ): Promise<AvisSurUnCritere | undefined> => {
+    lIARend(jugements);
+    const { criteres } = avisRendu(await corrigerLaReponse(reponse, surcharge));
+    return criteres.find(({ id }) => id === critere);
+  };
+
+  return {
+    invoke,
+    garder,
+    epreuves,
+    corriger,
+    lIARend,
+    corrigerLaReponse,
+    avisSurLeCritere,
+  };
 }
 
 export function avisRendu(correction: Correction): CorrectionRendue {

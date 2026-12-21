@@ -42,24 +42,42 @@ const porteUneLimite = (passage: string): boolean => {
   );
 };
 
+function avisDUnRendu(
+  { id, intitule, exigeUneLimite }: Critere,
+  { rempli, citation, conseil }: JugementDUnCritere,
+  { reponse, zonesSansPreuve }: ReponseTriee,
+): AvisSurUnCritere {
+  if (rempli) {
+    const passage = retrouverLePassage(reponse, citation, zonesSansPreuve);
+    return passage === undefined ||
+      (exigeUneLimite === true && !porteUneLimite(passage))
+      ? { id, intitule, etat: 'a_verifier' }
+      : { id, intitule, etat: 'reussi', citation: passage };
+  }
+  return conseilAncre(conseil, intitule, reponse, zonesSansPreuve)
+    ? { id, intitule, etat: 'a_revoir', conseil: conseil.trim() }
+    : { id, intitule, etat: 'a_verifier' };
+}
+
 export function rendreLAvis(
   criteres: readonly Critere[],
   jugements: readonly JugementDUnCritere[],
-  { reponse, zonesSansPreuve }: ReponseTriee,
+  triee: ReponseTriee,
 ): AvisSurUnCritere[] {
-  return criteres.map(({ id, intitule, exigeUneLimite }) => {
-    const rendus = jugements.filter(({ critere }) => critere === id);
-    if (rendus.length !== 1) return { id, intitule, etat: 'a_verifier' };
-    const [{ rempli, citation, conseil }] = rendus;
-    if (rempli) {
-      const passage = retrouverLePassage(reponse, citation, zonesSansPreuve);
-      return passage === undefined ||
-        (exigeUneLimite === true && !porteUneLimite(passage))
-        ? { id, intitule, etat: 'a_verifier' }
-        : { id, intitule, etat: 'reussi', citation: passage };
+  return criteres.map((critere) => {
+    const aVerifier: AvisSurUnCritere = {
+      id: critere.id,
+      intitule: critere.intitule,
+      etat: 'a_verifier',
+    };
+    const rendus = jugements.filter(({ critere: id }) => id === critere.id);
+    if (rendus.some(({ rempli }) => rempli !== rendus[0].rempli)) {
+      return aVerifier;
     }
-    return conseilAncre(conseil, intitule, reponse, zonesSansPreuve)
-      ? { id, intitule, etat: 'a_revoir', conseil: conseil.trim() }
-      : { id, intitule, etat: 'a_verifier' };
+    return (
+      rendus
+        .map((rendu) => avisDUnRendu(critere, rendu, triee))
+        .find(({ etat }) => etat !== 'a_verifier') ?? aVerifier
+    );
   });
 }
