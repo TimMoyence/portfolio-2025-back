@@ -6,6 +6,7 @@ export interface Zone {
 interface TexteCompare {
   readonly texte: string;
   readonly origines: readonly Zone[];
+  readonly source: string;
 }
 
 const MOTS_D_UNE_PREUVE = 3;
@@ -55,7 +56,7 @@ function comparer(texte: string): TexteCompare {
     compare += valeur;
     origines.push(...Array.from({ length: valeur.length }, () => zone));
   }
-  return { texte: compare, origines };
+  return { texte: compare, origines, source: texte };
 }
 
 function sansSignesAuxBords(texte: string): string {
@@ -72,19 +73,68 @@ const compterLesMots = (texte: string): number =>
       graphemesDe(mot).some(({ signe }) => estUnSigneDeMot(signe)),
     ).length;
 
-function occurrencesEntieres(texte: string, cherche: string): number[] {
-  const rangs: number[] = [];
+const estUnChiffre = (signe: string | undefined): boolean =>
+  signe !== undefined && /\p{Nd}/u.test(signe);
+const GROUPE_DE_TROIS = /^\p{Nd}{3}(?!\p{Nd})/u;
+const SEPARATEUR_DECIMAL = /^[,.]$/u;
+const UNITE = /[\p{Sc}%‰°]/u;
+const SIGNE_DEVANT = /[\p{Sc}\-−+]/u;
+const LETTRE = /\p{L}/u;
+
+const prolongeLeNombreAvant = (texte: string, rang: number): boolean =>
+  estUnChiffre(texte[rang - 2]) &&
+  (SEPARATEUR_DECIMAL.test(texte[rang - 1]) ||
+    (texte[rang - 1] === ' ' && GROUPE_DE_TROIS.test(texte.slice(rang))));
+
+const prolongeLeNombreApres = (texte: string, fin: number): boolean =>
+  (SEPARATEUR_DECIMAL.test(texte[fin] ?? '') && estUnChiffre(texte[fin + 1])) ||
+  (texte[fin] === ' ' && GROUPE_DE_TROIS.test(texte.slice(fin + 1)));
+
+function occurrencesEntieres(compare: TexteCompare, cherche: string): Zone[] {
+  const { texte } = compare;
+  const commenceParUnChiffre = estUnChiffre(cherche[0]);
+  const finitParUnChiffre = estUnChiffre(cherche.at(-1));
+  const occurrences: Zone[] = [];
   let rang = texte.indexOf(cherche);
   while (rang >= 0) {
+    const fin = rang + cherche.length;
     if (
       !estUnSigneDeMot(texte[rang - 1]) &&
-      !estUnSigneDeMot(texte[rang + cherche.length])
+      !estUnSigneDeMot(texte[fin]) &&
+      !(commenceParUnChiffre && prolongeLeNombreAvant(texte, rang)) &&
+      !(finitParUnChiffre && prolongeLeNombreApres(texte, fin))
     ) {
-      rangs.push(rang);
+      occurrences.push(etendreAuxSignesDuNombre(compare, cherche, rang, fin));
     }
     rang = texte.indexOf(cherche, rang + 1);
   }
-  return rangs;
+  return occurrences;
+}
+
+function etendreAuxSignesDuNombre(
+  { texte, origines, source }: TexteCompare,
+  cherche: string,
+  debut: number,
+  fin: number,
+): Zone {
+  const colle = (rang: number) =>
+    rang < origines.length &&
+    source
+      .slice(origines[rang - 1].fin, origines[rang].debut)
+      .replace(INVISIBLES, '') === '';
+  const signeDevantSeul =
+    estUnChiffre(cherche[0]) &&
+    SIGNE_DEVANT.test(texte[debut - 1] ?? '') &&
+    colle(debut) &&
+    !(estUnSigneDeMot(texte[debut - 2]) && colle(debut - 1));
+  const avant = signeDevantSeul ? debut - 1 : debut;
+  if (!estUnChiffre(cherche.at(-1))) return { debut: avant, fin };
+  let apres = fin;
+  while (UNITE.test(texte[apres] ?? '')) apres++;
+  if (apres > fin) {
+    while (LETTRE.test(texte[apres] ?? '') && colle(apres)) apres++;
+  }
+  return { debut: avant, fin: apres };
 }
 
 export function retrouverLePassage(
@@ -94,11 +144,12 @@ export function retrouverLePassage(
 ): string | undefined {
   const cherche = sansSignesAuxBords(comparer(citation).texte);
   if (cherche === '') return undefined;
-  const { texte, origines } = comparer(reponse);
-  const zoneDuPassage = occurrencesEntieres(texte, cherche)
-    .map((rang) => ({
-      debut: origines[rang].debut,
-      fin: origines[rang + cherche.length - 1].fin,
+  const compare = comparer(reponse);
+  const { origines } = compare;
+  const zoneDuPassage = occurrencesEntieres(compare, cherche)
+    .map(({ debut, fin }) => ({
+      debut: origines[debut].debut,
+      fin: origines[fin - 1].fin,
     }))
     .find((zone) =>
       zonesSansPreuve.every((sansPreuve) => !seChevauchent(zone, sansPreuve)),
