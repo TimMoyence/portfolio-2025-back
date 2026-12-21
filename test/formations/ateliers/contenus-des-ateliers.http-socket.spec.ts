@@ -57,7 +57,7 @@ describe('ATL-8 · PRM-1 · six ateliers, écrits au back, en fr et en en', () =
     }
   });
 
-  it('écrit les six ateliers, hors des cours en séance', () => {
+  it('écrit les six ateliers et leurs refaire, hors des cours en séance', () => {
     expect(IDS_DES_ATELIERS).toEqual([
       'automatiser-avec-ia',
       'audit-seo-diy',
@@ -65,6 +65,12 @@ describe('ATL-8 · PRM-1 · six ateliers, écrits au back, en fr et en en', () =
       'prompt-grand-public',
       'prompt-decideurs',
       'prompt-developpeurs',
+      'automatiser-avec-ia-refaire',
+      'audit-seo-diy-refaire',
+      'prouver-son-code-avec-une-ia-refaire',
+      'prompt-grand-public-refaire',
+      'prompt-decideurs-refaire',
+      'prompt-developpeurs-refaire',
     ]);
     expect(CONTENUS.length).toBeGreaterThan(0);
     expect(

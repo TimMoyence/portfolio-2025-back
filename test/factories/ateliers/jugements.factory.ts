@@ -14,6 +14,9 @@ export const ATELIERS_DU_PROMPT: readonly string[] = [
   'prompt-grand-public',
   'prompt-decideurs',
   'prompt-developpeurs',
+  'prompt-grand-public-refaire',
+  'prompt-decideurs-refaire',
+  'prompt-developpeurs-refaire',
 ];
 
 export function buildJugement(

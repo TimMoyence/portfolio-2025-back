@@ -88,7 +88,7 @@ describe('PRM-2 · le contrat dit ce que disait la demande de départ', () => {
       (id) => !ATELIERS_DU_PROMPT.includes(id),
     );
 
-    expect(autres).toHaveLength(3);
+    expect(autres).toHaveLength(6);
     for (const id of autres) {
       for (const langue of LOCALES_SUPPORTEES) {
         expect(livres[id]?.[langue].demandeDeDepart).toBeNull();
