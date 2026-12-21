@@ -3,7 +3,7 @@ import {
   repererLesConsignes,
   resultatsPrononces,
 } from './reperer-les-consignes';
-import { seChevauchent, type Zone } from './texte-compare';
+import { seChevauchent, type Zone } from './citation/texte-compare';
 
 export interface ReponseTriee {
   readonly reponse: string;

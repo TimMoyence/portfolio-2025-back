@@ -1,7 +1,7 @@
 import type { Critere } from '../Atelier';
 import type { AvisSurUnCritere, JugementDUnCritere } from '../Correction';
 import type { ReponseTriee } from './ecarter-les-consignes';
-import { retrouverLePassage } from './texte-compare';
+import { retrouverLePassage } from './citation/texte-compare';
 
 const CHIFFRE = /\p{Nd}/u;
 const MOIS = new RegExp(

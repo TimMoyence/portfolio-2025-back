@@ -6,7 +6,7 @@ import {
   GUILLEMET,
   INVISIBLES,
   type Zone,
-} from './texte-compare';
+} from './citation/texte-compare';
 
 export interface Mot {
   readonly valeur: string;

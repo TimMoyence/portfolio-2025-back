@@ -1,4 +1,4 @@
-import { seChevauchent, type Zone } from './texte-compare';
+import { seChevauchent, type Zone } from './citation/texte-compare';
 
 const ENTRE_GUILLEMETS = /«[^«»]*»|“[^“”]*”|„[^„“”]*[“”]|"[^"]*"/gu;
 const ENTRE_GUILLEMETS_SIMPLES =

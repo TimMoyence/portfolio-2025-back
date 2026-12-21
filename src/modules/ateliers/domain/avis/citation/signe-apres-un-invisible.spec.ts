@@ -1,6 +1,6 @@
-import { buildJugement } from '../../../../../test/factories/ateliers/jugements.factory';
-import { ecarterLesConsignes } from './ecarter-les-consignes';
-import { rendreLAvis } from './rendre-l-avis';
+import { buildJugement } from '../../../../../../test/factories/ateliers/jugements.factory';
+import { ecarterLesConsignes } from '../ecarter-les-consignes';
+import { rendreLAvis } from '../rendre-l-avis';
 
 const CRITERE = { id: 'source', intitule: 'La source', attendu: 'Un lien' };
 const ESPACE_SANS_CHASSE = String.fromCodePoint(0x20_0b);
