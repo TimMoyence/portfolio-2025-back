@@ -19,7 +19,7 @@ import {
   texte,
   tolerance,
 } from './SchemasCommuns';
-import { sansTypographie } from '../formule/Typographie';
+import { sansTypographie } from '../../../../../common/domain/texte/formats/typographie-de-la-prose';
 
 const LONGUEUR_MAX_DU_SLUG = 40;
 const LONGUEUR_DE_L_EMPREINTE = 8;

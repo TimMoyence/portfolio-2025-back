@@ -1,5 +1,5 @@
 import type { SupportedLocale } from '../../../../common/domain/value-objects/LocaleCode';
-import { typographier } from '../../../formations/domain/cours/formule/Typographie';
+import { typographierLaProse } from '../../../../common/domain/texte/formats/typographie-de-la-prose';
 import type { Critere } from '../Atelier';
 import type { AvisSurUnCritere, JugementDUnCritere } from '../Correction';
 import type { ReponseTriee } from './ecarter-les-consignes';
@@ -51,7 +51,7 @@ export const avisEnLangue = (
   avis.etat === 'a_revoir' && langue === 'fr'
     ? {
         ...avis,
-        conseil: typographier(
+        conseil: typographierLaProse(
           avis.conseil,
           [citationsDe(avis.conseil).citations.at(-1)?.trim() ?? ''],
           { decollee: true },

@@ -1,5 +1,5 @@
 import type { SupportedLocale } from '../../../../common/domain/value-objects/LocaleCode';
-import { typographier } from '../../../formations/domain/cours/formule/Typographie';
+import { typographierLaProse } from '../../../../common/domain/texte/formats/typographie-de-la-prose';
 import type { Atelier, AtelierParLangue } from '../Atelier';
 import { AUDIT_SEO_DIY } from './audit-seo-diy';
 import { AUTOMATISER_AVEC_IA } from './automatiser-avec-ia';
@@ -19,7 +19,7 @@ import { PROMPT_GRAND_PUBLIC_REFAIRE } from './refaire/prompt-grand-public';
 import { PROUVER_SON_CODE_AVEC_UNE_IA_REFAIRE } from './refaire/prouver-son-code-avec-une-ia';
 
 const lier = (texte: string): string =>
-  typographier(texte, [], { decollee: true });
+  typographierLaProse(texte, [], { decollee: true });
 
 const typographie = ({
   consigne,

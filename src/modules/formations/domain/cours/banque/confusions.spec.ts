@@ -17,10 +17,8 @@ import {
   libelleDeConfusion,
   libelleLisible,
 } from './confusions';
-import {
-  sansTypographie,
-  typographierEnProfondeur,
-} from '../formule/Typographie';
+import { sansTypographie } from '../../../../../common/domain/texte/formats/typographie-de-la-prose';
+import { typographierEnProfondeur } from '../formule/Typographie';
 
 const ERREURS_CITEES_PAR_LES_PIEGES = {
   'negation-comparaison': [
