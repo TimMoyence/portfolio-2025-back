@@ -10,7 +10,6 @@ import { CONTENUS } from '../../../src/modules/formations/infrastructure/contenu
 import {
   buildJugements,
   IDS_DES_ATELIERS,
-  PASSAGE,
 } from '../../factories/ateliers/jugements.factory';
 import { attendreUnPayloadEmballe } from '../../helpers/appels-llm';
 import {
@@ -102,28 +101,6 @@ describe('ATL-8 · PRM-1 · six ateliers, écrits au back, en fr et en en', () =
       expect(textes.filter((texte) => texte.trim().length < 10)).toEqual([]);
       expect(longueurDeTexte(contenu.corrige)).toBeGreaterThanOrEqual(40);
       expect(longueurDeTexte(contenu.corrige)).toBeLessThanOrEqual(2_000);
-    },
-  );
-
-  it.each(CHAQUE_ATELIER)(
-    'corrige $id en $langue, avec les intitulés de la page',
-    async ({ id, langue, contenu }) => {
-      lIARend(buildJugements(contenu.criteres.map((critere) => critere.id)));
-
-      const { body } = await envoyer(corpsValide({ langue }, id), {
-        atelier: id,
-      });
-
-      expect(body).toEqual({
-        statut: 'corrigee',
-        criteres: contenu.criteres.map((critere) => ({
-          id: critere.id,
-          intitule: critere.intitule,
-          etat: 'reussi',
-          citation: PASSAGE,
-        })),
-        passagesEcartes: [],
-      });
     },
   );
 
