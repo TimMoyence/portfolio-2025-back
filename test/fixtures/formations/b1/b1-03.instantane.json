@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "075d82b17fd6e42331f471f02a79751b25097e0ccf25e398f374c19256868db6",
+  "empreinte": "06244bfa849fb3b47265a9ecfeae741f8cb2fc48050ef200a2dbe9f429d64aff",
   "sujet": {
     "id": "b1-03-tcd-serie-une-variable",
     "titre": "Traiter un fichier : TCD et série à une variable",
@@ -189,7 +189,7 @@
           "cas": {
             "id": "B1-03-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Lundi, 9 h. Inès Marchal a exporté les ventes d’octobre.\n« Quel canal rapporte le plus ? Il me faut le chiffre d’affaires et le taux de marge de chacun pour le comité. »\nThéo a recopié les 240 lignes à la main, canal par canal, et n’a pas fini.\nIl a aussi calculé le taux de marge de chaque vente, puis leur moyenne : 37,5 %.",
+            "situation": "Lundi, 9 h. Inès Marchal a exporté les ventes d’octobre.\n« Quel canal rapporte le plus ? Il me faut le chiffre d’affaires et le taux de marge de chacun pour le comité. »\nThéo a recopié les 240 lignes à la main, canal par canal, et n’a pas fini.\nIl a aussi calculé le taux de marge de chaque vente, puis leur moyenne : 37,5 %.",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -1909,7 +1909,7 @@
           },
           "delaiMs": 0
         },
-        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du B1-01 : le taux de marge se rapporte au coût d’achat HT.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « 25 % » : 10 ÷ 40.",
+        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du B1-01 : le taux de marge se rapporte au coût d’achat HT.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « 25 % » : 10 ÷ 40.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2141,7 +2141,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire ce qu’est une ligne du fichier : une vente.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire ce qu’est une ligne du fichier : une vente.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2159,7 +2159,7 @@
           "cas": {
             "id": "B1-03-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Lundi, 9 h. Inès Marchal a exporté les ventes d’octobre.\n« Quel canal rapporte le plus ? Il me faut le chiffre d’affaires et le taux de marge de chacun pour le comité. »\nThéo a recopié les 240 lignes à la main, canal par canal, et n’a pas fini.\nIl a aussi calculé le taux de marge de chaque vente, puis leur moyenne : 37,5 %.",
+            "situation": "Lundi, 9 h. Inès Marchal a exporté les ventes d’octobre.\n« Quel canal rapporte le plus ? Il me faut le chiffre d’affaires et le taux de marge de chacun pour le comité. »\nThéo a recopié les 240 lignes à la main, canal par canal, et n’a pas fini.\nIl a aussi calculé le taux de marge de chaque vente, puis leur moyenne : 37,5 %.",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2188,7 +2188,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : Inès présente ces chiffres au comité de novembre.\n• Question 3 : ne pas donner le bon taux, c’est l’exercice 1.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : Inès présente ces chiffres au comité de novembre.\n• Question 3 : ne pas donner le bon taux, c’est l’exercice 1.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -4174,7 +4174,7 @@
             }
           }
         },
-        "notes": "• 1 min : faire lire les deux boîtes, sans conclure ; l’exercice 4 conclut.",
+        "notes": "• 1 min : faire lire les deux boîtes, sans conclure ; l’exercice 4 conclut.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],

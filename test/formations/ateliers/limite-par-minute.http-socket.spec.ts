@@ -1,4 +1,5 @@
 import { IDS_DES_ATELIERS } from '../../factories/ateliers/jugements.factory';
+import { soixanteAcceptesPuisRefus } from '../../helpers/formations/ateliers/corriges';
 import { applicationDesAteliers } from '../../helpers/formations/ateliers/montage-des-ateliers';
 import { avancerLaDateDe, dateSeuleSimulee } from '../../helpers/temps/horloge';
 
@@ -50,13 +51,10 @@ describe('ATL-5 · une adresse IP fait 60 envois et 60 demandes d’épreuve par
 
   it('sert 60 épreuves par minute, puis refuse la 61e', async () => {
     const ip = '203.0.113.30';
-    const statuts: number[] = [];
-    for (let rang = 0; rang < 61; rang += 1) {
-      statuts.push((await demanderUneEpreuve(undefined, ip)).status);
-    }
 
-    expect(new Set(statuts.slice(0, 60))).toEqual(new Set([200]));
-    expect(statuts[60]).toBe(429);
+    await soixanteAcceptesPuisRefus(
+      async () => (await demanderUneEpreuve(undefined, ip)).status,
+    );
 
     avancerLaDateDe(UNE_MINUTE_MS);
 

@@ -2,11 +2,8 @@ import {
   ESPACE_FINE_INSECABLE as FINE,
   ESPACE_INSECABLE as INSECABLE,
 } from '../../../../../common/domain/texte/nettoyage/sans-espaces-typographiques';
-import {
-  sansTypographie,
-  typographier,
-  typographierEnProfondeur,
-} from './Typographie';
+import { sansTypographie } from '../../../../../common/domain/texte/formats/typographie-de-la-prose';
+import { typographier, typographierEnProfondeur } from './Typographie';
 
 describe('sansTypographie', () => {
   it('laisse le signe moins, dont dépend l identifiant d une option', () => {

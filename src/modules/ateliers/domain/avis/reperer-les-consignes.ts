@@ -1,6 +1,6 @@
 import { type Mot, propositionsDe, zoneDe } from './mots';
 import { zonesTrouvees } from './phrases';
-import { seChevauchent, type Zone } from './texte-compare';
+import { seChevauchent, type Zone } from './citation/texte-compare';
 import {
   A_MOI,
   A_TOUS,

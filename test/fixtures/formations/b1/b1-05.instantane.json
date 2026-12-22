@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "389d4fd9c9e257ff6c316aeb2bba4a5560d3075af90b590bfd1a2319135f09de",
+  "empreinte": "da8863479321579c2c946ced0906f8d33ec5828df4635cc565059bc4346d305a",
   "sujet": {
     "id": "b1-05-logique-conditions",
     "titre": "Logique : conditions et contrôles",
@@ -179,7 +179,7 @@
           "cas": {
             "id": "B1-05-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Mardi, 10 h. Inès Marchal relit le paramétrage du site.\nThéo a saisi la remise ainsi : « fidèle ou panier ≥ 50 € ».\n« Des clients jamais venus ont eu la remise. Il faut comprendre pourquoi, et écrire des règles qu’on puisse contrôler. »",
+            "situation": "Mardi, 10 h. Inès Marchal relit le paramétrage du site.\nThéo a saisi la remise ainsi : « fidèle ou panier ≥ 50 € ».\n« Des clients jamais venus ont eu la remise. Il faut comprendre pourquoi, et écrire des règles qu’on puisse contrôler. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -1831,7 +1831,7 @@
           },
           "delaiMs": 0
         },
-        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du collège : ≥ se lit « supérieur ou égal ».\n• Annoncer « seule la participation compte ».\n• Papier : la question est en tête du livret ; vote à main levée.",
+        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du collège : ≥ se lit « supérieur ou égal ».\n• Annoncer « seule la participation compte ».\n• Papier : la question est en tête du livret ; vote à main levée.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2055,7 +2055,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire souligner les mots « et », « ou », « si… alors » dans les règles.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire souligner les mots « et », « ou », « si… alors » dans les règles.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2073,7 +2073,7 @@
           "cas": {
             "id": "B1-05-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Mardi, 10 h. Inès Marchal relit le paramétrage du site.\nThéo a saisi la remise ainsi : « fidèle ou panier ≥ 50 € ».\n« Des clients jamais venus ont eu la remise. Il faut comprendre pourquoi, et écrire des règles qu’on puisse contrôler. »",
+            "situation": "Mardi, 10 h. Inès Marchal relit le paramétrage du site.\nThéo a saisi la remise ainsi : « fidèle ou panier ≥ 50 € ».\n« Des clients jamais venus ont eu la remise. Il faut comprendre pourquoi, et écrire des règles qu’on puisse contrôler. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2102,7 +2102,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : pas de calcul, des phrases. Enjeu : chaque remise de trop coûte à la boutique.\n• Question 3 : ne pas trancher, c’est la notion 1.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : pas de calcul, des phrases. Enjeu : chaque remise de trop coûte à la boutique.\n• Question 3 : ne pas trancher, c’est la notion 1.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -2468,7 +2468,7 @@
             }
           }
         },
-        "notes": "• 1 min : faire lire la seule ligne fausse de P ⇒ Q et la ligne où « ou » est vrai deux fois.",
+        "notes": "• 1 min : faire lire la seule ligne fausse de P ⇒ Q et la ligne où « ou » est vrai deux fois.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -4091,7 +4091,7 @@
             }
           }
         },
-        "notes": "• 1 min : faire lire une ligne à voix haute, sans rien compter ; l’exercice 4 compte.",
+        "notes": "• 1 min : faire lire une ligne à voix haute, sans rien compter ; l’exercice 4 compte.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],

@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "83be45a4709ae8948c1277265a68b8f4b51e10e87e7bbb318a8f3b02b4ebc539",
+  "empreinte": "5fc713af236380f8c6404c59dbbd4a4da3e67533f051fee698b09c2faa58d389",
   "sujet": {
     "id": "b3-02-formules-et-ia-analyste",
     "titre": "Toutes les formules, puis l’IA analyste",
@@ -73,7 +73,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Toutes les formules, puis l’IA analyste",
-                "subtitle": "Mardi 17 novembre, 8 h 30. Nadia Ferrand attend toujours l’analyse de son export. On reprend là où on s’est arrêtés : le nettoyage. Deux heures pour savoir faire, formule par formule ; une demi-heure avec une IA, tous ensemble, pour la faire travailler et vérifier. Données fictives.",
+                "subtitle": "Mardi 17 novembre, 8 h 30. Nadia Ferrand attend toujours l’analyse de son export. On reprend là où on s’est arrêtés : le nettoyage. Deux heures pour savoir faire, formule par formule ; une demi-heure avec une IA, tous ensemble, pour la faire travailler et vérifier. Données fictives.",
                 "bgImage": "/assets/cours/gravures/v1/hollerith-recensement-1890.jpg",
                 "bgImageAlt": "Gravure du Scientific American (1890) : les machines électriques de Herman Hollerith dépouillent les cartes perforées du recensement américain"
               }
@@ -691,7 +691,7 @@
                 "items": [
                   "Fiche « Lun = 1 … Dim = 7 » → JOURSEM avec l’argument 2",
                   "Mois entiers entre deux dates → DATEDIF et l’unité \"M\"",
-                  "L’horloge → TEMPS, qui repart de zéro après 23 h"
+                  "L’horloge → TEMPS, qui repart de zéro après 23 h"
                 ]
               }
             },
@@ -1661,7 +1661,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Toutes les formules, puis l’IA analyste",
-                "subtitle": "Mardi 17 novembre, 8 h 30. Nadia Ferrand attend toujours l’analyse de son export. On reprend là où on s’est arrêtés : le nettoyage. Deux heures pour savoir faire, formule par formule ; une demi-heure avec une IA, tous ensemble, pour la faire travailler et vérifier. Données fictives.",
+                "subtitle": "Mardi 17 novembre, 8 h 30. Nadia Ferrand attend toujours l’analyse de son export. On reprend là où on s’est arrêtés : le nettoyage. Deux heures pour savoir faire, formule par formule ; une demi-heure avec une IA, tous ensemble, pour la faire travailler et vérifier. Données fictives.",
                 "bgImage": "/assets/cours/gravures/v1/hollerith-recensement-1890.jpg",
                 "bgImageAlt": "Gravure du Scientific American (1890) : les machines électriques de Herman Hollerith dépouillent les cartes perforées du recensement américain"
               }
@@ -1947,7 +1947,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Faire lire la formule de l’intérieur vers l’extérieur : SUPPRESPACE d’abord, NOMPROPRE ensuite. MAJUSCULE et MINUSCULE prennent le même argument.\n• Rappeler : le numéro de la dernière ligne compte l’en-tête ; Supprimer les doublons se fait toutes colonnes cochées.",
+        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Faire lire la formule de l’intérieur vers l’extérieur : SUPPRESPACE d’abord, NOMPROPRE ensuite. MAJUSCULE et MINUSCULE prennent le même argument.\n• Rappeler : le numéro de la dernière ligne compte l’en-tête ; Supprimer les doublons se fait toutes colonnes cochées.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -1993,7 +1993,7 @@
             }
           }
         },
-        "notes": "• 2 min ; montrer dans le classeur brut une cellule de ca_ht alignée à gauche : c’est du texte, et SOMME l’ignore sans message.\n• Formule complète : =CNUM(SUBSTITUE(SUBSTITUE(L2;\" €\";\"\");\" \";\"\")). ESTNUM(valeur) rend VRAI pour un nombre.\n• Les vrais exports séparent souvent les milliers par une espace insécable : SUBSTITUE(L2;UNICAR(160);\"\") la retire.",
+        "notes": "• 2 min ; montrer dans le classeur brut une cellule de ca_ht alignée à gauche : c’est du texte, et SOMME l’ignore sans message.\n• Formule complète : =CNUM(SUBSTITUE(SUBSTITUE(L2;\" €\";\"\");\" \";\"\")). ESTNUM(valeur) rend VRAI pour un nombre.\n• Les vrais exports séparent souvent les milliers par une espace insécable : SUBSTITUE(L2;UNICAR(160);\"\") la retire.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2039,7 +2039,7 @@
             }
           }
         },
-        "notes": "• 2 min ; faire dire, pour la ligne de l’exemple, ce que vaut chacun des trois tests : C2<B2, I2<=0, G2=\"\".\n• Une ligne signalée part en quarantaine avec son motif : on ne la corrige pas, on ne la supprime pas, on demande. Le contrôle se pose sur les données brutes ; une date restée en texte est signalée, c’est voulu.\n• Transition : « Au travail sur le vrai fichier : exercice 2. »",
+        "notes": "• 2 min ; faire dire, pour la ligne de l’exemple, ce que vaut chacun des trois tests : C2<B2, I2<=0, G2=\"\".\n• Une ligne signalée part en quarantaine avec son motif : on ne la corrige pas, on ne la supprime pas, on demande. Le contrôle se pose sur les données brutes ; une date restée en texte est signalée, c’est voulu.\n• Transition : « Au travail sur le vrai fichier : exercice 2. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2299,7 +2299,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur la page suivante ; faire recopier la formule sans $ sur un poste volontaire : les #N/A gagnent la colonne, l’erreur fixe la règle.\n• Formule de la catégorie : =RECHERCHEV(H2;Produits!$A$2:$E$41;3;FAUX). Pendant la saisie, F4 pose les $ (⌘ + T sur Mac).\n• Excel 2021 ou 365 : RECHERCHEX(clé;colonne_clé;colonne_rendue). Toute version : INDEX et EQUIV, sur la fiche récap.",
+        "notes": "• 2 min, enchaînées sur la page suivante ; faire recopier la formule sans $ sur un poste volontaire : les #N/A gagnent la colonne, l’erreur fixe la règle.\n• Formule de la catégorie : =RECHERCHEV(H2;Produits!$A$2:$E$41;3;FAUX). Pendant la saisie, F4 pose les $ (⌘ + T sur Mac).\n• Excel 2021 ou 365 : RECHERCHEX(clé;colonne_clé;colonne_rendue). Toute version : INDEX et EQUIV, sur la fiche récap.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2345,7 +2345,7 @@
             }
           }
         },
-        "notes": "• 2 min ; insister sur le critère de date : l’opérateur entre guillemets, la date hors des guillemets, joints par &.\n• Exemple complet : =SOMME.SI.ENS(L2:L4039;F2:F4039;\"AG06\";B2:B4039;\">=\"&DATE(2026;1;1)). \">15\" pour une remise de 15 % ne trouve rien : la remise est un taux, \">0,15\".\n• Transition : « Voyons-les ensemble sur Lille, avant l’exercice 3. »",
+        "notes": "• 2 min ; insister sur le critère de date : l’opérateur entre guillemets, la date hors des guillemets, joints par &.\n• Exemple complet : =SOMME.SI.ENS(L2:L4039;F2:F4039;\"AG06\";B2:B4039;\">=\"&DATE(2026;1;1)). \">15\" pour une remise de 15 % ne trouve rien : la remise est un taux, \">0,15\".\n• Transition : « Voyons-les ensemble sur Lille, avant l’exercice 3. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2647,7 +2647,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Montrer qu’une date mise au format Nombre devient un entier : une date est un nombre de jours. SERIE.JOUR.OUVRE rend un nombre, à mettre au format Date.\n• Les jours fériés, facultatifs, vont en dernier argument ; ce cours ne les compte pas. Garder NB.JOURS.OUVRES sans le − 1 compte le jour de la commande.",
+        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Montrer qu’une date mise au format Nombre devient un entier : une date est un nombre de jours. SERIE.JOUR.OUVRE rend un nombre, à mettre au format Date.\n• Les jours fériés, facultatifs, vont en dernier argument ; ce cours ne les compte pas. Garder NB.JOURS.OUVRES sans le − 1 compte le jour de la commande.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2680,7 +2680,7 @@
                 "items": [
                   "Fiche « Lun = 1 … Dim = 7 » → JOURSEM avec l’argument 2",
                   "Mois entiers entre deux dates → DATEDIF et l’unité \"M\"",
-                  "L’horloge → TEMPS, qui repart de zéro après 23 h"
+                  "L’horloge → TEMPS, qui repart de zéro après 23 h"
                 ]
               }
             },
@@ -2693,7 +2693,7 @@
             }
           }
         },
-        "notes": "• 2 min ; ces trois fonctions ne servent pas à l’exercice 4, elles servent au cas pratique de fin de module.\n• DATEDIF ne figure pas dans la liste des fonctions d’Excel : la taper en entier. Unités : \"Y\" années, \"M\" mois, \"D\" jours ; une date de début après la date de fin rend #NOMBRE!. TEMPS repart de zéro au-delà de 23 h : TEMPS(27;0;0) rend 3:00.",
+        "notes": "• 2 min ; ces trois fonctions ne servent pas à l’exercice 4, elles servent au cas pratique de fin de module.\n• DATEDIF ne figure pas dans la liste des fonctions d’Excel : la taper en entier. Unités : \"Y\" années, \"M\" mois, \"D\" jours ; une date de début après la date de fin rend #NOMBRE!. TEMPS repart de zéro au-delà de 23 h : TEMPS(27;0;0) rend 3:00.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2739,7 +2739,7 @@
             }
           }
         },
-        "notes": "• 2 min ; faire dire pourquoi une rupture livrée deux mois plus tard tire la moyenne et pas la médiane.\n• La colonne d’aide =SI(ET(F2=\"AG12\";B2>=DATE(2026;1;1));P2;\"\") ne garde que Strasbourg en 2026 ; MEDIANE ignore les \"\". Avec un filtre, AGREGAT(12;5;plage) : 12 pour la médiane, 5 pour ignorer les lignes masquées.\n• Transition : « Délais et retards du réseau : exercice 4. »",
+        "notes": "• 2 min ; faire dire pourquoi une rupture livrée deux mois plus tard tire la moyenne et pas la médiane.\n• La colonne d’aide =SI(ET(F2=\"AG12\";B2>=DATE(2026;1;1));P2;\"\") ne garde que Strasbourg en 2026 ; MEDIANE ignore les \"\". Avec un filtre, AGREGAT(12;5;plage) : 12 pour la médiane, 5 pour ignorer les lignes masquées.\n• Transition : « Délais et retards du réseau : exercice 4. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2970,7 +2970,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur la page du TCD ; faire Ctrl + L en direct et montrer le nom dans Création de tableau (Outils de tableau › Création sous Excel 2019 ; Tableau sur Mac).\n• Une colonne calculée s’écrit une fois, =ANNEE([@date_commande]), et se recopie seule. Une colonne sans en-tête reçoit le nom Colonne1 : nommez-la avant.",
+        "notes": "• 2 min, enchaînées sur la page du TCD ; faire Ctrl + L en direct et montrer le nom dans Création de tableau (Outils de tableau › Création sous Excel 2019 ; Tableau sur Mac).\n• Une colonne calculée s’écrit une fois, =ANNEE([@date_commande]), et se recopie seule. Une colonne sans en-tête reçoit le nom Colonne1 : nommez-la avant.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3016,7 +3016,7 @@
             }
           }
         },
-        "notes": "• 2 min ; montrer les quatre zones du volet des champs.\n• Autres chemins : % du total par Paramètres des champs de valeurs (sur Mac, Paramètres de champ). Sous Windows, Données › Relations relie deux tableaux (modèle de données) ; sur Mac, une colonne cherchée par RECHERCHEV suffit.\n• Un filtre reste actif tant qu’on ne l’a pas retiré ; sans les années, deux printemps se cumulent.\n• Transition : « Le TCD de la direction : exercice 5. »",
+        "notes": "• 2 min ; montrer les quatre zones du volet des champs.\n• Autres chemins : % du total par Paramètres des champs de valeurs (sur Mac, Paramètres de champ). Sous Windows, Données › Relations relie deux tableaux (modèle de données) ; sur Mac, une colonne cherchée par RECHERCHEV suffit.\n• Un filtre reste actif tant qu’on ne l’a pas retiré ; sans les années, deux printemps se cumulent.\n• Transition : « Le TCD de la direction : exercice 5. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3308,7 +3308,7 @@
             }
           }
         },
-        "notes": "• 2 min ; faire dire la question avant le type de graphique.\n• Répartition : Insertion › Insérer un graphique statistique › Histogramme (sur Mac, icône Statistiques). À éviter : la 3D, le camembert de plus de cinq parts, le double axe. Axe : clic droit › Mise en forme de l’axe › Minimum : 0.\n• Transition : « Nadia a trente secondes : un vote. »",
+        "notes": "• 2 min ; faire dire la question avant le type de graphique.\n• Répartition : Insertion › Insérer un graphique statistique › Histogramme (sur Mac, icône Statistiques). À éviter : la 3D, le camembert de plus de cinq parts, le double axe. Axe : clic droit › Mise en forme de l’axe › Minimum : 0.\n• Transition : « Nadia a trente secondes : un vote. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3435,7 +3435,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur la page du tableau de bord ; faire calculer l’exemple à main levée.\n• SOMMEPROD(I2:I4039;J2:J4039) multiplie quantite et prix_unitaire_ht ligne à ligne, puis additionne. Marge ÷ coût d’achat, c’est le taux de marge, pas le taux de marque. Neuf mois de 2026 face à douze mois de 2025 : une chute qui n’existe pas.",
+        "notes": "• 2 min, enchaînées sur la page du tableau de bord ; faire calculer l’exemple à main levée.\n• SOMMEPROD(I2:I4039;J2:J4039) multiplie quantite et prix_unitaire_ht ligne à ligne, puis additionne. Marge ÷ coût d’achat, c’est le taux de marge, pas le taux de marque. Neuf mois de 2026 face à douze mois de 2025 : une chute qui n’existe pas.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3481,7 +3481,7 @@
             }
           }
         },
-        "notes": "• 2 min ; montrer la règle =$E5<0,95 appliquée de A5 à la dernière agence ; barres de données sur les seules cellules des agences.\n• Chemins complets : Nouvelle règle › Utiliser une formule pour déterminer pour quelles cellules le format sera appliqué (sur Mac, Style Classique d’abord) ; segment sur Mac par Analyse du tableau croisé dynamique › Segment, Connexions de rapport pour en relier plusieurs. Un segment ne filtre pas les cellules calculées par formule.\n• Recommandation hors dossier : Caen, panier moyen −12 % ; deux gros clients passés en ligne ; un contrat-cadre avant la fin du trimestre.\n• Transition : « Le tableau de bord Direction : exercice 6. »",
+        "notes": "• 2 min ; montrer la règle =$E5<0,95 appliquée de A5 à la dernière agence ; barres de données sur les seules cellules des agences.\n• Chemins complets : Nouvelle règle › Utiliser une formule pour déterminer pour quelles cellules le format sera appliqué (sur Mac, Style Classique d’abord) ; segment sur Mac par Analyse du tableau croisé dynamique › Segment, Connexions de rapport pour en relier plusieurs. Un segment ne filtre pas les cellules calculées par formule.\n• Recommandation hors dossier : Caen, panier moyen −12 % ; deux gros clients passés en ligne ; un contrat-cadre avant la fin du trimestre.\n• Transition : « Le tableau de bord Direction : exercice 6. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3677,7 +3677,7 @@
           "libelle": "Fiche récap 1 (PDF)",
           "fichier": "/assets/cours/b3-02/b3-02-fiche-recap-1.d5d022d7.pdf"
         },
-        "notes": "• 1 min : la fiche A4 se télécharge en PDF et se garde pour le cas pratique de fin de module.\n• Une carte par famille de problème : nommer la famille d’abord, la formule ensuite.",
+        "notes": "• 1 min : la fiche A4 se télécharge en PDF et se garde pour le cas pratique de fin de module.\n• Une carte par famille de problème : nommer la famille d’abord, la formule ensuite.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3716,7 +3716,7 @@
           "libelle": "Fiche récap 2 (PDF)",
           "fichier": "/assets/cours/b3-02/b3-02-fiche-recap-2.227e5d62.pdf"
         },
-        "notes": "• 1 min : la fiche A4 se télécharge en PDF et se garde pour le cas pratique de fin de module.\n• Une carte par famille de problème : nommer la famille d’abord, la formule ensuite.",
+        "notes": "• 1 min : la fiche A4 se télécharge en PDF et se garde pour le cas pratique de fin de module.\n• Une carte par famille de problème : nommer la famille d’abord, la formule ensuite.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3848,7 +3848,7 @@
             }
           }
         },
-        "notes": "• 3 min, enchaînées sur le cahier de règles, puis sur le prompt lancé tous ensemble.\n• Le formateur lance le prompt sur son propre compte, avec une IA qui exécute du code sur un fichier ; la classe lit et compare.",
+        "notes": "• 3 min, enchaînées sur le cahier de règles, puis sur le prompt lancé tous ensemble.\n• Le formateur lance le prompt sur son propre compte, avec une IA qui exécute du code sur un fichier ; la classe lit et compare.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3912,7 +3912,7 @@
             }
           }
         },
-        "notes": "• 3 min ; chaque règle a été dite à la correction d’un exercice : faire retrouver lequel.\n• Transition : « L’IA analyste, tous ensemble : le prompt. »",
+        "notes": "• 3 min ; chaque règle a été dite à la correction d’un exercice : faire retrouver lequel.\n• Transition : « L’IA analyste, tous ensemble : le prompt. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3952,7 +3952,7 @@
           "libelle": "Classeur de reprise nettoyé",
           "reservee": true
         },
-        "notes": "• 30 min : 3 pour ouvrir l’IA sur le compte du formateur et lui donner le classeur, 2 pour coller le prompt, 15 pour la laisser calculer et lire sa méthode, 10 pour comparer avec la classe.\n• Chiffres de référence, ceux des exercices 3 à 6 : Q1 : 8 342 € ; Q2 : 8 jours ouvrés ; Q3 : 99 lignes ; Q4 : 27,2 % ; Q5 : +8,6 % ; Q6 : 26,9 %.\n• Quand un chiffre de l’IA diffère, faire dire la règle en cause, puis demander à l’IA sa méthode.\n• Transition : « Gardez la fiche mémo de l’IA analyste. »",
+        "notes": "• 30 min : 3 pour ouvrir l’IA sur le compte du formateur et lui donner le classeur, 2 pour coller le prompt, 15 pour la laisser calculer et lire sa méthode, 10 pour comparer avec la classe.\n• Chiffres de référence, ceux des exercices 3 à 6 : Q1 : 8 342 € ; Q2 : 8 jours ouvrés ; Q3 : 99 lignes ; Q4 : 27,2 % ; Q5 : +8,6 % ; Q6 : 26,9 %.\n• Quand un chiffre de l’IA diffère, faire dire la règle en cause, puis demander à l’IA sa méthode.\n• Transition : « Gardez la fiche mémo de l’IA analyste. »",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -4014,7 +4014,7 @@
             }
           }
         },
-        "notes": "• 3 min ; la fiche s’imprime et s’agrafe à la fiche récap des formules.",
+        "notes": "• 3 min ; la fiche s’imprime et s’agrafe à la fiche récap des formules.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4069,7 +4069,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Toutes les formules, puis l’IA analyste",
-                "subtitle": "Mardi 17 novembre, 8 h 30. Nadia Ferrand attend toujours l’analyse de son export. On reprend là où on s’est arrêtés : le nettoyage. Deux heures pour savoir faire, formule par formule ; une demi-heure avec une IA, tous ensemble, pour la faire travailler et vérifier. Données fictives.",
+                "subtitle": "Mardi 17 novembre, 8 h 30. Nadia Ferrand attend toujours l’analyse de son export. On reprend là où on s’est arrêtés : le nettoyage. Deux heures pour savoir faire, formule par formule ; une demi-heure avec une IA, tous ensemble, pour la faire travailler et vérifier. Données fictives.",
                 "bgImage": "/assets/cours/gravures/v1/hollerith-recensement-1890.jpg",
                 "bgImageAlt": "Gravure du Scientific American (1890) : les machines électriques de Herman Hollerith dépouillent les cartes perforées du recensement américain"
               }
@@ -4403,7 +4403,7 @@
                 "items": [
                   "Fiche « Lun = 1 … Dim = 7 » → JOURSEM avec l’argument 2",
                   "Mois entiers entre deux dates → DATEDIF et l’unité \"M\"",
-                  "L’horloge → TEMPS, qui repart de zéro après 23 h"
+                  "L’horloge → TEMPS, qui repart de zéro après 23 h"
                 ]
               }
             },

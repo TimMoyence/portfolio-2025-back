@@ -13,6 +13,7 @@ import {
   type EpreuveEmise,
 } from '../../../../src/modules/ateliers/application/EpreuvesDeCalcul';
 import type {
+  AvisSurUnCritere,
   Correction,
   CorrectionRendue,
   JugementDUnCritere,
@@ -25,6 +26,7 @@ import { CorrecteurOpenAi } from '../../../../src/modules/ateliers/infrastructur
 import { AteliersController } from '../../../../src/modules/ateliers/interfaces/Ateliers.controller';
 import {
   ATELIER,
+  buildJugement,
   buildJugements,
   REPONSE,
 } from '../../../factories/ateliers/jugements.factory';
@@ -113,7 +115,54 @@ export function monterLesAteliers({
     });
   };
 
-  return { invoke, garder, epreuves, corriger, lIARend, corrigerLaReponse };
+  const avisSurLeCritere = async (
+    critere: string,
+    jugements: readonly JugementDUnCritere[],
+    reponse: string,
+    surcharge: Partial<ReponseACorriger> = {},
+  ): Promise<AvisSurUnCritere | undefined> => {
+    lIARend(jugements);
+    const { criteres } = avisRendu(await corrigerLaReponse(reponse, surcharge));
+    return criteres.find(({ id }) => id === critere);
+  };
+
+  const avisSurLaCitation = (
+    critere: string,
+    citation: string,
+    reponse: string,
+    surcharge: Partial<ReponseACorriger> = {},
+  ) =>
+    avisSurLeCritere(
+      critere,
+      [buildJugement({ critere, citation })],
+      reponse,
+      surcharge,
+    );
+
+  const avisSurLeConseil = (
+    critere: string,
+    conseil: string,
+    reponse: string,
+    surcharge: Partial<ReponseACorriger> = {},
+  ) =>
+    avisSurLeCritere(
+      critere,
+      [buildJugement({ critere, rempli: false, citation: '', conseil })],
+      reponse,
+      surcharge,
+    );
+
+  return {
+    invoke,
+    garder,
+    epreuves,
+    corriger,
+    lIARend,
+    corrigerLaReponse,
+    avisSurLeCritere,
+    avisSurLaCitation,
+    avisSurLeConseil,
+  };
 }
 
 export function avisRendu(correction: Correction): CorrectionRendue {

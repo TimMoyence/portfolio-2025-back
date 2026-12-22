@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "e7c507c400460a2232e6a117f86590f40287dca64bd3ddf5694ae26c724d8a57",
+  "empreinte": "ab6c95fe54b01ea48de92b7687bfbd3220677269e940dc6814116b995ac6d3f6",
   "sujet": {
     "id": "b2-05-mathematiques-financieres",
     "titre": "Mathématiques financières : placer, emprunter",
@@ -259,7 +259,7 @@
           "cas": {
             "id": "B2-05-A1-06-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier, la dirigeante, écrit : « La banque veut voir trois lignes de notre plan. Pouvez-vous chiffrer chacune ? »\n1. Les 40 000 € de trésorerie, placés à 2,5 % par an.\n2. Les 6 000 € mis de côté à chaque fin d’année, de 2026 à 2030, à 3 %.\n3. L’emprunt de 60 000 € sur 5 ans à 4 %.\nMarc Lefèvre, l’expert-comptable, ajoute : « Pour l’emprunt, ne divisez pas 60 000 € par 5 : la banque se paie aussi en intérêts. »",
+            "situation": "Lundi, 9 h. Hélène Garnier, la dirigeante, écrit : « La banque veut voir trois lignes de notre plan. Pouvez-vous chiffrer chacune ? »\n1. Les 40 000 € de trésorerie, placés à 2,5 % par an.\n2. Les 6 000 € mis de côté à chaque fin d’année, de 2026 à 2030, à 3 %.\n3. L’emprunt de 60 000 € sur 5 ans à 4 %.\nMarc Lefèvre, l’expert-comptable, ajoute : « Pour l’emprunt, ne divisez pas 60 000 € par 5 : la banque se paie aussi en intérêts. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2175,7 +2175,7 @@
             }
           }
         },
-        "notes": "• 2 min : lire la dernière ligne de chaque colonne, c’est le fil du cours.\n• Question : « Lequel de ces acquis servira à calculer la somme à placer aujourd’hui ? » La réciproque : on divise par le coefficient.\n• Ne pas refaire les cours : renvoyer à leurs fiches mémo.",
+        "notes": "• 2 min : lire la dernière ligne de chaque colonne, c’est le fil du cours.\n• Question : « Lequel de ces acquis servira à calculer la somme à placer aujourd’hui ? » La réciproque : on divise par le coefficient.\n• Ne pas refaire les cours : renvoyer à leurs fiches mémo.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2243,7 +2243,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire les trois lignes du plan : placer une fois, placer chaque année, emprunter.\n• Relier aux notions du jour : une ligne du dossier par notion.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire les trois lignes du plan : placer une fois, placer chaque année, emprunter.\n• Relier aux notions du jour : une ligne du dossier par notion.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2261,7 +2261,7 @@
           "cas": {
             "id": "B2-05-A1-06-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier, la dirigeante, écrit : « La banque veut voir trois lignes de notre plan. Pouvez-vous chiffrer chacune ? »\n1. Les 40 000 € de trésorerie, placés à 2,5 % par an.\n2. Les 6 000 € mis de côté à chaque fin d’année, de 2026 à 2030, à 3 %.\n3. L’emprunt de 60 000 € sur 5 ans à 4 %.\nMarc Lefèvre, l’expert-comptable, ajoute : « Pour l’emprunt, ne divisez pas 60 000 € par 5 : la banque se paie aussi en intérêts. »",
+            "situation": "Lundi, 9 h. Hélène Garnier, la dirigeante, écrit : « La banque veut voir trois lignes de notre plan. Pouvez-vous chiffrer chacune ? »\n1. Les 40 000 € de trésorerie, placés à 2,5 % par an.\n2. Les 6 000 € mis de côté à chaque fin d’année, de 2026 à 2030, à 3 %.\n3. L’emprunt de 60 000 € sur 5 ans à 4 %.\nMarc Lefèvre, l’expert-comptable, ajoute : « Pour l’emprunt, ne divisez pas 60 000 € par 5 : la banque se paie aussi en intérêts. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2294,7 +2294,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : un placement surestimé, et le chantier manque d’argent ; un emprunt sous-estimé, et les annuités pèsent sur la trésorerie pendant cinq ans.\n• Question 1 : faire dire que les intérêts de la deuxième année portent aussi sur ceux de la première.\n• Question 2 : faire dire que chaque versement ne rapporte pas pendant la même durée.\n• Question 3 : faire émerger qu’une annuité paie aussi des intérêts ; c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : un placement surestimé, et le chantier manque d’argent ; un emprunt sous-estimé, et les annuités pèsent sur la trésorerie pendant cinq ans.\n• Question 1 : faire dire que les intérêts de la deuxième année portent aussi sur ceux de la première.\n• Question 2 : faire dire que chaque versement ne rapporte pas pendant la même durée.\n• Question 3 : faire émerger qu’une annuité paie aussi des intérêts ; c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -3841,7 +3841,7 @@
             }
           }
         },
-        "notes": "• 2 min : faire décrire les deux couleurs avant de lire la légende.\n• Question : « La hauteur totale de chaque barre change-t-elle ? » Non : c’est l’annuité, constante.\n• Transition : « Pourquoi les intérêts baissent-ils ? »",
+        "notes": "• 2 min : faire décrire les deux couleurs avant de lire la légende.\n• Question : « La hauteur totale de chaque barre change-t-elle ? » Non : c’est l’annuité, constante.\n• Transition : « Pourquoi les intérêts baissent-ils ? »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],

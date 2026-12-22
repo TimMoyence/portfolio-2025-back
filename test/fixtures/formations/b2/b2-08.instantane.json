@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "9314a8799ba05ba8cb44fd8bfbeb2599b0b5b42eb2fd731356e278b30aa33751",
+  "empreinte": "ac6b937a5be568e199320e0ad0d11cc717448749a6ac2fbd91bf8ff4611dee1e",
   "sujet": {
     "id": "b2-08-derivees-composees-fonctions-economiques",
     "titre": "Dérivées composées et fonctions économiques",
@@ -309,7 +309,7 @@
           "cas": {
             "id": "B2-08-A2-02-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Trois chantiers ce mois-ci : la voile Brise, le sac Bordée et notre lettre d’information. Je voudrais savoir combien de voiles produire, à quel prix vendre le sac, et quand la lettre atteindra 2 500 abonnés. » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, une voile de plus ne coûte pas le coût moyen d’une voile. Et pour le sac, la recette dépend du prix deux fois. »",
+            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Trois chantiers ce mois-ci : la voile Brise, le sac Bordée et notre lettre d’information. Je voudrais savoir combien de voiles produire, à quel prix vendre le sac, et quand la lettre atteindra 2 500 abonnés. » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, une voile de plus ne coûte pas le coût moyen d’une voile. Et pour le sac, la recette dépend du prix deux fois. »",
             "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
             "consequence": "Produire au mauvais niveau renchérit chaque voile ; un prix mal fixé laisse la recette sur la table.",
             "questionsLibres": [
@@ -3556,7 +3556,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3574,7 +3574,7 @@
           "cas": {
             "id": "B2-08-A2-02-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Trois chantiers ce mois-ci : la voile Brise, le sac Bordée et notre lettre d’information. Je voudrais savoir combien de voiles produire, à quel prix vendre le sac, et quand la lettre atteindra 2 500 abonnés. » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, une voile de plus ne coûte pas le coût moyen d’une voile. Et pour le sac, la recette dépend du prix deux fois. »",
+            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Trois chantiers ce mois-ci : la voile Brise, le sac Bordée et notre lettre d’information. Je voudrais savoir combien de voiles produire, à quel prix vendre le sac, et quand la lettre atteindra 2 500 abonnés. » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, une voile de plus ne coûte pas le coût moyen d’une voile. Et pour le sac, la recette dépend du prix deux fois. »",
             "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
             "consequence": "Produire au mauvais niveau renchérit chaque voile ; un prix mal fixé laisse la recette sur la table.",
             "questionsLibres": [
@@ -3603,7 +3603,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que le coût d’une voile de plus n’est pas le coût moyen d’une voile.\n• Question 2 : faire dire que le prix agit deux fois sur la recette, par le prix et par la quantité : un produit à dériver.\n• Question 3 : laisser ouvert ; c’est l’acte 4.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que le coût d’une voile de plus n’est pas le coût moyen d’une voile.\n• Question 2 : faire dire que le prix agit deux fois sur la recette, par le prix et par la quantité : un produit à dériver.\n• Question 3 : laisser ouvert ; c’est l’acte 4.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],

@@ -8,7 +8,7 @@ import {
   ecarterLesConsignes,
   type ReponseTriee,
 } from '../domain/avis/ecarter-les-consignes';
-import { rendreLAvis } from '../domain/avis/rendre-l-avis';
+import { avisEnLangue, rendreLAvis } from '../domain/avis/rendre-l-avis';
 import { atelierDe } from '../domain/contenus';
 import type {
   Correction,
@@ -52,12 +52,12 @@ export class CorrigerUnAtelierUseCase {
 
     const triee = ecarterLesConsignes(demande.reponse);
     if (longueurDeTexte(triee.texteALire) < LONGUEUR_MIN_DE_LA_REPONSE) {
-      return this.corrigee(atelier, [], triee);
+      return this.corrigee(atelier, [], triee, demande.langue);
     }
     const jugements = await this.juger(atelier, demande.langue, triee);
     if (jugements.length === 0) return { statut: 'indisponible' };
 
-    const correction = this.corrigee(atelier, jugements, triee);
+    const correction = this.corrigee(atelier, jugements, triee, demande.langue);
     await this.garder(demande, correction);
     return correction;
   }
@@ -66,10 +66,13 @@ export class CorrigerUnAtelierUseCase {
     { criteres }: Atelier,
     jugements: readonly JugementDUnCritere[],
     triee: ReponseTriee,
+    langue: SupportedLocale,
   ): CorrectionRendue {
     return {
       statut: 'corrigee',
-      criteres: rendreLAvis(criteres, jugements, triee),
+      criteres: rendreLAvis(criteres, jugements, triee).map((avis) =>
+        avisEnLangue(avis, langue),
+      ),
       passagesEcartes: triee.passagesEcartes,
     };
   }

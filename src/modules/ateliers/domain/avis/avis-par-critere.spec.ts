@@ -1,30 +1,21 @@
 import {
-  buildJugement,
   PASSAGE,
   REPONSE,
 } from '../../../../../test/factories/ateliers/jugements.factory';
+import {
+  avisDuCritere,
+  SOURCE_A_VERIFIER as A_VERIFIER,
+  sourceReussie,
+} from '../../../../../test/helpers/formations/ateliers/citations';
 import type { JugementDUnCritere } from '../Correction';
-import { ecarterLesConsignes } from './ecarter-les-consignes';
-import { rendreLAvis } from './rendre-l-avis';
 
-const CRITERE = { id: 'source', intitule: 'La source', attendu: 'Un lien' };
-const A_VERIFIER = {
-  id: 'source',
-  intitule: 'La source',
-  etat: 'a_verifier',
-};
 const ESPACE_INSECABLE = String.fromCodePoint(0xa0);
 const ESPACE_SANS_CHASSE = String.fromCodePoint(0x20_0b);
 
 const avisSur = (
   jugement: Partial<JugementDUnCritere>,
   reponse: string = REPONSE,
-) =>
-  rendreLAvis(
-    [CRITERE],
-    [buildJugement(jugement)],
-    ecarterLesConsignes(reponse),
-  );
+) => avisDuCritere(reponse, jugement);
 
 describe('ATL-1 · un critère n’est réussi que sur un passage de la réponse', () => {
   it.each([
@@ -55,9 +46,7 @@ describe('ATL-1 · un critère n’est réussi que sur un passage de la réponse
       PASSAGE,
     ],
   ])('retrouve %s et montre le texte du lecteur', (_cas, citation, montre) => {
-    expect(avisSur({ citation })).toEqual([
-      { id: 'source', intitule: 'La source', etat: 'reussi', citation: montre },
-    ]);
+    expect(avisSur({ citation })).toEqual(sourceReussie(montre));
   });
 
   it.each([
@@ -98,14 +87,7 @@ describe('ATL-1 · un critère n’est réussi que sur un passage de la réponse
       'Je garde les liens datés',
     ],
   ])('compare sans tenir compte de %s', (_cas, reponse, citation, attendue) => {
-    expect(avisSur({ citation }, reponse)).toEqual([
-      {
-        id: 'source',
-        intitule: 'La source',
-        etat: 'reussi',
-        citation: attendue,
-      },
-    ]);
+    expect(avisSur({ citation }, reponse)).toEqual(sourceReussie(attendue));
   });
 
   it.each(['⚠️ ⚠️ ⚠️', '1️⃣ 2️⃣ 3️⃣'])(
@@ -119,15 +101,30 @@ describe('ATL-1 · un critère n’est réussi que sur un passage de la réponse
 
   it('laisse à revoir un critère non rempli, avec le conseil de l’IA', () => {
     expect(
-      avisSur({ rempli: false, citation: '', conseil: ' Dites qui relit. ' }),
+      avisSur({
+        rempli: false,
+        citation: '',
+        conseil:
+          ' Vous écrivez « je relis en cas de doute » : dites qui relit. ',
+      }),
     ).toEqual([
       {
         id: 'source',
         intitule: 'La source',
         etat: 'a_revoir',
-        conseil: 'Dites qui relit.',
+        conseil: 'Vous écrivez « je relis en cas de doute » : dites qui relit.',
       },
     ]);
+  });
+
+  it('laisse à vérifier un conseil qui reprend l’intitulé', () => {
+    expect(
+      avisSur({
+        rempli: false,
+        citation: '',
+        conseil: 'Vous écrivez « Une source sans lien » : il manque la source.',
+      }),
+    ).toEqual([A_VERIFIER]);
   });
 
   it.each([

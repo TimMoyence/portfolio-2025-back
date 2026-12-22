@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "66545a43c498f43c8d570d3b32d55dcc035a022ec152e1296c4a70c0951d4fcc",
+  "empreinte": "e761285b855c0f9790e943095efa8dea30080dd8b2503835c88dbde8a323eccd",
   "sujet": {
     "id": "b2-07-derivee-optimisation",
     "titre": "Dérivée et optimisation",
@@ -345,7 +345,7 @@
           "cas": {
             "id": "B2-07-A2-02-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Le cabas Escale sera prêt le mois prochain. Je pensais le vendre le plus cher possible, mais Marc dit qu’on perdrait des clients. Pouvez-vous me dire quel prix rapporte le plus, et si nos 120 cabas par semaine changent la réponse ? » Marc Lefèvre, l’expert-comptable, ajoute : « Bénéfice = marge par cabas × nombre de cabas. Regardez si le bénéfice monte ou descend quand le prix bouge. »",
+            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Le cabas Escale sera prêt le mois prochain. Je pensais le vendre le plus cher possible, mais Marc dit qu’on perdrait des clients. Pouvez-vous me dire quel prix rapporte le plus, et si nos 120 cabas par semaine changent la réponse ? » Marc Lefèvre, l’expert-comptable, ajoute : « Bénéfice = marge par cabas × nombre de cabas. Regardez si le bénéfice monte ou descend quand le prix bouge. »",
             "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
             "consequence": "Un prix trop bas, et l’atelier travaille pour rien ; un prix trop haut, et les cabas restent en stock.",
             "questionsLibres": [
@@ -2567,7 +2567,7 @@
           "cas": {
             "id": "B2-07-A2-02-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Le cabas Escale sera prêt le mois prochain. Je pensais le vendre le plus cher possible, mais Marc dit qu’on perdrait des clients. Pouvez-vous me dire quel prix rapporte le plus, et si nos 120 cabas par semaine changent la réponse ? » Marc Lefèvre, l’expert-comptable, ajoute : « Bénéfice = marge par cabas × nombre de cabas. Regardez si le bénéfice monte ou descend quand le prix bouge. »",
+            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Le cabas Escale sera prêt le mois prochain. Je pensais le vendre le plus cher possible, mais Marc dit qu’on perdrait des clients. Pouvez-vous me dire quel prix rapporte le plus, et si nos 120 cabas par semaine changent la réponse ? » Marc Lefèvre, l’expert-comptable, ajoute : « Bénéfice = marge par cabas × nombre de cabas. Regardez si le bénéfice monte ou descend quand le prix bouge. »",
             "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
             "consequence": "Un prix trop bas, et l’atelier travaille pour rien ; un prix trop haut, et les cabas restent en stock.",
             "questionsLibres": [

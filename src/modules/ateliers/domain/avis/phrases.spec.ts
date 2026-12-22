@@ -1,5 +1,5 @@
 import { passagesEntreGuillemets, phrasesDe, zonesTrouvees } from './phrases';
-import type { Zone } from './texte-compare';
+import type { Zone } from './citation/texte-compare';
 
 const textesDe = (texte: string, zones: Zone[]): string[] =>
   zones.map(({ debut, fin }) => texte.slice(debut, fin));

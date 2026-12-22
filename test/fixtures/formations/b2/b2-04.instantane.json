@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "b89748e61520c4026e025ddc022a76ebc1659d96b634f69fa40c751d8c88d088",
+  "empreinte": "a81d6a28d322ea68e0d76f109859f1f8619a14ddc14564bcee3f266432de0d95",
   "sujet": {
     "id": "b2-04-suites",
     "titre": "Suites : modéliser une évolution régulière",
@@ -276,7 +276,7 @@
           "cas": {
             "id": "B2-04-A1-06-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier, la dirigeante, prépare un plan à cinq ans, de 2026 à 2030, pour le dossier de prêt de la banque.\nElle écrit : « Notre chiffre d’affaires 2025 est de 826 k€. Il me faut une prévision année par année, et l’année où nous atteindrons 1 200 k€ : à partir de ce seuil, la banque finance le second atelier. »\nMarc Lefèvre, l’expert-comptable, propose l’hypothèse A : « Prolongez la droite d’ajustement : + 44 k€ chaque année. »\nSamir, le responsable commercial, défend l’hypothèse B : « Notre croissance moyenne est d’environ 6 % par an : appliquez + 6 % chaque année. »",
+            "situation": "Lundi, 9 h. Hélène Garnier, la dirigeante, prépare un plan à cinq ans, de 2026 à 2030, pour le dossier de prêt de la banque.\nElle écrit : « Notre chiffre d’affaires 2025 est de 826 k€. Il me faut une prévision année par année, et l’année où nous atteindrons 1 200 k€ : à partir de ce seuil, la banque finance le second atelier. »\nMarc Lefèvre, l’expert-comptable, propose l’hypothèse A : « Prolongez la droite d’ajustement : + 44 k€ chaque année. »\nSamir, le responsable commercial, défend l’hypothèse B : « Notre croissance moyenne est d’environ 6 % par an : appliquez + 6 % chaque année. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2422,7 +2422,7 @@
             }
           }
         },
-        "notes": "• 2 min : lire la dernière ligne de chaque colonne, c’est le fil du cours.\n• Question : « Lequel de ces trois acquis servira à écrire + 6 % par an ? » Le coefficient multiplicateur.\n• Ne pas refaire les trois cours : renvoyer à leurs fiches mémo.",
+        "notes": "• 2 min : lire la dernière ligne de chaque colonne, c’est le fil du cours.\n• Question : « Lequel de ces trois acquis servira à écrire + 6 % par an ? » Le coefficient multiplicateur.\n• Ne pas refaire les trois cours : renvoyer à leurs fiches mémo.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2514,7 +2514,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire comparer les deux dernières colonnes : ni les hausses en k€ ni les hausses en % ne sont constantes ; un modèle simplifie la réalité.\n• Relier aux rappels : la pente 43,9 donnera l’hypothèse A, le taux moyen donnera l’hypothèse B.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire comparer les deux dernières colonnes : ni les hausses en k€ ni les hausses en % ne sont constantes ; un modèle simplifie la réalité.\n• Relier aux rappels : la pente 43,9 donnera l’hypothèse A, le taux moyen donnera l’hypothèse B.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2532,7 +2532,7 @@
           "cas": {
             "id": "B2-04-A1-06-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier, la dirigeante, prépare un plan à cinq ans, de 2026 à 2030, pour le dossier de prêt de la banque.\nElle écrit : « Notre chiffre d’affaires 2025 est de 826 k€. Il me faut une prévision année par année, et l’année où nous atteindrons 1 200 k€ : à partir de ce seuil, la banque finance le second atelier. »\nMarc Lefèvre, l’expert-comptable, propose l’hypothèse A : « Prolongez la droite d’ajustement : + 44 k€ chaque année. »\nSamir, le responsable commercial, défend l’hypothèse B : « Notre croissance moyenne est d’environ 6 % par an : appliquez + 6 % chaque année. »",
+            "situation": "Lundi, 9 h. Hélène Garnier, la dirigeante, prépare un plan à cinq ans, de 2026 à 2030, pour le dossier de prêt de la banque.\nElle écrit : « Notre chiffre d’affaires 2025 est de 826 k€. Il me faut une prévision année par année, et l’année où nous atteindrons 1 200 k€ : à partir de ce seuil, la banque finance le second atelier. »\nMarc Lefèvre, l’expert-comptable, propose l’hypothèse A : « Prolongez la droite d’ajustement : + 44 k€ chaque année. »\nSamir, le responsable commercial, défend l’hypothèse B : « Notre croissance moyenne est d’environ 6 % par an : appliquez + 6 % chaque année. »",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2565,7 +2565,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : trop optimiste, la banque finance un atelier que les ventes ne rempliront pas ; trop prudent, le prêt est refusé.\n• Question 1 : faire dire « on ajoute toujours le même montant ».\n• Question 2 : faire dire que 6 % d’un chiffre d’affaires qui grossit représentent de plus en plus de k€.\n• Question 3 : faire émerger l’idée d’avancer année après année jusqu’au seuil ; c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : trop optimiste, la banque finance un atelier que les ventes ne rempliront pas ; trop prudent, le prêt est refusé.\n• Question 1 : faire dire « on ajoute toujours le même montant ».\n• Question 2 : faire dire que 6 % d’un chiffre d’affaires qui grossit représentent de plus en plus de k€.\n• Question 3 : faire émerger l’idée d’avancer année après année jusqu’au seuil ; c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -3414,7 +3414,7 @@
             }
           }
         },
-        "notes": "• 3 min après l’illustration ; garder la réflexion précédente sous les yeux.\n• Faire répéter le moyen mnémotechnique : on multiplie par q, on n’additionne jamais les taux.\n• Question : « − 5 % par an : la raison est-elle négative ? » Non : 0,95, positive et plus petite que 1.",
+        "notes": "• 3 min après l’illustration ; garder la réflexion précédente sous les yeux.\n• Faire répéter le moyen mnémotechnique : on multiplie par q, on n’additionne jamais les taux.\n• Question : « − 5 % par an : la raison est-elle négative ? » Non : 0,95, positive et plus petite que 1.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4092,7 +4092,7 @@
             }
           }
         },
-        "notes": "• 2 min : faire décrire les deux courbes avant de lire la légende.\n• Question : « Laquelle est une droite ? Pourquoi ? » L’hypothèse A : on ajoute toujours le même montant.\n• Signaler l’axe tronqué (B2-01) : l’écart paraît plus grand qu’il ne l’est.\n• Transition : « Aucune n’atteint 1 200 k€ en 2030. Comment savoir quand ? »",
+        "notes": "• 2 min : faire décrire les deux courbes avant de lire la légende.\n• Question : « Laquelle est une droite ? Pourquoi ? » L’hypothèse A : on ajoute toujours le même montant.\n• Signaler l’axe tronqué (B2-01) : l’écart paraît plus grand qu’il ne l’est.\n• Transition : « Aucune n’atteint 1 200 k€ en 2030. Comment savoir quand ? »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -5027,7 +5027,7 @@
             }
           }
         },
-        "notes": "• Mini-situation de 33 min (tableur 16, coffre 14, lecture 3), calculatrice, poste individuel ; barème sur 10 : tableur 3, énigmes 2, 2, 1,5 et 1,5.\n• Papier : la situation est en tête de la partie 4 du livret.",
+        "notes": "• Mini-situation de 33 min (tableur 16, coffre 14, lecture 3), calculatrice, poste individuel ; barème sur 10 : tableur 3, énigmes 2, 2, 1,5 et 1,5.\n• Papier : la situation est en tête de la partie 4 du livret.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -5479,7 +5479,7 @@
           }
         },
         "renvoi": "B2-04-A4-01-SITUATION-BOUTIQUE",
-        "notes": "• Réflexion : relire le dossier et noter, pour chaque question, s’il s’agit d’un terme, d’un rang ou d’une somme.\n• Indices disponibles après 60 s. À 8 min, projeter l’énigme la moins résolue.\n• Papier : quatre questions rédigées du livret, sans code de coffre.\n• Dévoiler énigme par énigme, en s’attardant sur la moins résolue (pupitre).\n• Finir sur la décision d’Hélène : l’embauche se prépare pour 2031.",
+        "notes": "• Réflexion : relire le dossier et noter, pour chaque question, s’il s’agit d’un terme, d’un rang ou d’une somme.\n• Indices disponibles après 60 s. À 8 min, projeter l’énigme la moins résolue.\n• Papier : quatre questions rédigées du livret, sans code de coffre.\n• Dévoiler énigme par énigme, en s’attardant sur la moins résolue (pupitre).\n• Finir sur la décision d’Hélène : l’embauche se prépare pour 2031.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],

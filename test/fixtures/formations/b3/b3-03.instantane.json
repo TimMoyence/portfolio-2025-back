@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "bc9d5adb07f477c55cfbfbd1427374dc02072efce6196ba322d71e682d0253fa",
+  "empreinte": "addad40a3bdc90efff9b043cfd2592a94b7a2c18844f68fbd6d4e1345eb0b149",
   "sujet": {
     "id": "b3-03-traitement-de-texte",
     "titre": "Traitement de texte : mettre en forme et mettre en page",
@@ -76,7 +76,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Traitement de texte : mettre en forme et mettre en page",
-                "subtitle": "Mardi 8 décembre, 8 h 30. Nadia Ferrand a tapé sa note au comité de direction d’un trait, en texte brut. À vous d’en faire un document : propre, stylé, mis en page, numéroté, en PDF. Données fictives.",
+                "subtitle": "Mardi 8 décembre, 8 h 30. Nadia Ferrand a tapé sa note au comité de direction d’un trait, en texte brut. À vous d’en faire un document : propre, stylé, mis en page, numéroté, en PDF. Données fictives.",
                 "bgImage": "/assets/cours/gravures/v1/machine-a-ecrire-1872.jpg",
                 "bgImageAlt": "Gravure du Scientific American (1872) : une jeune femme tape à la machine à écrire Sholes et Glidden"
               }
@@ -2173,7 +2173,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Traitement de texte : mettre en forme et mettre en page",
-                "subtitle": "Mardi 8 décembre, 8 h 30. Nadia Ferrand a tapé sa note au comité de direction d’un trait, en texte brut. À vous d’en faire un document : propre, stylé, mis en page, numéroté, en PDF. Données fictives.",
+                "subtitle": "Mardi 8 décembre, 8 h 30. Nadia Ferrand a tapé sa note au comité de direction d’un trait, en texte brut. À vous d’en faire un document : propre, stylé, mis en page, numéroté, en PDF. Données fictives.",
                 "bgImage": "/assets/cours/gravures/v1/machine-a-ecrire-1872.jpg",
                 "bgImageAlt": "Gravure du Scientific American (1872) : une jeune femme tape à la machine à écrire Sholes et Glidden"
               }
@@ -2348,7 +2348,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur la page suivante.\n• Montrer les deux chemins : Insertion › Objet › Texte d’un fichier, et clic droit › Options de collage › Conserver uniquement le texte (sur Mac : Édition › Coller et respecter le style).",
+        "notes": "• 2 min, enchaînées sur la page suivante.\n• Montrer les deux chemins : Insertion › Objet › Texte d’un fichier, et clic droit › Options de collage › Conserver uniquement le texte (sur Mac : Édition › Coller et respecter le style).",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2439,7 +2439,7 @@
             }
           }
         },
-        "notes": "• 2 min ; faire afficher les marques sur chaque poste avant l’exercice : on ne nettoie que ce qu’on voit.\n• Word annonce le nombre de remplacements : c’est ce nombre qu’on note. Relancé, Remplacer tout doit annoncer 0.\n• Transition : « Au travail sur la note : exercice 1. »",
+        "notes": "• 2 min ; faire afficher les marques sur chaque poste avant l’exercice : on ne nettoie que ce qu’on voit.\n• Word annonce le nombre de remplacements : c’est ce nombre qu’on note. Relancé, Remplacer tout doit annoncer 0.\n• Transition : « Au travail sur la note : exercice 1. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2711,7 +2711,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Sur Mac : ⌘ + B, ⌘ + I, ⌘ + U. Reproduire la mise en forme (le pinceau) recopie celle d’un mot sur un autre.",
+        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Sur Mac : ⌘ + B, ⌘ + I, ⌘ + U. Reproduire la mise en forme (le pinceau) recopie celle d’un mot sur un autre.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2814,7 +2814,7 @@
             }
           }
         },
-        "notes": "• 2 min ; ouvrir le volet de navigation (Affichage › Volet de navigation) : chaque titre stylé y apparaît, à son niveau.\n• Modifier un style change tous les paragraphes qui le portent, d’un geste.",
+        "notes": "• 2 min ; ouvrir le volet de navigation (Affichage › Volet de navigation) : chaque titre stylé y apparaît, à son niveau.\n• Modifier un style change tous les paragraphes qui le portent, d’un geste.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2903,7 +2903,7 @@
             }
           }
         },
-        "notes": "• 2 min ; changer de thème en direct sur un document stylé : titres, couleurs et polices changent ensemble.\n• Transition : « Voyons-le pas à pas sur un titre de la note. »",
+        "notes": "• 2 min ; changer de thème en direct sur un document stylé : titres, couleurs et polices changent ensemble.\n• Transition : « Voyons-le pas à pas sur un titre de la note. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3369,7 +3369,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur la page suivante.\n• Ouvrir la boîte Paragraphe (le petit lanceur du groupe) : onglet Retrait et espacement, onglet Enchaînements.",
+        "notes": "• 2 min, enchaînées sur la page suivante.\n• Ouvrir la boîte Paragraphe (le petit lanceur du groupe) : onglet Retrait et espacement, onglet Enchaînements.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3483,7 +3483,7 @@
             }
           }
         },
-        "notes": "• 2 min ; montrer la liste qui se décale toute seule quand on modifie son retrait.\n• Transition : « Les paragraphes de la note : exercice 4. »",
+        "notes": "• 2 min ; montrer la liste qui se décale toute seule quand on modifie son retrait.\n• Transition : « Les paragraphes de la note : exercice 4. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3747,7 +3747,7 @@
             }
           }
         },
-        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Double-clic dans la marge du haut pour entrer dans l’en-tête, double-clic dans le corps pour en sortir.",
+        "notes": "• 2 min, enchaînées sur les deux pages suivantes : 6 min d’exposition au plus.\n• Double-clic dans la marge du haut pour entrer dans l’en-tête, double-clic dans le corps pour en sortir.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3826,7 +3826,7 @@
             }
           }
         },
-        "notes": "• 2 min ; afficher les marques pour voir le saut de section, « Saut de section (page suivante) ».\n• Une section garde ses propres marges, son orientation et son en-tête.",
+        "notes": "• 2 min ; afficher les marques pour voir le saut de section, « Saut de section (page suivante) ».\n• Une section garde ses propres marges, son orientation et son en-tête.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3917,7 +3917,7 @@
             }
           }
         },
-        "notes": "• 2 min ; Alt + F9 montre les codes de champ { PAGE } et { NUMPAGES }, Alt + F9 les cache.\n• Transition : « En-tête, pied et mise en page de la note : exercice 5. »",
+        "notes": "• 2 min ; Alt + F9 montre les codes de champ { PAGE } et { NUMPAGES }, Alt + F9 les cache.\n• Transition : « En-tête, pied et mise en page de la note : exercice 5. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4339,7 +4339,7 @@
             }
           }
         },
-        "notes": "• 2 min ; sur Mac : Fichier › Enregistrer sous, Format de fichier PDF, « Idéal pour la distribution électronique ».\n• Transition : « Le PDF de la note : exercice 7. »",
+        "notes": "• 2 min ; sur Mac : Fichier › Enregistrer sous, Format de fichier PDF, « Idéal pour la distribution électronique ».\n• Transition : « Le PDF de la note : exercice 7. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4489,7 +4489,7 @@
             }
           }
         },
-        "notes": "• 2 min ; la fiche s’imprime.",
+        "notes": "• 2 min ; la fiche s’imprime.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4621,7 +4621,7 @@
             }
           }
         },
-        "notes": "• 3 min, enchaînées sur la page suivante : 6 min d’exposition au plus.\n• Chacun utilise l’IA conversationnelle de son choix ; sans compte, on travaille en binôme.",
+        "notes": "• 3 min, enchaînées sur la page suivante : 6 min d’exposition au plus.\n• Chacun utilise l’IA conversationnelle de son choix ; sans compte, on travaille en binôme.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4682,7 +4682,7 @@
             }
           }
         },
-        "notes": "• 3 min ; les trois contrôles servent à l’exercice 8.\n• Transition : « Une réécriture à relire : exercice 8. »",
+        "notes": "• 3 min ; les trois contrôles servent à l’exercice 8.\n• Transition : « Une réécriture à relire : exercice 8. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4945,7 +4945,7 @@
             }
           }
         },
-        "notes": "• 18 min : 3 pour donner le texte et la consigne, 9 pour relire, 6 pour coller et réappliquer les styles.\n• Sans compte, en binôme sur le poste du voisin ; si aucune IA ne répond, le formateur projette la sienne et la classe dicte la consigne.\n• Passer dans les rangs : faire montrer, phrase par phrase, la ligne de la note qui la confirme.",
+        "notes": "• 18 min : 3 pour donner le texte et la consigne, 9 pour relire, 6 pour coller et réappliquer les styles.\n• Sans compte, en binôme sur le poste du voisin ; si aucune IA ne répond, le formateur projette la sienne et la classe dicte la consigne.\n• Passer dans les rangs : faire montrer, phrase par phrase, la ligne de la note qui la confirme.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -5071,7 +5071,7 @@
             }
           }
         },
-        "notes": "• 3 min ; la fiche s’imprime et s’agrafe à la fiche récap.",
+        "notes": "• 3 min ; la fiche s’imprime et s’agrafe à la fiche récap.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -5133,7 +5133,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Traitement de texte : mettre en forme et mettre en page",
-                "subtitle": "Mardi 8 décembre, 8 h 30. Nadia Ferrand a tapé sa note au comité de direction d’un trait, en texte brut. À vous d’en faire un document : propre, stylé, mis en page, numéroté, en PDF. Données fictives.",
+                "subtitle": "Mardi 8 décembre, 8 h 30. Nadia Ferrand a tapé sa note au comité de direction d’un trait, en texte brut. À vous d’en faire un document : propre, stylé, mis en page, numéroté, en PDF. Données fictives.",
                 "bgImage": "/assets/cours/gravures/v1/machine-a-ecrire-1872.jpg",
                 "bgImageAlt": "Gravure du Scientific American (1872) : une jeune femme tape à la machine à écrire Sholes et Glidden"
               }

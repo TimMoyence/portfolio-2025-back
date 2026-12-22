@@ -11,6 +11,7 @@ export interface Critere {
   readonly intitule: string;
   readonly attendu: string;
   readonly depart?: string;
+  readonly exigeUneLimite?: true;
 }
 
 export interface Atelier {

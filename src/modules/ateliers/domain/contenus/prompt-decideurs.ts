@@ -39,6 +39,7 @@ export const PROMPT_DECIDEURS: AtelierParLangue = {
         intitule: 'Vous écrivez vos critères, avec leurs limites',
         attendu:
           'La réponse donne au moins deux critères de comparaison, dont une limite chiffrée ou datée : 12 000 € au plus, ou livraison avant le 31 mars.',
+        exigeUneLimite: true,
       },
       {
         id: 'absence',
@@ -94,6 +95,7 @@ export const PROMPT_DECIDEURS: AtelierParLangue = {
         intitule: 'You write your criteria, with their limits',
         attendu:
           'The answer gives at least two comparison criteria, including a limit in figures or a date: €12,000 at most, or delivery before 31 March.',
+        exigeUneLimite: true,
       },
       {
         id: 'absence',

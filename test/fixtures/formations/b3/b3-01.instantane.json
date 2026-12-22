@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "0d40771ce76df7687a946ae35286c7fa8efbea7401423ae4bd54e374eb037b26",
+  "empreinte": "d1184221b5d00d78b258506042bddf463c22d27fe5e80ddbb00c909cc411259d",
   "sujet": {
     "id": "b3-01-donnee-brute-decision",
     "titre": "Expert Data : de la donnée brute à la décision",
@@ -72,7 +72,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Expert Data : de la donnée brute à la décision",
-                "subtitle": "Lundi 12 octobre, 8 h. Nadia Ferrand, directrice commerciale de Norvane Équipement, écrit : « Voici l’export des ventes depuis janvier 2025. Qu’est-ce qui ne va pas dans mon réseau ? J’ai le comité de direction jeudi. »",
+                "subtitle": "Lundi 12 octobre, 8 h. Nadia Ferrand, directrice commerciale de Norvane Équipement, écrit : « Voici l’export des ventes depuis janvier 2025. Qu’est-ce qui ne va pas dans mon réseau ? J’ai le comité de direction jeudi. »",
                 "bgImage": "/assets/cours/gravures/v1/hollerith-recensement-1890.jpg",
                 "bgImageAlt": "Gravure du Scientific American (1890) : les machines électriques de Herman Hollerith dépouillent les cartes perforées du recensement américain"
               }
@@ -2015,7 +2015,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Expert Data : de la donnée brute à la décision",
-                "subtitle": "Lundi 12 octobre, 8 h. Nadia Ferrand, directrice commerciale de Norvane Équipement, écrit : « Voici l’export des ventes depuis janvier 2025. Qu’est-ce qui ne va pas dans mon réseau ? J’ai le comité de direction jeudi. »",
+                "subtitle": "Lundi 12 octobre, 8 h. Nadia Ferrand, directrice commerciale de Norvane Équipement, écrit : « Voici l’export des ventes depuis janvier 2025. Qu’est-ce qui ne va pas dans mon réseau ? J’ai le comité de direction jeudi. »",
                 "bgImage": "/assets/cours/gravures/v1/hollerith-recensement-1890.jpg",
                 "bgImageAlt": "Gravure du Scientific American (1890) : les machines électriques de Herman Hollerith dépouillent les cartes perforées du recensement américain"
               }
@@ -2282,7 +2282,7 @@
             }
           }
         },
-        "notes": "• 3 min, enchaînées sur la page 2 : 6 min d’exposition au plus.\n• Faire dire pour chaque type ce qu’on a le droit de calculer : on additionne une quantité, jamais un identifiant.\n• Faire finir à voix haute la phrase « une ligne de l’export, c’est… » avant l’exercice 2.",
+        "notes": "• 3 min, enchaînées sur la page 2 : 6 min d’exposition au plus.\n• Faire dire pour chaque type ce qu’on a le droit de calculer : on additionne une quantité, jamais un identifiant.\n• Faire finir à voix haute la phrase « une ligne de l’export, c’est… » avant l’exercice 2.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2344,7 +2344,7 @@
             }
           }
         },
-        "notes": "• 3 min ; montrer les onglets du classeur pendant la lecture du schéma.\n• Revenir sur le vote : deux Dupont à Bordeaux, et des clients peut-être saisis deux fois.\n• Transition : « Classez les colonnes de Commandes : exercice 1. »",
+        "notes": "• 3 min ; montrer les onglets du classeur pendant la lecture du schéma.\n• Revenir sur le vote : deux Dupont à Bordeaux, et des clients peut-être saisis deux fois.\n• Transition : « Classez les colonnes de Commandes : exercice 1. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2790,7 +2790,7 @@
             }
           }
         },
-        "notes": "• 3 min, enchaînées sur la page 2 : 6 min d’exposition au plus.\n• Faire poser les deux questions de la grille : l’erreur est-elle certaine ? la bonne valeur est-elle dans le fichier ?\n• Insister sur la case vide : c’est la règle que l’agent de la séance 2 devra respecter.",
+        "notes": "• 3 min, enchaînées sur la page 2 : 6 min d’exposition au plus.\n• Faire poser les deux questions de la grille : l’erreur est-elle certaine ? la bonne valeur est-elle dans le fichier ?\n• Insister sur la case vide : c’est la règle que l’agent de la séance 2 devra respecter.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2849,7 +2849,7 @@
             }
           }
         },
-        "notes": "• 3 min ; chaque outil répond à une case « faux · automatique » de la page précédente.\n• Montrer dans le fichier une ville entourée d’espaces : SUPPRESPACE ne se voit qu’au résultat.\n• NOMPROPRE met le reste du mot en minuscules : « SAINT-ÉTIENNE » devient « Saint-Étienne ».\n• Power Query : le libellé « À partir de Tableau/Plage » varie selon la version ; sur Mac avec 365, partir d’une requête vide de source =Excel.CurrentWorkbook().\n• Transition : « Voyons-les à l’œuvre sur deux cellules. »",
+        "notes": "• 3 min ; chaque outil répond à une case « faux · automatique » de la page précédente.\n• Montrer dans le fichier une ville entourée d’espaces : SUPPRESPACE ne se voit qu’au résultat.\n• NOMPROPRE met le reste du mot en minuscules : « SAINT-ÉTIENNE » devient « Saint-Étienne ».\n• Power Query : le libellé « À partir de Tableau/Plage » varie selon la version ; sur Mac avec 365, partir d’une requête vide de source =Excel.CurrentWorkbook().\n• Transition : « Voyons-les à l’œuvre sur deux cellules. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3157,7 +3157,7 @@
             }
           ]
         },
-        "notes": "• Réflexion : faire dire l’ordre du travail : copie, colonnes nettoyées, doublons, contrôle.\n• Annoncer le palier défi aux plus rapides : il se corrige oralement, sans note.\n• Pièges : dédoublonner sur n_commande seule ; compter l’en-tête parmi les lignes ; additionner avant de convertir ; poser le contrôle sur les dates converties (45 par la formule de A1-11, 39 par DATEVAL sur toute date en texte).\n• Défi, villes distinctes : copier la colonne N, en-tête compris, en valeurs à part, puis Supprimer les doublons, case « Mes données ont des en-têtes » cochée ; sous Excel 2021 ou 365, =NBVAL(UNIQUE(N2:N4099)).\n• Corriger question par question, dans l’ordre où les explications se dévoilent ; s’attarder sur la moins réussie (score sous chaque correction).\n• Révéler la part des lignes fausses ou douteuses : c’est la réponse à la première question du vote sur le fichier et Dupont, Bordeaux (A1-04).\n• Défi : 48 villes ; sans SUPPRESPACE, les espaces en trop en font compter 83 ; la casse ne change rien, Excel l’ignore.\n• Piège des dates : la formule de A1-11, =SI(NBCAR(B2)=10;DATEVAL(B2);B2), laisse en texte « 08/04/26 » (commande C-11481 : ligne 3785 du brut, 3741 de la copie dédoublonnée) ; DATEVAL la lirait 8 avril sur un poste réglé en français (jj/mm/aa), or elle est livrée le 7 août : la commande date sans doute du 4 août, et seul l’émetteur peut le dire.\n• Avant la pause, dire les règles des niveaux 1 et 2 : « Je relie les tables par un identifiant, jamais par un libellé » ; « Je corrige seul ce qui est faux et certain ; je signale ce qui est douteux et je demande. »\n• Puis pause de 15 minutes ; reprise à 9 h 45 sur le classeur de reprise.",
+        "notes": "• Réflexion : faire dire l’ordre du travail : copie, colonnes nettoyées, doublons, contrôle.\n• Annoncer le palier défi aux plus rapides : il se corrige oralement, sans note.\n• Pièges : dédoublonner sur n_commande seule ; compter l’en-tête parmi les lignes ; additionner avant de convertir ; poser le contrôle sur les dates converties (45 par la formule de A1-11, 39 par DATEVAL sur toute date en texte).\n• Défi, villes distinctes : copier la colonne N, en-tête compris, en valeurs à part, puis Supprimer les doublons, case « Mes données ont des en-têtes » cochée ; sous Excel 2021 ou 365, =NBVAL(UNIQUE(N2:N4099)).\n• Corriger question par question, dans l’ordre où les explications se dévoilent ; s’attarder sur la moins réussie (score sous chaque correction).\n• Révéler la part des lignes fausses ou douteuses : c’est la réponse à la première question du vote sur le fichier et Dupont, Bordeaux (A1-04).\n• Défi : 48 villes ; sans SUPPRESPACE, les espaces en trop en font compter 83 ; la casse ne change rien, Excel l’ignore.\n• Piège des dates : la formule de A1-11, =SI(NBCAR(B2)=10;DATEVAL(B2);B2), laisse en texte « 08/04/26 » (commande C-11481 : ligne 3785 du brut, 3741 de la copie dédoublonnée) ; DATEVAL la lirait 8 avril sur un poste réglé en français (jj/mm/aa), or elle est livrée le 7 août : la commande date sans doute du 4 août, et seul l’émetteur peut le dire.\n• Avant la pause, dire les règles des niveaux 1 et 2 : « Je relie les tables par un identifiant, jamais par un libellé » ; « Je corrige seul ce qui est faux et certain ; je signale ce qui est douteux et je demande. »\n• Puis pause de 15 minutes ; reprise à 9 h 45 sur le classeur de reprise.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3430,7 +3430,7 @@
             }
           }
         },
-        "notes": "• 3 min, enchaînées sur la trace écrite : 6 min d’exposition au plus.\n• Faire lire la colonne des questions : la direction parle en questions, pas en fonctions.\n• La colonne des variantes est un raccourci, jamais une obligation : le cas pratique se fait sur toute version d’Excel.",
+        "notes": "• 3 min, enchaînées sur la trace écrite : 6 min d’exposition au plus.\n• Faire lire la colonne des questions : la direction parle en questions, pas en fonctions.\n• La colonne des variantes est un raccourci, jamais une obligation : le cas pratique se fait sur toute version d’Excel.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3495,7 +3495,7 @@
             }
           }
         },
-        "notes": "• 3 min ; faire taper la formule INDEX et EQUIV sur un poste volontaire, puis la recopier sans $ : les #N/A gagnent la colonne à mesure que les plages glissent, l’erreur fixe la règle.\n• Insister sur le critère de date : l’opérateur entre guillemets, la date hors des guillemets, joints par &.\n• Transition : « Reliez et additionnez : exercice 5. »",
+        "notes": "• 3 min ; faire taper la formule INDEX et EQUIV sur un poste volontaire, puis la recopier sans $ : les #N/A gagnent la colonne à mesure que les plages glissent, l’erreur fixe la règle.\n• Insister sur le critère de date : l’opérateur entre guillemets, la date hors des guillemets, joints par &.\n• Transition : « Reliez et additionnez : exercice 5. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3752,7 +3752,7 @@
             }
           }
         },
-        "notes": "• 3 min ; montrer qu’une date affichée au format nombre devient un entier.\n• Faire dire pourquoi la médiane résiste à une rupture de stock livrée deux mois plus tard.\n• SERIE.JOUR.OUVRE renvoie un numéro de série : mettre la cellule au format Date. TEMPS repart de zéro au-delà de 23 h.\n• Sur Mac, la formule matricielle se valide par Ctrl + Maj + Retour ou ⌘ + Maj + Retour.\n• Transition : « Délais de livraison du réseau : exercice 6. »",
+        "notes": "• 3 min ; montrer qu’une date affichée au format nombre devient un entier.\n• Faire dire pourquoi la médiane résiste à une rupture de stock livrée deux mois plus tard.\n• SERIE.JOUR.OUVRE renvoie un numéro de série : mettre la cellule au format Date. TEMPS repart de zéro au-delà de 23 h.\n• Sur Mac, la formule matricielle se valide par Ctrl + Maj + Retour ou ⌘ + Maj + Retour.\n• Transition : « Délais de livraison du réseau : exercice 6. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3998,7 +3998,7 @@
             }
           }
         },
-        "notes": "• 3 min ; faire Ctrl + L (ou Ctrl + T) en direct et montrer le nom T_Commandes dans l’onglet Création de tableau (Outils de tableau › Création sous Excel 2019 ; Tableau sur Mac).\n• Insister sur le regroupement par années : sans lui, deux printemps se cumulent.\n• Autres chemins : Insertion › Tableau ; % du total par Paramètres des champs de valeurs (sur Mac, Paramètres de champ) ; segment sur Mac par Analyse du tableau croisé dynamique › Segment.\n• Transition : « Construisons-en un ensemble. »",
+        "notes": "• 3 min ; faire Ctrl + L (ou Ctrl + T) en direct et montrer le nom T_Commandes dans l’onglet Création de tableau (Outils de tableau › Création sous Excel 2019 ; Tableau sur Mac).\n• Insister sur le regroupement par années : sans lui, deux printemps se cumulent.\n• Autres chemins : Insertion › Tableau ; % du total par Paramètres des champs de valeurs (sur Mac, Paramètres de champ) ; segment sur Mac par Analyse du tableau croisé dynamique › Segment.\n• Transition : « Construisons-en un ensemble. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4108,7 +4108,7 @@
             }
           ]
         },
-        "notes": "• Réflexion : faire dire, avant de construire, ce que chaque TCD montre en lignes, en colonnes et en valeurs.\n• Pièges : % du total général ou de la colonne au lieu du % de la ligne ; filtre annee oublié au premier TCD ; resté actif au second, recopié du premier ou de l’exemple ; trimestres groupés sans les années.\n• Corriger les deux questions ; montrer le regroupement par années qui sépare les deux printemps.\n• Défi : clic dans un TCD › Insertion › Segment (sur Mac, Analyse du tableau croisé dynamique › Segment) › categorie ; puis, le segment sélectionné, onglet Segment › Connexions de rapport : cocher les deux TCD.\n• Avant la pause, dire les règles des niveaux 3 et 4 : « Avant la fonction, je nomme la famille du problème » ; « Je travaille sur un tableau structuré, jamais sur une plage fixe. »\n• Puis pause de 15 minutes ; reprise à 11 h 01 sur le classeur de reprise de l’acte 3.",
+        "notes": "• Réflexion : faire dire, avant de construire, ce que chaque TCD montre en lignes, en colonnes et en valeurs.\n• Pièges : % du total général ou de la colonne au lieu du % de la ligne ; filtre annee oublié au premier TCD ; resté actif au second, recopié du premier ou de l’exemple ; trimestres groupés sans les années.\n• Corriger les deux questions ; montrer le regroupement par années qui sépare les deux printemps.\n• Défi : clic dans un TCD › Insertion › Segment (sur Mac, Analyse du tableau croisé dynamique › Segment) › categorie ; puis, le segment sélectionné, onglet Segment › Connexions de rapport : cocher les deux TCD.\n• Avant la pause, dire les règles des niveaux 3 et 4 : « Avant la fonction, je nomme la famille du problème » ; « Je travaille sur un tableau structuré, jamais sur une plage fixe. »\n• Puis pause de 15 minutes ; reprise à 11 h 01 sur le classeur de reprise de l’acte 3.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -4351,7 +4351,7 @@
             }
           }
         },
-        "notes": "• 3 min ; faire dire la question avant le type de graphique, à chaque ligne.\n• Montrer qu’un titre qui conclut se lit en deux secondes, un titre « CA par agence » non.\n• Transition : « Le graphique de la direction : exercice 8. »",
+        "notes": "• 3 min ; faire dire la question avant le type de graphique, à chaque ligne.\n• Montrer qu’un titre qui conclut se lit en deux secondes, un titre « CA par agence » non.\n• Transition : « Le graphique de la direction : exercice 8. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4602,7 +4602,7 @@
             }
           }
         },
-        "notes": "• 3 min ; faire dire la question de décision du tableau de bord de Nadia.\n• Lire l’exemple de Caen, pris hors dossier, en trois temps : constat, cause, action.\n• Transition : « Voyons la mise en forme conditionnelle et les segments. »",
+        "notes": "• 3 min ; faire dire la question de décision du tableau de bord de Nadia.\n• Lire l’exemple de Caen, pris hors dossier, en trois temps : constat, cause, action.\n• Transition : « Voyons la mise en forme conditionnelle et les segments. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4944,7 +4944,7 @@
             }
           }
         },
-        "notes": "• 3 min d’écriture individuelle, puis 1 min pour lire deux réponses à la troisième question.\n• Règles modèles, à montrer après la saisie : « Je pose la question avant de choisir le graphique » ; « Je recommande par un constat chiffré, sa cause et une action. »\n• Annoncer la séance 2 : l’agent Data Analyst appliquera les six règles de la séance au prochain export de Nadia.",
+        "notes": "• 3 min d’écriture individuelle, puis 1 min pour lire deux réponses à la troisième question.\n• Règles modèles, à montrer après la saisie : « Je pose la question avant de choisir le graphique » ; « Je recommande par un constat chiffré, sa cause et une action. »\n• Annoncer la séance 2 : l’agent Data Analyst appliquera les six règles de la séance au prochain export de Nadia.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -5013,7 +5013,7 @@
             }
           }
         },
-        "notes": "• 2 min de lecture ; la fiche s’imprime et se garde pour la séance 2.\n• Faire relier chaque case à la règle de son niveau : dite avant la pause pour les niveaux 1 à 4, écrite à l’écran précédent pour les niveaux 5 et 6.",
+        "notes": "• 2 min de lecture ; la fiche s’imprime et se garde pour la séance 2.\n• Faire relier chaque case à la règle de son niveau : dite avant la pause pour les niveaux 1 à 4, écrite à l’écran précédent pour les niveaux 5 et 6.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -5067,7 +5067,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Expert Data : de la donnée brute à la décision",
-                "subtitle": "Lundi 12 octobre, 8 h. Nadia Ferrand, directrice commerciale de Norvane Équipement, écrit : « Voici l’export des ventes depuis janvier 2025. Qu’est-ce qui ne va pas dans mon réseau ? J’ai le comité de direction jeudi. »",
+                "subtitle": "Lundi 12 octobre, 8 h. Nadia Ferrand, directrice commerciale de Norvane Équipement, écrit : « Voici l’export des ventes depuis janvier 2025. Qu’est-ce qui ne va pas dans mon réseau ? J’ai le comité de direction jeudi. »",
                 "bgImage": "/assets/cours/gravures/v1/hollerith-recensement-1890.jpg",
                 "bgImageAlt": "Gravure du Scientific American (1890) : les machines électriques de Herman Hollerith dépouillent les cartes perforées du recensement américain"
               }

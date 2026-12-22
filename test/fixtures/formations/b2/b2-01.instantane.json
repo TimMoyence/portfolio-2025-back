@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "8a0cd1ff8bb53956cad4734c99045c28d4199c8154d3412962ca81dbd44f0515",
+  "empreinte": "f6820988dc896c35ece057c233e7cf3ab166e130eb8c04aef05ebeb3af73a924",
   "sujet": {
     "id": "b2-01-traitement-information-chiffree",
     "titre": "Lire, contrôler et décider avec l’information chiffrée",
@@ -77,7 +77,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Lire un chiffre, ce n’est pas le croire",
-                "subtitle": "Atelier Rivage, voilerie de La Rochelle. Lundi, 9 h : le comité de direction se réunit jeudi. Votre mission : fiabiliser le tableau de bord 2025.",
+                "subtitle": "Atelier Rivage, voilerie de La Rochelle. Lundi, 9 h : le comité de direction se réunit jeudi. Votre mission : fiabiliser le tableau de bord 2025.",
                 "bgImage": "/assets/cours/b2-01/v3/playfair-ecosse-1786.webp",
                 "bgImageAlt": "Graphique en barres de William Playfair (1786) : exportations et importations de l’Écosse avec ses partenaires commerciaux sur une année"
               }
@@ -102,7 +102,7 @@
           "cas": {
             "id": "B2-01-A1-03-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 8 h 40. Hélène Garnier, la dirigeante, vous transfère le tableau de bord 2025 préparé par Samir Haddad, responsable commercial : « Samir annonce une excellente année et veut investir dans la marketplace. Est-ce qu’on gagne vraiment plus qu’en 2024 ? Préparez-moi un dossier fiable pour le comité de jeudi. »",
+            "situation": "Lundi, 8 h 40. Hélène Garnier, la dirigeante, vous transfère le tableau de bord 2025 préparé par Samir Haddad, responsable commercial : « Samir annonce une excellente année et veut investir dans la marketplace. Est-ce qu’on gagne vraiment plus qu’en 2024 ? Préparez-moi un dossier fiable pour le comité de jeudi. »",
             "geste": "Avant de recommander un investissement, répondez par écrit aux trois questions ci-dessous.",
             "consequence": "Si le comité décide sur un chiffre mal lu, Atelier Rivage peut investir dans le canal qui dégrade sa rentabilité.",
             "questionsLibres": [
@@ -5475,14 +5475,14 @@
             "id": "B2-01-A4-01-CAPSULE",
             "titre": "Capsule : une formule qui se recopie, un tableau qui se contrôle",
             "paragraphes": [
-              "Regardez la capsule (2 min 30), puis ouvrez la tâche de tableur : vous y appliquerez les mêmes gestes à Atelier Rivage.",
+              "Regardez la capsule (2 min 30), puis ouvrez la tâche de tableur : vous y appliquerez les mêmes gestes à Atelier Rivage.",
               "Vidéo « Une formule qui se recopie, un tableau qui se contrôle », Asili Design, 2026, licence CC BY-SA 4.0. Voix de synthèse : Piper, modèle fr_FR-siwis-medium ; données SIWIS (Université d’Édimbourg), CC BY 4.0."
             ],
             "video": {
               "src": "/assets/cours/b2-01/v3/capsule-formule-recopiable-720p.webm",
               "srcPoste": "/assets/cours/b2-01/v3/capsule-formule-recopiable-480p.webm",
               "type": "video/webm",
-              "titre": "Une formule qui se recopie, un tableau qui se contrôle (2 min 30)",
+              "titre": "Une formule qui se recopie, un tableau qui se contrôle (2 min 30)",
               "poster": "/assets/cours/b2-01/v3/capsule-formule-recopiable.jpg",
               "transcript": "[Carton titre : « Une formule qui se recopie, un tableau qui se contrôle », sous-titre « B2-01 · 4 gestes de tableur ». Puis une grille de tableur : trimestres T1 à T4 en lignes, ventes 2024 et 2025 en euros HT, ligne 6 « Total » ; étiquette « données fictives ».] Une formule qui se recopie, un tableau qui se contrôle : quatre gestes de tableur, sur les ventes trimestrielles de sacs étanches, en euros hors taxes. Les données sont fictives.\n\n[La cellule C6 reçoit la formule =SOMME(C2:C5) ; la plage C2 à C5 est surlignée ; C6 affiche 120 000. B6 reçoit =SOMME(B2:B5) et affiche 110 000.] Premier geste : le total. En C6, on écrit : égal, SOMME, parenthèse, C2 deux-points C5. Le tableur affiche cent vingt mille. En B6, la même formule donne cent dix mille.\n\n[D2 reçoit =(C2-B2)/B2 ; C2 est marquée « arrivée », B2 « départ » ; D2 affiche 0,125 ; le panneau indique 0,125 × 100 = 12,5 % et t = (arrivée − départ) / départ.] Deuxième geste : le taux d’évolution. En D2 : égal, parenthèse, C2 moins B2, parenthèse fermée, divisé par B2, la valeur de départ. Résultat : zéro virgule cent vingt-cinq, soit douze virgule cinq pour cent.\n\n[Quatre clics sur le bouton « Recopier vers le bas » ; D3 à D6 affichent 0,05 ; 0,1333 ; 0 ; 0,0909 ; le panneau liste les formules recopiées, de =(C3-B3)/B3 à =(C6-B6)/B6.] On recopie vers le bas avec le bouton « Recopier vers le bas ». Les références glissent d’une ligne : C2 devient C3, B2 devient B3. C’est ce que l’on veut : chaque ligne compare ses propres valeurs.\n\n[E2 contient =C2/C6 et affiche 0,15. Après recopie, E3 contient =C3/C7 et affiche l’erreur #DIV/0! ; la cellule C7 est vide.] Troisième geste : la part du total. En E2, on divise C2 par le total, C6. Mais, recopiée telle quelle, la formule divise C3 par C7, une cellule vide : le tableur affiche une erreur de division par zéro.\n\n[E2 devient =C2/$C$6, les dollars en gras ; après quatre recopies, E3 affiche 0,35, E4 0,425, E5 0,075 et E6 1.] Le total doit rester fixe. On écrit dollar C dollar 6 : le dollar fige la colonne et la ligne. On recopie : les parts s’affichent, et celle du total vaut 1, c’est-à-dire cent pour cent.\n\n[E8 reçoit =SI(ARRONDI(SOMME(E2:E5);6)=1;1;0) ; les cinq parties de la formule s’allument dans l’ordre ; E8 affiche 1 sur fond vert avec « OK ».] Quatrième geste : le contrôle. Les quatre parts doivent faire 1. En E8, on écrit : SI l’arrondi de la somme de E2 à E5 est égal à 1, alors 1, sinon 0. Le contrôle affiche 1.\n\n[La formule de E3 est remplacée par la valeur tapée 0,4 ; E8 passe à 0, en rouge, « À vérifier » ; le panneau affiche 0,15 + 0,4 + 0,425 + 0,075 = 1,05. Puis E3 retrouve =C3/$C$6 et E8 revient à 1.] Mettons-le à l’épreuve : si quelqu’un tape zéro virgule quatre à la place de la formule de E3, la somme ne vaut plus 1 et le contrôle passe à 0. On rétablit la formule : il revient à 1.\n\n[La ligne 9 apparaît : « Compte de résultat 2025 : ventes de sacs », 120 000, marqué « source externe » ; E9 reçoit =SI(ARRONDI(C6-C9;0)=0;1;0) et affiche 1, « OK ».] Ce contrôle surveille les formules, pas les données. Pour les données, on compare le total à une source indépendante : le compte de résultat indique cent vingt mille euros de ventes de sacs. Le second contrôle affiche 1.\n\n[Quatre cartes numérotées : 1, Total : =SOMME(plage) ; 2, Évolution : (arrivée − départ) / départ ; 3, Part : total figé, $C$6 ; 4, Contrôles : formules et source indépendante. En bas : « À vous : tâche de tableur 1 — Atelier Rivage ».] Total, évolution, part figée par le dollar, contrôles : à vous de les appliquer au tableau de bord d’Atelier Rivage.\n\n[Carton de crédits, sans voix : titre, Asili Design 2026, licence CC BY-SA 4.0, voix de synthèse Piper fr_FR-siwis-medium, données SIWIS de l’Université d’Édimbourg sous CC BY 4.0, polices sous licence OFL, données fictives.]",
               "source": "/formations/b2-01-traitement-information-chiffree",
@@ -7128,7 +7128,7 @@
         "donnees": {
           "probleme": {
             "id": "b2-01-a5-recommandation",
-            "enonce": "Mercredi, 17 h. Samir annonce qu’il proposera demain d’investir 40 000 € pour doubler les ventes de la marketplace. Hélène vous demande votre recommandation écrite, fondée sur le dossier.",
+            "enonce": "Mercredi, 17 h. Samir annonce qu’il proposera demain d’investir 40 000 € pour doubler les ventes de la marketplace. Hélène vous demande votre recommandation écrite, fondée sur le dossier.",
             "invite": "Rédigez trois phrases structurées :\n1) le constat chiffré et son unité ;\n2) le mécanisme expliqué par les poids, ainsi que ce qui reste à prouver ;\n3) la décision proposée, sa limite et le contrôle prioritaire.",
             "strategies": [],
             "metadonnees": {
@@ -7600,7 +7600,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Lire un chiffre, ce n’est pas le croire",
-                "subtitle": "Atelier Rivage, voilerie de La Rochelle. Lundi, 9 h : le comité de direction se réunit jeudi. Votre mission : fiabiliser le tableau de bord 2025.",
+                "subtitle": "Atelier Rivage, voilerie de La Rochelle. Lundi, 9 h : le comité de direction se réunit jeudi. Votre mission : fiabiliser le tableau de bord 2025.",
                 "bgImage": "/assets/cours/b2-01/v3/playfair-ecosse-1786.webp",
                 "bgImageAlt": "Graphique en barres de William Playfair (1786) : exportations et importations de l’Écosse avec ses partenaires commerciaux sur une année"
               }
@@ -7632,7 +7632,7 @@
           "cas": {
             "id": "B2-01-A1-03-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 8 h 40. Hélène Garnier, la dirigeante, vous transfère le tableau de bord 2025 préparé par Samir Haddad, responsable commercial : « Samir annonce une excellente année et veut investir dans la marketplace. Est-ce qu’on gagne vraiment plus qu’en 2024 ? Préparez-moi un dossier fiable pour le comité de jeudi. »",
+            "situation": "Lundi, 8 h 40. Hélène Garnier, la dirigeante, vous transfère le tableau de bord 2025 préparé par Samir Haddad, responsable commercial : « Samir annonce une excellente année et veut investir dans la marketplace. Est-ce qu’on gagne vraiment plus qu’en 2024 ? Préparez-moi un dossier fiable pour le comité de jeudi. »",
             "geste": "Avant de recommander un investissement, répondez par écrit aux trois questions ci-dessous.",
             "consequence": "Si le comité décide sur un chiffre mal lu, Atelier Rivage peut investir dans le canal qui dégrade sa rentabilité.",
             "questionsLibres": [
@@ -7661,7 +7661,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute (90 s), puis 2 min d’écriture individuelle.\n• Au pupitre, lire deux réponses à « Que mesure chaque chiffre ? » : l’une parle d’un montant, l’autre d’un taux. « Gagner plus » peut vouloir dire les deux : c’est le fil de la séance.\n• Transition : « Voici le chemin : six actes pour répondre à Hélène, en commençant par le tableau de bord tel qu’il a été envoyé. »",
+        "notes": "• Lecture à voix haute (90 s), puis 2 min d’écriture individuelle.\n• Au pupitre, lire deux réponses à « Que mesure chaque chiffre ? » : l’une parle d’un montant, l’autre d’un taux. « Gagner plus » peut vouloir dire les deux : c’est le fil de la séance.\n• Transition : « Voici le chemin : six actes pour répondre à Hélène, en commençant par le tableau de bord tel qu’il a été envoyé. »",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -7831,7 +7831,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien commenter, ne rien corriger.\n• Anomalies à laisser trouver au tri : « −2,3 % » (écart de deux taux), « +1 200 » et « 4,9 » (sans unité), « Taux de marge » (lequel ?), toile à 20,80 € (le vrai prix, 20,70 €, sort en acte 4).\n• Transition : « Avant de discuter des chiffres, classons-les. »",
+        "notes": "• 1 min de lecture silencieuse ; ne rien commenter, ne rien corriger.\n• Anomalies à laisser trouver au tri : « −2,3 % » (écart de deux taux), « +1 200 » et « 4,9 » (sans unité), « Taux de marge » (lequel ?), toile à 20,80 € (le vrai prix, 20,70 €, sort en acte 4).\n• Transition : « Avant de discuter des chiffres, classons-les. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -7921,7 +7921,7 @@
           }
         },
         "resoluPar": ["B2-01-A1-05-CORRECTION"],
-        "notes": "• Binômes, 5 min de tri ; annoncer « plus qu’une minute » à 4 min. Chacun envoie depuis son poste.\n• Cartes les plus ratées : « Taux de marge : −2,3 % » (des points) et « Inflation : 4,9 » (ambigu, pas une évolution).\n• Relance pour toute carte discutée : « Rapporté à quoi ? »\n• Les 3 dernières minutes : débriefing sur l’écran de correction suivant.",
+        "notes": "• Binômes, 5 min de tri ; annoncer « plus qu’une minute » à 4 min. Chacun envoie depuis son poste.\n• Cartes les plus ratées : « Taux de marge : −2,3 % » (des points) et « Inflation : 4,9 » (ambigu, pas une évolution).\n• Relance pour toute carte discutée : « Rapporté à quoi ? »\n• Les 3 dernières minutes : débriefing sur l’écran de correction suivant.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],
@@ -8200,7 +8200,7 @@
             "champs": ["situation"]
           }
         },
-        "notes": "• 2 min d’écriture individuelle, puis lire trois réponses au pupitre.\n• Refuser toute réponse sans période (2024 → 2025) ou sans dénominateur (CA HT).\n• Attendu : deux mesures, un montant (marge brute en €) et un taux (marge ÷ CA HT).\n• Transition : « Samir a déjà répondu à sa façon : avec une diapositive. »",
+        "notes": "• 2 min d’écriture individuelle, puis lire trois réponses au pupitre.\n• Refuser toute réponse sans période (2024 → 2025) ou sans dénominateur (CA HT).\n• Attendu : deux mesures, un montant (marge brute en €) et un taux (marge ÷ CA HT).\n• Transition : « Samir a déjà répondu à sa façon : avec une diapositive. »",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -8286,7 +8286,7 @@
           }
         },
         "renvoi": "B2-01-A1-09-DIAPOSITIVE",
-        "notes": "• 2 min d’écriture individuelle, puis révélation au pupitre.\n• Repérer ceux qui citent l’axe et ceux qui ne citent que la couleur ou le titre.\n• Avant de révéler, faire trouver la piste fausse : changer la couleur ne corrige rien.\n• 1 min de mise en commun : faire lire à voix haute deux vérifications justes.\n• Avant de comparer des hauteurs, on lit l’axe ; avant de parler de croissance, on calcule l’évolution.\n• Ne pas donner l’évolution réelle (+2,1 %) : c’est la première question de l’atelier 1.\n• Transition : jalon 1.",
+        "notes": "• 2 min d’écriture individuelle, puis révélation au pupitre.\n• Repérer ceux qui citent l’axe et ceux qui ne citent que la couleur ou le titre.\n• Avant de révéler, faire trouver la piste fausse : changer la couleur ne corrige rien.\n• 1 min de mise en commun : faire lire à voix haute deux vérifications justes.\n• Avant de comparer des hauteurs, on lit l’axe ; avant de parler de croissance, on calcule l’évolution.\n• Ne pas donner l’évolution réelle (+2,1 %) : c’est la première question de l’atelier 1.\n• Transition : jalon 1.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -8364,7 +8364,7 @@
             }
           }
         },
-        "notes": "• Si plus de 30 % « Perdu » : reprendre la fiche A1-06 en 2 min sur « Inflation : 4,9 ».\n• Transition : « Acte 2 · Auditer : comparer sans tromper. Retour en 1786. »",
+        "notes": "• Si plus de 30 % « Perdu » : reprendre la fiche A1-06 en 2 min sur « Inflation : 4,9 ».\n• Transition : « Acte 2 · Auditer : comparer sans tromper. Retour en 1786. »",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -8411,7 +8411,7 @@
             }
           }
         },
-        "notes": "• Raconter en 1 min ; montrer que l’écart entre les deux courbes est la balance commerciale.\n• Relance : « Qu’est-ce qui manque à la diapositive de Samir ? » (une échelle honnête).\n• Transition : « Déplacez vous-même l’origine de l’axe. »",
+        "notes": "• Raconter en 1 min ; montrer que l’écart entre les deux courbes est la balance commerciale.\n• Relance : « Qu’est-ce qui manque à la diapositive de Samir ? » (une échelle honnête).\n• Transition : « Déplacez vous-même l’origine de l’axe. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -8594,7 +8594,7 @@
           ]
         },
         "renvoi": "B2-01-A1-09-DIAPOSITIVE",
-        "notes": "• 5 min de travail sur les questions 1 à 3 (annoncer « plus qu’une minute » à 4 min), puis 1 min de comparaison avec le voisin.\n• Pièges : Q1 « sept fois plus » (axe) ; Q3 « 84 % des commandes, donc 84 % du CA ».\n• Contrôle à faire dire : 1 150 000 × 0,455 ≈ 523 000.\n• Commencer par la question la moins réussie (score affiché sous chaque correction).\n• Rapprocher Q2 et Q3 : la marketplace fait 84 % des commandes mais 45,5 % du CA ; même canal, deux populations de référence.\n• Q1 : si « +6 000 € : une forte croissance » domine, faire rapporter l’écart à 285 000 € : +2,1 %.\n• Transition : « Trois questions de plus : deux évolutions, puis marge et marque. »",
+        "notes": "• 5 min de travail sur les questions 1 à 3 (annoncer « plus qu’une minute » à 4 min), puis 1 min de comparaison avec le voisin.\n• Pièges : Q1 « sept fois plus » (axe) ; Q3 « 84 % des commandes, donc 84 % du CA ».\n• Contrôle à faire dire : 1 150 000 × 0,455 ≈ 523 000.\n• Commencer par la question la moins réussie (score affiché sous chaque correction).\n• Rapprocher Q2 et Q3 : la marketplace fait 84 % des commandes mais 45,5 % du CA ; même canal, deux populations de référence.\n• Q1 : si « +6 000 € : une forte croissance » domine, faire rapporter l’écart à 285 000 € : +2,1 %.\n• Transition : « Trois questions de plus : deux évolutions, puis marge et marque. »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -8781,7 +8781,7 @@
             }
           ]
         },
-        "notes": "• 5 min seul, puis 1 min avec le voisin (le pupitre numérote ces questions 1 à 3).\n• Pièges : sur-mesure (Q4) −21,66 % (÷ 397 000) ou 17,81 sans signe ; commandes (Q5) ≈ +31 % (÷ 4 200) ; marque et marge (Q6) inversées.\n• Contrôles à faire dire : 483 000 × 0,822 ≈ 397 000 ; 80 × 1,25 = 100.\n• Commencer par la question la moins réussie ; à l’écran, elles sont numérotées 1 à 3.\n• Sur-mesure : nommer les deux erreurs, −21,66 % (÷ 397 000, la valeur d’arrivée) et 17,81 sans signe moins.\n• Revenir à la diapositive de Samir : de 285 000 € à 291 000 €, la marge brute gagne +6 000 €, soit +2,1 % en trois ans. Faire nommer les quatre exigences d’un graphique de référence : titre descriptif, unité, source, phrase de lecture chiffrée.\n• Transition : « Cinq écritures reviennent sans cesse : fixons-les. »",
+        "notes": "• 5 min seul, puis 1 min avec le voisin (le pupitre numérote ces questions 1 à 3).\n• Pièges : sur-mesure (Q4) −21,66 % (÷ 397 000) ou 17,81 sans signe ; commandes (Q5) ≈ +31 % (÷ 4 200) ; marque et marge (Q6) inversées.\n• Contrôles à faire dire : 483 000 × 0,822 ≈ 397 000 ; 80 × 1,25 = 100.\n• Commencer par la question la moins réussie ; à l’écran, elles sont numérotées 1 à 3.\n• Sur-mesure : nommer les deux erreurs, −21,66 % (÷ 397 000, la valeur d’arrivée) et 17,81 sans signe moins.\n• Revenir à la diapositive de Samir : de 285 000 € à 291 000 €, la marge brute gagne +6 000 €, soit +2,1 % en trois ans. Faire nommer les quatre exigences d’un graphique de référence : titre descriptif, unité, source, phrase de lecture chiffrée.\n• Transition : « Cinq écritures reviennent sans cesse : fixons-les. »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -9090,7 +9090,7 @@
           }
         },
         "resoluPar": ["B2-01-A2-07-CORRECTION"],
-        "notes": "• Binômes, chrono de 5 min (annoncer la dernière minute), puis débriefing sur l’écran de correction.\n• Cartes à risque : « semestre / année » (activité saisonnière : doubler un semestre ne donne pas l’année) et « inflation » (4,9 = inflation 2023, pas 2025).",
+        "notes": "• Binômes, chrono de 5 min (annoncer la dernière minute), puis débriefing sur l’écran de correction.\n• Cartes à risque : « semestre / année » (activité saisonnière : doubler un semestre ne donne pas l’année) et « inflation » (4,9 = inflation 2023, pas 2025).",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],
@@ -13362,7 +13362,7 @@
           },
           "etayage": 0
         },
-        "notes": "• Pièges : lire 119,10 comme +119,10 % ; diviser 19,10 par 3 (6,37 %).\n• Vérifier que chacun sait taper 1,19102 ^ (1 ÷ 3) sur sa calculatrice.\n• « Corriger une étape de plus » : 5 étapes en 2 min ; s’arrêter sur la 5ᵉ (19,10 ÷ 3).\n• Distinguer à voix haute le niveau (indice 119,10), le taux global (+19,10 %) et le rythme (+6 % par an).\n• Transition : « Même méthode sur les prix en France depuis 2019 : atelier 2. »",
+        "notes": "• Pièges : lire 119,10 comme +119,10 % ; diviser 19,10 par 3 (6,37 %).\n• Vérifier que chacun sait taper 1,19102 ^ (1 ÷ 3) sur sa calculatrice.\n• « Corriger une étape de plus » : 5 étapes en 2 min ; s’arrêter sur la 5ᵉ (19,10 ÷ 3).\n• Distinguer à voix haute le niveau (indice 119,10), le taux global (+19,10 %) et le rythme (+6 % par an).\n• Transition : « Même méthode sur les prix en France depuis 2019 : atelier 2. »",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -13442,7 +13442,7 @@
           ]
         },
         "renvoi": "B2-01-A3-05-INFLATION-RYTHME",
-        "notes": "• 4 min individuelles sur les questions 1 à 3.\n• Pièges : Q1 « plus bas » (rythme lu comme niveau) ; Q2 112,2 et Q3 15,1 % (taux additionnés).\n• Commencer par la question la moins réussie.\n• Ne pas citer le taux moyen ni 1,025⁶ : c’est la question suivante. Laisser 1,1597 en vue, elle en part.\n• Niveau des prix : si « plus bas » domine, faire dire que 0,9 % reste une hausse (le mot « désinflation » viendra en A3-08).\n• Transition : « Deux questions de plus : le rythme moyen, puis le retour en arrière. »",
+        "notes": "• 4 min individuelles sur les questions 1 à 3.\n• Pièges : Q1 « plus bas » (rythme lu comme niveau) ; Q2 112,2 et Q3 15,1 % (taux additionnés).\n• Commencer par la question la moins réussie.\n• Ne pas citer le taux moyen ni 1,025⁶ : c’est la question suivante. Laisser 1,1597 en vue, elle en part.\n• Niveau des prix : si « plus bas » domine, faire dire que 0,9 % reste une hausse (le mot « désinflation » viendra en A3-08).\n• Transition : « Deux questions de plus : le rythme moyen, puis le retour en arrière. »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -13590,7 +13590,7 @@
           ]
         },
         "renvoi": "B2-01-A3-05-INFLATION-RYTHME",
-        "notes": "• 3 min seul, puis 1 min avec le voisin (le pupitre numérote ces questions 1 et 2).\n• Pièges : taux moyen (Q4) 2,66 % (15,97 ÷ 6) ; réparation (Q5) « baisse de 25 % » (même taux à l’envers).\n• La réparation est le diagnostic du début à l’envers : +25 % à l’aller, −20 % au retour.\n• Taux moyen : la moyenne des six taux annuels (2,52 %) tombe près de 2,50 % parce que les taux sont petits ; la méthode reste fausse (A6-04 : 33,25 % au lieu de 32,6 %).\n• Transition : « Voici la courbe que vous venez de calculer. »",
+        "notes": "• 3 min seul, puis 1 min avec le voisin (le pupitre numérote ces questions 1 et 2).\n• Pièges : taux moyen (Q4) 2,66 % (15,97 ÷ 6) ; réparation (Q5) « baisse de 25 % » (même taux à l’envers).\n• La réparation est le diagnostic du début à l’envers : +25 % à l’aller, −20 % au retour.\n• Taux moyen : la moyenne des six taux annuels (2,52 %) tombe près de 2,50 % parce que les taux sont petits ; la méthode reste fausse (A6-04 : 33,25 % au lieu de 32,6 %).\n• Transition : « Voici la courbe que vous venez de calculer. »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -13792,7 +13792,7 @@
             }
           }
         },
-        "notes": "• Si plus de 30 % « Perdu » : au retour de pause, rejouer la machine à coefficients (A3-02) et l’étape « Taux annuel moyen » de A3-06.\n• Annoncer la pause de 15 min ; au retour, acte 4 au tableur.",
+        "notes": "• Si plus de 30 % « Perdu » : au retour de pause, rejouer la machine à coefficients (A3-02) et l’étape « Taux annuel moyen » de A3-06.\n• Annoncer la pause de 15 min ; au retour, acte 4 au tableur.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -13811,14 +13811,14 @@
             "id": "B2-01-A4-01-CAPSULE",
             "titre": "Capsule : une formule qui se recopie, un tableau qui se contrôle",
             "paragraphes": [
-              "Regardez la capsule (2 min 30), puis ouvrez la tâche de tableur : vous y appliquerez les mêmes gestes à Atelier Rivage.",
+              "Regardez la capsule (2 min 30), puis ouvrez la tâche de tableur : vous y appliquerez les mêmes gestes à Atelier Rivage.",
               "Vidéo « Une formule qui se recopie, un tableau qui se contrôle », Asili Design, 2026, licence CC BY-SA 4.0. Voix de synthèse : Piper, modèle fr_FR-siwis-medium ; données SIWIS (Université d’Édimbourg), CC BY 4.0."
             ],
             "video": {
               "src": "/assets/cours/b2-01/v3/capsule-formule-recopiable-720p.webm",
               "srcPoste": "/assets/cours/b2-01/v3/capsule-formule-recopiable-480p.webm",
               "type": "video/webm",
-              "titre": "Une formule qui se recopie, un tableau qui se contrôle (2 min 30)",
+              "titre": "Une formule qui se recopie, un tableau qui se contrôle (2 min 30)",
               "poster": "/assets/cours/b2-01/v3/capsule-formule-recopiable.jpg",
               "transcript": "[Carton titre : « Une formule qui se recopie, un tableau qui se contrôle », sous-titre « B2-01 · 4 gestes de tableur ». Puis une grille de tableur : trimestres T1 à T4 en lignes, ventes 2024 et 2025 en euros HT, ligne 6 « Total » ; étiquette « données fictives ».] Une formule qui se recopie, un tableau qui se contrôle : quatre gestes de tableur, sur les ventes trimestrielles de sacs étanches, en euros hors taxes. Les données sont fictives.\n\n[La cellule C6 reçoit la formule =SOMME(C2:C5) ; la plage C2 à C5 est surlignée ; C6 affiche 120 000. B6 reçoit =SOMME(B2:B5) et affiche 110 000.] Premier geste : le total. En C6, on écrit : égal, SOMME, parenthèse, C2 deux-points C5. Le tableur affiche cent vingt mille. En B6, la même formule donne cent dix mille.\n\n[D2 reçoit =(C2-B2)/B2 ; C2 est marquée « arrivée », B2 « départ » ; D2 affiche 0,125 ; le panneau indique 0,125 × 100 = 12,5 % et t = (arrivée − départ) / départ.] Deuxième geste : le taux d’évolution. En D2 : égal, parenthèse, C2 moins B2, parenthèse fermée, divisé par B2, la valeur de départ. Résultat : zéro virgule cent vingt-cinq, soit douze virgule cinq pour cent.\n\n[Quatre clics sur le bouton « Recopier vers le bas » ; D3 à D6 affichent 0,05 ; 0,1333 ; 0 ; 0,0909 ; le panneau liste les formules recopiées, de =(C3-B3)/B3 à =(C6-B6)/B6.] On recopie vers le bas avec le bouton « Recopier vers le bas ». Les références glissent d’une ligne : C2 devient C3, B2 devient B3. C’est ce que l’on veut : chaque ligne compare ses propres valeurs.\n\n[E2 contient =C2/C6 et affiche 0,15. Après recopie, E3 contient =C3/C7 et affiche l’erreur #DIV/0! ; la cellule C7 est vide.] Troisième geste : la part du total. En E2, on divise C2 par le total, C6. Mais, recopiée telle quelle, la formule divise C3 par C7, une cellule vide : le tableur affiche une erreur de division par zéro.\n\n[E2 devient =C2/$C$6, les dollars en gras ; après quatre recopies, E3 affiche 0,35, E4 0,425, E5 0,075 et E6 1.] Le total doit rester fixe. On écrit dollar C dollar 6 : le dollar fige la colonne et la ligne. On recopie : les parts s’affichent, et celle du total vaut 1, c’est-à-dire cent pour cent.\n\n[E8 reçoit =SI(ARRONDI(SOMME(E2:E5);6)=1;1;0) ; les cinq parties de la formule s’allument dans l’ordre ; E8 affiche 1 sur fond vert avec « OK ».] Quatrième geste : le contrôle. Les quatre parts doivent faire 1. En E8, on écrit : SI l’arrondi de la somme de E2 à E5 est égal à 1, alors 1, sinon 0. Le contrôle affiche 1.\n\n[La formule de E3 est remplacée par la valeur tapée 0,4 ; E8 passe à 0, en rouge, « À vérifier » ; le panneau affiche 0,15 + 0,4 + 0,425 + 0,075 = 1,05. Puis E3 retrouve =C3/$C$6 et E8 revient à 1.] Mettons-le à l’épreuve : si quelqu’un tape zéro virgule quatre à la place de la formule de E3, la somme ne vaut plus 1 et le contrôle passe à 0. On rétablit la formule : il revient à 1.\n\n[La ligne 9 apparaît : « Compte de résultat 2025 : ventes de sacs », 120 000, marqué « source externe » ; E9 reçoit =SI(ARRONDI(C6-C9;0)=0;1;0) et affiche 1, « OK ».] Ce contrôle surveille les formules, pas les données. Pour les données, on compare le total à une source indépendante : le compte de résultat indique cent vingt mille euros de ventes de sacs. Le second contrôle affiche 1.\n\n[Quatre cartes numérotées : 1, Total : =SOMME(plage) ; 2, Évolution : (arrivée − départ) / départ ; 3, Part : total figé, $C$6 ; 4, Contrôles : formules et source indépendante. En bas : « À vous : tâche de tableur 1 — Atelier Rivage ».] Total, évolution, part figée par le dollar, contrôles : à vous de les appliquer au tableau de bord d’Atelier Rivage.\n\n[Carton de crédits, sans voix : titre, Asili Design 2026, licence CC BY-SA 4.0, voix de synthèse Piper fr_FR-siwis-medium, données SIWIS de l’Université d’Édimbourg sous CC BY 4.0, polices sous licence OFL, données fictives.]",
               "source": "/formations/b2-01-traitement-information-chiffree",
@@ -13839,7 +13839,7 @@
             }
           }
         },
-        "notes": "• Projeter en plein écran, sous-titres activés (2 min 30).\n• Après la vidéo : « Que devient =C2/C6 recopiée d’une ligne ? » (=C3/C7, d’où #DIV/0!) ; « Que détecte chaque contrôle ? » (les parts : les formules ; le compte de résultat : les données).\n• Transition : « À vous, sur le tableau de bord d’Atelier Rivage. »",
+        "notes": "• Projeter en plein écran, sous-titres activés (2 min 30).\n• Après la vidéo : « Que devient =C2/C6 recopiée d’une ligne ? » (=C3/C7, d’où #DIV/0!) ; « Que détecte chaque contrôle ? » (les parts : les formules ; le compte de résultat : les données).\n• Transition : « À vous, sur le tableau de bord d’Atelier Rivage. »",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -13991,7 +13991,7 @@
             }
           }
         },
-        "notes": "• Binômes ; circuler. À 9 min, projeter la grille d’un binôme volontaire.\n• Erreurs à chercher : #DIV/0! en E3 ($C$5 oublié) ; taux saisis × 100 (−17,8 au lieu de −0,178) ; valeurs tapées sans formule.\n• Valeurs de contrôle : D2 −0,178 ; E4 0,455 ; G5 291 000 ; F5 0,253 ; B7 = C7 = 1.\n• F5 = 0,267 : moyenne simple des trois taux ; renvoyer à « marge totale ÷ CA total ».",
+        "notes": "• Binômes ; circuler. À 9 min, projeter la grille d’un binôme volontaire.\n• Erreurs à chercher : #DIV/0! en E3 ($C$5 oublié) ; taux saisis × 100 (−17,8 au lieu de −0,178) ; valeurs tapées sans formule.\n• Valeurs de contrôle : D2 −0,178 ; E4 0,455 ; G5 291 000 ; F5 0,253 ; B7 = C7 = 1.\n• F5 = 0,267 : moyenne simple des trois taux ; renvoyer à « marge totale ÷ CA total ».",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],
@@ -14272,7 +14272,7 @@
             }
           ]
         },
-        "notes": "• 3 min de travail sur la forme et le titre.\n• Piège principal : un titre qui conclut (« La marketplace s’envole… ») ; exiger un titre qui décrit, avec l’unité.\n• Faire justifier la forme par la question posée : une évolution dans le temps.\n• Transition : « Il reste l’axe et la phrase de lecture. »",
+        "notes": "• 3 min de travail sur la forme et le titre.\n• Piège principal : un titre qui conclut (« La marketplace s’envole… ») ; exiger un titre qui décrit, avec l’unité.\n• Faire justifier la forme par la question posée : une évolution dans le temps.\n• Transition : « Il reste l’axe et la phrase de lecture. »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -14414,7 +14414,7 @@
             }
           ]
         },
-        "notes": "• 3 min seul.\n• Pièges : l’axe à 49 000 € (le geste de la diapositive de Samir) ; « 167 % du CA » (167 milliers d’euros lus comme un pourcentage).\n• Pour les plus rapides : « Les quatre trimestres redonnent-ils le CA annuel ? » (397, 230 et 523 k€ : oui).\n• « Le sur-mesure s’effondre » est même faux au 3ᵉ trimestre : il remonte de 95 à 102 k€.\n• Relance sur « 167 % du CA » : quelle est la vraie part ? 167 ÷ 318 ≈ 52,5 % (on la retrouvera dans le TCD).\n• Transition : « Voici le graphique retenu pour le dossier. »",
+        "notes": "• 3 min seul.\n• Pièges : l’axe à 49 000 € (le geste de la diapositive de Samir) ; « 167 % du CA » (167 milliers d’euros lus comme un pourcentage).\n• Pour les plus rapides : « Les quatre trimestres redonnent-ils le CA annuel ? » (397, 230 et 523 k€ : oui).\n• « Le sur-mesure s’effondre » est même faux au 3ᵉ trimestre : il remonte de 95 à 102 k€.\n• Relance sur « 167 % du CA » : quelle est la vraie part ? 167 ÷ 318 ≈ 52,5 % (on la retrouvera dans le TCD).\n• Transition : « Voici le graphique retenu pour le dossier. »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -14766,7 +14766,7 @@
             }
           }
         },
-        "notes": "• Individuel, 7 min ; la synthèse se corrige ensuite sur ce même écran.\n• Piège : recalculer chaque prix depuis 20,00 € (20,60 ; 21,40 ; 20,80 €). Le 20,80 € du tableau de bord de Samir vient de là.\n• Contrôles : 21,60 ; 20,52 ; 21,34 ; 20,70 € ; coefficients 1,08 ; 0,95 ; 1,04 ; 0,97 ; évolution réelle +3,50 % contre « +4 % ».\n• Boucler avec la carte « toile » du tri A1-05, laissée « à vérifier à l’acte 4 » : +3,50 %, et non +4 %.\n• Comparaison à l’inflation : prendre le glissement de l’IPC sur l’année (décembre à décembre, ≈ +0,8 %), pas la moyenne annuelle de 0,9 %.\n• Transition : jalon 4, puis l’acte 5.",
+        "notes": "• Individuel, 7 min ; la synthèse se corrige ensuite sur ce même écran.\n• Piège : recalculer chaque prix depuis 20,00 € (20,60 ; 21,40 ; 20,80 €). Le 20,80 € du tableau de bord de Samir vient de là.\n• Contrôles : 21,60 ; 20,52 ; 21,34 ; 20,70 € ; coefficients 1,08 ; 0,95 ; 1,04 ; 0,97 ; évolution réelle +3,50 % contre « +4 % ».\n• Boucler avec la carte « toile » du tri A1-05, laissée « à vérifier à l’acte 4 » : +3,50 %, et non +4 %.\n• Comparaison à l’inflation : prendre le glissement de l’IPC sur l’année (décembre à décembre, ≈ +0,8 %), pas la moyenne annuelle de 0,9 %.\n• Transition : jalon 4, puis l’acte 5.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],
@@ -14974,7 +14974,7 @@
             }
           }
         },
-        "notes": "• Si plus de 30 % « Perdu » : rejouer la capsule de 1 min 02 à 1 min 34 (#DIV/0!, puis $C$6).\n• Transition : « Acte 5 : défendre une décision. D’abord, une infirmière en 1858. »",
+        "notes": "• Si plus de 30 % « Perdu » : rejouer la capsule de 1 min 02 à 1 min 34 (#DIV/0!, puis $C$6).\n• Transition : « Acte 5 : défendre une décision. D’abord, une infirmière en 1858. »",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -15137,7 +15137,7 @@
             ]
           }
         },
-        "notes": "• Vote 1 (2 min), vote 2 sur le lycée (2 min), révélation et commentaire des deux corrections (4 min).\n• Grille du commentaire : un argument complet associe taux stables, poids modifiés et un exemple chiffré.\n• Transition : « Faites varier la part de la marketplace. »",
+        "notes": "• Vote 1 (2 min), vote 2 sur le lycée (2 min), révélation et commentaire des deux corrections (4 min).\n• Grille du commentaire : un argument complet associe taux stables, poids modifiés et un exemple chiffré.\n• Transition : « Faites varier la part de la marketplace. »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -15846,7 +15846,7 @@
             }
           ]
         },
-        "notes": "• 3 min de travail sur les questions 1 à 3.\n• Pièges : Q1 45,5 % (part du CA, pas de la marge) ; Q2 −86 000 € (écart de CA, pas de marge) ; Q3 « c’est prouvé ».\n• Chiffre absent de l’écran : la marketplace apporte +26 560 € de marge (83 680 − 57 120) ; c’est l’argument contre « arrêter la marketplace ».\n• Contrôle par canal : −30 960 + 5 600 + 26 560 = +1 200 €, la hausse de marge du tableau de bord.\n• Transition : « Deux questions de plus, pour rédiger le dossier. »",
+        "notes": "• 3 min de travail sur les questions 1 à 3.\n• Pièges : Q1 45,5 % (part du CA, pas de la marge) ; Q2 −86 000 € (écart de CA, pas de marge) ; Q3 « c’est prouvé ».\n• Chiffre absent de l’écran : la marketplace apporte +26 560 € de marge (83 680 − 57 120) ; c’est l’argument contre « arrêter la marketplace ».\n• Contrôle par canal : −30 960 + 5 600 + 26 560 = +1 200 €, la hausse de marge du tableau de bord.\n• Transition : « Deux questions de plus, pour rédiger le dossier. »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -16004,7 +16004,7 @@
           ]
         },
         "renvoi": "B2-01-A5-05-TCD",
-        "notes": "• 2 min seul, puis 1 min avec le voisin (le pupitre numérote ces questions 1 et 2).\n• Phrase du dossier (Q4) : pièges « recule de 2,3 % » (des points) et « la rentabilité progresse » (un montant ne dit rien d’un taux).\n• TCD (Q5) : piège 26,7 %, la moyenne simple qui met les trois canaux à égalité.\n• Faire relire la phrase retenue à voix haute : c’est celle du dossier.\n• Transition : « Quel contrôle pour chaque anomalie du dossier ? »",
+        "notes": "• 2 min seul, puis 1 min avec le voisin (le pupitre numérote ces questions 1 et 2).\n• Phrase du dossier (Q4) : pièges « recule de 2,3 % » (des points) et « la rentabilité progresse » (un montant ne dit rien d’un taux).\n• TCD (Q5) : piège 26,7 %, la moyenne simple qui met les trois canaux à égalité.\n• Faire relire la phrase retenue à voix haute : c’est celle du dossier.\n• Transition : « Quel contrôle pour chaque anomalie du dossier ? »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -16162,7 +16162,7 @@
           }
         },
         "resoluPar": ["B2-01-A5-07-CORRECTION"],
-        "notes": "• Binômes, 5 min de tri (annoncer la dernière minute), puis écran de correction.\n• Cartes à risque : « factures de mars » et « compensation de février » (preuve par la pièce, pas recalcul) ; « détourne nos clients » (seule une donnée par client tranche).\n• Relance : « Ce contrôle permet-il de trancher, ou seulement de soupçonner ? »",
+        "notes": "• Binômes, 5 min de tri (annoncer la dernière minute), puis écran de correction.\n• Cartes à risque : « factures de mars » et « compensation de février » (preuve par la pièce, pas recalcul) ; « détourne nos clients » (seule une donnée par client tranche).\n• Relance : « Ce contrôle permet-il de trancher, ou seulement de soupçonner ? »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],
@@ -16394,7 +16394,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse, sans commentaire.\n• Relance : « Si la marketplace double à taux constant, combien de marge en plus ? » (+83 680 €, face à 40 000 € investis).\n• « Et le taux global ? » (≈ 22,4 % : le taux baisse encore, la marge en euros monte).\n• Transition : « À vous de recommander, en trois phrases. »",
+        "notes": "• 1 min de lecture silencieuse, sans commentaire.\n• Relance : « Si la marketplace double à taux constant, combien de marge en plus ? » (+83 680 €, face à 40 000 € investis).\n• « Et le taux global ? » (≈ 22,4 % : le taux baisse encore, la marge en euros monte).\n• Transition : « À vous de recommander, en trois phrases. »",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -16411,7 +16411,7 @@
         "donnees": {
           "probleme": {
             "id": "b2-01-a5-recommandation",
-            "enonce": "Mercredi, 17 h. Samir annonce qu’il proposera demain d’investir 40 000 € pour doubler les ventes de la marketplace. Hélène vous demande votre recommandation écrite, fondée sur le dossier.",
+            "enonce": "Mercredi, 17 h. Samir annonce qu’il proposera demain d’investir 40 000 € pour doubler les ventes de la marketplace. Hélène vous demande votre recommandation écrite, fondée sur le dossier.",
             "invite": "Rédigez trois phrases structurées :\n1) le constat chiffré et son unité ;\n2) le mécanisme expliqué par les poids, ainsi que ce qui reste à prouver ;\n3) la décision proposée, sa limite et le contrôle prioritaire.",
             "strategies": [],
             "metadonnees": {
@@ -16424,7 +16424,7 @@
           }
         },
         "renvoi": "B2-01-A5-08-DOSSIER-COMITE",
-        "notes": "• 3 min d’écriture, révélation, 1 min d’échange.\n• Piège : recommander d’arrêter la marketplace parce qu’elle fait baisser le taux ; elle apporte +26 560 € de marge.\n• Exiger un chiffre ou une pièce dans chaque phrase ; la décision porte sur la marge en euros, pas sur le CA.\n• Transition : jalon 5.",
+        "notes": "• 3 min d’écriture, révélation, 1 min d’échange.\n• Piège : recommander d’arrêter la marketplace parce qu’elle fait baisser le taux ; elle apporte +26 560 € de marge.\n• Exiger un chiffre ou une pièce dans chaque phrase ; la décision porte sur la marge en euros, pas sur le CA.\n• Transition : jalon 5.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -16490,7 +16490,7 @@
             }
           }
         },
-        "notes": "• Si plus de 30 % « Perdu » : refaire au tableau l’étape « Taux global 2024 » de A5-03 (poids × taux).\n• Transition : « Jeudi, 13 h 30. Avant d’entrer, un détour par Venise. »",
+        "notes": "• Si plus de 30 % « Perdu » : refaire au tableau l’étape « Taux global 2024 » de A5-03 (poids × taux).\n• Transition : « Jeudi, 13 h 30. Avant d’entrer, un détour par Venise. »",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -16597,7 +16597,7 @@
             }
           }
         },
-        "notes": "• Lancer ; indices disponibles après 60 s. À 7 min, projeter l’énigme la moins résolue.\n• Pièges : E1 26,7 % (moyenne simple) ; E2 −10,7 (en %, pas en points) ; E3 1 032,57 € (÷ 1,02, taux additionnés).\n• E3 : le prix du 1ᵉʳ janvier 2026 est celui du 31 décembre 2025 : 20,70 €/m² × 50 m² = 1 035,00 € ; contrôle 1 035 × 1,06 × 0,96 = 1 053,22.\n• E4 : l’écart de 90 € vient de F004 (12 430 saisi pour 12 340 : inversion, 90 = 9 × 10). TVA = 48 705 × 0,20 = 9 741 €, pas 9 759 € (base du grand livre).\n• S’attarder sur l’énigme la moins résolue (pupitre).\n• Faire relier chaque énigme à son acte : E1 la moyenne pondérée (A5-03), E2 les points (A2-06), E3 le 20,70 €/m² de la tâche de tableur 2 (A4-05), E4 l’inversion de Pacioli (A6-01).\n• Transition : « Un dernier rappel, de mémoire. »",
+        "notes": "• Lancer ; indices disponibles après 60 s. À 7 min, projeter l’énigme la moins résolue.\n• Pièges : E1 26,7 % (moyenne simple) ; E2 −10,7 (en %, pas en points) ; E3 1 032,57 € (÷ 1,02, taux additionnés).\n• E3 : le prix du 1ᵉʳ janvier 2026 est celui du 31 décembre 2025 : 20,70 €/m² × 50 m² = 1 035,00 € ; contrôle 1 035 × 1,06 × 0,96 = 1 053,22.\n• E4 : l’écart de 90 € vient de F004 (12 430 saisi pour 12 340 : inversion, 90 = 9 × 10). TVA = 48 705 × 0,20 = 9 741 €, pas 9 759 € (base du grand livre).\n• S’attarder sur l’énigme la moins résolue (pupitre).\n• Faire relier chaque énigme à son acte : E1 la moyenne pondérée (A5-03), E2 les points (A2-06), E3 le 20,70 €/m² de la tâche de tableur 2 (A4-05), E4 l’inversion de Pacioli (A6-01).\n• Transition : « Un dernier rappel, de mémoire. »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],
@@ -16699,7 +16699,7 @@
             }
           }
         },
-        "notes": "• 2 min 30 individuelles, puis projeter la carte de maîtrise.\n• Tous reçoivent les deux questions obligatoires (compensation, multiple de 9), en plus de leurs points faibles.\n• Annoncer que les concepts restés en boîte 1 pour plus de 30 % de la classe ouvriront B2-02.\n• Correction de « +1 point » : +25 % en valeur relative.",
+        "notes": "• 2 min 30 individuelles, puis projeter la carte de maîtrise.\n• Tous reçoivent les deux questions obligatoires (compensation, multiple de 9), en plus de leurs points faibles.\n• Annoncer que les concepts restés en boîte 1 pour plus de 30 % de la classe ouvriront B2-02.\n• Correction de « +1 point » : +25 % en valeur relative.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -17373,7 +17373,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Lire un chiffre, ce n’est pas le croire",
-                "subtitle": "Atelier Rivage, voilerie de La Rochelle. Lundi, 9 h : le comité de direction se réunit jeudi. Votre mission : fiabiliser le tableau de bord 2025.",
+                "subtitle": "Atelier Rivage, voilerie de La Rochelle. Lundi, 9 h : le comité de direction se réunit jeudi. Votre mission : fiabiliser le tableau de bord 2025.",
                 "bgImage": "/assets/cours/b2-01/v3/playfair-ecosse-1786.webp",
                 "bgImageAlt": "Graphique en barres de William Playfair (1786) : exportations et importations de l’Écosse avec ses partenaires commerciaux sur une année"
               }
@@ -18026,14 +18026,14 @@
             "id": "B2-01-A4-01-CAPSULE",
             "titre": "Capsule : une formule qui se recopie, un tableau qui se contrôle",
             "paragraphes": [
-              "Regardez la capsule (2 min 30), puis ouvrez la tâche de tableur : vous y appliquerez les mêmes gestes à Atelier Rivage.",
+              "Regardez la capsule (2 min 30), puis ouvrez la tâche de tableur : vous y appliquerez les mêmes gestes à Atelier Rivage.",
               "Vidéo « Une formule qui se recopie, un tableau qui se contrôle », Asili Design, 2026, licence CC BY-SA 4.0. Voix de synthèse : Piper, modèle fr_FR-siwis-medium ; données SIWIS (Université d’Édimbourg), CC BY 4.0."
             ],
             "video": {
               "src": "/assets/cours/b2-01/v3/capsule-formule-recopiable-720p.webm",
               "srcPoste": "/assets/cours/b2-01/v3/capsule-formule-recopiable-480p.webm",
               "type": "video/webm",
-              "titre": "Une formule qui se recopie, un tableau qui se contrôle (2 min 30)",
+              "titre": "Une formule qui se recopie, un tableau qui se contrôle (2 min 30)",
               "poster": "/assets/cours/b2-01/v3/capsule-formule-recopiable.jpg",
               "transcript": "[Carton titre : « Une formule qui se recopie, un tableau qui se contrôle », sous-titre « B2-01 · 4 gestes de tableur ». Puis une grille de tableur : trimestres T1 à T4 en lignes, ventes 2024 et 2025 en euros HT, ligne 6 « Total » ; étiquette « données fictives ».] Une formule qui se recopie, un tableau qui se contrôle : quatre gestes de tableur, sur les ventes trimestrielles de sacs étanches, en euros hors taxes. Les données sont fictives.\n\n[La cellule C6 reçoit la formule =SOMME(C2:C5) ; la plage C2 à C5 est surlignée ; C6 affiche 120 000. B6 reçoit =SOMME(B2:B5) et affiche 110 000.] Premier geste : le total. En C6, on écrit : égal, SOMME, parenthèse, C2 deux-points C5. Le tableur affiche cent vingt mille. En B6, la même formule donne cent dix mille.\n\n[D2 reçoit =(C2-B2)/B2 ; C2 est marquée « arrivée », B2 « départ » ; D2 affiche 0,125 ; le panneau indique 0,125 × 100 = 12,5 % et t = (arrivée − départ) / départ.] Deuxième geste : le taux d’évolution. En D2 : égal, parenthèse, C2 moins B2, parenthèse fermée, divisé par B2, la valeur de départ. Résultat : zéro virgule cent vingt-cinq, soit douze virgule cinq pour cent.\n\n[Quatre clics sur le bouton « Recopier vers le bas » ; D3 à D6 affichent 0,05 ; 0,1333 ; 0 ; 0,0909 ; le panneau liste les formules recopiées, de =(C3-B3)/B3 à =(C6-B6)/B6.] On recopie vers le bas avec le bouton « Recopier vers le bas ». Les références glissent d’une ligne : C2 devient C3, B2 devient B3. C’est ce que l’on veut : chaque ligne compare ses propres valeurs.\n\n[E2 contient =C2/C6 et affiche 0,15. Après recopie, E3 contient =C3/C7 et affiche l’erreur #DIV/0! ; la cellule C7 est vide.] Troisième geste : la part du total. En E2, on divise C2 par le total, C6. Mais, recopiée telle quelle, la formule divise C3 par C7, une cellule vide : le tableur affiche une erreur de division par zéro.\n\n[E2 devient =C2/$C$6, les dollars en gras ; après quatre recopies, E3 affiche 0,35, E4 0,425, E5 0,075 et E6 1.] Le total doit rester fixe. On écrit dollar C dollar 6 : le dollar fige la colonne et la ligne. On recopie : les parts s’affichent, et celle du total vaut 1, c’est-à-dire cent pour cent.\n\n[E8 reçoit =SI(ARRONDI(SOMME(E2:E5);6)=1;1;0) ; les cinq parties de la formule s’allument dans l’ordre ; E8 affiche 1 sur fond vert avec « OK ».] Quatrième geste : le contrôle. Les quatre parts doivent faire 1. En E8, on écrit : SI l’arrondi de la somme de E2 à E5 est égal à 1, alors 1, sinon 0. Le contrôle affiche 1.\n\n[La formule de E3 est remplacée par la valeur tapée 0,4 ; E8 passe à 0, en rouge, « À vérifier » ; le panneau affiche 0,15 + 0,4 + 0,425 + 0,075 = 1,05. Puis E3 retrouve =C3/$C$6 et E8 revient à 1.] Mettons-le à l’épreuve : si quelqu’un tape zéro virgule quatre à la place de la formule de E3, la somme ne vaut plus 1 et le contrôle passe à 0. On rétablit la formule : il revient à 1.\n\n[La ligne 9 apparaît : « Compte de résultat 2025 : ventes de sacs », 120 000, marqué « source externe » ; E9 reçoit =SI(ARRONDI(C6-C9;0)=0;1;0) et affiche 1, « OK ».] Ce contrôle surveille les formules, pas les données. Pour les données, on compare le total à une source indépendante : le compte de résultat indique cent vingt mille euros de ventes de sacs. Le second contrôle affiche 1.\n\n[Quatre cartes numérotées : 1, Total : =SOMME(plage) ; 2, Évolution : (arrivée − départ) / départ ; 3, Part : total figé, $C$6 ; 4, Contrôles : formules et source indépendante. En bas : « À vous : tâche de tableur 1 — Atelier Rivage ».] Total, évolution, part figée par le dollar, contrôles : à vous de les appliquer au tableau de bord d’Atelier Rivage.\n\n[Carton de crédits, sans voix : titre, Asili Design 2026, licence CC BY-SA 4.0, voix de synthèse Piper fr_FR-siwis-medium, données SIWIS de l’Université d’Édimbourg sous CC BY 4.0, polices sous licence OFL, données fictives.]",
               "source": "/formations/b2-01-traitement-information-chiffree",

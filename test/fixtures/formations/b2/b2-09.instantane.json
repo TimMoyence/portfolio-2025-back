@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "dca633033f0945bee358ce37427e981f7551be33608e0373ac8e0dacfcf85f14",
+  "empreinte": "22fcff21269fd1d2f77667d4d366b04e277d6c16cebed635158635c38112503b",
   "sujet": {
     "id": "b2-09-probabilites-conditionnelles",
     "titre": "Probabilités conditionnelles",
@@ -309,7 +309,7 @@
           "cas": {
             "id": "B2-09-A2-02-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Je voudrais mieux connaître nos clients : ceux de la lettre achètent-ils plus que les autres ? Quand une voile revient défectueuse, de quel atelier vient-elle le plus souvent ? Et le paiement en trois fois augmente-t-il les retards ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, la part des acheteurs parmi les clients de la lettre n’est pas la part des clients de la lettre parmi les acheteurs. »",
+            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Je voudrais mieux connaître nos clients : ceux de la lettre achètent-ils plus que les autres ? Quand une voile revient défectueuse, de quel atelier vient-elle le plus souvent ? Et le paiement en trois fois augmente-t-il les retards ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, la part des acheteurs parmi les clients de la lettre n’est pas la part des clients de la lettre parmi les acheteurs. »",
             "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
             "consequence": "Confondre les groupes fait viser le mauvais atelier ou la mauvaise lettre d’information.",
             "questionsLibres": [
@@ -2399,7 +2399,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2417,7 +2417,7 @@
           "cas": {
             "id": "B2-09-A2-02-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Je voudrais mieux connaître nos clients : ceux de la lettre achètent-ils plus que les autres ? Quand une voile revient défectueuse, de quel atelier vient-elle le plus souvent ? Et le paiement en trois fois augmente-t-il les retards ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, la part des acheteurs parmi les clients de la lettre n’est pas la part des clients de la lettre parmi les acheteurs. »",
+            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Je voudrais mieux connaître nos clients : ceux de la lettre achètent-ils plus que les autres ? Quand une voile revient défectueuse, de quel atelier vient-elle le plus souvent ? Et le paiement en trois fois augmente-t-il les retards ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, la part des acheteurs parmi les clients de la lettre n’est pas la part des clients de la lettre parmi les acheteurs. »",
             "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
             "consequence": "Confondre les groupes fait viser le mauvais atelier ou la mauvaise lettre d’information.",
             "questionsLibres": [
@@ -2446,7 +2446,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute du courriel (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que « parmi les clients de la lettre » restreint le groupe qu’on regarde.\n• Question 2 : faire dire qu’un atelier qui coud peu de voiles peut produire beaucoup des défectueuses.\n• Question 3 : laisser ouvert ; c’est l’acte 4.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute du courriel (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que « parmi les clients de la lettre » restreint le groupe qu’on regarde.\n• Question 2 : faire dire qu’un atelier qui coud peu de voiles peut produire beaucoup des défectueuses.\n• Question 3 : laisser ouvert ; c’est l’acte 4.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -3570,7 +3570,7 @@
             }
           }
         },
-        "notes": "• 2 min après l’arbre des deux chemins ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.\n• Faire nommer la partition avant d’écrire la formule.",
+        "notes": "• 2 min après l’arbre des deux chemins ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.\n• Faire nommer la partition avant d’écrire la formule.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4023,7 +4023,7 @@
             }
           }
         },
-        "notes": "• 2 min après l’arbre des retours ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.\n• Faire souligner la condition dans chaque phrase avant de diviser.",
+        "notes": "• 2 min après l’arbre des retours ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.\n• Faire souligner la condition dans chaque phrase avant de diviser.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],

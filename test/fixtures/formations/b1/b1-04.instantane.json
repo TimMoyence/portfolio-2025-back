@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "b215972dc1670d6f5c99d8ef76d1f429326d6b86d5445a8a500193e83d53f694",
+  "empreinte": "8ffa39fbf779fe76e8b94335d954b2f444d8dde2ba6b049090d2cc94a276deb7",
   "sujet": {
     "id": "b1-04-series-deux-variables",
     "titre": "Séries à deux variables : ajuster et prévoir",
@@ -176,7 +176,7 @@
           "cas": {
             "id": "B1-04-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Lundi, 9 h. Inès Marchal prépare le budget de décembre du site web.\n« Plus on fait de publicité, plus on vend, mais de combien ? Il me faut une règle pour prévoir. »\nThéo propose de prendre le CA moyen par euro de publicité et de le multiplier par 1 500.",
+            "situation": "Lundi, 9 h. Inès Marchal prépare le budget de décembre du site web.\n« Plus on fait de publicité, plus on vend, mais de combien ? Il me faut une règle pour prévoir. »\nThéo propose de prendre le CA moyen par euro de publicité et de le multiplier par 1 500.",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2019,7 +2019,7 @@
           },
           "delaiMs": 0
         },
-        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du collège : dans y = ax + b, a multiplie x, b s’ajoute.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « 11 » : 2 × 4 + 3.",
+        "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du collège : dans y = ax + b, a multiplie x, b s’ajoute.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « 11 » : 2 × 4 + 3.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2239,7 +2239,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire ce que représente un mois : un couple (budget ; chiffre d’affaires).",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire ce que représente un mois : un couple (budget ; chiffre d’affaires).",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2257,7 +2257,7 @@
           "cas": {
             "id": "B1-04-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Lundi, 9 h. Inès Marchal prépare le budget de décembre du site web.\n« Plus on fait de publicité, plus on vend, mais de combien ? Il me faut une règle pour prévoir. »\nThéo propose de prendre le CA moyen par euro de publicité et de le multiplier par 1 500.",
+            "situation": "Lundi, 9 h. Inès Marchal prépare le budget de décembre du site web.\n« Plus on fait de publicité, plus on vend, mais de combien ? Il me faut une règle pour prévoir. »\nThéo propose de prendre le CA moyen par euro de publicité et de le multiplier par 1 500.",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -2286,7 +2286,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : Inès fixe le budget de décembre.\n• Question 3 : ne pas trancher, c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : Inès fixe le budget de décembre.\n• Question 3 : ne pas trancher, c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -2632,7 +2632,7 @@
             }
           }
         },
-        "notes": "• 1 min : faire décrire la forme du nuage, sans calculer ; l’exercice 1 calcule.",
+        "notes": "• 1 min : faire décrire la forme du nuage, sans calculer ; l’exercice 1 calcule.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -4298,7 +4298,7 @@
             }
           }
         },
-        "notes": "• 1 min : faire lire les valeurs des points et la droite D, sans conclure ; l’exercice 4 conclut.",
+        "notes": "• 1 min : faire lire les valeurs des points et la droite D, sans conclure ; l’exercice 4 conclut.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],

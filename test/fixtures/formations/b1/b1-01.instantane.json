@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "44615ba57573686d2d286c6c3987c2ff8ee94c6e0bd074cd98a98bafc0e6b949",
+  "empreinte": "4613a7111e3693a3ea61d0edd62f79242656952debdbcf43ed14fd841ea25053",
   "sujet": {
     "id": "b1-01-proportions-pourcentages",
     "titre": "Proportions et pourcentages",
@@ -193,7 +193,7 @@
           "cas": {
             "id": "B1-01-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Lundi, 9 h. Premier jour d’alternance chez Partie Libre.\nInès Marchal, la gérante, prépare le bilan de rentrée pour l’expert-comptable : « Nous sommes 40 salariés, dont 10 alternants. Pouvez-vous vérifier les pourcentages du brouillon ? »\nThéo, responsable de la boutique de Nantes, a écrit : « Nantes emploie 40 % des alternants : 40 % des salariés de Nantes sont donc des alternants. »\nPour la carte Pass Partie, Théo propose la moyenne des quatre boutiques.",
+            "situation": "Lundi, 9 h. Premier jour d’alternance chez Partie Libre.\nInès Marchal, la gérante, prépare le bilan de rentrée pour l’expert-comptable : « Nous sommes 40 salariés, dont 10 alternants. Pouvez-vous vérifier les pourcentages du brouillon ? »\nThéo, responsable de la boutique de Nantes, a écrit : « Nantes emploie 40 % des alternants : 40 % des salariés de Nantes sont donc des alternants. »\nPour la carte Pass Partie, Théo propose la moyenne des quatre boutiques.",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -1688,7 +1688,7 @@
           },
           "delaiMs": 0
         },
-        "notes": "• 4 min : c’est le premier écran de leur BTS ; écrire au tableau l’adresse et le code de séance.\n• Attendre au pupitre que tous les postes aient rejoint avant de lancer.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.",
+        "notes": "• 4 min : c’est le premier écran de leur BTS ; écrire au tableau l’adresse et le code de séance.\n• Attendre au pupitre que tous les postes aient rejoint avant de lancer.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -1944,7 +1944,7 @@
             }
           }
         },
-        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire de quoi parle chaque ligne : des salariés, des clients, des porteurs de carte.",
+        "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire de quoi parle chaque ligne : des salariés, des clients, des porteurs de carte.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -1962,7 +1962,7 @@
           "cas": {
             "id": "B1-01-A1-05-MISSION",
             "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
-            "situation": "Lundi, 9 h. Premier jour d’alternance chez Partie Libre.\nInès Marchal, la gérante, prépare le bilan de rentrée pour l’expert-comptable : « Nous sommes 40 salariés, dont 10 alternants. Pouvez-vous vérifier les pourcentages du brouillon ? »\nThéo, responsable de la boutique de Nantes, a écrit : « Nantes emploie 40 % des alternants : 40 % des salariés de Nantes sont donc des alternants. »\nPour la carte Pass Partie, Théo propose la moyenne des quatre boutiques.",
+            "situation": "Lundi, 9 h. Premier jour d’alternance chez Partie Libre.\nInès Marchal, la gérante, prépare le bilan de rentrée pour l’expert-comptable : « Nous sommes 40 salariés, dont 10 alternants. Pouvez-vous vérifier les pourcentages du brouillon ? »\nThéo, responsable de la boutique de Nantes, a écrit : « Nantes emploie 40 % des alternants : 40 % des salariés de Nantes sont donc des alternants. »\nPour la carte Pass Partie, Théo propose la moyenne des quatre boutiques.",
             "geste": null,
             "consequence": null,
             "questionsLibres": [
@@ -1991,7 +1991,7 @@
             }
           }
         },
-        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : un bilan faux part chez l’expert-comptable sous le nom de l’alternant.\n• Question 2 : faire dire « 40 % de quoi ? » ; c’est la page 2 de la trace écrite.\n• Question 3 : ne pas trancher, c’est l’acte 2.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : un bilan faux part chez l’expert-comptable sous le nom de l’alternant.\n• Question 2 : faire dire « 40 % de quoi ? » ; c’est la page 2 de la trace écrite.\n• Question 3 : ne pas trancher, c’est l’acte 2.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
