@@ -235,7 +235,7 @@ export class FormationsPresenterController {
   @Get('sessions/:id/deroule/pieces-jointes/:ecranId')
   @ApiNotFoundResponse({
     description:
-      'Séance introuvable, ou écran sans classeur réservé (PIECE_JOINTE_INTROUVABLE)',
+      'Séance introuvable, ou écran sans classeur réservé, ou classeur retiré depuis (PIECE_JOINTE_INTROUVABLE)',
   })
   @LectureDeSeance()
   @TelechargementDePieceJointe(

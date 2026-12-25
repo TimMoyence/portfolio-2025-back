@@ -570,7 +570,7 @@ export class FormationsStudentController {
   @RouteParticipant()
   @ApiNotFoundResponse({
     description:
-      'Écran pas encore projeté au poste, ou dont l’écran corrigé reste caché (ECRAN_NON_SERVI) ; écran sans classeur réservé (PIECE_JOINTE_INTROUVABLE)',
+      'Écran pas encore projeté au poste, ou dont l’écran corrigé reste caché (ECRAN_NON_SERVI) ; écran sans classeur réservé, ou classeur retiré depuis (PIECE_JOINTE_INTROUVABLE)',
   })
   @ApiConflictResponse({
     description:

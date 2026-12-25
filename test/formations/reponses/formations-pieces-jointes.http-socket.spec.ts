@@ -2,7 +2,7 @@ import request from 'supertest';
 import { ouvrirAuxOrigines } from '../../../src/common/interfaces/http/cors';
 import { lireCoursStocke } from '../../../src/modules/formations/domain/cours/stockage/CoursStocke';
 import type { SessionRecord } from '../../../src/modules/formations/domain/seance/acces/ISessions.repository';
-import { CLASSEURS_B3_01 } from '../../../src/modules/formations/infrastructure/contenus/b3/b3-01/b3-01.donnees';
+import { CLASSEUR_DES_VENTES } from '../../../src/modules/formations/infrastructure/contenus/b1/b1-03/b1-03.donnees';
 import { LIMITE_PIECES_JOINTES_PAR_PARTICIPANT } from '../../../src/modules/formations/interfaces/formations-throttling';
 import {
   EN_TETE_JETON,
@@ -42,10 +42,10 @@ const UTILISATEUR = 'b2222222-2222-4222-8222-222222222222:user';
 const ORIGINE_DU_FRONT = 'https://asilidesign.fr';
 
 const COURS = lireCoursStocke(
-  buildCoursAPiecesJointes({ classeur: CLASSEURS_B3_01.repriseActe2 }),
+  buildCoursAPiecesJointes({ classeur: CLASSEUR_DES_VENTES }),
 );
 const [REPRIS, REPRISE, PUBLIQUE] = COURS.ecrans.map((ecran) => ecran.id);
-const OCTETS_DE_LA_REPRISE = octetsDuClasseur(CLASSEURS_B3_01.repriseActe2);
+const OCTETS_DE_LA_REPRISE = octetsDuClasseur(CLASSEUR_DES_VENTES);
 
 function seance(overrides: Partial<SessionRecord> = {}): SessionRecord {
   return buildSeanceDuCours(COURS, SEED, {
@@ -114,7 +114,7 @@ describe('Pièces jointes réservées à la séance (e2e http socket)', () => {
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       );
       expect(reponse.headers['content-disposition']).toBe(
-        'attachment; filename="B3-01_reprise_acte_2.xlsx"',
+        'attachment; filename="B1-03_ventes_octobre.xlsx"',
       );
       expect(reponse.headers['cache-control']).toBe('private, no-store');
     });

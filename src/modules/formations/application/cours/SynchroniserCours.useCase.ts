@@ -16,7 +16,8 @@ export type IssueDeSynchronisation =
       readonly statut: 'publie';
       readonly version: number;
     }
-  | { readonly slug: string; readonly statut: 'echec'; readonly cause: Error };
+  | { readonly slug: string; readonly statut: 'echec'; readonly cause: Error }
+  | { readonly slug: string; readonly statut: 'retire' };
 
 function assertPubliable(contenu: ContenuAPublier): void {
   const violations = verifierStructure(lireContenuAPublier(contenu));
@@ -55,6 +56,15 @@ export class SynchroniserCoursUseCase {
       }
     }
     return issues;
+  }
+
+  async retirerLesAbsents(
+    contenus: readonly ContenuAPublier[],
+  ): Promise<readonly IssueDeSynchronisation[]> {
+    const retires = await this.publication.retirerSauf(
+      contenus.map(({ slug }) => slug),
+    );
+    return retires.map((slug) => ({ slug, statut: 'retire' }));
   }
 
   private async synchroniser(

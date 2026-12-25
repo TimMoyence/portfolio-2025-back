@@ -8,7 +8,6 @@ import { somme } from '../../../../common/domain/nombres/statistiques';
 import type { ConceptId } from '../../domain/cours/banque/concepts';
 import type { ConfusionId } from '../../domain/cours/banque/confusions';
 import type { ContenuDeCours } from '../../domain/cours/stockage/CoursStocke';
-import type { VisualPresentation } from '../../domain/cours/structure/VisualPresentation';
 import {
   slugOption,
   type numeriqueStockee,
@@ -332,61 +331,6 @@ export function strategie(id: string, libelle: string, fausse = false) {
   return { id, libelle, fausse };
 }
 
-type EcranDeDefi = Extract<EcranDuCours, { readonly brique: 'fp-challenge' }>;
-
-export interface DefiDeConsigne {
-  readonly screenId: string;
-  readonly titre: string;
-  readonly aRelire: string;
-  readonly probleme: EcranDeDefi['proprietes']['probleme'];
-  readonly strategies: readonly ReturnType<typeof strategie>[];
-  readonly pourquoiLaFausse: string;
-  readonly explication: string;
-}
-
-export function defiDeConsigne({
-  screenId,
-  titre,
-  aRelire,
-  probleme,
-  strategies,
-  pourquoiLaFausse,
-  explication,
-}: DefiDeConsigne): EcranDeDefi {
-  return corrigeSurPlace<EcranDeDefi>(
-    {
-      screenId,
-      titre,
-      diffusion: 'seance',
-      brique: 'fp-challenge',
-      dureeMinutes: 5,
-      concepts: ['ia-redactrice'],
-      notes: puces(`Réflexion : faire relire ${aRelire}.`),
-      proprietes: {
-        modalite: 'solo',
-        probleme,
-        corrige: {
-          type: 'defi',
-          strategies: [
-            strategie(
-              'role',
-              'Rôle : « Tu es assistant de la directrice commerciale de Norvane Équipement. »',
-            ),
-            ...strategies,
-          ],
-        },
-      },
-    },
-    {
-      minutes: 2,
-      notes: [
-        `Révéler les stratégies ; demander pourquoi la dernière est fausse : ${pourquoiLaFausse}`,
-      ],
-    },
-    [['consigne', explication]],
-  );
-}
-
 export function attendu(
   reference: string,
   formuleReference: string,
@@ -517,23 +461,6 @@ export interface ImageDIllustration {
   readonly imageAlt: string;
 }
 
-type Correspondance = readonly [dansLImage: string, dansLeCours: string];
-
-type Correspondances = readonly [
-  Correspondance,
-  Correspondance,
-  Correspondance,
-  Correspondance?,
-];
-
-function enListe(correspondances: Correspondances): string[] {
-  return correspondances.flatMap((correspondance) =>
-    correspondance === undefined
-      ? []
-      : [`${correspondance[0]} → ${correspondance[1]}`],
-  );
-}
-
 export interface ScenePourComprendre extends ImageDIllustration {
   readonly regle: string;
 }
@@ -543,16 +470,15 @@ const REGLE_DE_LA_NOTION = 'En maths, on écrit : ';
 function ecranDImage(
   { screenId, titre, concepts }: SocleNomme,
   notes: readonly string[],
-  renderer: 'illustration' | 'image-left' | 'page',
+  renderer: 'illustration' | 'image-left',
   props: Readonly<Record<string, unknown>>,
-  dureeMinutes = 1,
 ): EcranDeRecit {
   return ecranV2(
     {
       screenId,
       titre,
       diffusion: 'catalogue',
-      dureeMinutes,
+      dureeMinutes: 1,
       concepts,
       notes: puces(...notes),
     },
@@ -560,86 +486,6 @@ function ecranDImage(
     props,
   );
 }
-
-export interface PageDeSerie {
-  readonly syntaxe: string;
-  readonly piege: string;
-  readonly exemple: string;
-  readonly correspondances: Correspondances;
-}
-
-export type SocleDeLaPage = SocleNomme & {
-  readonly notes: readonly string[];
-};
-
-const DUREE_D_UNE_PAGE_DE_SERIE = 2;
-
-function ecranCommente(
-  { notes, ...socle }: SocleDeLaPage,
-  renderer: 'image-left' | 'page',
-  visuel: Readonly<Record<string, unknown>>,
-  { syntaxe, piege, exemple, correspondances }: PageDeSerie,
-): EcranDeRecit {
-  return ecranDImage(
-    socle,
-    notes,
-    renderer,
-    {
-      title: socle.titre,
-      ...visuel,
-      paragraphs: [
-        `Syntaxe : ${syntaxe}`,
-        `Le piège : ${piege}`,
-        `Exemple : ${exemple}`,
-      ],
-      items: enListe(correspondances),
-    },
-    DUREE_D_UNE_PAGE_DE_SERIE,
-  );
-}
-
-export function ecranDImageCommentee(
-  socle: SocleDeLaPage,
-  dossier: string,
-  { fichier, imageAlt }: ImageDIllustration,
-  page: PageDeSerie,
-): EcranDeRecit {
-  return ecranCommente(
-    socle,
-    'image-left',
-    { image: `${dossier}/${fichier}`, imageAlt },
-    page,
-  );
-}
-
-export type PageDeWord = Extract<
-  VisualPresentation,
-  { readonly renderer: 'page' }
->['props']['page'];
-
-type ParagrapheDePage = Extract<
-  PageDeWord['blocks'][number],
-  { readonly runs: unknown }
->;
-
-export const paragraphe = (
-  runs: ParagrapheDePage['runs'],
-  marker?: ParagrapheDePage['marker'],
-): ParagrapheDePage => ({
-  style: 'normal',
-  runs,
-  ...(marker === undefined ? {} : { marker }),
-});
-
-export interface PageDessinee {
-  readonly page: PageDeWord;
-  readonly pageAlt: string;
-}
-
-export const pageDessinee = (
-  socle: SocleDeLaPage,
-  { page, pageAlt, ...texte }: PageDessinee & PageDeSerie,
-): EcranDeRecit => ecranCommente(socle, 'page', { page, pageAlt }, texte);
 
 export function ecranDIllustration(
   socle: SocleNomme,
@@ -791,5 +637,4 @@ function coursDuNiveau(niveau: string) {
 export const coursB2 = coursDuNiveau('B2');
 export const DONNEES_FICTIVES_DU_B2 =
   'Données fictives Atelier Rivage, créées pour ce cours.';
-export const coursB3 = coursDuNiveau('B3');
 export const coursB1 = coursDuNiveau('B1');

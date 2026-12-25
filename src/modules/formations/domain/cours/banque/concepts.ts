@@ -79,7 +79,7 @@ export const CONCEPTS_DU_B3_01 = [
 
 export const CONCEPTS_DU_B3_02 = ['ia-analyste'] as const;
 
-export const CONCEPTS_DU_B3_03 = [
+const CONCEPTS_DU_B3_03 = [
   'texte-brut',
   'mise-en-forme-des-caracteres',
   'styles-et-theme',
@@ -89,7 +89,7 @@ export const CONCEPTS_DU_B3_03 = [
   'ia-redactrice',
 ] as const;
 
-export const CONCEPTS_DU_B3_04 = [
+const CONCEPTS_DU_B3_04 = [
   'source-de-publipostage',
   'champ-de-fusion',
   'regle-de-fusion',

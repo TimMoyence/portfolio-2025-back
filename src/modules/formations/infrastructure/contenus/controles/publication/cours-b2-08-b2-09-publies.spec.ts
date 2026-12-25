@@ -5,7 +5,7 @@ import {
 import { typographierEnProfondeur } from '../../../../domain/cours/formule/Typographie';
 import { COURS_B2_08 } from '../../b2/b2-08/b2-08.cours';
 import { COURS_B2_09 } from '../../b2/b2-09/b2-09.cours';
-import { CONTENUS, citationsLitteralesDe } from '../../index';
+import { CONTENUS } from '../../index';
 
 describe.each([
   ['B2-08', COURS_B2_08],
@@ -14,9 +14,7 @@ describe.each([
   const servi = CONTENUS.find(({ slug }) => slug === contenu.slug);
 
   it('le sert parmi les contenus synchronisés, typographié pour la publication', () => {
-    expect(servi).toEqual(
-      typographierEnProfondeur(contenu, citationsLitteralesDe(contenu.slug)),
-    );
+    expect(servi).toEqual(typographierEnProfondeur(contenu));
   });
 
   it('livre au front son instantané, empreinte comprise, avec ses quarante écrans', () => {

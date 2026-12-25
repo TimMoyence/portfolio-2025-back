@@ -2,6 +2,7 @@ import {
   corrigeSurPlace,
   enPiege,
   pourComprendreDans,
+  puces,
   pulsation,
 } from './briques';
 
@@ -115,5 +116,18 @@ describe('corrigeSurPlace', () => {
     expect(corrige.notes).toBe(
       '• Relancer les binômes.\n• Corriger au tableau.',
     );
+  });
+});
+
+describe('puces', () => {
+  it('met une puce devant chaque ligne et saute les lignes vides', () => {
+    expect(puces('Leibniz, 1684.', '', 'Newton, 1665.')).toBe(
+      '• Leibniz, 1684.\n• Newton, 1665.',
+    );
+  });
+
+  it('rend une note vide quand aucune ligne n’apporte rien', () => {
+    expect(puces()).toBe('');
+    expect(puces('', '')).toBe('');
   });
 });

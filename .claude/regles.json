@@ -86,7 +86,7 @@
   {
     "id": "seance-sur-papier",
     "domaine": "cours",
-    "regle": "Un cours B1 ou B2 doit pouvoir se tenir sans poste étudiant, sauf un exercice sur classeur Excel ; un cours B3 se fait sur poste."
+    "regle": "Un cours B1 ou B2 doit pouvoir se tenir sans poste étudiant, sauf un exercice sur classeur Excel."
   },
   {
     "id": "images-d-un-cours",

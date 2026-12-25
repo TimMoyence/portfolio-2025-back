@@ -383,16 +383,6 @@ function tolerancesNullesDe(
   return Object.fromEntries(questions.map((id) => [id, TOLERANCE_NULLE]));
 }
 
-export function comptagesDe<Id extends string>(
-  questions: readonly Id[],
-  valeurs: Readonly<Record<Id, number>>,
-  pieges: Readonly<Record<Id, Readonly<Record<string, number>>>>,
-): Readonly<Record<string, readonly number[]>> {
-  return Object.fromEntries(
-    questions.map((id) => [id, [valeurs[id], ...Object.values(pieges[id])]]),
-  );
-}
-
 export function attendreLaFeuille(
   corrige: CorrigeFeuille,
   calculees: Readonly<Record<string, readonly ValeurFormule[]>>,

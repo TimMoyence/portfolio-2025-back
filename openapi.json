@@ -2176,7 +2176,7 @@
             "description": "Séance d’un autre formateur ; un administrateur peut la lire"
           },
           "404": {
-            "description": "Séance introuvable, ou écran sans classeur réservé (PIECE_JOINTE_INTROUVABLE)"
+            "description": "Séance introuvable, ou écran sans classeur réservé, ou classeur retiré depuis (PIECE_JOINTE_INTROUVABLE)"
           }
         },
         "security": [
@@ -3435,7 +3435,7 @@
             "description": "Participant evince par le formateur, cause dans le champ code du corps : PARTICIPANT_EVINCE"
           },
           "404": {
-            "description": "Écran pas encore projeté au poste, ou dont l’écran corrigé reste caché (ECRAN_NON_SERVI) ; écran sans classeur réservé (PIECE_JOINTE_INTROUVABLE)"
+            "description": "Écran pas encore projeté au poste, ou dont l’écran corrigé reste caché (ECRAN_NON_SERVI) ; écran sans classeur réservé, ou classeur retiré depuis (PIECE_JOINTE_INTROUVABLE)"
           },
           "409": {
             "description": "Classeur portant les réponses d’une activité dont la correction n’est pas encore révélée (PIECE_JOINTE_RETENUE)"
