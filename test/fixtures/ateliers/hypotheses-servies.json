@@ -1,0 +1,39 @@
+{
+  "prompt-grand-public": {
+    "expert": true,
+    "tout-dire": true,
+    "tu-es-sur": true,
+    "exigences": true,
+    "pourboire": true,
+    "reflechis": true
+  },
+  "prompt-decideurs": {
+    "exigences": true,
+    "expert": true,
+    "tout-dire": true,
+    "pourboire": true,
+    "tu-es-sur": true,
+    "reflechis": true
+  },
+  "prompt-developpeurs": {
+    "fini-quand": true,
+    "contexte": true,
+    "questions": true,
+    "approches": true,
+    "tests-ecrits": true
+  },
+  "ia-contredit-ia-decideurs": {
+    "ordre-des-offres": true,
+    "longueur": true,
+    "revoir": true,
+    "fait-par-fait": true,
+    "avis": true
+  },
+  "ia-contredit-ia-developpeurs": {
+    "se-relire": true,
+    "resultat-des-tests": true,
+    "relectrice": true,
+    "ordre": true,
+    "piste": true
+  }
+}

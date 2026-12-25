@@ -1547,6 +1547,77 @@
         ]
       }
     },
+    "/api/v1/portfolio25/ateliers/{formation}/progres": {
+      "post": {
+        "operationId": "ProgresController_compterUnCasRefait",
+        "parameters": [
+          {
+            "name": "formation",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CasRefaitRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Cas refait compté, sans identifiant"
+          },
+          "404": {
+            "description": "Formation inconnue"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "ateliers"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/ateliers/progres": {
+      "get": {
+        "operationId": "ProgresController_lireLesProgres",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProgresDUneFormationDto"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "ateliers"
+        ]
+      }
+    },
     "/api/v1/portfolio25/formations/catalogue/{slug}": {
       "get": {
         "operationId": "FormationsCatalogController_get",
@@ -5772,6 +5843,146 @@
         "required": [
           "langue",
           "reponse"
+        ]
+      },
+      "QuestionServie": {
+        "type": "string",
+        "enum": [
+          "expert",
+          "tout-dire",
+          "tu-es-sur",
+          "exigences",
+          "pourboire",
+          "reflechis",
+          "fini-quand",
+          "contexte",
+          "questions",
+          "approches",
+          "tests-ecrits",
+          "ordre-des-offres",
+          "longueur",
+          "revoir",
+          "fait-par-fait",
+          "avis",
+          "se-relire",
+          "resultat-des-tests",
+          "relectrice",
+          "ordre",
+          "piste"
+        ]
+      },
+      "CasRefaitRequestDto": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/QuestionServie"
+              }
+            ]
+          },
+          "avant": {
+            "type": "boolean",
+            "description": "La première réponse était juste"
+          },
+          "apres": {
+            "type": "boolean",
+            "description": "Le premier essai du cas refait était juste"
+          }
+        },
+        "required": [
+          "question",
+          "avant",
+          "apres"
+        ]
+      },
+      "ProgresDUneQuestionDto": {
+        "type": "object",
+        "properties": {
+          "casRefaits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "avant": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "apres": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "question": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/QuestionServie"
+              }
+            ]
+          }
+        },
+        "required": [
+          "casRefaits",
+          "question"
+        ]
+      },
+      "ProgresDUnAtelierDto": {
+        "type": "object",
+        "properties": {
+          "corrections": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "premier": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "refaire": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "corrections"
+        ]
+      },
+      "ProgresDUneFormationDto": {
+        "type": "object",
+        "properties": {
+          "casRefaits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "avant": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "apres": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "formation": {
+            "type": "string"
+          },
+          "hypotheses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProgresDUneQuestionDto"
+            }
+          },
+          "atelier": {
+            "$ref": "#/components/schemas/ProgresDUnAtelierDto"
+          }
+        },
+        "required": [
+          "casRefaits",
+          "formation",
+          "hypotheses",
+          "atelier"
         ]
       },
       "PieceJointePubliqueResponseDto": {

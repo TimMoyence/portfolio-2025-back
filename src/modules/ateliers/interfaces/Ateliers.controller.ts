@@ -30,7 +30,7 @@ import {
 import { CorrigerUnAtelierRequestDto } from './dto/corriger-un-atelier.request.dto';
 import { EpreuveResponseDto } from './dto/epreuve.response.dto';
 
-const SOIXANTE_PAR_MINUTE = { default: { limit: 60, ttl: 60_000 } };
+export const SOIXANTE_PAR_MINUTE = { default: { limit: 60, ttl: 60_000 } };
 
 @ApiTags('ateliers')
 @ApiNotFoundResponse({ description: 'Atelier inconnu' })

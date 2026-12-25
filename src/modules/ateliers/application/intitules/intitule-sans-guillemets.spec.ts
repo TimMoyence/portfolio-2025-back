@@ -1,5 +1,5 @@
-import { A_VERIFIER } from '../../../../test/helpers/formations/ateliers/citations';
-import { monterLesAteliers } from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
+import { A_VERIFIER } from '../../../../../test/helpers/formations/ateliers/citations';
+import { monterLesAteliers } from '../../../../../test/helpers/formations/ateliers/montage-des-ateliers';
 
 const FR = 'Corrige le panier. Fini quand les tests passent.';
 const EN = 'Fix the cart. Done when the tests pass.';

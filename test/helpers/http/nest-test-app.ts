@@ -76,6 +76,10 @@ export function bootstrapTestApp(
   });
 }
 
+export function derriereUnProxy(app: INestApplication): void {
+  app.getHttpAdapter().getInstance().set('trust proxy', 1);
+}
+
 export function bootstrapTestAppAvecCookies(
   moduleRef: TestingModule,
 ): Promise<INestApplication> {

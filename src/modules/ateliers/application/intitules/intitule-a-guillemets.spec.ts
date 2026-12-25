@@ -1,5 +1,5 @@
-import type { SupportedLocale } from '../../../common/domain/value-objects/LocaleCode';
-import { monterLesAteliers } from '../../../../test/helpers/formations/ateliers/montage-des-ateliers';
+import type { SupportedLocale } from '../../../../common/domain/value-objects/LocaleCode';
+import { monterLesAteliers } from '../../../../../test/helpers/formations/ateliers/montage-des-ateliers';
 
 describe('CON-3 · un intitulé à guillemets repris par le conseil n’est pas à revoir', () => {
   const { avisSurLeConseil } = monterLesAteliers();
