@@ -80,13 +80,21 @@ export const leCorrigeReussitMotPourMot = async (
   });
 };
 
+export const statutsSuccessifs = async (
+  nombre: number,
+  envoi: (rang: number) => Promise<number>,
+): Promise<number[]> => {
+  const statuts: number[] = [];
+  for (let rang = 0; rang < nombre; rang += 1) {
+    statuts.push(await envoi(rang));
+  }
+  return statuts;
+};
+
 export const soixanteAcceptesPuisRefus = async (
   envoi: (rang: number) => Promise<number>,
 ) => {
-  const statuts: number[] = [];
-  for (let rang = 0; rang < 61; rang += 1) {
-    statuts.push(await envoi(rang));
-  }
+  const statuts = await statutsSuccessifs(61, envoi);
 
   expect(new Set(statuts.slice(0, 60))).toEqual(new Set([200]));
   expect(statuts[60]).toBe(429);

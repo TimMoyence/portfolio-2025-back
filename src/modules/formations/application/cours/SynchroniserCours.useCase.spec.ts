@@ -89,4 +89,16 @@ describe('SynchroniserCoursUseCase', () => {
     expect(publication.empreintePubliee).not.toHaveBeenCalled();
     expect(publication.publier).not.toHaveBeenCalled();
   });
+
+  it('retire les cours publiés que le dépôt ne porte plus, et les nomme', async () => {
+    const { publication, sut } = montage();
+    publication.retirerSauf.mockResolvedValue(['b3-01-donnee-brute-decision']);
+
+    const issues = await sut.retirerLesAbsents([contenu]);
+
+    expect(publication.retirerSauf).toHaveBeenCalledWith([contenu.slug]);
+    expect(issues).toEqual([
+      { slug: 'b3-01-donnee-brute-decision', statut: 'retire' },
+    ]);
+  });
 });

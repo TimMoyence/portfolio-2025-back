@@ -33,18 +33,14 @@ import {
   COURS_B2_04,
   COURS_B2_05,
   COURS_B2_06,
-  COURS_B3_01,
   COURS_B1_01,
   COURS_B1_02,
   COURS_B1_03,
-  COURS_B3_02,
   COURS_B2_07,
   COURS_B2_08,
   COURS_B2_09,
   COURS_B1_04,
   COURS_B1_05,
-  COURS_B3_03,
-  COURS_B3_04,
 } from '../../factories/formations/cours/contenus-publies';
 import { prefixeDuCours } from '../../factories/formations/cours/contenus-de-cours.factory';
 import {
@@ -172,12 +168,11 @@ interface AttenduDuCours {
   readonly jalons: number;
   readonly enigmes: number;
   readonly piecesJointes: readonly string[];
-  readonly piecesJointesAuCatalogue: readonly string[];
   readonly classeursReserves: readonly string[];
   readonly intervalleLibre: {
     readonly premier: number;
     readonly dernier: number;
-  } | null;
+  };
 }
 
 function seanceComplete(
@@ -962,17 +957,6 @@ function seanceComplete(
       const jouerRythmeLibre = async (): Promise<void> => {
         const { intervalleLibre } = attendu;
         const libres = [...activitesLibres(cours).keys()];
-        if (intervalleLibre === null) {
-          expect(
-            cours.ecrans
-              .filter(
-                (ecran) =>
-                  libres.includes(ecran.id) && ecran.brique !== 'fp-worked',
-              )
-              .map((ecran) => ecran.id),
-          ).toEqual([]);
-          return;
-        }
         const dedans = cours.ecrans.find(
           (ecran) =>
             libres.includes(ecran.id) &&
@@ -1110,9 +1094,7 @@ function seanceComplete(
             capacite: CAPACITE,
             ecrans: ECRANS_DU_COURS,
             titres: ECRANS_DU_COURS,
-            piecesJointes: piecesJointesDuCours(
-              attendu.piecesJointesAuCatalogue,
-            ),
+            piecesJointes: [],
           });
         },
         DELAI_TEST_MS,
@@ -1708,14 +1690,12 @@ const TRAME_DES_COURS_B2: Pick<
   | 'jalons'
   | 'enigmes'
   | 'piecesJointes'
-  | 'piecesJointesAuCatalogue'
   | 'classeursReserves'
   | 'intervalleLibre'
 > = {
   jalons: 3,
   enigmes: 4,
   piecesJointes: [],
-  piecesJointesAuCatalogue: [],
   classeursReserves: [],
   intervalleLibre: { premier: 1, dernier: 20 },
 };
@@ -1792,22 +1772,6 @@ seanceComplete(COURS_B2_09, {
   enigmes: 0,
 });
 
-seanceComplete(COURS_B3_01, {
-  questionsNotees: 20,
-  cellulesDesFeuilles: [],
-  exerciceEnAvance: 'B3-01-A1-12-EXEMPLE-NETTOYAGE',
-  jalons: 0,
-  enigmes: 0,
-  piecesJointes: [
-    'B3-01-A1-02-COURRIEL',
-    'B3-01-A2-01-VOTE-FAMILLE',
-    'B3-01-A3-02-VOTE-GRAPHIQUE',
-  ],
-  piecesJointesAuCatalogue: ['B3-01-A1-02-COURRIEL'],
-  classeursReserves: ['B3-01-A2-01-VOTE-FAMILLE', 'B3-01-A3-02-VOTE-GRAPHIQUE'],
-  intervalleLibre: { premier: 34, dernier: 34 },
-});
-
 seanceComplete(COURS_B1_01, {
   ...TRAME_DES_COURS_B2,
   questionsNotees: 15,
@@ -1848,59 +1812,4 @@ seanceComplete(COURS_B1_05, {
   cellulesDesFeuilles: [12],
   exerciceEnAvance: 'B1-05-A2-04-EXEMPLE-PRIME',
   enigmes: 0,
-});
-
-seanceComplete(COURS_B3_02, {
-  questionsNotees: 14,
-  cellulesDesFeuilles: [],
-  exerciceEnAvance: 'B3-02-A1-12-EXEMPLE-RECHERCHE',
-  jalons: 0,
-  enigmes: 0,
-  piecesJointes: [
-    'B3-02-A1-02-REPRISE',
-    'B3-02-A1-09-VOTE-RELIER',
-    'B3-02-A2-11-VOTE-GRAPHIQUE',
-    'B3-02-A2-18-FICHE-RECAP-1',
-    'B3-02-A2-19-FICHE-RECAP-2',
-    'B3-02-A3-04-PROMPT-TOUS-ENSEMBLE',
-  ],
-  piecesJointesAuCatalogue: [
-    'B3-02-A1-02-REPRISE',
-    'B3-02-A2-18-FICHE-RECAP-1',
-    'B3-02-A2-19-FICHE-RECAP-2',
-  ],
-  classeursReserves: [
-    'B3-02-A1-09-VOTE-RELIER',
-    'B3-02-A2-11-VOTE-GRAPHIQUE',
-    'B3-02-A3-04-PROMPT-TOUS-ENSEMBLE',
-  ],
-  intervalleLibre: null,
-});
-
-seanceComplete(COURS_B3_03, {
-  questionsNotees: 13,
-  cellulesDesFeuilles: [],
-  exerciceEnAvance: 'B3-03-A1-11-EXEMPLE-STYLE',
-  jalons: 0,
-  enigmes: 0,
-  piecesJointes: ['B3-03-A1-02-ACCROCHE', 'B3-03-A1-03-VOTE-LIGNES-VIDES'],
-  piecesJointesAuCatalogue: ['B3-03-A1-02-ACCROCHE'],
-  classeursReserves: ['B3-03-A1-03-VOTE-LIGNES-VIDES'],
-  intervalleLibre: { premier: 32, dernier: 32 },
-});
-
-seanceComplete(COURS_B3_04, {
-  questionsNotees: 13,
-  cellulesDesFeuilles: [],
-  exerciceEnAvance: 'B3-04-A1-10-EXEMPLE-CHAMPS',
-  jalons: 0,
-  enigmes: 0,
-  piecesJointes: [
-    'B3-04-A1-02-ACCROCHE',
-    'B3-04-A1-03-VOTE-LETTRES',
-    'B3-04-A3-04-ATELIER-ENVOI',
-  ],
-  piecesJointesAuCatalogue: ['B3-04-A1-02-ACCROCHE'],
-  classeursReserves: ['B3-04-A1-03-VOTE-LETTRES', 'B3-04-A3-04-ATELIER-ENVOI'],
-  intervalleLibre: { premier: 27, dernier: 27 },
 });

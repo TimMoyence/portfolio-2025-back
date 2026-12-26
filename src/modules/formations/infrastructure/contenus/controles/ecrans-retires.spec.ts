@@ -34,10 +34,6 @@ const RETIRES: Readonly<Record<string, readonly string[]>> = {
     'B2-06-A4-03-COFFRE-KITS',
     'B2-06-A4-06-BILLET-DE-SORTIE',
   ],
-  'b3-01-donnee-brute-decision': [
-    'B3-01-A3-13-CE-QUI-RESTE-FLOU',
-    'B3-01-A3-14-BILLET-DE-SORTIE',
-  ],
 };
 
 const SANS_MINI_SITUATION: readonly string[] = [

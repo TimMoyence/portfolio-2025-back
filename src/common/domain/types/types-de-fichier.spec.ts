@@ -1,22 +1,12 @@
-import { NOM_SERVI, nomServi } from './types-de-fichier';
+import { NOM_SERVI } from './types-de-fichier';
 
-const EMPREINTE =
-  '0c1d2e3f4a5b6c7d8e9f00112233445566778899aabbccddeeff001122334455';
 const servi = new RegExp(`^${NOM_SERVI}$`);
 
-describe('nomServi', () => {
-  it('suffixe la base des huit premiers caractères de l’empreinte, puis de l’extension', () => {
-    expect(nomServi('B3-03_note_comite', EMPREINTE, 'txt')).toBe(
-      'B3-03_note_comite.0c1d2e3f.txt',
-    );
-  });
-
+describe('NOM_SERVI', () => {
   it.each(['xlsx', 'csv', 'pdf', 'txt'] as const)(
-    'écrit un nom %s que le motif servi reconnaît',
+    'reconnaît un nom %s suffixé de huit caractères d’empreinte',
     (extension) => {
-      expect(servi.test(nomServi('B1-03_ventes', EMPREINTE, extension))).toBe(
-        true,
-      );
+      expect(servi.test(`B1-03_ventes.0c1d2e3f.${extension}`)).toBe(true);
     },
   );
 

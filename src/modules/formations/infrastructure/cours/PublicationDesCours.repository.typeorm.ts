@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { EntityManager, Repository } from 'typeorm';
+import { EntityManager, In, Not, Repository } from 'typeorm';
 import { enTransactionSousVerrou } from '../../../../common/infrastructure/typeorm/verrou-de-transaction';
 import {
   DIFFUSION_PAR_DEFAUT,
@@ -100,6 +100,15 @@ export class PublicationDesCoursRepositoryTypeORM implements IPublicationDesCour
         return version;
       },
     );
+  }
+
+  async retirerSauf(slugs: readonly string[]): Promise<readonly string[]> {
+    const publications = this.repo.manager.getRepository(
+      FormationCoursePublicationEntity,
+    );
+    const absents = await publications.findBy({ slug: Not(In([...slugs])) });
+    await publications.remove(absents);
+    return absents.map(({ slug }) => slug);
   }
 
   private async versionPubliee(

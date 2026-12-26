@@ -1,4 +1,4 @@
-import { COURS_B3_01_SERVI } from '../../../../../test/helpers/formations/b3/b3-01/cours-servi';
+import { buildCoursAuCahierDeRegles } from '../../../../../test/factories/formations/cours-temoins/cours-de-relecture.factory';
 import {
   buildCoursAuTirageEnErreur,
   buildCoursDeTest,
@@ -588,7 +588,7 @@ describe('buildRapportSession', () => {
 
     it('rend à chaque participant ses seules réponses libres, dans l’ordre des écrans puis des activités du cours', () => {
       const rapport = rapportDe({
-        cours: COURS_B3_01_SERVI,
+        cours: buildCoursAuCahierDeRegles(),
         participants: deuxParticipants(),
         reponsesLibres: [
           libre('p1', FLOU, 'b3-01-a3-flou:ce-qui-reste-flou'),
@@ -620,7 +620,7 @@ describe('buildRapportSession', () => {
     });
 
     it('classe une écriture hors des activités libres, comme une tentative de défi, au rang de son écran', () => {
-      const activites = activitesRenduesAP1(COURS_B3_01_SERVI, [
+      const activites = activitesRenduesAP1(buildCoursAuCahierDeRegles(), [
         libre('p1', FLOU, 'b3-01-a3-flou:ce-qui-reste-flou'),
         libre('p1', 'B3-01-A2-01-VOTE-FAMILLE', 'defi-de-l-ecran'),
         libre('p1', CAHIER, 'b3-01-a3-regles:regle-visualiser'),

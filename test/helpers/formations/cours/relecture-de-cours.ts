@@ -17,7 +17,6 @@ import {
   sansEspacesNiMoinsTypographiques,
   sansEspacesTypographiques,
 } from '../../../../src/common/domain/texte/nettoyage/sans-espaces-typographiques';
-import { corrigeDeFeuille, ecranDuContenu } from './fiche-de-cours';
 import { solutionsNumeriques } from './lecture-de-cours';
 import { arrondi } from '../../../../src/common/domain/nombres/arrondi';
 
@@ -81,28 +80,6 @@ export function valeursDevoileesAvantLeurEcran(cours: Cours): string[] {
           ),
       );
   });
-}
-
-export function colonnesVidesDeLaFeuille(
-  contenu: ContenuDeCours,
-  cours: Cours,
-  screenId: string,
-  feuille: string,
-): string[] {
-  const ecran = ecranDuContenu(contenu, screenId);
-  if (ecran.brique !== 'fp-sheet') {
-    throw new Error(`${screenId} n’est plus un tableur`);
-  }
-  const { plan } = ecran.proprietes;
-  const references = [
-    ...Object.keys(plan.cellules),
-    ...corrigeDeFeuille(cours, feuille).attendus.map(
-      ({ reference }) => reference,
-    ),
-  ];
-  return Array.from({ length: plan.colonnes }, (_, rang) =>
-    String.fromCodePoint(65 + rang),
-  ).filter((colonne) => !references.some((nom) => nom.startsWith(colonne)));
 }
 
 const SIGNE_EGAL_DE_FORMULE = /(?<=^|[\s«(])=(?=\S)/gu;
@@ -250,8 +227,6 @@ function contientLaValeur(texte: string, valeur: number | string): boolean {
 }
 
 const PLUS_GRAND_REPERE_DESSINE = 9;
-
-export const CORRESPONDANCE = /^\S.* → \S.*$/u;
 
 export function solutionsDansLesTextes(
   cours: Cours,

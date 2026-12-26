@@ -301,6 +301,14 @@ export class PieceJointeIntrouvableError extends ResourceNotFoundError {
   }
 }
 
+export class ClasseurIndisponibleError extends ResourceNotFoundError {
+  readonly code: CodeDErreur = 'PIECE_JOINTE_INTROUVABLE';
+
+  constructor(nom: string) {
+    super(`Le classeur ${nom} n’est plus disponible.`);
+  }
+}
+
 export class PieceJointeRetenueError extends ResourceConflictError {
   readonly code: CodeDErreur = 'PIECE_JOINTE_RETENUE';
 

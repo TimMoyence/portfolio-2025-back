@@ -4,7 +4,10 @@ import {
   Logger,
   type OnApplicationBootstrap,
 } from '@nestjs/common';
-import { SynchroniserCoursUseCase } from '../../application/cours/SynchroniserCours.useCase';
+import {
+  type IssueDeSynchronisation,
+  SynchroniserCoursUseCase,
+} from '../../application/cours/SynchroniserCours.useCase';
 import type { ContenuAPublier } from '../../domain/cours/stockage/CoursStocke';
 import { CONTENUS_DES_COURS } from '../../domain/token';
 
@@ -19,20 +22,36 @@ export class SynchronisationAuDemarrageService implements OnApplicationBootstrap
   ) {}
 
   async onApplicationBootstrap(): Promise<void> {
-    try {
-      await this.publierLesCoursDuDepot();
-    } catch (erreur) {
-      const cause =
-        erreur instanceof Error ? erreur : new Error(String(erreur));
-      this.logger.error(
-        `Synchronisation des cours refusée, aucun cours publié (${this.contenus.map(({ slug }) => slug).join(', ')}) : ${cause.message}`,
-        cause.stack ?? cause.message,
+    const publies = await this.journaliser(
+      `Synchronisation des cours refusée, aucun cours publié (${this.contenus.map(({ slug }) => slug).join(', ')})`,
+      () => this.synchroniser.execute(this.contenus),
+    );
+    if (publies) {
+      await this.journaliser('Retrait des cours absents du dépôt échoué', () =>
+        this.synchroniser.retirerLesAbsents(this.contenus),
       );
     }
   }
 
-  private async publierLesCoursDuDepot(): Promise<void> {
-    const issues = await this.synchroniser.execute(this.contenus);
+  private async journaliser(
+    echec: string,
+    etape: () => Promise<readonly IssueDeSynchronisation[]>,
+  ): Promise<boolean> {
+    try {
+      this.dire(await etape());
+      return true;
+    } catch (erreur) {
+      const cause =
+        erreur instanceof Error ? erreur : new Error(String(erreur));
+      this.logger.error(
+        `${echec} : ${cause.message}`,
+        cause.stack ?? cause.message,
+      );
+      return false;
+    }
+  }
+
+  private dire(issues: readonly IssueDeSynchronisation[]): void {
     for (const issue of issues) {
       switch (issue.statut) {
         case 'publie':
@@ -42,6 +61,9 @@ export class SynchronisationAuDemarrageService implements OnApplicationBootstrap
           break;
         case 'a-jour':
           this.logger.log(`Cours ${issue.slug} déjà à jour`);
+          break;
+        case 'retire':
+          this.logger.log(`Cours ${issue.slug} retiré, ses séances restent`);
           break;
         case 'echec':
           this.logger.error(
