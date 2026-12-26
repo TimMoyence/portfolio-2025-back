@@ -90,7 +90,7 @@ describe('PRG-2 · seul l’administrateur lit l’avant et l’après', () => {
     expect((await progresDe(FORMATION))?.atelier).toEqual({ corrections: 1 });
   });
 
-  it('sert une formation sans hypothèse avec ses seuls ateliers', async () => {
+  it('sert une formation à cas réel sans cas refait avec ses seuls ateliers', async () => {
     comptes.ateliers = [
       {
         atelier: 'prouver-son-code-avec-une-ia',
@@ -109,7 +109,11 @@ describe('PRG-2 · seul l’administrateur lit l’avant et l’après', () => {
     expect(await progresDe('prouver-son-code-avec-une-ia')).toEqual({
       formation: 'prouver-son-code-avec-une-ia',
       casRefaits: 0,
-      hypotheses: [],
+      hypotheses: [
+        { question: 'exemple-attendu', casRefaits: 0 },
+        { question: 'rouge-d-abord', casRefaits: 0 },
+        { question: 'sortie-montree', casRefaits: 0 },
+      ],
       atelier: { corrections: 2, premier: 75, refaire: 80 },
     });
   });

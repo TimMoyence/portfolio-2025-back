@@ -38,7 +38,11 @@ describe('PRG-2 · la part juste, en pourcentage entier', () => {
     expect(premiere).toEqual({
       formation: 'automatiser-avec-ia',
       casRefaits: 0,
-      hypotheses: [],
+      hypotheses: [
+        { question: 'regle-verifiable', casRefaits: 0 },
+        { question: 'place-du-doute', casRefaits: 0 },
+        { question: 'consigne-cachee', casRefaits: 0 },
+      ],
       atelier: { corrections: 0 },
     });
   });

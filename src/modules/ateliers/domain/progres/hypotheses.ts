@@ -1,4 +1,15 @@
 export const HYPOTHESES = {
+  'automatiser-avec-ia': [
+    'regle-verifiable',
+    'place-du-doute',
+    'consigne-cachee',
+  ],
+  'audit-seo-diy': ['peu-montree', 'mal-placee', 'peu-choisie'],
+  'prouver-son-code-avec-une-ia': [
+    'exemple-attendu',
+    'rouge-d-abord',
+    'sortie-montree',
+  ],
   'prompt-grand-public': [
     'expert',
     'tout-dire',

@@ -62,6 +62,24 @@ describeDb('PRG-1 · un cas refait ajoute un avant et un après', () => {
     expect(await lignes()).toMatchObject([{ essais: 1, avant: 1, apres: 0 }]);
   });
 
+  it('PRG-5 · une question d’un cas réel se compte', async () => {
+    const formation = 'prouver-son-code-avec-une-ia';
+    const question = 'rouge-d-abord';
+
+    await envoyer(formation, { ...CAS_REFAIT, question }).expect(204);
+
+    expect(await lignes()).toEqual([
+      {
+        jour: '2026-12-20',
+        formation,
+        question,
+        essais: 1,
+        avant: 0,
+        apres: 1,
+      },
+    ]);
+  });
+
   it('n’en perd aucun quand ils arrivent ensemble', async () => {
     await Promise.all(
       Array.from({ length: 12 }, () => envoyer(FORMATION).expect(204)),
@@ -87,7 +105,18 @@ describeDb('PRG-1 · un cas refait ajoute un avant et un après', () => {
       { ...CAS_REFAIT, question: 'fini-quand' },
       400,
     ],
-    ['formation sans hypothèse', 'automatiser-avec-ia', CAS_REFAIT, 400],
+    [
+      'question générale sur un cas réel',
+      'automatiser-avec-ia',
+      CAS_REFAIT,
+      400,
+    ],
+    [
+      'question d’un autre cas réel',
+      'audit-seo-diy',
+      { ...CAS_REFAIT, question: 'rouge-d-abord' },
+      400,
+    ],
     ['question inconnue', FORMATION, { ...CAS_REFAIT, question: 'autre' }, 400],
     ['avant absent', FORMATION, { question: 'expert', apres: true }, 400],
     ['avant null', FORMATION, { ...CAS_REFAIT, avant: null }, 400],
@@ -109,12 +138,12 @@ describeDb('PRG-1 · un cas refait ajoute un avant et un après', () => {
     },
   );
 
-  it('livre au front cinq formations et vingt-sept questions', () => {
+  it('livre au front huit formations et trente-six questions', () => {
     const livrees = Object.values(hypothesesLivrees());
 
-    expect(livrees).toHaveLength(5);
+    expect(livrees).toHaveLength(8);
     expect(livrees.flatMap((questions) => Object.keys(questions))).toHaveLength(
-      27,
+      36,
     );
   });
 
