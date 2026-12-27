@@ -134,6 +134,7 @@ const mediaCatalogue = z
     date: texte,
     licence: texte,
     attribution: texte,
+    nombres: z.array(texte).optional(),
   })
   .strict() satisfies z.ZodType<MediaCatalogue>;
 

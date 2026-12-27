@@ -8,22 +8,25 @@ import { COURS_B2_09 } from '../../b2/b2-09/b2-09.cours';
 import { CONTENUS } from '../../index';
 
 describe.each([
-  ['B2-08', COURS_B2_08],
-  ['B2-09', COURS_B2_09],
-] as const)('PUB-01 · le %s est publié et livré au front', (_code, contenu) => {
-  const servi = CONTENUS.find(({ slug }) => slug === contenu.slug);
+  ['B2-08', COURS_B2_08, 28],
+  ['B2-09', COURS_B2_09, 40],
+] as const)(
+  'PUB-01 · le %s est publié et livré au front',
+  (_code, contenu, ecrans) => {
+    const servi = CONTENUS.find(({ slug }) => slug === contenu.slug);
 
-  it('le sert parmi les contenus synchronisés, typographié pour la publication', () => {
-    expect(servi).toEqual(typographierEnProfondeur(contenu));
-  });
+    it('le sert parmi les contenus synchronisés, typographié pour la publication', () => {
+      expect(servi).toEqual(typographierEnProfondeur(contenu));
+    });
 
-  it('livre au front son instantané, empreinte comprise, avec ses quarante écrans', () => {
-    if (servi === undefined) {
-      throw new Error(`${contenu.slug} absent des contenus synchronisés`);
-    }
-    const livre = lireLInstantane(servi);
+    it('livre au front son instantané, empreinte comprise, avec tous ses écrans', () => {
+      if (servi === undefined) {
+        throw new Error(`${contenu.slug} absent des contenus synchronisés`);
+      }
+      const livre = lireLInstantane(servi);
 
-    expect(livre.empreinte).toBe(construireLInstantane(servi).empreinte);
-    expect(livre.catalogue.ecrans).toHaveLength(40);
-  });
-});
+      expect(livre.empreinte).toBe(construireLInstantane(servi).empreinte);
+      expect(livre.catalogue.ecrans).toHaveLength(ecrans);
+    });
+  },
+);

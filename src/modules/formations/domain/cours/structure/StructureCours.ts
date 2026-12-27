@@ -29,6 +29,7 @@ import {
   controlerMiniSituation,
   controlerTempsDesExercices,
 } from './gabarit/StructureGabarit';
+import { controlerEssayerComprendreRefaire } from './gabarit/EssayerComprendreRefaire';
 import { tirer } from '../tirage/Tirage';
 
 export const REGLES_STRUCTURE = [
@@ -55,6 +56,7 @@ export const REGLES_STRUCTURE = [
   'gabarit-cycle',
   'gabarit-temps-exercice',
   'gabarit-mini-situation',
+  'gabarit-notions',
 ] as const;
 
 type RegleStructure = (typeof REGLES_STRUCTURE)[number];
@@ -866,7 +868,7 @@ function auxGabarits(
       : [];
 }
 
-const GABARITS_A_CYCLE: readonly Gabarit[] = ['v3', 'b3'];
+const GABARITS_A_CYCLE: readonly Gabarit[] = ['v3', 'b3', 'v4'];
 
 const REGLES: readonly Regle[] = [
   { id: 'exposition-continue', controler: controlerExposition },
@@ -906,6 +908,10 @@ const REGLES: readonly Regle[] = [
   {
     id: 'gabarit-mini-situation',
     controler: auxGabarits(['v3'], controlerMiniSituation),
+  },
+  {
+    id: 'gabarit-notions',
+    controler: auxGabarits(['v4'], controlerEssayerComprendreRefaire),
   },
 ];
 

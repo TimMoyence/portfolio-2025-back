@@ -1756,9 +1756,10 @@ seanceComplete(COURS_B2_07, {
 
 seanceComplete(COURS_B2_08, {
   ...TRAME_DES_COURS_B2,
-  questionsNotees: 19,
+  questionsNotees: 22,
   cellulesDesFeuilles: [11],
-  exerciceEnAvance: 'B2-08-A2-05-EXEMPLE-PRODUIT',
+  exerciceEnAvance: 'B2-08-A2-05-EXEMPLE',
+  jalons: 0,
   enigmes: 0,
 });
 

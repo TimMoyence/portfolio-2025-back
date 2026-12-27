@@ -74,6 +74,7 @@ describe('verifierStructure', () => {
       'gabarit-cycle',
       'gabarit-temps-exercice',
       'gabarit-mini-situation',
+      'gabarit-notions',
     ]);
   });
 

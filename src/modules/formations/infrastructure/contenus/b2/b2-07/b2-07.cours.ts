@@ -67,7 +67,7 @@ const DOSSIER_DES_ILLUSTRATIONS = '/assets/cours/b2-07/v1';
 
 const pourComprendre = moteur.pourComprendreDans(DOSSIER_DES_ILLUSTRATIONS);
 
-export const VELO_SUR_LA_COLLINE = {
+const VELO_SUR_LA_COLLINE = {
   fichier: 'velo-sur-la-colline.webp',
   imageAlt:
     'Une colline vue de côté et trois fois le même enfant à vélo : il monte en pédalant fort, flèche verte +, roule à plat au sommet, trait bleu 0, puis descend, flèche rouge −. Sous chaque roue, un petit segment suit la pente.',

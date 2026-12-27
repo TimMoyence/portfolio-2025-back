@@ -17,7 +17,7 @@ const TITRE_EN_MAJUSCULE = /^(?:\p{Lu}|ln\b)/u;
 
 const COURS = [
   ['B2-07', COURS_B2_07, 12],
-  ['B2-08', COURS_B2_08, 8],
+  ['B2-08', COURS_B2_08, 2],
   ['B2-09', COURS_B2_09, 8],
   ['B1-03', COURS_B1_03, 5],
   ['B1-04', COURS_B1_04, 5],

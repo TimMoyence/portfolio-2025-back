@@ -4,10 +4,15 @@ import { estInteractif, presentationDe, questionsDe } from '../Cours';
 import { correctionsDe } from '../../correction/Corrections';
 import type { Manquement } from '../../confidentialite/GardeConfidentialite';
 
-const ECRANS_MAXIMUM_DU_GABARIT = 40;
+const ECRANS_MAXIMUM_DU_GABARIT: Readonly<Record<Gabarit, number>> = {
+  v3: 40,
+  b3: 40,
+  v4: 28,
+};
 const MINUTES_MAXIMUM_DU_GABARIT: Readonly<Record<Gabarit, number>> = {
   v3: 180,
   b3: 180,
+  v4: 135,
 };
 const BRIQUES_HORS_CYCLE: readonly string[] = [
   'fp-recall',
@@ -50,10 +55,11 @@ function tempsDe(ecran: Ecran): Temps | null {
 export function controlerBudget(cours: Cours): readonly Manquement[] {
   const gabarit = cours.gabarit ?? 'v3';
   const minutesMaximum = MINUTES_MAXIMUM_DU_GABARIT[gabarit];
+  const ecransMaximum = ECRANS_MAXIMUM_DU_GABARIT[gabarit];
   const ecrans = cours.ecrans.length;
   const exces = [
-    ...(ecrans > ECRANS_MAXIMUM_DU_GABARIT
-      ? [`${ecrans} écrans pour ${ECRANS_MAXIMUM_DU_GABARIT} au plus`]
+    ...(ecrans > ecransMaximum
+      ? [`${ecrans} écrans pour ${ecransMaximum} au plus`]
       : []),
     ...(cours.dureeMinutes > minutesMaximum
       ? [

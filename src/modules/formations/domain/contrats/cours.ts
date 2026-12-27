@@ -193,6 +193,7 @@ export interface MediaCatalogue {
   readonly date: string;
   readonly licence: string;
   readonly attribution: string;
+  readonly nombres?: readonly string[];
 }
 
 export interface Cours extends Omit<CoursActuel, 'ecrans'> {

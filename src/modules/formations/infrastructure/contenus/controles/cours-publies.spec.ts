@@ -36,6 +36,16 @@ describe('B3R-2 · quatorze cours, tous de BTS', () => {
     );
   });
 
+  it('ne laisse à l’ancien gabarit que les cours déjà donnés et ceux dont la refonte suit', () => {
+    expect(
+      new Set(
+        CONTENUS.filter(({ gabarit }) => gabarit !== 'v4').map(({ slug }) =>
+          slug.slice(0, 5),
+        ),
+      ),
+    ).toEqual(new Set(COURS_DE_BTS.filter((code) => code !== 'b2-08')));
+  });
+
   it('garde un instantané par cours publié, aucun autre', () => {
     expect(new Set(instantanesLivres())).toEqual(new Set(COURS_DE_BTS));
   });
