@@ -1,8 +1,8 @@
 import { buildCoursDuContenu } from '../../../../../../../test/factories/formations/cours/contenus-de-cours.factory';
 import * as feuille from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
 import * as fiche from '../../../../../../../test/helpers/formations/cours/fiche-de-cours';
+import * as relecture from '../../../../../../../test/helpers/formations/cours/relecture-des-reponses';
 import { nombreFrancais } from '../../../../../../common/domain/nombres/ecriture-francaise';
-import { cueillirDansArbre } from '../../../../domain/cours/confidentialite/ArbreDeValeurs';
 import { COURS_B2_09 } from './b2-09.cours';
 
 const COURS = buildCoursDuContenu(COURS_B2_09);
@@ -19,71 +19,6 @@ const choixDe = (id: string): string[] =>
   VOTES.filter((vote) => vote.id === id)
     .flatMap(({ options }) => options)
     .map(({ libelle }) => libelle);
-
-const NOMBRE = String.raw`(?:\d{1,3}(?: \d{3})+|\d+(?:,\d+)?)`;
-const CALCUL = `${NOMBRE}(?: [+−×÷] ${NOMBRE})*`;
-const CALCUL_AVANT = new RegExp(`(?<![\\d,])${CALCUL}$`, 'u');
-const CALCUL_APRES = new RegExp(`^${CALCUL}(?![\\d,])`, 'u');
-const OPERATEUR = /[+−×÷]/u;
-
-const lire = (nombre: string): number =>
-  Number(nombre.replaceAll(' ', '').replace(',', '.'));
-
-const enchainer = (
-  morceaux: readonly string[],
-  valeur: (morceau: string) => number,
-  operations: Readonly<Record<string, (a: number, b: number) => number>>,
-): number =>
-  morceaux
-    .slice(1)
-    .reduce(
-      (total, morceau) =>
-        operations[morceau[0]](total, valeur(morceau.slice(2))),
-      valeur(morceaux[0]),
-    );
-
-const produit = (terme: string): number =>
-  enchainer(terme.split(/ (?=[×÷] )/u), lire, {
-    '×': (a, b) => a * b,
-    '÷': (a, b) => a / b,
-  });
-
-const valeurDe = (calcul: string): number =>
-  enchainer(calcul.split(/ (?=[+−] )/u), produit, {
-    '+': (a, b) => a + b,
-    '−': (a, b) => a - b,
-  });
-
-const precisionDe = (nombre: string): number =>
-  10 ** -(nombre.split(',')[1]?.length ?? 0) / 2;
-
-function egalitesDe(texte: string): { ecrite: string; juste: boolean }[] {
-  return [...texte.matchAll(/ ([=≈]) /gu)].flatMap(({ index, 1: signe }) => {
-    const debut = texte.slice(0, index);
-    const suite = texte.slice(index + 3);
-    const gauche = CALCUL_AVANT.exec(debut)?.[0];
-    const droite = CALCUL_APRES.exec(suite)?.[0];
-    if (gauche === undefined || droite === undefined) {
-      return [];
-    }
-    const avant = debut.slice(0, -gauche.length).trimEnd().slice(-1);
-    const apres = suite.slice(droite.length).trimStart().slice(0, 1);
-    if (
-      OPERATEUR.test(avant) ||
-      OPERATEUR.test(apres) ||
-      !OPERATEUR.test(gauche + droite)
-    ) {
-      return [];
-    }
-    const ecart = Math.abs(valeurDe(gauche) - valeurDe(droite));
-    return [
-      {
-        ecrite: `${gauche} ${signe} ${droite}`,
-        juste: ecart <= (signe === '=' ? 0 : precisionDe(droite)) + 1e-9,
-      },
-    ];
-  });
-}
 
 const boutique = { lettre: 0.4, achat: 0.55, achatSinon: 0.2 };
 const salon = {
@@ -362,16 +297,7 @@ describe('B209-1 · le cours se recalcule', () => {
   });
 
   it('recalcule chaque égalité écrite dans le cours', () => {
-    const egalites = cueillirDansArbre(
-      { ecrans: COURS_B2_09.ecrans },
-      (_, element) =>
-        typeof element === 'string' ? egalitesDe(element) : null,
-    );
-
-    expect(egalites.length).toBeGreaterThan(40);
-    expect(
-      egalites.filter(({ juste }) => !juste).map(({ ecrite }) => ecrite),
-    ).toEqual([]);
+    relecture.attendreDesEgalitesJustes(COURS_B2_09, 41);
   });
 
   it.each(DONNEES_DES_ECRANS)(
@@ -468,13 +394,11 @@ describe('B209-1 · le cours se recalcule', () => {
   });
 
   it('juge chaque question à choix, énoncé et bonne réponse', () => {
-    expect(new Set(VOTES.map(({ id }) => id))).toEqual(
-      new Set([...Object.keys(JUGEMENTS), ...Object.keys(OUVERTURES)]),
+    relecture.attendreLesJugements(
+      COURS_B2_09,
+      JUGEMENTS,
+      Object.keys(OUVERTURES),
     );
-    for (const [id, [enonce, juste]] of Object.entries(JUGEMENTS)) {
-      expect(VOTES.find((vote) => vote.id === id)?.enonce).toContain(enonce);
-      expect(justeDe(id)).toEqual([juste]);
-    }
   });
 
   it('recalcule les choix chiffrés des votes d’ouverture, chacun avec sa confusion', () => {
@@ -500,7 +424,7 @@ describe('B209-1 · le cours se recalcule', () => {
     const { branches, description } = feuille.proprietesV2(COURS_B2_09, id);
     const ecrits = String(description).match(/\d,\d+/gu) ?? [];
 
-    expect(ecrits.map(lire)).toEqual(
+    expect(ecrits.map(relecture.lireLeNombre)).toEqual(
       nombresDeLArbre(branches as readonly Branche[]),
     );
   });
@@ -526,7 +450,7 @@ describe('B209-1 · le cours se recalcule', () => {
     const valeurs = Object.fromEntries(
       choixDe('b2-09-a3-formule').map((choix) => [
         choix,
-        valeurDe(choix.replace('P(D) = ', '')),
+        relecture.valeurDuCalcul(choix.replace('P(D) = ', '')),
       ]),
     );
     const [juste] = justeDe('b2-09-a3-formule');
