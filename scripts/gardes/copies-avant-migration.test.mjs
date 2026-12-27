@@ -12,8 +12,9 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { RACINE } from '../lib/racine.mjs';
 
-const COMPOSE = join(import.meta.dirname, '../../deploy/compose.yaml');
+const COMPOSE = join(RACINE, 'deploy/compose.yaml');
 const JOUR_MS = 24 * 60 * 60 * 1000;
 
 const serviceDuMenage = () => {
