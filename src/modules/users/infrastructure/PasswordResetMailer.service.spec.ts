@@ -73,6 +73,10 @@ describe('PasswordResetMailerService', () => {
           user: DEFAULT_SMTP_ENV.SMTP_USER,
           pass: DEFAULT_SMTP_ENV.SMTP_PASS,
         },
+        dnsTimeout: 30_000,
+        connectionTimeout: 30_000,
+        greetingTimeout: 30_000,
+        socketTimeout: 120_000,
       });
     });
 
