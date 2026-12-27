@@ -149,7 +149,7 @@ export const ACTE_4: moteur.Acte = [
       {
         title: 'Coût du crédit',
         description: 'Combien coûte l’emprunt ?',
-        back: 'n × a − C, ou la somme des intérêts. Le total remboursé n’est pas le coût.',
+        back: 'n × a − C, ou la somme des intérêts, à quelques centimes près. Le total remboursé n’est pas le coût.',
       },
       {
         title: 'VPM',

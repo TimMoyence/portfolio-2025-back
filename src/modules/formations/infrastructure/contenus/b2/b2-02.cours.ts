@@ -967,7 +967,7 @@ const ACTE_2: moteur.Acte = [
           id: 'b2-02-a2-ecarts-point-moyen',
           intitule: 'Les écarts au point moyen',
           consignes: [
-            'Rappel de l’exercice 2 : x̄ = 3,5 et ȳ = 718 k€.',
+            'Reprenez x̄ et ȳ, trouvés à l’exercice 2.',
             'Pour chaque année, écrivez l’écart du rang à x̄, puis l’écart du chiffre d’affaires à ȳ.',
             'Comparez les signes des deux écarts sur chaque ligne.',
           ],
@@ -1127,16 +1127,30 @@ const ACTE_3: moteur.Acte = [
       ],
     },
   ),
-  illustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-02-A3-02-ILLUSTRATION-DROITE',
       titre: 'Illustration : la droite de la boutique',
       concepts: ['ajustement-affine'],
     },
+    'scatter',
     {
-      fichier: 'boutique-droite-moindres-carres.webp',
-      imageAlt:
-        'Schéma de la droite des moindres carrés de la boutique. Pente a = 5 ÷ 2 = 2,5 ; ordonnée à l’origine b = 6 − 2,5 × 2 = 1 ; équation y = 2,5x + 1. Contrôle par le point moyen : 2,5 × 2 + 1 = 6, la droite passe par G(2 ; 6). Écarts verticaux des points à la droite : +0,5, −1 et +0,5, dont la somme des carrés vaut 1,5, la plus petite possible.',
+      title: 'La droite de la boutique',
+      xLabel: 'Rang de l’année',
+      yLabel: 'Chiffre d’affaires (milliers d’euros)',
+      xRange: [0, 4],
+      yRange: [0, 12],
+      points: [
+        { x: 1, y: 4, label: '4' },
+        { x: 2, y: 5, label: '5' },
+        { x: 3, y: 9, label: '9' },
+      ],
+      meanPoint: { x: 2, y: 6 },
+      line: { slope: 2.5, intercept: 1, label: 'y = 2,5x + 1' },
+      reading:
+        'Écarts verticaux à la droite : + 0,5, − 1 et + 0,5. La somme de leurs carrés vaut 1,5, la plus petite possible.',
+      description:
+        'Trois points, un par année : 4, 5 et 9 milliers d’euros aux rangs 1, 2 et 3. La droite y = 2,5x + 1 monte entre les points et passe par le point moyen G(2 ; 6).',
     },
     'Faire lire les trois écarts verticaux : la droite passe entre les points, aucune autre ne rend la somme de leurs carrés plus petite.',
   ),
@@ -1189,16 +1203,31 @@ const ACTE_3: moteur.Acte = [
       ],
     },
   ),
-  illustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-02-A3-02-ILLUSTRATION-PREVOIR',
       titre: 'Illustration : la boutique en 2026, puis le seuil de 18',
       concepts: ['prevision'],
     },
+    'scatter',
     {
-      fichier: 'boutique-prevision-seuil.webp',
-      imageAlt:
-        'Schéma de la prévision de la boutique avec y = 2,5x + 1. L’année 2026 a le rang 5 : 2,5 × 5 + 1 = 13,5 milliers d’euros. Remplacer x par 2026 donnerait 5 066, un résultat absurde : x est le rang, jamais l’année. Seuil de 18 milliers d’euros : 2,5x + 1 ≥ 18 donne x ≥ 6,8 ; le rang 6 donne 16, sous le seuil, donc le seuil est atteint au rang 7, soit en 2028.',
+      title: 'La boutique en 2026, puis le seuil de 18',
+      xLabel: 'Rang de l’année (1 pour 2022)',
+      yLabel: 'Chiffre d’affaires (milliers d’euros)',
+      xRange: [0, 8],
+      yRange: [0, 22],
+      points: [
+        { x: 1, y: 4 },
+        { x: 2, y: 5 },
+        { x: 3, y: 9 },
+        { x: 5, y: 13.5, label: '2026 : 13,5' },
+        { x: 7, y: 18.5, label: '2028 : 18,5' },
+      ],
+      line: { slope: 2.5, intercept: 1, label: 'y = 2,5x + 1' },
+      reading:
+        'Rang 5 : 13,5 prévus. Seuil de 18 : x ≥ 6,8, donc rang 7, soit 2028, où la droite donne 18,5 ; au rang 6, elle ne donne que 16.',
+      description:
+        'Trois années observées, aux rangs 1, 2 et 3, puis deux prévisions posées sur la même droite y = 2,5x + 1 : 13,5 au rang 5 et 18,5 au rang 7.',
     },
     'Faire dire pourquoi on prend le rang 7 et non 6,8 : une année est un rang entier, on arrondit à l’entier supérieur.',
   ),
@@ -1575,7 +1604,7 @@ const ACTE_4: moteur.Acte = [
               id: 'b2-02-a4-e1-prevision',
               intitule: 'La prévision de fin 2025 (2 points)',
               enonce:
-                'Avec la droite y = 3,51x + 7,21, quel nombre d’abonnements à la fibre prévoir pour fin 2025, en millions ? Arrondir au centième.',
+                'Avec la droite trouvée au tableur, coefficients arrondis au centième, quel nombre d’abonnements à la fibre prévoir pour fin 2025, en millions ? Arrondir au centième.',
               indice: 'Remplacez x par le rang de l’année, pas par l’année.',
             },
             {
@@ -1912,12 +1941,6 @@ const ILLUSTRATIONS = [
   ['M2', 'deux-clients-meme-moyenne.webp', 'Deux clients, même moyenne'],
   ['M3', 'boutique-nuage-point-moyen.webp', 'Une boutique, trois années'],
   ['M4', 'boutique-coefficient-r.webp', 'r de la boutique, à la main'],
-  ['M5', 'boutique-droite-moindres-carres.webp', 'La droite de la boutique'],
-  [
-    'M6',
-    'boutique-prevision-seuil.webp',
-    'La boutique en 2026, puis le seuil de 18',
-  ],
 ] as const;
 
 const MEDIAS = moteur.mediasDesIllustrations(

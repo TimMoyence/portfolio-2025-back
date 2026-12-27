@@ -216,13 +216,18 @@ describe('le plan de tableau servi au sujet', () => {
       capital: amortissement?.lignes.map(
         ({ valeurs }) => valeurs.capital.valeur,
       ),
-      annuites: amortissement?.totaux.annuite.valeur,
+      totauxASaisir: Object.entries(amortissement?.totaux ?? {}).map(
+        ([cle, { valeur }]) => [cle, valeur],
+      ),
     }).toEqual({
       taux: { taux: { valeur: 4, affichage: '4' } },
       sommeDesTaux: `4,00${INSECABLE}%`,
       prix: ['—', '—', '—', '—'],
       capital: [60000, null, null, null, null],
-      annuites: 67388.15,
+      totauxASaisir: [
+        ['interets', null],
+        ['amortissement', null],
+      ],
     });
   });
 });

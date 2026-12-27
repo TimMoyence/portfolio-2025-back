@@ -393,7 +393,7 @@ const ACTE_1: moteur.Acte = [
               raisonnement:
                 '90 ÷ 1,20 = 75 € HT. Enlever 20 % donnerait 90 × 0,80 = 72 € : faux, la TVA se calcule sur le HT.',
               invite:
-                'Comment retrouver le HT depuis 90 € TTC ? Pourquoi pas − 20 % ?',
+                'Comment retrouver le HT depuis ce prix TTC ? Pourquoi pas − 20 % ?',
             },
             {
               id: 'remise',
@@ -601,21 +601,27 @@ const ACTE_2: moteur.Acte = [
       },
     },
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B1-02-A2-02-ILLUSTRATION-LOYER',
       titre: 'Illustration : + 10 %, + 20 %, pas + 30 %',
       concepts: ['evolutions-successives'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'chart',
     {
-      fichier: 'loyer-successives.webp',
-      imageAlt:
-        'Infographie « + 10 %, + 20 % : pas + 30 % ». Un escalier de 100 à 110, puis à 132 : × 1,10, puis × 1,20. Encadré : C = 1,10 × 1,20 = 1,32, soit + 32 %. Le + 30 % est barré. Moyen mnémotechnique : coefficients, jamais taux.',
+      title: '+ 10 %, puis + 20 % : pas + 30 %',
+      labels: ['Loyer de départ', 'Après + 10 %', 'Après + 20 %'],
+      series: [{ label: 'Loyer', values: [100, 110, 132] }],
+      kind: 'bars',
+      unit: '€',
+      formula: 'C = 1,10 × 1,20',
+      reading:
+        'C = 1,32, soit + 32 % : la seconde hausse porte sur 110 €, pas sur 100 €.',
+      description:
+        'Trois barres : 100 € au départ, 110 € après une hausse de 10 %, 132 € après une hausse de 20 %.',
     },
-    [
-      'Question : « + 10 % puis + 20 %, pourquoi pas + 30 % ? » La seconde hausse porte sur un prix déjà monté.',
-    ],
+
+    'Question : « + 10 % puis + 20 %, pourquoi pas + 30 % ? » La seconde hausse porte sur un prix déjà monté.',
   ),
   moteur.ecranV2(
     {
@@ -1175,7 +1181,7 @@ const ACTE_3: moteur.Acte = [
               intitule: 'Diviser par 3 ?',
               raisonnement:
                 '72,8 ÷ 3 ≈ 24,3 % : faux, car 1,243³ ≈ 1,92, pas 1,728.',
-              invite: 'Pourquoi ne pas diviser 72,8 % par 3 ?',
+              invite: 'Pourquoi ne pas diviser la hausse totale par 3 ?',
             },
           ],
         },
@@ -1274,7 +1280,6 @@ const REMEDIATIONS: ContenuDeCours['remediations'] = {
 const ILLUSTRATIONS = [
   ['M1', 'cinema-coefficient.webp', 'Multiplier, pas ajouter'],
   ['M2', 'casque-ht-ttc.webp', 'Aller : ×, retour : ÷'],
-  ['M3', 'loyer-successives.webp', '+ 10 %, + 20 % : pas + 30 %'],
   ['M4', 'velo-reciproque.webp', 'Le retour n’a pas le même taux'],
   ['M5', 'ticket-indice.webp', 'Ni un prix, ni un taux'],
   ['M6', 'epargne-taux-moyen.webp', 'La même hausse chaque année'],

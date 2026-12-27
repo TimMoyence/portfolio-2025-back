@@ -467,11 +467,11 @@ export interface ScenePourComprendre extends ImageDIllustration {
 
 const REGLE_DE_LA_NOTION = 'En maths, on écrit : ';
 
-function ecranDImage(
+export function ecranDeSchema(
   { screenId, titre, concepts }: SocleNomme,
-  notes: readonly string[],
-  renderer: 'illustration' | 'image-left',
+  renderer: string,
   props: Readonly<Record<string, unknown>>,
+  ...notes: readonly string[]
 ): EcranDeRecit {
   return ecranV2(
     {
@@ -493,10 +493,12 @@ export function ecranDIllustration(
   { fichier, imageAlt }: ImageDIllustration,
   notes: readonly string[],
 ): EcranDeRecit {
-  return ecranDImage(socle, notes, 'illustration', {
-    image: `${dossier}/${fichier}`,
-    imageAlt,
-  });
+  return ecranDeSchema(
+    socle,
+    'illustration',
+    { image: `${dossier}/${fichier}`, imageAlt },
+    ...notes,
+  );
 }
 
 export const pourComprendreDans =
@@ -506,12 +508,17 @@ export const pourComprendreDans =
     { fichier, imageAlt, regle }: ScenePourComprendre,
     ...relance: readonly string[]
   ): EcranDeRecit =>
-    ecranDImage(socle, relance, 'image-left', {
-      title: socle.titre,
-      image: `${dossier}/${fichier}`,
-      imageAlt,
-      paragraphs: [`${REGLE_DE_LA_NOTION}${regle}`],
-    });
+    ecranDeSchema(
+      socle,
+      'image-left',
+      {
+        title: socle.titre,
+        image: `${dossier}/${fichier}`,
+        imageAlt,
+        paragraphs: [`${REGLE_DE_LA_NOTION}${regle}`],
+      },
+      ...relance,
+    );
 
 export function mediasDesIllustrations(
   dossier: string,

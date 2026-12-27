@@ -34,6 +34,7 @@ const OBJECTIF = 0.3;
 const CLIENTS = [1200, 800, 600, 400];
 const CARTE = [0.45, 0.6, 0.5, 0.75];
 const RESERVATION = 0.4;
+const TAUX_DE_NOVEMBRE = 0.52;
 const OCTOBRE = [
   [1500, 0.4],
   [500, 0.7],
@@ -99,7 +100,8 @@ describe('B1-01 — textes relus contre les données', () => {
 
 describe('B1-01 — recalcul des corrigés depuis les seuls paramètres', () => {
   it('recalcule les solutions et pièges des dix questions numériques', () => {
-    const reserves = TOUS_LES_PORTEURS * RESERVATION;
+    const porteurs = TOUS_LES_CLIENTS * TAUX_DE_NOVEMBRE;
+    const reserves = porteurs * RESERVATION;
     const [[nantes, tauxNantes], [angers, tauxAngers]] = OCTOBRE;
     const ecart = auMillionieme(JEUNES_2026 - JEUNES_2025);
     const marge = VENTE_MANETTE - ACHAT_MANETTE;
@@ -123,12 +125,12 @@ describe('B1-01 — recalcul des corrigés depuis les seuls paramètres', () => 
       'b1-01-a2-part-reservation': [
         pourcent(reserves, TOUS_LES_CLIENTS),
         RESERVATION * 100,
-        pourcent(TOUS_LES_PORTEURS, TOUS_LES_CLIENTS) + RESERVATION * 100,
+        pourcent(porteurs, TOUS_LES_CLIENTS) + RESERVATION * 100,
       ],
       'b1-01-a2-clients-reservation': [
         reserves,
         TOUS_LES_CLIENTS * RESERVATION,
-        TOUS_LES_PORTEURS,
+        porteurs,
       ],
       'b1-01-a2-octobre': [
         pourcent(nantes * tauxNantes + angers * tauxAngers, nantes + angers),

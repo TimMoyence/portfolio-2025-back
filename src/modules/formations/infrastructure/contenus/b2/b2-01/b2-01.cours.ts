@@ -1411,7 +1411,7 @@ const ACTE_3: moteur.Acte = [
               raisonnement:
                 '119,10 signifie +19,10 % depuis 2021 : taux = I ÷ 100 − 1. Ce n’est ni +119,10 %, ni un loyer de 119,10 €.',
               invite:
-                'Que signifie l’indice 119,10 de 2024, traduit en taux d’évolution depuis 2021 ?',
+                'Que signifie l’indice de 2024, traduit en taux d’évolution depuis 2021 ?',
             },
             {
               id: 'chainer',

@@ -295,25 +295,32 @@ describe('B2-03 — retours de Tim du 15 octobre 2026', () => {
       : null;
   }
 
-  function imageDe(ecran: Ecran | undefined): string | null {
+  function dessinDe(ecran: Ecran | undefined): string | null {
     const presentation = ecran === undefined ? null : presentationDe(ecran);
     return presentation?.renderer === 'illustration'
       ? presentation.props.image
-      : null;
+      : (presentation?.renderer ?? null);
   }
 
   const lecons = COURS.ecrans.filter((ecran) => blocsDe(ecran) !== null);
 
-  it('précède chaque page de trace écrite d’une illustration cataloguée parmi ses médias', () => {
-    const images = new Set(COURS.medias.flatMap(({ chemins }) => chemins));
+  it('précède chaque page de trace écrite d’une illustration cataloguée parmi ses médias, ou d’un tableau', () => {
+    const images = '/assets/cours/b2-03/v1';
+    const dessins = lecons.map((lecon) =>
+      dessinDe(COURS.ecrans[COURS.ecrans.indexOf(lecon) - 1]),
+    );
 
-    expect(
-      lecons.map((lecon) => {
-        const image = imageDe(COURS.ecrans[COURS.ecrans.indexOf(lecon) - 1]);
-        return image !== null && images.has(image);
-      }),
-    ).toEqual(lecons.map(() => true));
-    expect(lecons).toHaveLength(6);
+    expect(dessins).toEqual([
+      `${images}/remise-boutique-ou.webp`,
+      `${images}/prime-anciennete-implication.webp`,
+      'table',
+      `${images}/remise-boutique-morgan.webp`,
+      `${images}/equipe-de-vente-quantificateurs.webp`,
+      'table',
+    ]);
+    expect(COURS.medias.flatMap(({ chemins }) => chemins)).toEqual(
+      expect.arrayContaining(dessins.filter((dessin) => dessin !== 'table')),
+    );
   });
 
   it('ramène chaque page de trace écrite à sa définition et à son exemple', () => {

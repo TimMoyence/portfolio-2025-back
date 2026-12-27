@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "979e136ae413d8a37e14a119d4925012e14658173ca4ea0d424007abf233aa8e",
+  "empreinte": "e852379ef29811b378f161578fe64c60393df3f8ee8ed38977935f17d3176049",
   "sujet": {
     "id": "b1-02-evolutions-coefficients-indices",
     "titre": "Évolutions : taux, coefficients, indices",
@@ -428,7 +428,7 @@
                 "id": "piege",
                 "intitule": "Retrouver le HT",
                 "raisonnement": "90 ÷ 1,20 = 75 € HT. Enlever 20 % donnerait 90 × 0,80 = 72 € : faux, la TVA se calcule sur le HT.",
-                "invite": "Comment retrouver le HT depuis 90 € TTC ? Pourquoi pas − 20 % ?"
+                "invite": "Comment retrouver le HT depuis ce prix TTC ? Pourquoi pas − 20 % ?"
               },
               {
                 "id": "remise",
@@ -731,10 +731,21 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-02-A2-02-ILLUSTRATION-LOYER",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b1-02/v1/loyer-successives.webp",
-                "imageAlt": "Infographie « + 10 %, + 20 % : pas + 30 % ». Un escalier de 100 à 110, puis à 132 : × 1,10, puis × 1,20. Encadré : C = 1,10 × 1,20 = 1,32, soit + 32 %. Le + 30 % est barré. Moyen mnémotechnique : coefficients, jamais taux."
+                "title": "+ 10 %, puis + 20 % : pas + 30 %",
+                "labels": ["Loyer de départ", "Après + 10 %", "Après + 20 %"],
+                "series": [
+                  {
+                    "label": "Loyer",
+                    "values": [100, 110, 132]
+                  }
+                ],
+                "unit": "€",
+                "formula": "C = 1,10 × 1,20",
+                "reading": "C = 1,32, soit + 32 % : la seconde hausse porte sur 110 €, pas sur 100 €.",
+                "kind": "bars",
+                "description": "Trois barres : 100 € au départ, 110 € après une hausse de 10 %, 132 € après une hausse de 20 %."
               }
             },
             "metadonnees": {
@@ -1456,7 +1467,7 @@
                 "id": "piege",
                 "intitule": "Diviser par 3 ?",
                 "raisonnement": "72,8 ÷ 3 ≈ 24,3 % : faux, car 1,243³ ≈ 1,92, pas 1,728.",
-                "invite": "Pourquoi ne pas diviser 72,8 % par 3 ?"
+                "invite": "Pourquoi ne pas diviser la hausse totale par 3 ?"
               }
             ],
             "metadonnees": {
@@ -2312,7 +2323,7 @@
                 "id": "piege",
                 "intitule": "Retrouver le HT",
                 "raisonnement": "90 ÷ 1,20 = 75 € HT. Enlever 20 % donnerait 90 × 0,80 = 72 € : faux, la TVA se calcule sur le HT.",
-                "invite": "Comment retrouver le HT depuis 90 € TTC ? Pourquoi pas − 20 % ?"
+                "invite": "Comment retrouver le HT depuis ce prix TTC ? Pourquoi pas − 20 % ?"
               },
               {
                 "id": "remise",
@@ -2875,10 +2886,21 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-02-A2-02-ILLUSTRATION-LOYER",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b1-02/v1/loyer-successives.webp",
-                "imageAlt": "Infographie « + 10 %, + 20 % : pas + 30 % ». Un escalier de 100 à 110, puis à 132 : × 1,10, puis × 1,20. Encadré : C = 1,10 × 1,20 = 1,32, soit + 32 %. Le + 30 % est barré. Moyen mnémotechnique : coefficients, jamais taux."
+                "title": "+ 10 %, puis + 20 % : pas + 30 %",
+                "labels": ["Loyer de départ", "Après + 10 %", "Après + 20 %"],
+                "series": [
+                  {
+                    "label": "Loyer",
+                    "values": [100, 110, 132]
+                  }
+                ],
+                "unit": "€",
+                "formula": "C = 1,10 × 1,20",
+                "reading": "C = 1,32, soit + 32 % : la seconde hausse porte sur 110 €, pas sur 100 €.",
+                "kind": "bars",
+                "description": "Trois barres : 100 € au départ, 110 € après une hausse de 10 %, 132 € après une hausse de 20 %."
               }
             },
             "metadonnees": {
@@ -4009,7 +4031,7 @@
                 "id": "piege",
                 "intitule": "Diviser par 3 ?",
                 "raisonnement": "72,8 ÷ 3 ≈ 24,3 % : faux, car 1,243³ ≈ 1,92, pas 1,728.",
-                "invite": "Pourquoi ne pas diviser 72,8 % par 3 ?"
+                "invite": "Pourquoi ne pas diviser la hausse totale par 3 ?"
               }
             ],
             "metadonnees": {
@@ -5057,10 +5079,21 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-02-A2-02-ILLUSTRATION-LOYER",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b1-02/v1/loyer-successives.webp",
-                "imageAlt": "Infographie « + 10 %, + 20 % : pas + 30 % ». Un escalier de 100 à 110, puis à 132 : × 1,10, puis × 1,20. Encadré : C = 1,10 × 1,20 = 1,32, soit + 32 %. Le + 30 % est barré. Moyen mnémotechnique : coefficients, jamais taux."
+                "title": "+ 10 %, puis + 20 % : pas + 30 %",
+                "labels": ["Loyer de départ", "Après + 10 %", "Après + 20 %"],
+                "series": [
+                  {
+                    "label": "Loyer",
+                    "values": [100, 110, 132]
+                  }
+                ],
+                "unit": "€",
+                "formula": "C = 1,10 × 1,20",
+                "reading": "C = 1,32, soit + 32 % : la seconde hausse porte sur 110 €, pas sur 100 €.",
+                "kind": "bars",
+                "description": "Trois barres : 100 € au départ, 110 € après une hausse de 10 %, 132 € après une hausse de 20 %."
               }
             },
             "metadonnees": {

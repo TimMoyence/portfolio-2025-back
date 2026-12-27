@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "06244bfa849fb3b47265a9ecfeae741f8cb2fc48050ef200a2dbe9f429d64aff",
+  "empreinte": "91737a77b07046c24fd4dfaa29e67af0fe0109267beca043dbd926e37723d311",
   "sujet": {
     "id": "b1-03-tcd-serie-une-variable",
     "titre": "Traiter un fichier : TCD et série à une variable",
@@ -164,7 +164,7 @@
                   },
                   {
                     "rubrique": "Le taux de marge",
-                    "contenu": "Marge ÷ coût d’achat HT, comme au B1-01 ; la marge vaut CA HT − coût d’achat HT."
+                    "contenu": "Marge ÷ coût d’achat HT, comme au cours « Proportions et pourcentages » ; la marge vaut CA HT − coût d’achat HT."
                   }
                 ]
               }
@@ -237,7 +237,7 @@
                 "image": "/assets/cours/b1-03/v1/bonbons-tas.webp",
                 "imageAlt": "Dessin : un sac de bonbons vidé sur une table ; trois tas bien séparés, rouges, jaunes et verts, de tailles différentes ; des enfants autour de la table, l’un montre le tas rouge du doigt.",
                 "paragraphs": [
-                  "En maths, on écrit : regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre."
+                  "En maths, on écrit : regrouper les bonbons par couleur, puis additionner les montants de chaque tas, c’est un TCD : Somme des montants, pas Nombre."
                 ]
               }
             },
@@ -275,12 +275,12 @@
                   },
                   {
                     "kind": "example",
-                    "title": "Pour débuter : les dépenses de Léa",
-                    "text": "Six dépenses d’octobre : courses 42 €, sorties 16 €, courses 58 €, transport 20 €, sorties 24 €, transport 20 €.",
+                    "title": "Pour débuter : les sachets de bonbons",
+                    "text": "Six sachets de bonbons : rouges 42 c, jaunes 16 c, rouges 58 c, verts 20 c, jaunes 24 c, verts 20 c.",
                     "steps": [
-                      "Catégorie en Lignes, montant en Valeurs.",
-                      "Courses 100 €, sorties 40 €, transport 40 €.",
-                      "Total général : 180 €, la somme des six dépenses."
+                      "Couleur en Lignes, prix en Valeurs.",
+                      "Rouges 100 c, jaunes 40 c, verts 40 c.",
+                      "Total général : 180 c, la somme des six prix."
                     ]
                   },
                   {
@@ -325,7 +325,7 @@
                 "image": "/assets/cours/b1-03/v1/limonade-pots.webp",
                 "imageAlt": "Dessin : un stand de limonade le soir ; deux pots en verre, l’un plein de pièces gagnées, l’autre des pièces dépensées pour les citrons ; l’enfant les vide côte à côte sur la table, un seul carnet ouvert devant lui.",
                 "paragraphs": [
-                  "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente."
+                  "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les deux pots de limonade, recettes et dépenses, et non verre par verre."
                 ]
               }
             },
@@ -363,10 +363,10 @@
                   },
                   {
                     "kind": "example",
-                    "title": "Pour débuter : le stand de crêpes",
-                    "text": "Samedi, 120 € de recettes pour 80 € d’ingrédients ; dimanche, 200 € pour 100 €.",
+                    "title": "Pour débuter : le stand de limonade",
+                    "text": "Samedi, 120 € de recettes pour 80 € de citrons et de sucre ; dimanche, 200 € pour 100 €.",
                     "steps": [
-                      "Sommes : 320 € de recettes, 180 € d’ingrédients.",
+                      "Sommes : 320 € de recettes, 180 € de dépenses.",
                       "(320 − 180) ÷ 180 ≈ 77,8 %.",
                       "La moyenne de 50 % et 100 % donnerait 75 % : faux."
                     ]
@@ -614,14 +614,56 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-03-A2-02-ENFANT-FILE",
-              "renderer": "image-left",
+              "renderer": "scatter",
               "props": {
-                "title": "Ranger, puis couper",
-                "image": "/assets/cours/b1-03/v1/file-rubans.webp",
-                "imageAlt": "Dessin : huit enfants rangés du plus petit au plus grand ; un ruban rouge au milieu de la file, deux rubans bleus au milieu de chaque moitié ; quatre petits groupes de deux enfants.",
-                "paragraphs": [
-                  "En maths, on écrit : on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié."
-                ]
+                "title": "Ranger, puis couper : neuf notes",
+                "xLabel": "Rang dans la série rangée",
+                "yLabel": "Note",
+                "xRange": [0, 10],
+                "yRange": [6, 20],
+                "points": [
+                  {
+                    "x": 1,
+                    "y": 8
+                  },
+                  {
+                    "x": 2,
+                    "y": 9
+                  },
+                  {
+                    "x": 3,
+                    "y": 10,
+                    "label": "Q₁ = 10"
+                  },
+                  {
+                    "x": 4,
+                    "y": 11
+                  },
+                  {
+                    "x": 5,
+                    "y": 12,
+                    "label": "Me = 12"
+                  },
+                  {
+                    "x": 6,
+                    "y": 13
+                  },
+                  {
+                    "x": 7,
+                    "y": 14,
+                    "label": "Q₃ = 14"
+                  },
+                  {
+                    "x": 8,
+                    "y": 15
+                  },
+                  {
+                    "x": 9,
+                    "y": 18
+                  }
+                ],
+                "reading": "On range, puis on coupe par les rangs. Q₁ : 9 ÷ 4 = 2,25, donc rang 3. Me : rang 5. Q₃ : 6,75, donc rang 7.",
+                "description": "Neuf notes rangées de la plus petite à la plus grande, une par rang : 8, 9, 10, 11, 12, 13, 14, 15 et 18. Trois points portent un nom : Q₁ au rang 3, la médiane au rang 5, Q₃ au rang 7."
               }
             },
             "metadonnees": {
@@ -653,7 +695,7 @@
                   {
                     "kind": "definition",
                     "title": "Le centre et les quarts",
-                    "text": "La moyenne partage le total en parts égales ; la médiane Me coupe la série rangée en deux moitiés.\nQ₁ est la plus petite valeur qui laisse au moins un quart des valeurs à sa hauteur ou au-dessous ; Q₃, trois quarts.",
+                    "text": "La moyenne partage le total en parts égales ; la médiane Me coupe la série rangée en deux moitiés.\nPour les quartiles, on coupe par les rangs : Q₁ est la plus petite valeur qui laisse au moins un quart des valeurs à sa hauteur ou au-dessous ; Q₃, trois quarts.",
                     "formula": "x̄ = somme des valeurs ÷ n\nMe : rang (n + 1) ÷ 2 si n est impair\nQ₁ : rang n ÷ 4 ; Q₃ : rang 3n ÷ 4, arrondis au-dessus\nécart interquartile = Q₃ − Q₁"
                   },
                   {
@@ -663,7 +705,7 @@
                     "steps": [
                       "Rangées : 8, 9, 10, 11, 12, 13, 14, 15, 18.",
                       "Me : rang 5, la note 12 ; x̄ = 110 ÷ 9 ≈ 12,2.",
-                      "Q₁ : 9 ÷ 4 = 2,25, rang 3, la note 10 ; Q₃ : 6,75, rang 7, la note 14."
+                      "9 ÷ 4 = 2,25 : rang 3, Q₁ = 10. 3 × 9 ÷ 4 = 6,75 : rang 7, Q₃ = 14."
                     ]
                   },
                   {
@@ -2127,7 +2169,7 @@
                   },
                   {
                     "rubrique": "Le taux de marge",
-                    "contenu": "Marge ÷ coût d’achat HT, comme au B1-01 ; la marge vaut CA HT − coût d’achat HT."
+                    "contenu": "Marge ÷ coût d’achat HT, comme au cours « Proportions et pourcentages » ; la marge vaut CA HT − coût d’achat HT."
                   }
                 ]
               }
@@ -2214,7 +2256,7 @@
                 "image": "/assets/cours/b1-03/v1/bonbons-tas.webp",
                 "imageAlt": "Dessin : un sac de bonbons vidé sur une table ; trois tas bien séparés, rouges, jaunes et verts, de tailles différentes ; des enfants autour de la table, l’un montre le tas rouge du doigt.",
                 "paragraphs": [
-                  "En maths, on écrit : regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre."
+                  "En maths, on écrit : regrouper les bonbons par couleur, puis additionner les montants de chaque tas, c’est un TCD : Somme des montants, pas Nombre."
                 ]
               }
             },
@@ -2259,12 +2301,12 @@
                   },
                   {
                     "kind": "example",
-                    "title": "Pour débuter : les dépenses de Léa",
-                    "text": "Six dépenses d’octobre : courses 42 €, sorties 16 €, courses 58 €, transport 20 €, sorties 24 €, transport 20 €.",
+                    "title": "Pour débuter : les sachets de bonbons",
+                    "text": "Six sachets de bonbons : rouges 42 c, jaunes 16 c, rouges 58 c, verts 20 c, jaunes 24 c, verts 20 c.",
                     "steps": [
-                      "Catégorie en Lignes, montant en Valeurs.",
-                      "Courses 100 €, sorties 40 €, transport 40 €.",
-                      "Total général : 180 €, la somme des six dépenses."
+                      "Couleur en Lignes, prix en Valeurs.",
+                      "Rouges 100 c, jaunes 40 c, verts 40 c.",
+                      "Total général : 180 c, la somme des six prix."
                     ]
                   },
                   {
@@ -2316,7 +2358,7 @@
                 "image": "/assets/cours/b1-03/v1/limonade-pots.webp",
                 "imageAlt": "Dessin : un stand de limonade le soir ; deux pots en verre, l’un plein de pièces gagnées, l’autre des pièces dépensées pour les citrons ; l’enfant les vide côte à côte sur la table, un seul carnet ouvert devant lui.",
                 "paragraphs": [
-                  "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente."
+                  "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les deux pots de limonade, recettes et dépenses, et non verre par verre."
                 ]
               }
             },
@@ -2361,10 +2403,10 @@
                   },
                   {
                     "kind": "example",
-                    "title": "Pour débuter : le stand de crêpes",
-                    "text": "Samedi, 120 € de recettes pour 80 € d’ingrédients ; dimanche, 200 € pour 100 €.",
+                    "title": "Pour débuter : le stand de limonade",
+                    "text": "Samedi, 120 € de recettes pour 80 € de citrons et de sucre ; dimanche, 200 € pour 100 €.",
                     "steps": [
-                      "Sommes : 320 € de recettes, 180 € d’ingrédients.",
+                      "Sommes : 320 € de recettes, 180 € de dépenses.",
                       "(320 − 180) ÷ 180 ≈ 77,8 %.",
                       "La moyenne de 50 % et 100 % donnerait 75 % : faux."
                     ]
@@ -2751,14 +2793,56 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-03-A2-02-ENFANT-FILE",
-              "renderer": "image-left",
+              "renderer": "scatter",
               "props": {
-                "title": "Ranger, puis couper",
-                "image": "/assets/cours/b1-03/v1/file-rubans.webp",
-                "imageAlt": "Dessin : huit enfants rangés du plus petit au plus grand ; un ruban rouge au milieu de la file, deux rubans bleus au milieu de chaque moitié ; quatre petits groupes de deux enfants.",
-                "paragraphs": [
-                  "En maths, on écrit : on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié."
-                ]
+                "title": "Ranger, puis couper : neuf notes",
+                "xLabel": "Rang dans la série rangée",
+                "yLabel": "Note",
+                "xRange": [0, 10],
+                "yRange": [6, 20],
+                "points": [
+                  {
+                    "x": 1,
+                    "y": 8
+                  },
+                  {
+                    "x": 2,
+                    "y": 9
+                  },
+                  {
+                    "x": 3,
+                    "y": 10,
+                    "label": "Q₁ = 10"
+                  },
+                  {
+                    "x": 4,
+                    "y": 11
+                  },
+                  {
+                    "x": 5,
+                    "y": 12,
+                    "label": "Me = 12"
+                  },
+                  {
+                    "x": 6,
+                    "y": 13
+                  },
+                  {
+                    "x": 7,
+                    "y": 14,
+                    "label": "Q₃ = 14"
+                  },
+                  {
+                    "x": 8,
+                    "y": 15
+                  },
+                  {
+                    "x": 9,
+                    "y": 18
+                  }
+                ],
+                "reading": "On range, puis on coupe par les rangs. Q₁ : 9 ÷ 4 = 2,25, donc rang 3. Me : rang 5. Q₃ : 6,75, donc rang 7.",
+                "description": "Neuf notes rangées de la plus petite à la plus grande, une par rang : 8, 9, 10, 11, 12, 13, 14, 15 et 18. Trois points portent un nom : Q₁ au rang 3, la médiane au rang 5, Q₃ au rang 7."
               }
             },
             "metadonnees": {
@@ -2797,7 +2881,7 @@
                   {
                     "kind": "definition",
                     "title": "Le centre et les quarts",
-                    "text": "La moyenne partage le total en parts égales ; la médiane Me coupe la série rangée en deux moitiés.\nQ₁ est la plus petite valeur qui laisse au moins un quart des valeurs à sa hauteur ou au-dessous ; Q₃, trois quarts.",
+                    "text": "La moyenne partage le total en parts égales ; la médiane Me coupe la série rangée en deux moitiés.\nPour les quartiles, on coupe par les rangs : Q₁ est la plus petite valeur qui laisse au moins un quart des valeurs à sa hauteur ou au-dessous ; Q₃, trois quarts.",
                     "formula": "x̄ = somme des valeurs ÷ n\nMe : rang (n + 1) ÷ 2 si n est impair\nQ₁ : rang n ÷ 4 ; Q₃ : rang 3n ÷ 4, arrondis au-dessus\nécart interquartile = Q₃ − Q₁"
                   },
                   {
@@ -2807,7 +2891,7 @@
                     "steps": [
                       "Rangées : 8, 9, 10, 11, 12, 13, 14, 15, 18.",
                       "Me : rang 5, la note 12 ; x̄ = 110 ÷ 9 ≈ 12,2.",
-                      "Q₁ : 9 ÷ 4 = 2,25, rang 3, la note 10 ; Q₃ : 6,75, rang 7, la note 14."
+                      "9 ÷ 4 = 2,25 : rang 3, Q₁ = 10. 3 × 9 ÷ 4 = 6,75 : rang 7, Q₃ = 14."
                     ]
                   },
                   {
@@ -4967,7 +5051,7 @@
                   },
                   {
                     "rubrique": "Le taux de marge",
-                    "contenu": "Marge ÷ coût d’achat HT, comme au B1-01 ; la marge vaut CA HT − coût d’achat HT."
+                    "contenu": "Marge ÷ coût d’achat HT, comme au cours « Proportions et pourcentages » ; la marge vaut CA HT − coût d’achat HT."
                   }
                 ]
               }
@@ -5008,7 +5092,7 @@
                 "image": "/assets/cours/b1-03/v1/bonbons-tas.webp",
                 "imageAlt": "Dessin : un sac de bonbons vidé sur une table ; trois tas bien séparés, rouges, jaunes et verts, de tailles différentes ; des enfants autour de la table, l’un montre le tas rouge du doigt.",
                 "paragraphs": [
-                  "En maths, on écrit : regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre."
+                  "En maths, on écrit : regrouper les bonbons par couleur, puis additionner les montants de chaque tas, c’est un TCD : Somme des montants, pas Nombre."
                 ]
               }
             },
@@ -5046,12 +5130,12 @@
                   },
                   {
                     "kind": "example",
-                    "title": "Pour débuter : les dépenses de Léa",
-                    "text": "Six dépenses d’octobre : courses 42 €, sorties 16 €, courses 58 €, transport 20 €, sorties 24 €, transport 20 €.",
+                    "title": "Pour débuter : les sachets de bonbons",
+                    "text": "Six sachets de bonbons : rouges 42 c, jaunes 16 c, rouges 58 c, verts 20 c, jaunes 24 c, verts 20 c.",
                     "steps": [
-                      "Catégorie en Lignes, montant en Valeurs.",
-                      "Courses 100 €, sorties 40 €, transport 40 €.",
-                      "Total général : 180 €, la somme des six dépenses."
+                      "Couleur en Lignes, prix en Valeurs.",
+                      "Rouges 100 c, jaunes 40 c, verts 40 c.",
+                      "Total général : 180 c, la somme des six prix."
                     ]
                   },
                   {
@@ -5096,7 +5180,7 @@
                 "image": "/assets/cours/b1-03/v1/limonade-pots.webp",
                 "imageAlt": "Dessin : un stand de limonade le soir ; deux pots en verre, l’un plein de pièces gagnées, l’autre des pièces dépensées pour les citrons ; l’enfant les vide côte à côte sur la table, un seul carnet ouvert devant lui.",
                 "paragraphs": [
-                  "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente."
+                  "En maths, on écrit : le champ calculé prend le taux de marge une seule fois, sur les deux pots de limonade, recettes et dépenses, et non verre par verre."
                 ]
               }
             },
@@ -5134,10 +5218,10 @@
                   },
                   {
                     "kind": "example",
-                    "title": "Pour débuter : le stand de crêpes",
-                    "text": "Samedi, 120 € de recettes pour 80 € d’ingrédients ; dimanche, 200 € pour 100 €.",
+                    "title": "Pour débuter : le stand de limonade",
+                    "text": "Samedi, 120 € de recettes pour 80 € de citrons et de sucre ; dimanche, 200 € pour 100 €.",
                     "steps": [
-                      "Sommes : 320 € de recettes, 180 € d’ingrédients.",
+                      "Sommes : 320 € de recettes, 180 € de dépenses.",
                       "(320 − 180) ÷ 180 ≈ 77,8 %.",
                       "La moyenne de 50 % et 100 % donnerait 75 % : faux."
                     ]
@@ -5209,14 +5293,56 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-03-A2-02-ENFANT-FILE",
-              "renderer": "image-left",
+              "renderer": "scatter",
               "props": {
-                "title": "Ranger, puis couper",
-                "image": "/assets/cours/b1-03/v1/file-rubans.webp",
-                "imageAlt": "Dessin : huit enfants rangés du plus petit au plus grand ; un ruban rouge au milieu de la file, deux rubans bleus au milieu de chaque moitié ; quatre petits groupes de deux enfants.",
-                "paragraphs": [
-                  "En maths, on écrit : on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié."
-                ]
+                "title": "Ranger, puis couper : neuf notes",
+                "xLabel": "Rang dans la série rangée",
+                "yLabel": "Note",
+                "xRange": [0, 10],
+                "yRange": [6, 20],
+                "points": [
+                  {
+                    "x": 1,
+                    "y": 8
+                  },
+                  {
+                    "x": 2,
+                    "y": 9
+                  },
+                  {
+                    "x": 3,
+                    "y": 10,
+                    "label": "Q₁ = 10"
+                  },
+                  {
+                    "x": 4,
+                    "y": 11
+                  },
+                  {
+                    "x": 5,
+                    "y": 12,
+                    "label": "Me = 12"
+                  },
+                  {
+                    "x": 6,
+                    "y": 13
+                  },
+                  {
+                    "x": 7,
+                    "y": 14,
+                    "label": "Q₃ = 14"
+                  },
+                  {
+                    "x": 8,
+                    "y": 15
+                  },
+                  {
+                    "x": 9,
+                    "y": 18
+                  }
+                ],
+                "reading": "On range, puis on coupe par les rangs. Q₁ : 9 ÷ 4 = 2,25, donc rang 3. Me : rang 5. Q₃ : 6,75, donc rang 7.",
+                "description": "Neuf notes rangées de la plus petite à la plus grande, une par rang : 8, 9, 10, 11, 12, 13, 14, 15 et 18. Trois points portent un nom : Q₁ au rang 3, la médiane au rang 5, Q₃ au rang 7."
               }
             },
             "metadonnees": {
@@ -5248,7 +5374,7 @@
                   {
                     "kind": "definition",
                     "title": "Le centre et les quarts",
-                    "text": "La moyenne partage le total en parts égales ; la médiane Me coupe la série rangée en deux moitiés.\nQ₁ est la plus petite valeur qui laisse au moins un quart des valeurs à sa hauteur ou au-dessous ; Q₃, trois quarts.",
+                    "text": "La moyenne partage le total en parts égales ; la médiane Me coupe la série rangée en deux moitiés.\nPour les quartiles, on coupe par les rangs : Q₁ est la plus petite valeur qui laisse au moins un quart des valeurs à sa hauteur ou au-dessous ; Q₃, trois quarts.",
                     "formula": "x̄ = somme des valeurs ÷ n\nMe : rang (n + 1) ÷ 2 si n est impair\nQ₁ : rang n ÷ 4 ; Q₃ : rang 3n ÷ 4, arrondis au-dessus\nécart interquartile = Q₃ − Q₁"
                   },
                   {
@@ -5258,7 +5384,7 @@
                     "steps": [
                       "Rangées : 8, 9, 10, 11, 12, 13, 14, 15, 18.",
                       "Me : rang 5, la note 12 ; x̄ = 110 ÷ 9 ≈ 12,2.",
-                      "Q₁ : 9 ÷ 4 = 2,25, rang 3, la note 10 ; Q₃ : 6,75, rang 7, la note 14."
+                      "9 ÷ 4 = 2,25 : rang 3, Q₁ = 10. 3 × 9 ÷ 4 = 6,75 : rang 7, Q₃ = 14."
                     ]
                   },
                   {

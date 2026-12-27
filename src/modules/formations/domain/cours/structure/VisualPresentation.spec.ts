@@ -15,8 +15,8 @@ describe('contrat visuel du catalogue', () => {
     },
   );
 
-  it('L4 · couvre chacun des dix-sept rendus du deck, correction de tri, prompt et courbe compris', () => {
-    expect(Object.keys(PRESENTATIONS_VISUELLES_VALIDES)).toHaveLength(17);
+  it('L4 · couvre chacun des dix-huit rendus du deck, correction de tri, prompt, courbe et effectifs compris', () => {
+    expect(Object.keys(PRESENTATIONS_VISUELLES_VALIDES)).toHaveLength(18);
   });
 
   describe('courbe pas à pas et figure de la trace écrite (B2-07)', () => {

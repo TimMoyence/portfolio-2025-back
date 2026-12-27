@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "f6820988dc896c35ece057c233e7cf3ab166e130eb8c04aef05ebeb3af73a924",
+  "empreinte": "ef08b3e73495e03ecb59ed6b5031806749265e3d064112be78a8fb957dc21c4f",
   "sujet": {
     "id": "b2-01-traitement-information-chiffree",
     "titre": "Lire, contrôler et décider avec l’information chiffrée",
@@ -5190,7 +5190,7 @@
                 "id": "lire",
                 "intitule": "Lire un indice",
                 "raisonnement": "119,10 signifie +19,10 % depuis 2021 : taux = I ÷ 100 − 1. Ce n’est ni +119,10 %, ni un loyer de 119,10 €.",
-                "invite": "Que signifie l’indice 119,10 de 2024, traduit en taux d’évolution depuis 2021 ?"
+                "invite": "Que signifie l’indice de 2024, traduit en taux d’évolution depuis 2021 ?"
               },
               {
                 "id": "chainer",
@@ -13331,7 +13331,7 @@
                 "id": "lire",
                 "intitule": "Lire un indice",
                 "raisonnement": "119,10 signifie +19,10 % depuis 2021 : taux = I ÷ 100 − 1. Ce n’est ni +119,10 %, ni un loyer de 119,10 €.",
-                "invite": "Que signifie l’indice 119,10 de 2024, traduit en taux d’évolution depuis 2021 ?"
+                "invite": "Que signifie l’indice de 2024, traduit en taux d’évolution depuis 2021 ?"
               },
               {
                 "id": "chainer",

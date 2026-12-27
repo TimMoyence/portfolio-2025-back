@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "a81d6a28d322ea68e0d76f109859f1f8619a14ddc14564bcee3f266432de0d95",
+  "empreinte": "990a0c23c1b942980ff9021ee4866599b7b880d30ed3773ad40cf8f2f08f4b29",
   "sujet": {
     "id": "b2-04-suites",
     "titre": "Suites : modéliser une évolution régulière",
@@ -20,7 +20,7 @@
       {
         "id": "B2-04-A1-01-RAPPEL-COEFFICIENT",
         "type": "fp-recall",
-        "titre": "Rappel du B2-01 : augmenter de 6 %",
+        "titre": "Rappel : augmenter de 6 %",
         "duree": 3,
         "interactif": true,
         "donnees": {
@@ -85,13 +85,13 @@
       {
         "id": "B2-04-A1-03-VOTE-ACQUIS",
         "type": "fp-vote",
-        "titre": "Vote : deux rappels, B2-02 et B2-03",
+        "titre": "Vote : deux rappels, séries statistiques et logique",
         "duree": 4,
         "interactif": true,
         "donnees": {
           "question": {
             "id": "b2-04-a1-rappel-pente",
-            "enonce": "Rappel du B2-02. La droite d’ajustement du chiffre d’affaires d’Atelier Rivage s’écrit y = 43,9x + 564,4, où x est le rang de l’année et y le chiffre d’affaires en k€. Que mesure le nombre 43,9 ?",
+            "enonce": "Rappel du cours « Séries statistiques ». La droite d’ajustement du chiffre d’affaires d’Atelier Rivage s’écrit y = 43,9x + 564,4, où x est le rang de l’année et y le chiffre d’affaires en k€. Que mesure le nombre 43,9 ?",
             "options": [
               {
                 "id": "le-chiffre-d-affaires-de-depart-quand-x-5e9ffa67",
@@ -105,7 +105,7 @@
           },
           "questionJumelle": {
             "id": "b2-04-a1-rappel-negation",
-            "enonce": "Rappel du B2-03. Quel est le contraire de « le chiffre d’affaires est inférieur à 1 200 k€ » ?",
+            "enonce": "Rappel du cours « Logique : écrire et contrôler une règle ». Quel est le contraire de « le chiffre d’affaires est inférieur à 1 200 k€ » ?",
             "options": [
               {
                 "id": "le-chiffre-d-affaires-est-superieur-a-1-f16619a4",
@@ -138,7 +138,7 @@
                 "note": "Les trois fiches mémo reprennent ces rappels.",
                 "columns": [
                   {
-                    "label": "B2-01 · Information chiffrée",
+                    "label": "Information chiffrée",
                     "tone": "info",
                     "items": [
                       "Augmenter de t % : multiplier par 1 + t ÷ 100.",
@@ -147,7 +147,7 @@
                     ]
                   },
                   {
-                    "label": "B2-02 · Statistiques",
+                    "label": "Séries statistiques",
                     "tone": "success",
                     "items": [
                       "Droite d’ajustement : y = ax + b.",
@@ -156,7 +156,7 @@
                     ]
                   },
                   {
-                    "label": "B2-03 · Logique",
+                    "label": "Logique",
                     "tone": "warning",
                     "items": [
                       "Une condition : non, et, ou, et une borne bien placée.",
@@ -197,7 +197,7 @@
               "props": {
                 "title": "Le chiffre d’affaires d’Atelier Rivage, 2020-2025",
                 "subtitle": "Chiffre d’affaires annuel et hausse par rapport à l’année précédente.",
-                "note": "Taux moyen annuel de 2020 à 2025 : (826 ÷ 610)^(1/5) − 1, soit 6,25 % par an (méthode du B2-01). Données fictives Atelier Rivage, créées pour ce cours.",
+                "note": "Taux moyen annuel de 2020 à 2025 : (826 ÷ 610)^(1/5) − 1, soit 6,25 % par an (méthode du cours « Lire, contrôler et décider avec l’information chiffrée »). Données fictives Atelier Rivage, créées pour ce cours.",
                 "columns": [
                   {
                     "key": "annee",
@@ -1007,7 +1007,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-04-a2-ecart",
-                  "enonce": "En 2030, A prévoit 1 046 k€. De combien B la dépasse-t-elle, au centième ?",
+                  "enonce": "En 2030, de combien B dépasse-t-elle A (826 k€ en 2025, puis + 44 k€ par an), au centième ?",
                   "unite": "k€",
                   "metadonnees": {
                     "concepts": ["suite-geometrique"],
@@ -1039,6 +1039,7 @@
               "A1": "Année",
               "B1": "Rang n",
               "C1": "Hypothèse A (k€)",
+              "C2": "826",
               "D1": "Hypothèse B (k€)",
               "D2": "826",
               "E1": "Écart B − A (k€)",
@@ -1058,18 +1059,13 @@
               "A6": "2029",
               "B6": "4",
               "A7": "2030",
-              "B7": "5",
-              "C2": "826",
-              "C3": "870",
-              "C4": "914",
-              "C5": "958",
-              "C6": "1002",
-              "C7": "1046"
+              "B7": "5"
             },
             "verrouillees": [
               "A1",
               "B1",
               "C1",
+              "C2",
               "D1",
               "D2",
               "E1",
@@ -1089,18 +1085,13 @@
               "A6",
               "B6",
               "A7",
-              "B7",
-              "C2",
-              "C3",
-              "C4",
-              "C5",
-              "C6",
-              "C7"
+              "B7"
             ],
             "consignes": [
+              "En C3, refaites la formule de l’hypothèse A, comme à l’exercice 2 : la raison est maintenant en G1. Recopiez-la jusqu’en C7 : sélectionnez C3 et cliquez quatre fois sur « Recopier vers le bas », une ligne par clic.",
               "En D3, écrivez la formule qui calcule l’hypothèse B de 2026 à partir de D2 et du taux (G2). Recopiez-la jusqu’en D7 : sélectionnez D3 et cliquez quatre fois sur « Recopier vers le bas », une ligne par clic.",
               "En E3, écrivez l’écart entre l’hypothèse B et l’hypothèse A de la même année. Recopiez jusqu’en E7 : sélectionnez E3 et cliquez quatre fois sur « Recopier vers le bas », une ligne par clic.",
-              "Le taux ne s’écrit pas dans la formule : utilisez la cellule G2."
+              "Ni la raison ni le taux ne s’écrivent dans les formules : utilisez les cellules G1 et G2."
             ],
             "lettres": ["A", "B", "C", "D", "E", "F", "G"],
             "grille": [
@@ -1119,6 +1110,7 @@
                 "A1": "Année",
                 "B1": "Rang n",
                 "C1": "Hypothèse A (k€)",
+                "C2": "826",
                 "D1": "Hypothèse B (k€)",
                 "D2": "826",
                 "E1": "Écart B − A (k€)",
@@ -1138,18 +1130,13 @@
                 "A6": "2029",
                 "B6": "4",
                 "A7": "2030",
-                "B7": "5",
-                "C2": "826",
-                "C3": "870",
-                "C4": "914",
-                "C5": "958",
-                "C6": "1002",
-                "C7": "1046"
+                "B7": "5"
               },
               "natures": {
                 "A1": "texte",
                 "B1": "texte",
                 "C1": "texte",
+                "C2": "nombre",
                 "D1": "texte",
                 "D2": "nombre",
                 "E1": "texte",
@@ -1169,13 +1156,7 @@
                 "A6": "nombre",
                 "B6": "nombre",
                 "A7": "nombre",
-                "B7": "nombre",
-                "C2": "nombre",
-                "C3": "nombre",
-                "C4": "nombre",
-                "C5": "nombre",
-                "C6": "nombre",
-                "C7": "nombre"
+                "B7": "nombre"
               },
               "formules": []
             },
@@ -1306,10 +1287,61 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-04-A3-03-ILLUSTRATION-TIRELIRE",
-              "renderer": "illustration",
+              "renderer": "table",
               "props": {
-                "image": "/assets/cours/b2-04/v1/tirelire-boucle.webp",
-                "imageAlt": "Infographie « La tirelire ». 150 € dans une tirelire, 20 € ajoutés par mois : dans combien de mois contiendra-t-elle au moins 200 € ? Algorithme : n ← 0 ; u ← 150 ; Tant que u < 200 : n ← n + 1 ; u ← u + 20 ; Afficher n. Passages : n = 1, u = 170 ; n = 2, u = 190 ; n = 3, u = 210. La condition 210 < 200 est fausse : la boucle s’arrête, l’algorithme affiche 3. La tirelire atteint au moins 200 € au bout de trois mois."
+                "title": "La tirelire, passage par passage",
+                "subtitle": "150 € au départ, 20 € de plus par mois. Tant que u < 200 : n ← n + 1 ; u ← u + 20.",
+                "note": "L’affichage vient une seule fois, après la boucle : 3. La tirelire atteint 200 € au bout de trois mois.",
+                "columns": [
+                  {
+                    "key": "etape",
+                    "label": "Étape"
+                  },
+                  {
+                    "key": "n",
+                    "label": "n"
+                  },
+                  {
+                    "key": "u",
+                    "label": "u"
+                  },
+                  {
+                    "key": "condition",
+                    "label": "u < 200 ?"
+                  }
+                ],
+                "rows": [
+                  {
+                    "etape": "Départ",
+                    "n": "0",
+                    "u": "150 €",
+                    "condition": "150 < 200 : vrai"
+                  },
+                  {
+                    "etape": "Passage 1",
+                    "n": "1",
+                    "u": "170 €",
+                    "condition": "170 < 200 : vrai"
+                  },
+                  {
+                    "etape": "Passage 2",
+                    "n": "2",
+                    "u": "190 €",
+                    "condition": "190 < 200 : vrai"
+                  },
+                  {
+                    "etape": "Passage 3",
+                    "n": "3",
+                    "u": "210 €",
+                    "condition": "210 < 200 : faux"
+                  },
+                  {
+                    "etape": "Après la boucle : Afficher n",
+                    "n": "3",
+                    "u": "210 €",
+                    "condition": "la boucle est finie"
+                  }
+                ]
               }
             },
             "metadonnees": {
@@ -1461,7 +1493,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-04-a3-exemple-seuil",
-            "enonce": "Retour à la consommation d’électricité : 48 000 kWh en 2025, puis − 5 % par an, soit cₙ = 48 000 × 0,95ⁿ. Objectif du plan de sobriété : passer sous 40 000 kWh. En quelle année, et combien aura-t-on consommé de 2026 à 2028 ?",
+            "enonce": "Retour à la consommation d’électricité : 48 000 kWh en 2025, puis − 5 % par an. On note cₙ la consommation de l’année 2025 + n. Objectif du plan de sobriété : passer sous 40 000 kWh. En quelle année, et combien aura-t-on consommé de 2026 à 2028 ?",
             "etapes": [
               {
                 "id": "condition",
@@ -1648,7 +1680,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 6 — Seuil et cumul des deux hypothèses",
-          "consigne": "A : 870, 914, 958, 1 002, 1 046 k€ de 2026 à 2030. B : v₀ = 826, puis + 6 % par an.",
+          "consigne": "A : u₀ = 826, puis + 44 k€ par an. B : v₀ = 826, puis + 6 % par an. Le rang 0 est l’année 2025, en k€.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -2158,7 +2190,7 @@
       {
         "id": "B2-04-A1-01-RAPPEL-COEFFICIENT",
         "type": "fp-recall",
-        "titre": "Rappel du B2-01 : augmenter de 6 %",
+        "titre": "Rappel : augmenter de 6 %",
         "duree": 3,
         "interactif": true,
         "donnees": {
@@ -2268,13 +2300,13 @@
       {
         "id": "B2-04-A1-03-VOTE-ACQUIS",
         "type": "fp-vote",
-        "titre": "Vote : deux rappels, B2-02 et B2-03",
+        "titre": "Vote : deux rappels, séries statistiques et logique",
         "duree": 4,
         "interactif": true,
         "donnees": {
           "question": {
             "id": "b2-04-a1-rappel-pente",
-            "enonce": "Rappel du B2-02. La droite d’ajustement du chiffre d’affaires d’Atelier Rivage s’écrit y = 43,9x + 564,4, où x est le rang de l’année et y le chiffre d’affaires en k€. Que mesure le nombre 43,9 ?",
+            "enonce": "Rappel du cours « Séries statistiques ». La droite d’ajustement du chiffre d’affaires d’Atelier Rivage s’écrit y = 43,9x + 564,4, où x est le rang de l’année et y le chiffre d’affaires en k€. Que mesure le nombre 43,9 ?",
             "options": [
               {
                 "id": "le-chiffre-d-affaires-de-depart-quand-x-5e9ffa67",
@@ -2288,7 +2320,7 @@
           },
           "questionJumelle": {
             "id": "b2-04-a1-rappel-negation",
-            "enonce": "Rappel du B2-03. Quel est le contraire de « le chiffre d’affaires est inférieur à 1 200 k€ » ?",
+            "enonce": "Rappel du cours « Logique : écrire et contrôler une règle ». Quel est le contraire de « le chiffre d’affaires est inférieur à 1 200 k€ » ?",
             "options": [
               {
                 "id": "le-chiffre-d-affaires-est-superieur-a-1-f16619a4",
@@ -2331,7 +2363,7 @@
         "questions": [
           {
             "id": "b2-04-a1-rappel-pente",
-            "enonce": "Rappel du B2-02. La droite d’ajustement du chiffre d’affaires d’Atelier Rivage s’écrit y = 43,9x + 564,4, où x est le rang de l’année et y le chiffre d’affaires en k€. Que mesure le nombre 43,9 ?",
+            "enonce": "Rappel du cours « Séries statistiques ». La droite d’ajustement du chiffre d’affaires d’Atelier Rivage s’écrit y = 43,9x + 564,4, où x est le rang de l’année et y le chiffre d’affaires en k€. Que mesure le nombre 43,9 ?",
             "options": [
               {
                 "id": "le-chiffre-d-affaires-de-depart-quand-x-5e9ffa67",
@@ -2345,7 +2377,7 @@
           },
           {
             "id": "b2-04-a1-rappel-negation",
-            "enonce": "Rappel du B2-03. Quel est le contraire de « le chiffre d’affaires est inférieur à 1 200 k€ » ?",
+            "enonce": "Rappel du cours « Logique : écrire et contrôler une règle ». Quel est le contraire de « le chiffre d’affaires est inférieur à 1 200 k€ » ?",
             "options": [
               {
                 "id": "le-chiffre-d-affaires-est-superieur-a-1-f16619a4",
@@ -2380,7 +2412,7 @@
                 "note": "Les trois fiches mémo reprennent ces rappels.",
                 "columns": [
                   {
-                    "label": "B2-01 · Information chiffrée",
+                    "label": "Information chiffrée",
                     "tone": "info",
                     "items": [
                       "Augmenter de t % : multiplier par 1 + t ÷ 100.",
@@ -2389,7 +2421,7 @@
                     ]
                   },
                   {
-                    "label": "B2-02 · Statistiques",
+                    "label": "Séries statistiques",
                     "tone": "success",
                     "items": [
                       "Droite d’ajustement : y = ax + b.",
@@ -2398,7 +2430,7 @@
                     ]
                   },
                   {
-                    "label": "B2-03 · Logique",
+                    "label": "Logique",
                     "tone": "warning",
                     "items": [
                       "Une condition : non, et, ou, et une borne bien placée.",
@@ -2446,7 +2478,7 @@
               "props": {
                 "title": "Le chiffre d’affaires d’Atelier Rivage, 2020-2025",
                 "subtitle": "Chiffre d’affaires annuel et hausse par rapport à l’année précédente.",
-                "note": "Taux moyen annuel de 2020 à 2025 : (826 ÷ 610)^(1/5) − 1, soit 6,25 % par an (méthode du B2-01). Données fictives Atelier Rivage, créées pour ce cours.",
+                "note": "Taux moyen annuel de 2020 à 2025 : (826 ÷ 610)^(1/5) − 1, soit 6,25 % par an (méthode du cours « Lire, contrôler et décider avec l’information chiffrée »). Données fictives Atelier Rivage, créées pour ce cours.",
                 "columns": [
                   {
                     "key": "annee",
@@ -3315,11 +3347,11 @@
         "questions": [],
         "corrigeEcran": {
           "type": "reflexion",
-          "attendu": "Il a tort : chaque hausse de 6 % s’applique au chiffre d’affaires de l’année précédente, qui a déjà grossi. On multiplie cinq fois par 1,06 ; les taux successifs ne s’ajoutent pas (B2-01). Le résultat dépasse donc 1 073,8 k€.",
+          "attendu": "Il a tort : chaque hausse de 6 % s’applique au chiffre d’affaires de l’année précédente, qui a déjà grossi. On multiplie cinq fois par 1,06 ; les taux successifs ne s’ajoutent pas. Le résultat dépasse donc 1 073,8 k€.",
           "suite": "Gardez votre réponse : la trace écrite donne le modèle de cette évolution."
         },
         "reflexion": {
-          "attendu": "Il a tort : chaque hausse de 6 % s’applique au chiffre d’affaires de l’année précédente, qui a déjà grossi. On multiplie cinq fois par 1,06 ; les taux successifs ne s’ajoutent pas (B2-01). Le résultat dépasse donc 1 073,8 k€.",
+          "attendu": "Il a tort : chaque hausse de 6 % s’applique au chiffre d’affaires de l’année précédente, qui a déjà grossi. On multiplie cinq fois par 1,06 ; les taux successifs ne s’ajoutent pas. Le résultat dépasse donc 1 073,8 k€.",
           "suite": "Gardez votre réponse : la trace écrite donne le modèle de cette évolution."
         }
       },
@@ -3558,7 +3590,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-04-a2-ecart",
-                  "enonce": "En 2030, A prévoit 1 046 k€. De combien B la dépasse-t-elle, au centième ?",
+                  "enonce": "En 2030, de combien B dépasse-t-elle A (826 k€ en 2025, puis + 44 k€ par an), au centième ?",
                   "unite": "k€",
                   "metadonnees": {
                     "concepts": ["suite-geometrique"],
@@ -3670,7 +3702,7 @@
           },
           {
             "id": "b2-04-a2-ecart",
-            "enonce": "En 2030, A prévoit 1 046 k€. De combien B la dépasse-t-elle, au centième ?",
+            "enonce": "En 2030, de combien B dépasse-t-elle A (826 k€ en 2025, puis + 44 k€ par an), au centième ?",
             "options": null
           }
         ],
@@ -3711,6 +3743,7 @@
               "A1": "Année",
               "B1": "Rang n",
               "C1": "Hypothèse A (k€)",
+              "C2": "826",
               "D1": "Hypothèse B (k€)",
               "D2": "826",
               "E1": "Écart B − A (k€)",
@@ -3730,18 +3763,13 @@
               "A6": "2029",
               "B6": "4",
               "A7": "2030",
-              "B7": "5",
-              "C2": "826",
-              "C3": "870",
-              "C4": "914",
-              "C5": "958",
-              "C6": "1002",
-              "C7": "1046"
+              "B7": "5"
             },
             "verrouillees": [
               "A1",
               "B1",
               "C1",
+              "C2",
               "D1",
               "D2",
               "E1",
@@ -3761,18 +3789,13 @@
               "A6",
               "B6",
               "A7",
-              "B7",
-              "C2",
-              "C3",
-              "C4",
-              "C5",
-              "C6",
-              "C7"
+              "B7"
             ],
             "consignes": [
+              "En C3, refaites la formule de l’hypothèse A, comme à l’exercice 2 : la raison est maintenant en G1. Recopiez-la jusqu’en C7 : sélectionnez C3 et cliquez quatre fois sur « Recopier vers le bas », une ligne par clic.",
               "En D3, écrivez la formule qui calcule l’hypothèse B de 2026 à partir de D2 et du taux (G2). Recopiez-la jusqu’en D7 : sélectionnez D3 et cliquez quatre fois sur « Recopier vers le bas », une ligne par clic.",
               "En E3, écrivez l’écart entre l’hypothèse B et l’hypothèse A de la même année. Recopiez jusqu’en E7 : sélectionnez E3 et cliquez quatre fois sur « Recopier vers le bas », une ligne par clic.",
-              "Le taux ne s’écrit pas dans la formule : utilisez la cellule G2."
+              "Ni la raison ni le taux ne s’écrivent dans les formules : utilisez les cellules G1 et G2."
             ],
             "lettres": ["A", "B", "C", "D", "E", "F", "G"],
             "grille": [
@@ -3791,6 +3814,7 @@
                 "A1": "Année",
                 "B1": "Rang n",
                 "C1": "Hypothèse A (k€)",
+                "C2": "826",
                 "D1": "Hypothèse B (k€)",
                 "D2": "826",
                 "E1": "Écart B − A (k€)",
@@ -3810,18 +3834,13 @@
                 "A6": "2029",
                 "B6": "4",
                 "A7": "2030",
-                "B7": "5",
-                "C2": "826",
-                "C3": "870",
-                "C4": "914",
-                "C5": "958",
-                "C6": "1002",
-                "C7": "1046"
+                "B7": "5"
               },
               "natures": {
                 "A1": "texte",
                 "B1": "texte",
                 "C1": "texte",
+                "C2": "nombre",
                 "D1": "texte",
                 "D2": "nombre",
                 "E1": "texte",
@@ -3841,13 +3860,7 @@
                 "A6": "nombre",
                 "B6": "nombre",
                 "A7": "nombre",
-                "B7": "nombre",
-                "C2": "nombre",
-                "C3": "nombre",
-                "C4": "nombre",
-                "C5": "nombre",
-                "C6": "nombre",
-                "C7": "nombre"
+                "B7": "nombre"
               },
               "formules": []
             },
@@ -3860,7 +3873,7 @@
             }
           }
         },
-        "notes": "• Réflexion : écrire sur papier la formule de D3, puis ce qu’elle devient en D4 une fois recopiée.\n• Erreurs à chercher : =D2*$G$2 (le taux seul) ; G2 sans $ ; le taux écrit en dur.\n• Papier : les deux formules écrites sur la copie, puis les valeurs de 2026 et 2030 à la calculatrice.\n• Projeter la feuille d’un poste volontaire ; faire lire la colonne des écarts de haut en bas.\n• Transition : jalon 2.",
+        "notes": "• Réflexion : écrire sur papier la formule de D3, puis ce qu’elle devient en D4 une fois recopiée.\n• Erreurs à chercher : =D2*$G$2 (le taux seul) ; G2 sans $ ; G1 sans $ : la colonne C reste bloquée à 870,06 à partir de C4 ; le taux écrit en dur.\n• Papier : les trois formules écrites sur la copie, puis les valeurs de 2026 et 2030 à la calculatrice.\n• Projeter la feuille d’un poste volontaire ; faire lire la colonne des écarts de haut en bas.\n• Transition : jalon 2.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],
@@ -3874,6 +3887,69 @@
         "corrigeEcran": {
           "type": "feuille",
           "attendus": [
+            {
+              "reference": "C3",
+              "formuleReference": "=C2+$G$1",
+              "valeur": 870,
+              "affichage": "870",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": "references"
+            },
+            {
+              "reference": "C4",
+              "formuleReference": "=C3+$G$1",
+              "valeur": 914,
+              "affichage": "914",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            },
+            {
+              "reference": "C5",
+              "formuleReference": "=C4+$G$1",
+              "valeur": 958,
+              "affichage": "958",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            },
+            {
+              "reference": "C6",
+              "formuleReference": "=C5+$G$1",
+              "valeur": 1002,
+              "affichage": "1 002",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            },
+            {
+              "reference": "C7",
+              "formuleReference": "=C6+$G$1",
+              "valeur": 1046,
+              "affichage": "1 046",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            },
             {
               "reference": "D3",
               "formuleReference": "=D2*(1+$G$2)",
@@ -4004,6 +4080,10 @@
         },
         "reflexion": null,
         "explications": [
+          {
+            "reference": "C3 à C7",
+            "texte": "=C2+$G$1, recopiée : la formule de l’exercice 2, avec la raison en G1. La colonne va de 870 à 1 046 k€."
+          },
           {
             "reference": "D3",
             "texte": "=D2*(1+$G$2) : le terme du dessus, multiplié par le coefficient 1 + t, taux figé par les $."
@@ -4208,10 +4288,61 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-04-A3-03-ILLUSTRATION-TIRELIRE",
-              "renderer": "illustration",
+              "renderer": "table",
               "props": {
-                "image": "/assets/cours/b2-04/v1/tirelire-boucle.webp",
-                "imageAlt": "Infographie « La tirelire ». 150 € dans une tirelire, 20 € ajoutés par mois : dans combien de mois contiendra-t-elle au moins 200 € ? Algorithme : n ← 0 ; u ← 150 ; Tant que u < 200 : n ← n + 1 ; u ← u + 20 ; Afficher n. Passages : n = 1, u = 170 ; n = 2, u = 190 ; n = 3, u = 210. La condition 210 < 200 est fausse : la boucle s’arrête, l’algorithme affiche 3. La tirelire atteint au moins 200 € au bout de trois mois."
+                "title": "La tirelire, passage par passage",
+                "subtitle": "150 € au départ, 20 € de plus par mois. Tant que u < 200 : n ← n + 1 ; u ← u + 20.",
+                "note": "L’affichage vient une seule fois, après la boucle : 3. La tirelire atteint 200 € au bout de trois mois.",
+                "columns": [
+                  {
+                    "key": "etape",
+                    "label": "Étape"
+                  },
+                  {
+                    "key": "n",
+                    "label": "n"
+                  },
+                  {
+                    "key": "u",
+                    "label": "u"
+                  },
+                  {
+                    "key": "condition",
+                    "label": "u < 200 ?"
+                  }
+                ],
+                "rows": [
+                  {
+                    "etape": "Départ",
+                    "n": "0",
+                    "u": "150 €",
+                    "condition": "150 < 200 : vrai"
+                  },
+                  {
+                    "etape": "Passage 1",
+                    "n": "1",
+                    "u": "170 €",
+                    "condition": "170 < 200 : vrai"
+                  },
+                  {
+                    "etape": "Passage 2",
+                    "n": "2",
+                    "u": "190 €",
+                    "condition": "190 < 200 : vrai"
+                  },
+                  {
+                    "etape": "Passage 3",
+                    "n": "3",
+                    "u": "210 €",
+                    "condition": "210 < 200 : faux"
+                  },
+                  {
+                    "etape": "Après la boucle : Afficher n",
+                    "n": "3",
+                    "u": "210 €",
+                    "condition": "la boucle est finie"
+                  }
+                ]
               }
             },
             "metadonnees": {
@@ -4391,7 +4522,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-04-a3-exemple-seuil",
-            "enonce": "Retour à la consommation d’électricité : 48 000 kWh en 2025, puis − 5 % par an, soit cₙ = 48 000 × 0,95ⁿ. Objectif du plan de sobriété : passer sous 40 000 kWh. En quelle année, et combien aura-t-on consommé de 2026 à 2028 ?",
+            "enonce": "Retour à la consommation d’électricité : 48 000 kWh en 2025, puis − 5 % par an. On note cₙ la consommation de l’année 2025 + n. Objectif du plan de sobriété : passer sous 40 000 kWh. En quelle année, et combien aura-t-on consommé de 2026 à 2028 ?",
             "etapes": [
               {
                 "id": "condition",
@@ -4727,7 +4858,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 6 — Seuil et cumul des deux hypothèses",
-          "consigne": "A : 870, 914, 958, 1 002, 1 046 k€ de 2026 à 2030. B : v₀ = 826, puis + 6 % par an.",
+          "consigne": "A : u₀ = 826, puis + 44 k€ par an. B : v₀ = 826, puis + 6 % par an. Le rang 0 est l’année 2025, en k€.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -6004,7 +6135,7 @@
       {
         "id": "B2-04-A1-01-RAPPEL-COEFFICIENT",
         "type": "ecran-verrouille",
-        "titre": "Rappel du B2-01 : augmenter de 6 %",
+        "titre": "Rappel : augmenter de 6 %",
         "duree": 3,
         "interactif": false,
         "donnees": {}
@@ -6042,7 +6173,7 @@
       {
         "id": "B2-04-A1-03-VOTE-ACQUIS",
         "type": "ecran-verrouille",
-        "titre": "Vote : deux rappels, B2-02 et B2-03",
+        "titre": "Vote : deux rappels, séries statistiques et logique",
         "duree": 4,
         "interactif": false,
         "donnees": {}
@@ -6066,7 +6197,7 @@
                 "note": "Les trois fiches mémo reprennent ces rappels.",
                 "columns": [
                   {
-                    "label": "B2-01 · Information chiffrée",
+                    "label": "Information chiffrée",
                     "tone": "info",
                     "items": [
                       "Augmenter de t % : multiplier par 1 + t ÷ 100.",
@@ -6075,7 +6206,7 @@
                     ]
                   },
                   {
-                    "label": "B2-02 · Statistiques",
+                    "label": "Séries statistiques",
                     "tone": "success",
                     "items": [
                       "Droite d’ajustement : y = ax + b.",
@@ -6084,7 +6215,7 @@
                     ]
                   },
                   {
-                    "label": "B2-03 · Logique",
+                    "label": "Logique",
                     "tone": "warning",
                     "items": [
                       "Une condition : non, et, ou, et une borne bien placée.",
@@ -6125,7 +6256,7 @@
               "props": {
                 "title": "Le chiffre d’affaires d’Atelier Rivage, 2020-2025",
                 "subtitle": "Chiffre d’affaires annuel et hausse par rapport à l’année précédente.",
-                "note": "Taux moyen annuel de 2020 à 2025 : (826 ÷ 610)^(1/5) − 1, soit 6,25 % par an (méthode du B2-01). Données fictives Atelier Rivage, créées pour ce cours.",
+                "note": "Taux moyen annuel de 2020 à 2025 : (826 ÷ 610)^(1/5) − 1, soit 6,25 % par an (méthode du cours « Lire, contrôler et décider avec l’information chiffrée »). Données fictives Atelier Rivage, créées pour ce cours.",
                 "columns": [
                   {
                     "key": "annee",
@@ -6589,10 +6720,61 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-04-A3-03-ILLUSTRATION-TIRELIRE",
-              "renderer": "illustration",
+              "renderer": "table",
               "props": {
-                "image": "/assets/cours/b2-04/v1/tirelire-boucle.webp",
-                "imageAlt": "Infographie « La tirelire ». 150 € dans une tirelire, 20 € ajoutés par mois : dans combien de mois contiendra-t-elle au moins 200 € ? Algorithme : n ← 0 ; u ← 150 ; Tant que u < 200 : n ← n + 1 ; u ← u + 20 ; Afficher n. Passages : n = 1, u = 170 ; n = 2, u = 190 ; n = 3, u = 210. La condition 210 < 200 est fausse : la boucle s’arrête, l’algorithme affiche 3. La tirelire atteint au moins 200 € au bout de trois mois."
+                "title": "La tirelire, passage par passage",
+                "subtitle": "150 € au départ, 20 € de plus par mois. Tant que u < 200 : n ← n + 1 ; u ← u + 20.",
+                "note": "L’affichage vient une seule fois, après la boucle : 3. La tirelire atteint 200 € au bout de trois mois.",
+                "columns": [
+                  {
+                    "key": "etape",
+                    "label": "Étape"
+                  },
+                  {
+                    "key": "n",
+                    "label": "n"
+                  },
+                  {
+                    "key": "u",
+                    "label": "u"
+                  },
+                  {
+                    "key": "condition",
+                    "label": "u < 200 ?"
+                  }
+                ],
+                "rows": [
+                  {
+                    "etape": "Départ",
+                    "n": "0",
+                    "u": "150 €",
+                    "condition": "150 < 200 : vrai"
+                  },
+                  {
+                    "etape": "Passage 1",
+                    "n": "1",
+                    "u": "170 €",
+                    "condition": "170 < 200 : vrai"
+                  },
+                  {
+                    "etape": "Passage 2",
+                    "n": "2",
+                    "u": "190 €",
+                    "condition": "190 < 200 : vrai"
+                  },
+                  {
+                    "etape": "Passage 3",
+                    "n": "3",
+                    "u": "210 €",
+                    "condition": "210 < 200 : faux"
+                  },
+                  {
+                    "etape": "Après la boucle : Afficher n",
+                    "n": "3",
+                    "u": "210 €",
+                    "condition": "la boucle est finie"
+                  }
+                ]
               }
             },
             "metadonnees": {

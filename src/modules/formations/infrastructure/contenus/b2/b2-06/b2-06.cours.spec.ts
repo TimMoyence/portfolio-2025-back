@@ -118,17 +118,9 @@ describe('B2-06 — illustrations de la trace écrite', () => {
         '2,718',
         'e^0,4 ≈ 1,492',
       ],
-      'B2-06-A1-08-ILLUSTRATION-MODELE': [
-        'a = 1 000',
-        '1,98 %',
-        '=$H$1*EXP($H$2*A2)',
-      ],
       'B2-06-A2-02-ILLUSTRATION-RECIPROQUE': ['1,609', '0,699'],
       'B2-06-A2-02-ILLUSTRATION-PROPRIETES': ['0,693', '0,961', '2,079'],
       'B2-06-A2-03-ILLUSTRATION-SEUIL': ['7,59', '11,39', '5,68', 'n = 6'],
-      'B2-06-A2-03-ILLUSTRATION-SENS': ['0,357', '4,51', 'n = 5', '0,168'],
-      'B2-06-A3-03-ILLUSTRATION-MODELES': ['183,94', '16,09', '0,67'],
-      'B2-06-A3-04-ILLUSTRATION-AJUSTEMENT': ['4,605', '3,401', 'e^4,61'],
     };
 
   it('ILLU-1 · chaque page de cours du B2-06 suit ses illustrations', () => {
@@ -175,13 +167,9 @@ describe('B2-06 — illustrations de la trace écrite', () => {
     }
     expect(COURS.medias.map(({ id }) => id)).toEqual([
       'M1',
-      'M2',
       'M3',
       'M4',
       'M5',
-      'M6',
-      'M7',
-      'M8',
       'M9',
     ]);
   });

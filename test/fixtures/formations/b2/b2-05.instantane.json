@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "ab6c95fe54b01ea48de92b7687bfbd3220677269e940dc6814116b995ac6d3f6",
+  "empreinte": "a02a065722f7db3a537f1ef007d644a42fbebfa26d1c86d5cc9afdba38cd6899",
   "sujet": {
     "id": "b2-05-mathematiques-financieres",
     "titre": "Mathématiques financières : placer, emprunter",
@@ -22,7 +22,7 @@
       {
         "id": "B2-05-A1-01-RAPPEL-SUITE",
         "type": "fp-recall",
-        "titre": "Rappel du B2-04 : un capital qui gagne 2 % par an",
+        "titre": "Rappel : un capital qui gagne 2 % par an",
         "duree": 3,
         "interactif": true,
         "donnees": {
@@ -91,13 +91,13 @@
       {
         "id": "B2-05-A1-03-VOTE-ACQUIS",
         "type": "fp-vote",
-        "titre": "Vote : deux rappels, B2-01 et B2-04",
+        "titre": "Vote : deux rappels, information chiffrée et suites",
         "duree": 4,
         "interactif": true,
         "donnees": {
           "question": {
             "id": "b2-05-a1-rappel-reciproque",
-            "enonce": "Rappel du B2-01. Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?",
+            "enonce": "Rappel du cours « Lire, contrôler et décider avec l’information chiffrée ». Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?",
             "options": [
               {
                 "id": "par-0-75-e574f8e9",
@@ -111,7 +111,7 @@
           },
           "questionJumelle": {
             "id": "b2-05-a1-rappel-termes",
-            "enonce": "Rappel du B2-04. Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?",
+            "enonce": "Rappel du cours « Suites ». Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?",
             "options": [
               {
                 "id": "quatre-termes-f090e5bf",
@@ -141,10 +141,10 @@
               "props": {
                 "title": "Ce que vous savez déjà",
                 "subtitle": "Trois acquis qui servent à placer et à emprunter.",
-                "note": "Les fiches mémo du B2-01 et du B2-04 reprennent ces rappels.",
+                "note": "Les fiches mémo des cours « Lire, contrôler et décider avec l’information chiffrée » et « Suites » reprennent ces rappels.",
                 "columns": [
                   {
-                    "label": "B2-01 · Information chiffrée",
+                    "label": "Information chiffrée",
                     "tone": "info",
                     "items": [
                       "Hausse de t % : × (1 + t).",
@@ -153,7 +153,7 @@
                     ]
                   },
                   {
-                    "label": "B2-04 · Suites",
+                    "label": "Suites",
                     "tone": "success",
                     "items": [
                       "Géométrique : uₙ = u₀ × qⁿ.",
@@ -390,10 +390,21 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-05-A1-08-ILLUSTRATION-FUTUR-PRESENT",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-05/v1/capitaliser-actualiser.webp",
-                "imageAlt": "Infographie « Futur : ×, présent : ÷ ». Une frise d’aujourd’hui à dans 2 ans, au taux annuel de 10 %. Vers la droite, capitaliser : 1 000 × 1,1² = 1 210 €. Vers la gauche, actualiser : 1 210 ÷ 1,1² = 1 000 €. Formules générales : Cₙ = C₀ × (1 + t)ⁿ et C₀ = Cₙ ÷ (1 + t)ⁿ. À retenir : la valeur actuelle est plus petite."
+                "title": "Vers le futur, × ; vers le présent, ÷",
+                "labels": ["Aujourd’hui", "Dans 1 an", "Dans 2 ans"],
+                "series": [
+                  {
+                    "label": "Valeur à 10 % par an",
+                    "values": [1000, 1100, 1210]
+                  }
+                ],
+                "unit": "€",
+                "formula": "1 000 × 1,1² = 1 210 · 1 210 ÷ 1,1² = 1 000",
+                "reading": "Capitaliser : une somme placée aujourd’hui vaudra plus. Actualiser : 1 210 € dans deux ans valent 1 000 € aujourd’hui.",
+                "kind": "bars",
+                "description": "Trois barres qui montent : 1 000 € aujourd’hui, 1 100 € dans un an, 1 210 € dans deux ans, au taux de 10 % par an."
               }
             },
             "metadonnees": {
@@ -465,7 +476,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-05-a1-exemple-placement",
-            "enonce": "Le comité d’entreprise d’Atelier Rivage place 8 000 € à intérêts composés au taux annuel de 2 %. Il se demande aussi combien placer aujourd’hui pour disposer de 10 000 € dans 5 ans.",
+            "enonce": "Le comité social et économique (CSE) d’Atelier Rivage place 8 000 € à intérêts composés au taux annuel de 2 %. Il se demande aussi combien placer aujourd’hui pour disposer de 10 000 € dans 5 ans.",
             "etapes": [
               {
                 "id": "coefficient",
@@ -874,7 +885,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-05-a2-exemple-annuites",
-            "enonce": "Le comité d’entreprise verse 1 500 € à la fin de chaque année, pendant quatre ans, sur un compte à 2,5 % par an. Quelle épargne aura-t-il au quatrième versement ?",
+            "enonce": "Le comité social et économique (CSE) verse 1 500 € à la fin de chaque année, pendant quatre ans, sur un compte à 2,5 % par an. Quelle épargne aura-t-il au quatrième versement ?",
             "etapes": [
               {
                 "id": "durees",
@@ -1249,10 +1260,27 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-05-A3-03-ILLUSTRATION-ANNUITE",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-05/v1/annuite-decomposee.webp",
-                "imageAlt": "Infographie « Les intérêts d’abord, le reste rembourse ». Emprunt de 10 000 € sur 3 ans à 5 %, annuité constante de 3 672,09 €. Trois barres de même hauteur : les intérêts baissent, 500 €, puis 341,40 €, puis 174,86 € ; l’amortissement monte, 3 172,09 €, puis 3 330,69 €, puis 3 497,23 €. Capital dû : 10 000 € au départ, puis 6 827,91 €, 3 497,22 € et 0 €. L’annuité reste la même, sa composition change."
+                "title": "Les intérêts d’abord, le reste rembourse",
+                "context": "Emprunt de 10 000 € sur 3 ans à 5 %, annuité de 3 672,09 €.",
+                "labels": ["Année 1", "Année 2", "Année 3"],
+                "series": [
+                  {
+                    "label": "Intérêts",
+                    "values": [500, 341.4, 174.86],
+                    "tone": "gold"
+                  },
+                  {
+                    "label": "Capital remboursé",
+                    "values": [3172.09, 3330.69, 3497.23],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "€",
+                "reading": "Les trois barres ont la même hauteur. La première année, les intérêts font 13,6 % de l’annuité ; ils baissent ensuite avec le capital dû.",
+                "kind": "stacked",
+                "description": "Trois barres empilées de même hauteur, 3 672,09 €. Les intérêts baissent : 500 €, 341,40 €, puis 174,86 €. Le capital remboursé monte : 3 172,09 €, 3 330,69 €, puis 3 497,23 €."
               }
             },
             "metadonnees": {
@@ -1334,10 +1362,27 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-05-A3-04-ILLUSTRATION-COUT",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-05/v1/cout-du-credit.webp",
-                "imageAlt": "Infographie « Ce que l’on paie en plus ». Emprunt de 10 000 € sur 3 ans à 5 % : 3 × 3 672,09 = 11 016,27 € remboursés pour 10 000 € empruntés. Coût du crédit : 11 016,27 − 10 000 = 1 016,27 €, la somme des intérêts à un centime près. Au tableur, VPM avec le taux 5 %, la durée 3 et le capital −10 000 donne 3 672,09 € : le signe moins rend l’annuité positive ; sans lui, −3 672,09 €."
+                "title": "Ce que l’on paie en plus",
+                "labels": ["Emprunté", "Remboursé"],
+                "series": [
+                  {
+                    "label": "Capital",
+                    "values": [10000, 10000],
+                    "tone": "teal"
+                  },
+                  {
+                    "label": "Coût du crédit",
+                    "values": [0, 1016.27],
+                    "tone": "gold"
+                  }
+                ],
+                "unit": "€",
+                "formula": "3 × 3 672,09 − 10 000 = 1 016,27",
+                "reading": "Le crédit coûte 1 016,27 €. La somme des intérêts donne 1 016,26 € : un centime d’arrondi.",
+                "kind": "stacked",
+                "description": "Deux barres : 10 000 € empruntés, puis 11 016,27 € remboursés, soit le même capital et 1 016,27 € de plus."
               }
             },
             "metadonnees": {
@@ -1375,11 +1420,11 @@
                   {
                     "kind": "method",
                     "title": "VPM : le capital avec un signe moins",
-                    "text": "Une ligne de formules, recopiée ; taux et annuité figés par des $.",
+                    "text": "VPM suit le sens de l’argent : capital reçu en positif, annuité versée en négatif. Pour l’afficher en positif : le signe moins devant le capital rend l’annuité positive.",
                     "steps": [
                       "Taux K1, durée K2, capital K3 : =VPM(K1;K2;-K3).",
                       "Sans le signe moins : une annuité négative.",
-                      "Intérêts : =B2*$K$1, recopiée.",
+                      "Intérêts : =B2*$K$1, recopiée ; taux et annuité figés par des $.",
                       "Coût : annuité × durée − capital."
                     ]
                   }
@@ -1560,7 +1605,7 @@
             "id": "b2-05-a3-tableau-amortissement",
             "intitule": "Le tableau d’amortissement de l’emprunt de 60 000 €",
             "consignes": [
-              "Emprunt de 60 000 € sur 5 ans à 4 %, annuité de 13 477,63 €.",
+              "Emprunt de 60 000 € sur 5 ans à 4 %. L’annuité est celle de l’exercice 5, arrondie au centime.",
               "Pour chaque année, saisissez les intérêts (capital dû × 0,04), puis l’amortissement (annuité − intérêts), arrondis au centime.",
               "Le capital dû en début d’année se calcule seul à partir de vos saisies ; le solde final contrôle votre tableau, à quelques centimes près : l’annuité est arrondie."
             ],
@@ -1600,14 +1645,6 @@
                 "decimales": 2,
                 "soldeDe": "capital",
                 "totalise": true
-              },
-              {
-                "cle": "annuite",
-                "intitule": "Annuité (€)",
-                "role": "donnee",
-                "decimales": 2,
-                "valeurs": [13477.63, 13477.63, 13477.63, 13477.63, 13477.63],
-                "totalise": true
               }
             ],
             "synthese": [],
@@ -1627,10 +1664,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 },
@@ -1648,10 +1681,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 },
@@ -1669,10 +1698,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 },
@@ -1690,10 +1715,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 },
@@ -1711,10 +1732,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 }
@@ -1727,10 +1744,6 @@
                 "amortissement": {
                   "valeur": null,
                   "affichage": "—"
-                },
-                "annuite": {
-                  "valeur": 67388.15,
-                  "affichage": "67 388,15"
                 }
               },
               "synthese": [],
@@ -1841,7 +1854,7 @@
                   {
                     "title": "Coût du crédit",
                     "description": "Combien coûte l’emprunt ?",
-                    "back": "n × a − C, ou la somme des intérêts. Le total remboursé n’est pas le coût."
+                    "back": "n × a − C, ou la somme des intérêts, à quelques centimes près. Le total remboursé n’est pas le coût."
                   },
                   {
                     "title": "VPM",
@@ -1902,7 +1915,7 @@
       {
         "id": "B2-05-A1-01-RAPPEL-SUITE",
         "type": "fp-recall",
-        "titre": "Rappel du B2-04 : un capital qui gagne 2 % par an",
+        "titre": "Rappel : un capital qui gagne 2 % par an",
         "duree": 3,
         "interactif": true,
         "donnees": {
@@ -2020,13 +2033,13 @@
       {
         "id": "B2-05-A1-03-VOTE-ACQUIS",
         "type": "fp-vote",
-        "titre": "Vote : deux rappels, B2-01 et B2-04",
+        "titre": "Vote : deux rappels, information chiffrée et suites",
         "duree": 4,
         "interactif": true,
         "donnees": {
           "question": {
             "id": "b2-05-a1-rappel-reciproque",
-            "enonce": "Rappel du B2-01. Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?",
+            "enonce": "Rappel du cours « Lire, contrôler et décider avec l’information chiffrée ». Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?",
             "options": [
               {
                 "id": "par-0-75-e574f8e9",
@@ -2040,7 +2053,7 @@
           },
           "questionJumelle": {
             "id": "b2-05-a1-rappel-termes",
-            "enonce": "Rappel du B2-04. Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?",
+            "enonce": "Rappel du cours « Suites ». Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?",
             "options": [
               {
                 "id": "quatre-termes-f090e5bf",
@@ -2083,7 +2096,7 @@
         "questions": [
           {
             "id": "b2-05-a1-rappel-reciproque",
-            "enonce": "Rappel du B2-01. Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?",
+            "enonce": "Rappel du cours « Lire, contrôler et décider avec l’information chiffrée ». Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?",
             "options": [
               {
                 "id": "par-0-75-e574f8e9",
@@ -2097,7 +2110,7 @@
           },
           {
             "id": "b2-05-a1-rappel-termes",
-            "enonce": "Rappel du B2-04. Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?",
+            "enonce": "Rappel du cours « Suites ». Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?",
             "options": [
               {
                 "id": "quatre-termes-f090e5bf",
@@ -2129,10 +2142,10 @@
               "props": {
                 "title": "Ce que vous savez déjà",
                 "subtitle": "Trois acquis qui servent à placer et à emprunter.",
-                "note": "Les fiches mémo du B2-01 et du B2-04 reprennent ces rappels.",
+                "note": "Les fiches mémo des cours « Lire, contrôler et décider avec l’information chiffrée » et « Suites » reprennent ces rappels.",
                 "columns": [
                   {
-                    "label": "B2-01 · Information chiffrée",
+                    "label": "Information chiffrée",
                     "tone": "info",
                     "items": [
                       "Hausse de t % : × (1 + t).",
@@ -2141,7 +2154,7 @@
                     ]
                   },
                   {
-                    "label": "B2-04 · Suites",
+                    "label": "Suites",
                     "tone": "success",
                     "items": [
                       "Géométrique : uₙ = u₀ × qⁿ.",
@@ -2413,10 +2426,21 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-05-A1-08-ILLUSTRATION-FUTUR-PRESENT",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-05/v1/capitaliser-actualiser.webp",
-                "imageAlt": "Infographie « Futur : ×, présent : ÷ ». Une frise d’aujourd’hui à dans 2 ans, au taux annuel de 10 %. Vers la droite, capitaliser : 1 000 × 1,1² = 1 210 €. Vers la gauche, actualiser : 1 210 ÷ 1,1² = 1 000 €. Formules générales : Cₙ = C₀ × (1 + t)ⁿ et C₀ = Cₙ ÷ (1 + t)ⁿ. À retenir : la valeur actuelle est plus petite."
+                "title": "Vers le futur, × ; vers le présent, ÷",
+                "labels": ["Aujourd’hui", "Dans 1 an", "Dans 2 ans"],
+                "series": [
+                  {
+                    "label": "Valeur à 10 % par an",
+                    "values": [1000, 1100, 1210]
+                  }
+                ],
+                "unit": "€",
+                "formula": "1 000 × 1,1² = 1 210 · 1 210 ÷ 1,1² = 1 000",
+                "reading": "Capitaliser : une somme placée aujourd’hui vaudra plus. Actualiser : 1 210 € dans deux ans valent 1 000 € aujourd’hui.",
+                "kind": "bars",
+                "description": "Trois barres qui montent : 1 000 € aujourd’hui, 1 100 € dans un an, 1 210 € dans deux ans, au taux de 10 % par an."
               }
             },
             "metadonnees": {
@@ -2502,7 +2526,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-05-a1-exemple-placement",
-            "enonce": "Le comité d’entreprise d’Atelier Rivage place 8 000 € à intérêts composés au taux annuel de 2 %. Il se demande aussi combien placer aujourd’hui pour disposer de 10 000 € dans 5 ans.",
+            "enonce": "Le comité social et économique (CSE) d’Atelier Rivage place 8 000 € à intérêts composés au taux annuel de 2 %. Il se demande aussi combien placer aujourd’hui pour disposer de 10 000 € dans 5 ans.",
             "etapes": [
               {
                 "id": "coefficient",
@@ -3231,7 +3255,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-05-a2-exemple-annuites",
-            "enonce": "Le comité d’entreprise verse 1 500 € à la fin de chaque année, pendant quatre ans, sur un compte à 2,5 % par an. Quelle épargne aura-t-il au quatrième versement ?",
+            "enonce": "Le comité social et économique (CSE) verse 1 500 € à la fin de chaque année, pendant quatre ans, sur un compte à 2,5 % par an. Quelle épargne aura-t-il au quatrième versement ?",
             "etapes": [
               {
                 "id": "durees",
@@ -3957,10 +3981,27 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-05-A3-03-ILLUSTRATION-ANNUITE",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-05/v1/annuite-decomposee.webp",
-                "imageAlt": "Infographie « Les intérêts d’abord, le reste rembourse ». Emprunt de 10 000 € sur 3 ans à 5 %, annuité constante de 3 672,09 €. Trois barres de même hauteur : les intérêts baissent, 500 €, puis 341,40 €, puis 174,86 € ; l’amortissement monte, 3 172,09 €, puis 3 330,69 €, puis 3 497,23 €. Capital dû : 10 000 € au départ, puis 6 827,91 €, 3 497,22 € et 0 €. L’annuité reste la même, sa composition change."
+                "title": "Les intérêts d’abord, le reste rembourse",
+                "context": "Emprunt de 10 000 € sur 3 ans à 5 %, annuité de 3 672,09 €.",
+                "labels": ["Année 1", "Année 2", "Année 3"],
+                "series": [
+                  {
+                    "label": "Intérêts",
+                    "values": [500, 341.4, 174.86],
+                    "tone": "gold"
+                  },
+                  {
+                    "label": "Capital remboursé",
+                    "values": [3172.09, 3330.69, 3497.23],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "€",
+                "reading": "Les trois barres ont la même hauteur. La première année, les intérêts font 13,6 % de l’annuité ; ils baissent ensuite avec le capital dû.",
+                "kind": "stacked",
+                "description": "Trois barres empilées de même hauteur, 3 672,09 €. Les intérêts baissent : 500 €, 341,40 €, puis 174,86 €. Le capital remboursé monte : 3 172,09 €, 3 330,69 €, puis 3 497,23 €."
               }
             },
             "metadonnees": {
@@ -4056,10 +4097,27 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-05-A3-04-ILLUSTRATION-COUT",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-05/v1/cout-du-credit.webp",
-                "imageAlt": "Infographie « Ce que l’on paie en plus ». Emprunt de 10 000 € sur 3 ans à 5 % : 3 × 3 672,09 = 11 016,27 € remboursés pour 10 000 € empruntés. Coût du crédit : 11 016,27 − 10 000 = 1 016,27 €, la somme des intérêts à un centime près. Au tableur, VPM avec le taux 5 %, la durée 3 et le capital −10 000 donne 3 672,09 € : le signe moins rend l’annuité positive ; sans lui, −3 672,09 €."
+                "title": "Ce que l’on paie en plus",
+                "labels": ["Emprunté", "Remboursé"],
+                "series": [
+                  {
+                    "label": "Capital",
+                    "values": [10000, 10000],
+                    "tone": "teal"
+                  },
+                  {
+                    "label": "Coût du crédit",
+                    "values": [0, 1016.27],
+                    "tone": "gold"
+                  }
+                ],
+                "unit": "€",
+                "formula": "3 × 3 672,09 − 10 000 = 1 016,27",
+                "reading": "Le crédit coûte 1 016,27 €. La somme des intérêts donne 1 016,26 € : un centime d’arrondi.",
+                "kind": "stacked",
+                "description": "Deux barres : 10 000 € empruntés, puis 11 016,27 € remboursés, soit le même capital et 1 016,27 € de plus."
               }
             },
             "metadonnees": {
@@ -4104,11 +4162,11 @@
                   {
                     "kind": "method",
                     "title": "VPM : le capital avec un signe moins",
-                    "text": "Une ligne de formules, recopiée ; taux et annuité figés par des $.",
+                    "text": "VPM suit le sens de l’argent : capital reçu en positif, annuité versée en négatif. Pour l’afficher en positif : le signe moins devant le capital rend l’annuité positive.",
                     "steps": [
                       "Taux K1, durée K2, capital K3 : =VPM(K1;K2;-K3).",
                       "Sans le signe moins : une annuité négative.",
-                      "Intérêts : =B2*$K$1, recopiée.",
+                      "Intérêts : =B2*$K$1, recopiée ; taux et annuité figés par des $.",
                       "Coût : annuité × durée − capital."
                     ]
                   }
@@ -4428,7 +4486,7 @@
             "id": "b2-05-a3-tableau-amortissement",
             "intitule": "Le tableau d’amortissement de l’emprunt de 60 000 €",
             "consignes": [
-              "Emprunt de 60 000 € sur 5 ans à 4 %, annuité de 13 477,63 €.",
+              "Emprunt de 60 000 € sur 5 ans à 4 %. L’annuité est celle de l’exercice 5, arrondie au centime.",
               "Pour chaque année, saisissez les intérêts (capital dû × 0,04), puis l’amortissement (annuité − intérêts), arrondis au centime.",
               "Le capital dû en début d’année se calcule seul à partir de vos saisies ; le solde final contrôle votre tableau, à quelques centimes près : l’annuité est arrondie."
             ],
@@ -4468,14 +4526,6 @@
                 "decimales": 2,
                 "soldeDe": "capital",
                 "totalise": true
-              },
-              {
-                "cle": "annuite",
-                "intitule": "Annuité (€)",
-                "role": "donnee",
-                "decimales": 2,
-                "valeurs": [13477.63, 13477.63, 13477.63, 13477.63, 13477.63],
-                "totalise": true
               }
             ],
             "synthese": [],
@@ -4495,10 +4545,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 },
@@ -4516,10 +4562,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 },
@@ -4537,10 +4579,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 },
@@ -4558,10 +4596,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 },
@@ -4579,10 +4613,6 @@
                     "amortissement": {
                       "valeur": null,
                       "affichage": "—"
-                    },
-                    "annuite": {
-                      "valeur": 13477.63,
-                      "affichage": "13 477,63"
                     }
                   }
                 }
@@ -4595,10 +4625,6 @@
                 "amortissement": {
                   "valeur": null,
                   "affichage": "—"
-                },
-                "annuite": {
-                  "valeur": 67388.15,
-                  "affichage": "67 388,15"
                 }
               },
               "synthese": [],
@@ -4697,10 +4723,6 @@
                   "amortissement": {
                     "valeur": 11077.63,
                     "affichage": "11 077,63"
-                  },
-                  "annuite": {
-                    "valeur": 13477.63,
-                    "affichage": "13 477,63"
                   }
                 }
               },
@@ -4718,10 +4740,6 @@
                   "amortissement": {
                     "valeur": 11520.74,
                     "affichage": "11 520,74"
-                  },
-                  "annuite": {
-                    "valeur": 13477.63,
-                    "affichage": "13 477,63"
                   }
                 }
               },
@@ -4739,10 +4757,6 @@
                   "amortissement": {
                     "valeur": 11981.56,
                     "affichage": "11 981,56"
-                  },
-                  "annuite": {
-                    "valeur": 13477.63,
-                    "affichage": "13 477,63"
                   }
                 }
               },
@@ -4760,10 +4774,6 @@
                   "amortissement": {
                     "valeur": 12460.83,
                     "affichage": "12 460,83"
-                  },
-                  "annuite": {
-                    "valeur": 13477.63,
-                    "affichage": "13 477,63"
                   }
                 }
               },
@@ -4781,10 +4791,6 @@
                   "amortissement": {
                     "valeur": 12959.26,
                     "affichage": "12 959,26"
-                  },
-                  "annuite": {
-                    "valeur": 13477.63,
-                    "affichage": "13 477,63"
                   }
                 }
               }
@@ -4797,10 +4803,6 @@
               "amortissement": {
                 "valeur": 60000.020000000004,
                 "affichage": "60 000,02"
-              },
-              "annuite": {
-                "valeur": 67388.15,
-                "affichage": "67 388,15"
               }
             },
             "synthese": [],
@@ -5230,7 +5232,7 @@
                   {
                     "title": "Coût du crédit",
                     "description": "Combien coûte l’emprunt ?",
-                    "back": "n × a − C, ou la somme des intérêts. Le total remboursé n’est pas le coût."
+                    "back": "n × a − C, ou la somme des intérêts, à quelques centimes près. Le total remboursé n’est pas le coût."
                   },
                   {
                     "title": "VPM",
@@ -5298,7 +5300,7 @@
       {
         "id": "B2-05-A1-01-RAPPEL-SUITE",
         "type": "ecran-verrouille",
-        "titre": "Rappel du B2-04 : un capital qui gagne 2 % par an",
+        "titre": "Rappel : un capital qui gagne 2 % par an",
         "duree": 3,
         "interactif": false,
         "donnees": {}
@@ -5340,7 +5342,7 @@
       {
         "id": "B2-05-A1-03-VOTE-ACQUIS",
         "type": "ecran-verrouille",
-        "titre": "Vote : deux rappels, B2-01 et B2-04",
+        "titre": "Vote : deux rappels, information chiffrée et suites",
         "duree": 4,
         "interactif": false,
         "donnees": {}
@@ -5361,10 +5363,10 @@
               "props": {
                 "title": "Ce que vous savez déjà",
                 "subtitle": "Trois acquis qui servent à placer et à emprunter.",
-                "note": "Les fiches mémo du B2-01 et du B2-04 reprennent ces rappels.",
+                "note": "Les fiches mémo des cours « Lire, contrôler et décider avec l’information chiffrée » et « Suites » reprennent ces rappels.",
                 "columns": [
                   {
-                    "label": "B2-01 · Information chiffrée",
+                    "label": "Information chiffrée",
                     "tone": "info",
                     "items": [
                       "Hausse de t % : × (1 + t).",
@@ -5373,7 +5375,7 @@
                     ]
                   },
                   {
-                    "label": "B2-04 · Suites",
+                    "label": "Suites",
                     "tone": "success",
                     "items": [
                       "Géométrique : uₙ = u₀ × qⁿ.",
@@ -5574,10 +5576,21 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-05-A1-08-ILLUSTRATION-FUTUR-PRESENT",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-05/v1/capitaliser-actualiser.webp",
-                "imageAlt": "Infographie « Futur : ×, présent : ÷ ». Une frise d’aujourd’hui à dans 2 ans, au taux annuel de 10 %. Vers la droite, capitaliser : 1 000 × 1,1² = 1 210 €. Vers la gauche, actualiser : 1 210 ÷ 1,1² = 1 000 €. Formules générales : Cₙ = C₀ × (1 + t)ⁿ et C₀ = Cₙ ÷ (1 + t)ⁿ. À retenir : la valeur actuelle est plus petite."
+                "title": "Vers le futur, × ; vers le présent, ÷",
+                "labels": ["Aujourd’hui", "Dans 1 an", "Dans 2 ans"],
+                "series": [
+                  {
+                    "label": "Valeur à 10 % par an",
+                    "values": [1000, 1100, 1210]
+                  }
+                ],
+                "unit": "€",
+                "formula": "1 000 × 1,1² = 1 210 · 1 210 ÷ 1,1² = 1 000",
+                "reading": "Capitaliser : une somme placée aujourd’hui vaudra plus. Actualiser : 1 210 € dans deux ans valent 1 000 € aujourd’hui.",
+                "kind": "bars",
+                "description": "Trois barres qui montent : 1 000 € aujourd’hui, 1 100 € dans un an, 1 210 € dans deux ans, au taux de 10 % par an."
               }
             },
             "metadonnees": {
@@ -5880,10 +5893,27 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-05-A3-03-ILLUSTRATION-ANNUITE",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-05/v1/annuite-decomposee.webp",
-                "imageAlt": "Infographie « Les intérêts d’abord, le reste rembourse ». Emprunt de 10 000 € sur 3 ans à 5 %, annuité constante de 3 672,09 €. Trois barres de même hauteur : les intérêts baissent, 500 €, puis 341,40 €, puis 174,86 € ; l’amortissement monte, 3 172,09 €, puis 3 330,69 €, puis 3 497,23 €. Capital dû : 10 000 € au départ, puis 6 827,91 €, 3 497,22 € et 0 €. L’annuité reste la même, sa composition change."
+                "title": "Les intérêts d’abord, le reste rembourse",
+                "context": "Emprunt de 10 000 € sur 3 ans à 5 %, annuité de 3 672,09 €.",
+                "labels": ["Année 1", "Année 2", "Année 3"],
+                "series": [
+                  {
+                    "label": "Intérêts",
+                    "values": [500, 341.4, 174.86],
+                    "tone": "gold"
+                  },
+                  {
+                    "label": "Capital remboursé",
+                    "values": [3172.09, 3330.69, 3497.23],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "€",
+                "reading": "Les trois barres ont la même hauteur. La première année, les intérêts font 13,6 % de l’annuité ; ils baissent ensuite avec le capital dû.",
+                "kind": "stacked",
+                "description": "Trois barres empilées de même hauteur, 3 672,09 €. Les intérêts baissent : 500 €, 341,40 €, puis 174,86 €. Le capital remboursé monte : 3 172,09 €, 3 330,69 €, puis 3 497,23 €."
               }
             },
             "metadonnees": {
@@ -5965,10 +5995,27 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-05-A3-04-ILLUSTRATION-COUT",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-05/v1/cout-du-credit.webp",
-                "imageAlt": "Infographie « Ce que l’on paie en plus ». Emprunt de 10 000 € sur 3 ans à 5 % : 3 × 3 672,09 = 11 016,27 € remboursés pour 10 000 € empruntés. Coût du crédit : 11 016,27 − 10 000 = 1 016,27 €, la somme des intérêts à un centime près. Au tableur, VPM avec le taux 5 %, la durée 3 et le capital −10 000 donne 3 672,09 € : le signe moins rend l’annuité positive ; sans lui, −3 672,09 €."
+                "title": "Ce que l’on paie en plus",
+                "labels": ["Emprunté", "Remboursé"],
+                "series": [
+                  {
+                    "label": "Capital",
+                    "values": [10000, 10000],
+                    "tone": "teal"
+                  },
+                  {
+                    "label": "Coût du crédit",
+                    "values": [0, 1016.27],
+                    "tone": "gold"
+                  }
+                ],
+                "unit": "€",
+                "formula": "3 × 3 672,09 − 10 000 = 1 016,27",
+                "reading": "Le crédit coûte 1 016,27 €. La somme des intérêts donne 1 016,26 € : un centime d’arrondi.",
+                "kind": "stacked",
+                "description": "Deux barres : 10 000 € empruntés, puis 11 016,27 € remboursés, soit le même capital et 1 016,27 € de plus."
               }
             },
             "metadonnees": {
@@ -6006,11 +6053,11 @@
                   {
                     "kind": "method",
                     "title": "VPM : le capital avec un signe moins",
-                    "text": "Une ligne de formules, recopiée ; taux et annuité figés par des $.",
+                    "text": "VPM suit le sens de l’argent : capital reçu en positif, annuité versée en négatif. Pour l’afficher en positif : le signe moins devant le capital rend l’annuité positive.",
                     "steps": [
                       "Taux K1, durée K2, capital K3 : =VPM(K1;K2;-K3).",
                       "Sans le signe moins : une annuité négative.",
-                      "Intérêts : =B2*$K$1, recopiée.",
+                      "Intérêts : =B2*$K$1, recopiée ; taux et annuité figés par des $.",
                       "Coût : annuité × durée − capital."
                     ]
                   }
@@ -6112,7 +6159,7 @@
                   {
                     "title": "Coût du crédit",
                     "description": "Combien coûte l’emprunt ?",
-                    "back": "n × a − C, ou la somme des intérêts. Le total remboursé n’est pas le coût."
+                    "back": "n × a − C, ou la somme des intérêts, à quelques centimes près. Le total remboursé n’est pas le coût."
                   },
                   {
                     "title": "VPM",

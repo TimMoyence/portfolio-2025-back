@@ -13,6 +13,7 @@ import { sansLesCles } from '../../../../../common/domain/objets/sans-les-cles';
 import { cueillirDansArbre, cueillirSous } from './ArbreDeValeurs';
 import type { CorrigeProduction } from '../correction/Corrige';
 import { questionsDe } from '../structure/Cours';
+import { nombresCalculesPar } from '../structure/dessins/DessinsCalcules';
 import { projeterCatalogue } from '../diffusion/Diffusion';
 import { lireNombreSaisi } from '../formule/Formule';
 
@@ -172,6 +173,8 @@ const CLES_DES_NOMBRES_DES_GRAPHIQUES: readonly string[] = [
   'intercept',
   'probabilite',
   'produit',
+  'size',
+  'total',
 ];
 
 function nombresDe(elements: readonly unknown[]): number[] {
@@ -180,7 +183,7 @@ function nombresDe(elements: readonly unknown[]): number[] {
   );
 }
 
-function valeursDesGraphiques(valeur: unknown): number[] {
+function valeursEcrites(valeur: unknown): number[] {
   return cueillirDansArbre(valeur, (cle, element) => {
     if (cle === 'values' && Array.isArray(element)) {
       return nombresDe(element);
@@ -189,6 +192,15 @@ function valeursDesGraphiques(valeur: unknown): number[] {
       ? nombresDe([element])
       : null;
   });
+}
+
+function valeursDesGraphiques(valeur: unknown): number[] {
+  return [
+    ...valeursEcrites(valeur),
+    ...cueillirDansArbre(valeur, (cle, element) =>
+      cle === 'presentation' ? nombresCalculesPar(element) : null,
+    ),
+  ];
 }
 
 interface Portee {

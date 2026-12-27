@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "78ea3c2795a406f934fde75e159b1a5575a478c95c44c3553c6cd06cd1ac64e5",
+  "empreinte": "79e0457bed35cebbf3d119888386c95b6b91a9059cc198edcacc7d2d2f67d969",
   "sujet": {
     "id": "b2-06-exponentielle-logarithme",
     "titre": "Exponentielle et logarithme",
@@ -22,13 +22,13 @@
       {
         "id": "B2-06-A1-01-RAPPEL-PLACEMENT",
         "type": "fp-recall",
-        "titre": "Rappel du B2-05 : un capital placé à 3 %",
+        "titre": "Rappel : un capital placé à 3 %",
         "duree": 3,
         "interactif": true,
         "donnees": {
           "question": {
             "id": "b2-06-a1-rappel-placement",
-            "enonce": "Rappel du B2-05. 1 000 € sont placés à 3 % par an, à intérêts composés. Que valent-ils au bout de n années ?",
+            "enonce": "Rappel du cours « Mathématiques financières ». 1 000 € sont placés à 3 % par an, à intérêts composés. Que valent-ils au bout de n années ?",
             "options": [
               {
                 "id": "1-000-0-03-05286569",
@@ -91,13 +91,13 @@
       {
         "id": "B2-06-A1-03-VOTE-ACQUIS",
         "type": "fp-vote",
-        "titre": "Vote : deux rappels, B2-04 et B2-02",
+        "titre": "Vote : deux rappels, suites et séries statistiques",
         "duree": 4,
         "interactif": true,
         "donnees": {
           "question": {
             "id": "b2-06-a1-rappel-suite",
-            "enonce": "Rappel du B2-04. Une suite géométrique a pour premier terme 100 et pour raison 0,9. Comment évoluent ses termes ?",
+            "enonce": "Rappel du cours « Suites ». Une suite géométrique a pour premier terme 100 et pour raison 0,9. Comment évoluent ses termes ?",
             "options": [
               {
                 "id": "ils-baissent-de-0-9-a-chaque-rang-51541d26",
@@ -111,7 +111,7 @@
           },
           "questionJumelle": {
             "id": "b2-06-a1-rappel-pente",
-            "enonce": "Rappel du B2-02. Les x sont en A2:A7, les y en B2:B7. Quelle formule donne la pente de la droite d’ajustement de y en x ?",
+            "enonce": "Rappel du cours « Séries statistiques ». Les x sont en A2:A7, les y en B2:B7. Quelle formule donne la pente de la droite d’ajustement de y en x ?",
             "options": [
               {
                 "id": "pente-a2-a7-b2-b7-9d4b1f67",
@@ -141,10 +141,10 @@
               "props": {
                 "title": "Ce que vous savez déjà",
                 "subtitle": "Trois acquis qui servent à croître, viser et ajuster.",
-                "note": "Les fiches mémo du B2-02, du B2-04 et du B2-05 reprennent ces rappels.",
+                "note": "Les fiches mémo des cours « Séries statistiques », « Suites » et « Mathématiques financières » reprennent ces rappels.",
                 "columns": [
                   {
-                    "label": "B2-04 · Suites",
+                    "label": "Suites",
                     "tone": "info",
                     "items": [
                       "Géométrique : uₙ = u₀ × qⁿ.",
@@ -153,7 +153,7 @@
                     ]
                   },
                   {
-                    "label": "B2-05 · Placer",
+                    "label": "Placer",
                     "tone": "success",
                     "items": [
                       "Cₙ = C₀ × (1 + t)ⁿ.",
@@ -162,7 +162,7 @@
                     ]
                   },
                   {
-                    "label": "B2-02 · Ajustement",
+                    "label": "Ajustement",
                     "tone": "warning",
                     "items": [
                       "Droite des moindres carrés.",
@@ -339,7 +339,7 @@
                   {
                     "kind": "definition",
                     "title": "Prolonger qⁿ à tout nombre x",
-                    "text": "Une suite géométrique u₀ × qⁿ ne prend de valeurs qu’aux rangs entiers. La fonction exponentielle prolonge ces puissances à tout nombre réel x : on note eˣ, où e ≈ 2,718 est un nombre fixe, comme π. Comme les intérêts composés du B2-05, elle multiplie : des intérêts simples ajouteraient. Elle permet de calculer les ventes de la gamme Sillage à tout instant, pas seulement mois par mois.",
+                    "text": "Une suite géométrique u₀ × qⁿ ne prend de valeurs qu’aux rangs entiers. La fonction exponentielle prolonge ces puissances à tout nombre réel x : on note eˣ, où e ≈ 2,718 est un nombre fixe, comme π. Comme les intérêts composés, elle multiplie : des intérêts simples ajouteraient. Elle permet de calculer les ventes de la gamme Sillage à tout instant, pas seulement mois par mois.",
                     "formula": "e⁰ = 1 · eˣ > 0 pour tout x · e^(a + b) = e^a × e^b · x ↦ eˣ est croissante"
                   },
                   {
@@ -388,10 +388,26 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A1-08-ILLUSTRATION-MODELE",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-06/v1/lire-a-et-k.webp",
-                "imageAlt": "Infographie « Lire a et k avant de calculer ». Deux courbes partent du même point, a = 1 000 : la verte monte, k = 0,02 > 0, croissante ; la rouge descend, k = −0,02 < 0, décroissante. e^0,02 ≈ 1,0202, soit + 2,02 % ; e^(−0,02) ≈ 0,9802, soit − 1,98 %. Taux = e^k − 1. Dans un tableur, avec 1 000 en H1 et 0,02 en H2 : =$H$1*EXP($H$2*A2)."
+                "title": "Lire a et k avant de calculer",
+                "labels": ["0", "10", "20", "30", "40", "50"],
+                "series": [
+                  {
+                    "label": "k = 0,02",
+                    "values": [1000, 1221, 1492, 1822, 2226, 2718],
+                    "tone": "teal"
+                  },
+                  {
+                    "label": "k = −0,02",
+                    "values": [1000, 819, 670, 549, 449, 368],
+                    "tone": "gold"
+                  }
+                ],
+                "formula": "f(x) = 1 000e^(kx)",
+                "reading": "En 0, les deux courbes partent de a = 1 000. En 50, la première atteint 2 718, la seconde descend à 368 : le signe de k donne le sens.",
+                "kind": "line",
+                "description": "Deux courbes partent du même point, 1 000 en x = 0. Avec k = 0,02, la courbe monte jusqu’à 2 718 en x = 50 ; avec k = −0,02, elle descend jusqu’à 368."
               }
             },
             "metadonnees": {
@@ -477,7 +493,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-06-a1-exemple-abonnes",
-            "enonce": "La lettre d’information de la gamme Sillage compte 200 abonnés à son lancement. Au bout de x semaines, le nombre d’abonnés est modélisé par A(x) = 200e^(0,05x).",
+            "enonce": "La lettre d’information de la gamme Sillage compte 200 abonnés inscrits à son lancement. Au bout de x semaines, le nombre d’abonnés est modélisé par A(x) = 200e^(0,05x).",
             "etapes": [
               {
                 "id": "depart",
@@ -927,10 +943,97 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A2-03-ILLUSTRATION-SENS",
-              "renderer": "illustration",
+              "renderer": "courbe",
               "props": {
-                "image": "/assets/cours/b2-06/v1/le-sens-change.webp",
-                "imageAlt": "Infographie « q < 1 : le sens change ». La courbe de ln x passe par (1 ; 0) : elle est négative pour x < 1, avec ln 0,7 ≈ −0,357, et positive au-delà, avec ln 1,5 ≈ 0,405. Étapes : 0,7ⁿ ≤ 0,2 ; n × ln 0,7 ≤ ln 0,2 ; n ≥ ln 0,2 ÷ ln 0,7, le signe ≥ écrit en très gros ; ln 0,2 ÷ ln 0,7 ≈ 4,51 ; premier entier n = 5. Contrôle : 0,7⁴ ≈ 0,240 et 0,7⁵ ≈ 0,168."
+                "title": "q < 1 : le sens change",
+                "figure": {
+                  "formula": "y = ln x",
+                  "xLabel": "x",
+                  "yLabel": "ln x",
+                  "xRange": [0, 3],
+                  "yRange": [-2, 1.5],
+                  "points": [
+                    {
+                      "x": 0.2,
+                      "y": -1.609
+                    },
+                    {
+                      "x": 0.3,
+                      "y": -1.204
+                    },
+                    {
+                      "x": 0.4,
+                      "y": -0.916
+                    },
+                    {
+                      "x": 0.5,
+                      "y": -0.693
+                    },
+                    {
+                      "x": 0.6,
+                      "y": -0.511
+                    },
+                    {
+                      "x": 0.7,
+                      "y": -0.357
+                    },
+                    {
+                      "x": 0.8,
+                      "y": -0.223
+                    },
+                    {
+                      "x": 0.9,
+                      "y": -0.105
+                    },
+                    {
+                      "x": 1,
+                      "y": 0
+                    },
+                    {
+                      "x": 1.25,
+                      "y": 0.223
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 0.405
+                    },
+                    {
+                      "x": 1.75,
+                      "y": 0.56
+                    },
+                    {
+                      "x": 2,
+                      "y": 0.693
+                    },
+                    {
+                      "x": 2.5,
+                      "y": 0.916
+                    },
+                    {
+                      "x": 3,
+                      "y": 1.099
+                    }
+                  ],
+                  "description": "La courbe de ln x monte. Elle est sous l’axe avant 1, coupe l’axe en 1, puis passe au-dessus."
+                },
+                "steps": [
+                  {
+                    "title": "La courbe coupe l’axe en 1",
+                    "text": "ln 1 = 0. Avant 1, ln x est négatif ; après 1, il est positif."
+                  },
+                  {
+                    "title": "0,7 est avant 1",
+                    "text": "ln 0,7 ≈ −0,357 : diviser par ce nombre négatif change le sens."
+                  },
+                  {
+                    "title": "Résoudre 0,7ⁿ ≤ 0,2",
+                    "text": "n × ln 0,7 ≤ ln 0,2, donc n ≥ ln 0,2 ÷ ln 0,7 ≈ 4,51."
+                  },
+                  {
+                    "title": "Le premier entier",
+                    "text": "n = 5. Contrôle : 0,7⁴ ≈ 0,240 et 0,7⁵ ≈ 0,168."
+                  }
+                ]
               }
             },
             "metadonnees": {
@@ -962,7 +1065,7 @@
                   {
                     "kind": "definition",
                     "title": "Appliquer ln, puis diviser par ln q",
-                    "text": "Pour trouver le premier rang n tel que qⁿ ≥ s, on applique ln aux deux membres : ln garde le sens d’une inégalité entre nombres positifs, et ln(qⁿ) = n × ln q. On divise ensuite par ln q : si q > 1, ln q > 0 et le sens reste ; si 0 < q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité. Fini de tâtonner rang par rang, comme au B2-04.",
+                    "text": "Pour trouver le premier rang n tel que qⁿ ≥ s, on applique ln aux deux membres : ln garde le sens d’une inégalité entre nombres positifs, et ln(qⁿ) = n × ln q. On divise ensuite par ln q : si q > 1, ln q > 0 et le sens reste ; si 0 < q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité. Fini de tâtonner rang par rang, comme avec la boucle « Tant que ».",
                     "formula": "q > 1 : qⁿ ≥ s ⇔ n ≥ ln s ÷ ln q · 0 < q < 1 : qⁿ ≤ s ⇔ n ≥ ln s ÷ ln q"
                   },
                   {
@@ -1008,7 +1111,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-06-a2-exemple-doublement",
-            "enonce": "Hélène relit le B2-05 : la trésorerie est placée à 2,5 % par an. En combien d’années aura-t-elle doublé ? Puis : une surjeteuse de 6 000 € perd 20 % de sa valeur chaque année ; quand vaudra-t-elle moins de la moitié de son prix ?",
+            "enonce": "Hélène reprend son plan de financement : la trésorerie est placée à 2,5 % par an. En combien d’années aura-t-elle doublé ? Puis : une surjeteuse de 6 000 € perd 20 % de sa valeur chaque année ; quand vaudra-t-elle moins de la moitié de son prix ?",
             "etapes": [
               {
                 "id": "inequation",
@@ -1364,10 +1467,25 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A3-03-ILLUSTRATION-MODELES",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-06/v1/ajouter-ou-multiplier.webp",
-                "imageAlt": "Infographie « Ajouter ou multiplier ? ». On ajoute − 200 : 1 000, 800, 600, 400, des rapports qui changent, 0,80, 0,75, 0,67. On multiplie par 0,8 : 1 000, 800, 640, 512, des rapports constants de 0,80. Sur le graphique, la droite rouge tombe à 0 au pas 5 ; la courbe verte reste au-dessus de 0. f(x) = 500e^(−0,1x) : f(10) ≈ 183,94 ; f(x) = 100 donne x ≈ 16,09."
+                "title": "Ajouter ou multiplier ?",
+                "labels": ["0", "1", "2", "3", "4", "5"],
+                "series": [
+                  {
+                    "label": "On ajoute − 200",
+                    "values": [1000, 800, 600, 400, 200, 0],
+                    "tone": "gold"
+                  },
+                  {
+                    "label": "On multiplie par 0,8",
+                    "values": [1000, 800, 640, 512, 409.6, 327.68],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "On ajoute : les rapports changent, 0,80, puis 0,75, puis 0,67. On multiplie : le rapport reste 0,80, et la courbe ne touche jamais 0.",
+                "kind": "line",
+                "description": "Deux séries partent de 1 000, un point par entier de 0 à 5. La première perd 200 à chaque pas et tombe à 0 au pas 5. La seconde est multipliée par 0,8 et vaut encore 327,68 au pas 5."
               }
             },
             "metadonnees": {
@@ -1454,10 +1572,48 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A3-04-ILLUSTRATION-AJUSTEMENT",
-              "renderer": "illustration",
+              "renderer": "scatter",
               "props": {
-                "image": "/assets/cours/b2-06/v1/la-courbe-devient-une-droite.webp",
-                "imageAlt": "Infographie « La courbe devient une droite ». Les points (x ; y) pour x de 0 à 4 valent 100, 74, 55, 41, 30 et dessinent une courbe. Le tableau z = ln y donne 4,605 ; 4,304 ; 4,007 ; 3,714 ; 3,401. Les points (x ; z) s’alignent sur une droite. z ≈ −0,30x + 4,61 ; y = e^β × e^(αx) ; a = e^4,61 ≈ 100 ; y ≈ 100e^(−0,30x). Piège : écrire a = β est faux."
+                "title": "La courbe devient une droite",
+                "subtitle": "y vaut 100, 74, 55, 41, puis 30 ; on trace z = ln y.",
+                "xLabel": "x",
+                "yLabel": "z = ln y",
+                "xRange": [-0.5, 4.5],
+                "yRange": [3, 5],
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 4.605,
+                    "label": "4,605"
+                  },
+                  {
+                    "x": 1,
+                    "y": 4.304,
+                    "label": "4,304"
+                  },
+                  {
+                    "x": 2,
+                    "y": 4.007,
+                    "label": "4,007"
+                  },
+                  {
+                    "x": 3,
+                    "y": 3.714,
+                    "label": "3,714"
+                  },
+                  {
+                    "x": 4,
+                    "y": 3.401,
+                    "label": "3,401"
+                  }
+                ],
+                "line": {
+                  "slope": -0.3,
+                  "intercept": 4.61,
+                  "label": "z = −0,30x + 4,61"
+                },
+                "reading": "Retour à y : a = e^4,61 ≈ 100, donc y ≈ 100e^(−0,30x). Écrire a = 4,61 serait faux.",
+                "description": "Cinq points presque alignés sur une droite qui descend : z vaut 4,605 en x = 0, puis 4,304, 4,007, 3,714 et 3,401 en x = 4."
               }
             },
             "metadonnees": {
@@ -1489,7 +1645,7 @@
                   {
                     "kind": "definition",
                     "title": "Le changement de variable z = ln y",
-                    "text": "Si y = a e^(kx), alors z = ln y vaut kx + ln a : les points (x ; z) sont alignés. On ajuste donc z en x par la méthode des moindres carrés du B2-02, z = αx + β, puis on revient à y en exponentiant : y = e^β × e^(αx). L’énoncé donne toujours le changement de variable.",
+                    "text": "Si y = a e^(kx), alors z = ln y vaut kx + ln a : les points (x ; z) sont alignés. On ajuste donc z en x par la méthode des moindres carrés, z = αx + β, puis on revient à y en exponentiant : y = e^β × e^(αx). L’énoncé donne toujours le changement de variable.",
                     "formula": "z = ln y · z = αx + β · y = e^β × e^(αx) : a = e^β et k = α"
                   },
                   {
@@ -1539,7 +1695,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-06-a3-exemple-ajustement",
-            "enonce": "La lettre d’information de la gamme Sillage a compté 50, 61, 74 et 91 abonnés actifs aux semaines x = 0, 1, 2 et 3. On cherche un modèle y = a e^(kx).",
+            "enonce": "La lettre d’information de la gamme Sillage suit aussi ses abonnés actifs, ceux qui ouvrent chaque envoi : 50, 61, 74 et 91 aux semaines x = 0, 1, 2 et 3. C’est un autre compte que les 200 inscrits du lancement. On cherche un modèle y = a e^(kx).",
             "etapes": [
               {
                 "id": "rapports",
@@ -1568,8 +1724,8 @@
               {
                 "id": "prevision",
                 "intitule": "La prévision",
-                "raisonnement": "Semaine 5 : 50 × e^(0,2 × 5) = 50 × e ≈ 135,91, soit environ 136 abonnés.",
-                "invite": "Combien d’abonnés prévoir à la semaine 5 ?"
+                "raisonnement": "Semaine 5 : 50 × e^(0,2 × 5) = 50 × e ≈ 135,91, soit environ 136 abonnés actifs.",
+                "invite": "Combien d’abonnés actifs prévoir à la semaine 5 ?"
               }
             ],
             "metadonnees": {
@@ -2001,13 +2157,13 @@
       {
         "id": "B2-06-A1-01-RAPPEL-PLACEMENT",
         "type": "fp-recall",
-        "titre": "Rappel du B2-05 : un capital placé à 3 %",
+        "titre": "Rappel : un capital placé à 3 %",
         "duree": 3,
         "interactif": true,
         "donnees": {
           "question": {
             "id": "b2-06-a1-rappel-placement",
-            "enonce": "Rappel du B2-05. 1 000 € sont placés à 3 % par an, à intérêts composés. Que valent-ils au bout de n années ?",
+            "enonce": "Rappel du cours « Mathématiques financières ». 1 000 € sont placés à 3 % par an, à intérêts composés. Que valent-ils au bout de n années ?",
             "options": [
               {
                 "id": "1-000-0-03-05286569",
@@ -2055,7 +2211,7 @@
         "questions": [
           {
             "id": "b2-06-a1-rappel-placement",
-            "enonce": "Rappel du B2-05. 1 000 € sont placés à 3 % par an, à intérêts composés. Que valent-ils au bout de n années ?",
+            "enonce": "Rappel du cours « Mathématiques financières ». 1 000 € sont placés à 3 % par an, à intérêts composés. Que valent-ils au bout de n années ?",
             "options": [
               {
                 "id": "1-000-0-03-05286569",
@@ -2119,13 +2275,13 @@
       {
         "id": "B2-06-A1-03-VOTE-ACQUIS",
         "type": "fp-vote",
-        "titre": "Vote : deux rappels, B2-04 et B2-02",
+        "titre": "Vote : deux rappels, suites et séries statistiques",
         "duree": 4,
         "interactif": true,
         "donnees": {
           "question": {
             "id": "b2-06-a1-rappel-suite",
-            "enonce": "Rappel du B2-04. Une suite géométrique a pour premier terme 100 et pour raison 0,9. Comment évoluent ses termes ?",
+            "enonce": "Rappel du cours « Suites ». Une suite géométrique a pour premier terme 100 et pour raison 0,9. Comment évoluent ses termes ?",
             "options": [
               {
                 "id": "ils-baissent-de-0-9-a-chaque-rang-51541d26",
@@ -2139,7 +2295,7 @@
           },
           "questionJumelle": {
             "id": "b2-06-a1-rappel-pente",
-            "enonce": "Rappel du B2-02. Les x sont en A2:A7, les y en B2:B7. Quelle formule donne la pente de la droite d’ajustement de y en x ?",
+            "enonce": "Rappel du cours « Séries statistiques ». Les x sont en A2:A7, les y en B2:B7. Quelle formule donne la pente de la droite d’ajustement de y en x ?",
             "options": [
               {
                 "id": "pente-a2-a7-b2-b7-9d4b1f67",
@@ -2182,7 +2338,7 @@
         "questions": [
           {
             "id": "b2-06-a1-rappel-suite",
-            "enonce": "Rappel du B2-04. Une suite géométrique a pour premier terme 100 et pour raison 0,9. Comment évoluent ses termes ?",
+            "enonce": "Rappel du cours « Suites ». Une suite géométrique a pour premier terme 100 et pour raison 0,9. Comment évoluent ses termes ?",
             "options": [
               {
                 "id": "ils-baissent-de-0-9-a-chaque-rang-51541d26",
@@ -2196,7 +2352,7 @@
           },
           {
             "id": "b2-06-a1-rappel-pente",
-            "enonce": "Rappel du B2-02. Les x sont en A2:A7, les y en B2:B7. Quelle formule donne la pente de la droite d’ajustement de y en x ?",
+            "enonce": "Rappel du cours « Séries statistiques ». Les x sont en A2:A7, les y en B2:B7. Quelle formule donne la pente de la droite d’ajustement de y en x ?",
             "options": [
               {
                 "id": "pente-a2-a7-b2-b7-9d4b1f67",
@@ -2228,10 +2384,10 @@
               "props": {
                 "title": "Ce que vous savez déjà",
                 "subtitle": "Trois acquis qui servent à croître, viser et ajuster.",
-                "note": "Les fiches mémo du B2-02, du B2-04 et du B2-05 reprennent ces rappels.",
+                "note": "Les fiches mémo des cours « Séries statistiques », « Suites » et « Mathématiques financières » reprennent ces rappels.",
                 "columns": [
                   {
-                    "label": "B2-04 · Suites",
+                    "label": "Suites",
                     "tone": "info",
                     "items": [
                       "Géométrique : uₙ = u₀ × qⁿ.",
@@ -2240,7 +2396,7 @@
                     ]
                   },
                   {
-                    "label": "B2-05 · Placer",
+                    "label": "Placer",
                     "tone": "success",
                     "items": [
                       "Cₙ = C₀ × (1 + t)ⁿ.",
@@ -2249,7 +2405,7 @@
                     ]
                   },
                   {
-                    "label": "B2-02 · Ajustement",
+                    "label": "Ajustement",
                     "tone": "warning",
                     "items": [
                       "Droite des moindres carrés.",
@@ -2454,7 +2610,7 @@
                   {
                     "kind": "definition",
                     "title": "Prolonger qⁿ à tout nombre x",
-                    "text": "Une suite géométrique u₀ × qⁿ ne prend de valeurs qu’aux rangs entiers. La fonction exponentielle prolonge ces puissances à tout nombre réel x : on note eˣ, où e ≈ 2,718 est un nombre fixe, comme π. Comme les intérêts composés du B2-05, elle multiplie : des intérêts simples ajouteraient. Elle permet de calculer les ventes de la gamme Sillage à tout instant, pas seulement mois par mois.",
+                    "text": "Une suite géométrique u₀ × qⁿ ne prend de valeurs qu’aux rangs entiers. La fonction exponentielle prolonge ces puissances à tout nombre réel x : on note eˣ, où e ≈ 2,718 est un nombre fixe, comme π. Comme les intérêts composés, elle multiplie : des intérêts simples ajouteraient. Elle permet de calculer les ventes de la gamme Sillage à tout instant, pas seulement mois par mois.",
                     "formula": "e⁰ = 1 · eˣ > 0 pour tout x · e^(a + b) = e^a × e^b · x ↦ eˣ est croissante"
                   },
                   {
@@ -2510,10 +2666,26 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A1-08-ILLUSTRATION-MODELE",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-06/v1/lire-a-et-k.webp",
-                "imageAlt": "Infographie « Lire a et k avant de calculer ». Deux courbes partent du même point, a = 1 000 : la verte monte, k = 0,02 > 0, croissante ; la rouge descend, k = −0,02 < 0, décroissante. e^0,02 ≈ 1,0202, soit + 2,02 % ; e^(−0,02) ≈ 0,9802, soit − 1,98 %. Taux = e^k − 1. Dans un tableur, avec 1 000 en H1 et 0,02 en H2 : =$H$1*EXP($H$2*A2)."
+                "title": "Lire a et k avant de calculer",
+                "labels": ["0", "10", "20", "30", "40", "50"],
+                "series": [
+                  {
+                    "label": "k = 0,02",
+                    "values": [1000, 1221, 1492, 1822, 2226, 2718],
+                    "tone": "teal"
+                  },
+                  {
+                    "label": "k = −0,02",
+                    "values": [1000, 819, 670, 549, 449, 368],
+                    "tone": "gold"
+                  }
+                ],
+                "formula": "f(x) = 1 000e^(kx)",
+                "reading": "En 0, les deux courbes partent de a = 1 000. En 50, la première atteint 2 718, la seconde descend à 368 : le signe de k donne le sens.",
+                "kind": "line",
+                "description": "Deux courbes partent du même point, 1 000 en x = 0. Avec k = 0,02, la courbe monte jusqu’à 2 718 en x = 50 ; avec k = −0,02, elle descend jusqu’à 368."
               }
             },
             "metadonnees": {
@@ -2613,7 +2785,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-06-a1-exemple-abonnes",
-            "enonce": "La lettre d’information de la gamme Sillage compte 200 abonnés à son lancement. Au bout de x semaines, le nombre d’abonnés est modélisé par A(x) = 200e^(0,05x).",
+            "enonce": "La lettre d’information de la gamme Sillage compte 200 abonnés inscrits à son lancement. Au bout de x semaines, le nombre d’abonnés est modélisé par A(x) = 200e^(0,05x).",
             "etapes": [
               {
                 "id": "depart",
@@ -3436,10 +3608,97 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A2-03-ILLUSTRATION-SENS",
-              "renderer": "illustration",
+              "renderer": "courbe",
               "props": {
-                "image": "/assets/cours/b2-06/v1/le-sens-change.webp",
-                "imageAlt": "Infographie « q < 1 : le sens change ». La courbe de ln x passe par (1 ; 0) : elle est négative pour x < 1, avec ln 0,7 ≈ −0,357, et positive au-delà, avec ln 1,5 ≈ 0,405. Étapes : 0,7ⁿ ≤ 0,2 ; n × ln 0,7 ≤ ln 0,2 ; n ≥ ln 0,2 ÷ ln 0,7, le signe ≥ écrit en très gros ; ln 0,2 ÷ ln 0,7 ≈ 4,51 ; premier entier n = 5. Contrôle : 0,7⁴ ≈ 0,240 et 0,7⁵ ≈ 0,168."
+                "title": "q < 1 : le sens change",
+                "figure": {
+                  "formula": "y = ln x",
+                  "xLabel": "x",
+                  "yLabel": "ln x",
+                  "xRange": [0, 3],
+                  "yRange": [-2, 1.5],
+                  "points": [
+                    {
+                      "x": 0.2,
+                      "y": -1.609
+                    },
+                    {
+                      "x": 0.3,
+                      "y": -1.204
+                    },
+                    {
+                      "x": 0.4,
+                      "y": -0.916
+                    },
+                    {
+                      "x": 0.5,
+                      "y": -0.693
+                    },
+                    {
+                      "x": 0.6,
+                      "y": -0.511
+                    },
+                    {
+                      "x": 0.7,
+                      "y": -0.357
+                    },
+                    {
+                      "x": 0.8,
+                      "y": -0.223
+                    },
+                    {
+                      "x": 0.9,
+                      "y": -0.105
+                    },
+                    {
+                      "x": 1,
+                      "y": 0
+                    },
+                    {
+                      "x": 1.25,
+                      "y": 0.223
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 0.405
+                    },
+                    {
+                      "x": 1.75,
+                      "y": 0.56
+                    },
+                    {
+                      "x": 2,
+                      "y": 0.693
+                    },
+                    {
+                      "x": 2.5,
+                      "y": 0.916
+                    },
+                    {
+                      "x": 3,
+                      "y": 1.099
+                    }
+                  ],
+                  "description": "La courbe de ln x monte. Elle est sous l’axe avant 1, coupe l’axe en 1, puis passe au-dessus."
+                },
+                "steps": [
+                  {
+                    "title": "La courbe coupe l’axe en 1",
+                    "text": "ln 1 = 0. Avant 1, ln x est négatif ; après 1, il est positif."
+                  },
+                  {
+                    "title": "0,7 est avant 1",
+                    "text": "ln 0,7 ≈ −0,357 : diviser par ce nombre négatif change le sens."
+                  },
+                  {
+                    "title": "Résoudre 0,7ⁿ ≤ 0,2",
+                    "text": "n × ln 0,7 ≤ ln 0,2, donc n ≥ ln 0,2 ÷ ln 0,7 ≈ 4,51."
+                  },
+                  {
+                    "title": "Le premier entier",
+                    "text": "n = 5. Contrôle : 0,7⁴ ≈ 0,240 et 0,7⁵ ≈ 0,168."
+                  }
+                ]
               }
             },
             "metadonnees": {
@@ -3478,7 +3737,7 @@
                   {
                     "kind": "definition",
                     "title": "Appliquer ln, puis diviser par ln q",
-                    "text": "Pour trouver le premier rang n tel que qⁿ ≥ s, on applique ln aux deux membres : ln garde le sens d’une inégalité entre nombres positifs, et ln(qⁿ) = n × ln q. On divise ensuite par ln q : si q > 1, ln q > 0 et le sens reste ; si 0 < q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité. Fini de tâtonner rang par rang, comme au B2-04.",
+                    "text": "Pour trouver le premier rang n tel que qⁿ ≥ s, on applique ln aux deux membres : ln garde le sens d’une inégalité entre nombres positifs, et ln(qⁿ) = n × ln q. On divise ensuite par ln q : si q > 1, ln q > 0 et le sens reste ; si 0 < q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité. Fini de tâtonner rang par rang, comme avec la boucle « Tant que ».",
                     "formula": "q > 1 : qⁿ ≥ s ⇔ n ≥ ln s ÷ ln q · 0 < q < 1 : qⁿ ≤ s ⇔ n ≥ ln s ÷ ln q"
                   },
                   {
@@ -3531,7 +3790,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-06-a2-exemple-doublement",
-            "enonce": "Hélène relit le B2-05 : la trésorerie est placée à 2,5 % par an. En combien d’années aura-t-elle doublé ? Puis : une surjeteuse de 6 000 € perd 20 % de sa valeur chaque année ; quand vaudra-t-elle moins de la moitié de son prix ?",
+            "enonce": "Hélène reprend son plan de financement : la trésorerie est placée à 2,5 % par an. En combien d’années aura-t-elle doublé ? Puis : une surjeteuse de 6 000 € perd 20 % de sa valeur chaque année ; quand vaudra-t-elle moins de la moitié de son prix ?",
             "etapes": [
               {
                 "id": "inequation",
@@ -4271,10 +4530,25 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A3-03-ILLUSTRATION-MODELES",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-06/v1/ajouter-ou-multiplier.webp",
-                "imageAlt": "Infographie « Ajouter ou multiplier ? ». On ajoute − 200 : 1 000, 800, 600, 400, des rapports qui changent, 0,80, 0,75, 0,67. On multiplie par 0,8 : 1 000, 800, 640, 512, des rapports constants de 0,80. Sur le graphique, la droite rouge tombe à 0 au pas 5 ; la courbe verte reste au-dessus de 0. f(x) = 500e^(−0,1x) : f(10) ≈ 183,94 ; f(x) = 100 donne x ≈ 16,09."
+                "title": "Ajouter ou multiplier ?",
+                "labels": ["0", "1", "2", "3", "4", "5"],
+                "series": [
+                  {
+                    "label": "On ajoute − 200",
+                    "values": [1000, 800, 600, 400, 200, 0],
+                    "tone": "gold"
+                  },
+                  {
+                    "label": "On multiplie par 0,8",
+                    "values": [1000, 800, 640, 512, 409.6, 327.68],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "On ajoute : les rapports changent, 0,80, puis 0,75, puis 0,67. On multiplie : le rapport reste 0,80, et la courbe ne touche jamais 0.",
+                "kind": "line",
+                "description": "Deux séries partent de 1 000, un point par entier de 0 à 5. La première perd 200 à chaque pas et tombe à 0 au pas 5. La seconde est multipliée par 0,8 et vaut encore 327,68 au pas 5."
               }
             },
             "metadonnees": {
@@ -4375,10 +4649,48 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A3-04-ILLUSTRATION-AJUSTEMENT",
-              "renderer": "illustration",
+              "renderer": "scatter",
               "props": {
-                "image": "/assets/cours/b2-06/v1/la-courbe-devient-une-droite.webp",
-                "imageAlt": "Infographie « La courbe devient une droite ». Les points (x ; y) pour x de 0 à 4 valent 100, 74, 55, 41, 30 et dessinent une courbe. Le tableau z = ln y donne 4,605 ; 4,304 ; 4,007 ; 3,714 ; 3,401. Les points (x ; z) s’alignent sur une droite. z ≈ −0,30x + 4,61 ; y = e^β × e^(αx) ; a = e^4,61 ≈ 100 ; y ≈ 100e^(−0,30x). Piège : écrire a = β est faux."
+                "title": "La courbe devient une droite",
+                "subtitle": "y vaut 100, 74, 55, 41, puis 30 ; on trace z = ln y.",
+                "xLabel": "x",
+                "yLabel": "z = ln y",
+                "xRange": [-0.5, 4.5],
+                "yRange": [3, 5],
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 4.605,
+                    "label": "4,605"
+                  },
+                  {
+                    "x": 1,
+                    "y": 4.304,
+                    "label": "4,304"
+                  },
+                  {
+                    "x": 2,
+                    "y": 4.007,
+                    "label": "4,007"
+                  },
+                  {
+                    "x": 3,
+                    "y": 3.714,
+                    "label": "3,714"
+                  },
+                  {
+                    "x": 4,
+                    "y": 3.401,
+                    "label": "3,401"
+                  }
+                ],
+                "line": {
+                  "slope": -0.3,
+                  "intercept": 4.61,
+                  "label": "z = −0,30x + 4,61"
+                },
+                "reading": "Retour à y : a = e^4,61 ≈ 100, donc y ≈ 100e^(−0,30x). Écrire a = 4,61 serait faux.",
+                "description": "Cinq points presque alignés sur une droite qui descend : z vaut 4,605 en x = 0, puis 4,304, 4,007, 3,714 et 3,401 en x = 4."
               }
             },
             "metadonnees": {
@@ -4417,7 +4729,7 @@
                   {
                     "kind": "definition",
                     "title": "Le changement de variable z = ln y",
-                    "text": "Si y = a e^(kx), alors z = ln y vaut kx + ln a : les points (x ; z) sont alignés. On ajuste donc z en x par la méthode des moindres carrés du B2-02, z = αx + β, puis on revient à y en exponentiant : y = e^β × e^(αx). L’énoncé donne toujours le changement de variable.",
+                    "text": "Si y = a e^(kx), alors z = ln y vaut kx + ln a : les points (x ; z) sont alignés. On ajuste donc z en x par la méthode des moindres carrés, z = αx + β, puis on revient à y en exponentiant : y = e^β × e^(αx). L’énoncé donne toujours le changement de variable.",
                     "formula": "z = ln y · z = αx + β · y = e^β × e^(αx) : a = e^β et k = α"
                   },
                   {
@@ -4474,7 +4786,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-06-a3-exemple-ajustement",
-            "enonce": "La lettre d’information de la gamme Sillage a compté 50, 61, 74 et 91 abonnés actifs aux semaines x = 0, 1, 2 et 3. On cherche un modèle y = a e^(kx).",
+            "enonce": "La lettre d’information de la gamme Sillage suit aussi ses abonnés actifs, ceux qui ouvrent chaque envoi : 50, 61, 74 et 91 aux semaines x = 0, 1, 2 et 3. C’est un autre compte que les 200 inscrits du lancement. On cherche un modèle y = a e^(kx).",
             "etapes": [
               {
                 "id": "rapports",
@@ -4503,8 +4815,8 @@
               {
                 "id": "prevision",
                 "intitule": "La prévision",
-                "raisonnement": "Semaine 5 : 50 × e^(0,2 × 5) = 50 × e ≈ 135,91, soit environ 136 abonnés.",
-                "invite": "Combien d’abonnés prévoir à la semaine 5 ?"
+                "raisonnement": "Semaine 5 : 50 × e^(0,2 × 5) = 50 × e ≈ 135,91, soit environ 136 abonnés actifs.",
+                "invite": "Combien d’abonnés actifs prévoir à la semaine 5 ?"
               }
             ],
             "metadonnees": {
@@ -5565,7 +5877,7 @@
       {
         "id": "B2-06-A1-01-RAPPEL-PLACEMENT",
         "type": "ecran-verrouille",
-        "titre": "Rappel du B2-05 : un capital placé à 3 %",
+        "titre": "Rappel : un capital placé à 3 %",
         "duree": 3,
         "interactif": false,
         "donnees": {}
@@ -5607,7 +5919,7 @@
       {
         "id": "B2-06-A1-03-VOTE-ACQUIS",
         "type": "ecran-verrouille",
-        "titre": "Vote : deux rappels, B2-04 et B2-02",
+        "titre": "Vote : deux rappels, suites et séries statistiques",
         "duree": 4,
         "interactif": false,
         "donnees": {}
@@ -5628,10 +5940,10 @@
               "props": {
                 "title": "Ce que vous savez déjà",
                 "subtitle": "Trois acquis qui servent à croître, viser et ajuster.",
-                "note": "Les fiches mémo du B2-02, du B2-04 et du B2-05 reprennent ces rappels.",
+                "note": "Les fiches mémo des cours « Séries statistiques », « Suites » et « Mathématiques financières » reprennent ces rappels.",
                 "columns": [
                   {
-                    "label": "B2-04 · Suites",
+                    "label": "Suites",
                     "tone": "info",
                     "items": [
                       "Géométrique : uₙ = u₀ × qⁿ.",
@@ -5640,7 +5952,7 @@
                     ]
                   },
                   {
-                    "label": "B2-05 · Placer",
+                    "label": "Placer",
                     "tone": "success",
                     "items": [
                       "Cₙ = C₀ × (1 + t)ⁿ.",
@@ -5649,7 +5961,7 @@
                     ]
                   },
                   {
-                    "label": "B2-02 · Ajustement",
+                    "label": "Ajustement",
                     "tone": "warning",
                     "items": [
                       "Droite des moindres carrés.",
@@ -5790,7 +6102,7 @@
                   {
                     "kind": "definition",
                     "title": "Prolonger qⁿ à tout nombre x",
-                    "text": "Une suite géométrique u₀ × qⁿ ne prend de valeurs qu’aux rangs entiers. La fonction exponentielle prolonge ces puissances à tout nombre réel x : on note eˣ, où e ≈ 2,718 est un nombre fixe, comme π. Comme les intérêts composés du B2-05, elle multiplie : des intérêts simples ajouteraient. Elle permet de calculer les ventes de la gamme Sillage à tout instant, pas seulement mois par mois.",
+                    "text": "Une suite géométrique u₀ × qⁿ ne prend de valeurs qu’aux rangs entiers. La fonction exponentielle prolonge ces puissances à tout nombre réel x : on note eˣ, où e ≈ 2,718 est un nombre fixe, comme π. Comme les intérêts composés, elle multiplie : des intérêts simples ajouteraient. Elle permet de calculer les ventes de la gamme Sillage à tout instant, pas seulement mois par mois.",
                     "formula": "e⁰ = 1 · eˣ > 0 pour tout x · e^(a + b) = e^a × e^b · x ↦ eˣ est croissante"
                   },
                   {
@@ -5839,10 +6151,26 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A1-08-ILLUSTRATION-MODELE",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-06/v1/lire-a-et-k.webp",
-                "imageAlt": "Infographie « Lire a et k avant de calculer ». Deux courbes partent du même point, a = 1 000 : la verte monte, k = 0,02 > 0, croissante ; la rouge descend, k = −0,02 < 0, décroissante. e^0,02 ≈ 1,0202, soit + 2,02 % ; e^(−0,02) ≈ 0,9802, soit − 1,98 %. Taux = e^k − 1. Dans un tableur, avec 1 000 en H1 et 0,02 en H2 : =$H$1*EXP($H$2*A2)."
+                "title": "Lire a et k avant de calculer",
+                "labels": ["0", "10", "20", "30", "40", "50"],
+                "series": [
+                  {
+                    "label": "k = 0,02",
+                    "values": [1000, 1221, 1492, 1822, 2226, 2718],
+                    "tone": "teal"
+                  },
+                  {
+                    "label": "k = −0,02",
+                    "values": [1000, 819, 670, 549, 449, 368],
+                    "tone": "gold"
+                  }
+                ],
+                "formula": "f(x) = 1 000e^(kx)",
+                "reading": "En 0, les deux courbes partent de a = 1 000. En 50, la première atteint 2 718, la seconde descend à 368 : le signe de k donne le sens.",
+                "kind": "line",
+                "description": "Deux courbes partent du même point, 1 000 en x = 0. Avec k = 0,02, la courbe monte jusqu’à 2 718 en x = 50 ; avec k = −0,02, elle descend jusqu’à 368."
               }
             },
             "metadonnees": {
@@ -6112,10 +6440,97 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A2-03-ILLUSTRATION-SENS",
-              "renderer": "illustration",
+              "renderer": "courbe",
               "props": {
-                "image": "/assets/cours/b2-06/v1/le-sens-change.webp",
-                "imageAlt": "Infographie « q < 1 : le sens change ». La courbe de ln x passe par (1 ; 0) : elle est négative pour x < 1, avec ln 0,7 ≈ −0,357, et positive au-delà, avec ln 1,5 ≈ 0,405. Étapes : 0,7ⁿ ≤ 0,2 ; n × ln 0,7 ≤ ln 0,2 ; n ≥ ln 0,2 ÷ ln 0,7, le signe ≥ écrit en très gros ; ln 0,2 ÷ ln 0,7 ≈ 4,51 ; premier entier n = 5. Contrôle : 0,7⁴ ≈ 0,240 et 0,7⁵ ≈ 0,168."
+                "title": "q < 1 : le sens change",
+                "figure": {
+                  "formula": "y = ln x",
+                  "xLabel": "x",
+                  "yLabel": "ln x",
+                  "xRange": [0, 3],
+                  "yRange": [-2, 1.5],
+                  "points": [
+                    {
+                      "x": 0.2,
+                      "y": -1.609
+                    },
+                    {
+                      "x": 0.3,
+                      "y": -1.204
+                    },
+                    {
+                      "x": 0.4,
+                      "y": -0.916
+                    },
+                    {
+                      "x": 0.5,
+                      "y": -0.693
+                    },
+                    {
+                      "x": 0.6,
+                      "y": -0.511
+                    },
+                    {
+                      "x": 0.7,
+                      "y": -0.357
+                    },
+                    {
+                      "x": 0.8,
+                      "y": -0.223
+                    },
+                    {
+                      "x": 0.9,
+                      "y": -0.105
+                    },
+                    {
+                      "x": 1,
+                      "y": 0
+                    },
+                    {
+                      "x": 1.25,
+                      "y": 0.223
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 0.405
+                    },
+                    {
+                      "x": 1.75,
+                      "y": 0.56
+                    },
+                    {
+                      "x": 2,
+                      "y": 0.693
+                    },
+                    {
+                      "x": 2.5,
+                      "y": 0.916
+                    },
+                    {
+                      "x": 3,
+                      "y": 1.099
+                    }
+                  ],
+                  "description": "La courbe de ln x monte. Elle est sous l’axe avant 1, coupe l’axe en 1, puis passe au-dessus."
+                },
+                "steps": [
+                  {
+                    "title": "La courbe coupe l’axe en 1",
+                    "text": "ln 1 = 0. Avant 1, ln x est négatif ; après 1, il est positif."
+                  },
+                  {
+                    "title": "0,7 est avant 1",
+                    "text": "ln 0,7 ≈ −0,357 : diviser par ce nombre négatif change le sens."
+                  },
+                  {
+                    "title": "Résoudre 0,7ⁿ ≤ 0,2",
+                    "text": "n × ln 0,7 ≤ ln 0,2, donc n ≥ ln 0,2 ÷ ln 0,7 ≈ 4,51."
+                  },
+                  {
+                    "title": "Le premier entier",
+                    "text": "n = 5. Contrôle : 0,7⁴ ≈ 0,240 et 0,7⁵ ≈ 0,168."
+                  }
+                ]
               }
             },
             "metadonnees": {
@@ -6147,7 +6562,7 @@
                   {
                     "kind": "definition",
                     "title": "Appliquer ln, puis diviser par ln q",
-                    "text": "Pour trouver le premier rang n tel que qⁿ ≥ s, on applique ln aux deux membres : ln garde le sens d’une inégalité entre nombres positifs, et ln(qⁿ) = n × ln q. On divise ensuite par ln q : si q > 1, ln q > 0 et le sens reste ; si 0 < q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité. Fini de tâtonner rang par rang, comme au B2-04.",
+                    "text": "Pour trouver le premier rang n tel que qⁿ ≥ s, on applique ln aux deux membres : ln garde le sens d’une inégalité entre nombres positifs, et ln(qⁿ) = n × ln q. On divise ensuite par ln q : si q > 1, ln q > 0 et le sens reste ; si 0 < q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité. Fini de tâtonner rang par rang, comme avec la boucle « Tant que ».",
                     "formula": "q > 1 : qⁿ ≥ s ⇔ n ≥ ln s ÷ ln q · 0 < q < 1 : qⁿ ≤ s ⇔ n ≥ ln s ÷ ln q"
                   },
                   {
@@ -6278,10 +6693,25 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A3-03-ILLUSTRATION-MODELES",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b2-06/v1/ajouter-ou-multiplier.webp",
-                "imageAlt": "Infographie « Ajouter ou multiplier ? ». On ajoute − 200 : 1 000, 800, 600, 400, des rapports qui changent, 0,80, 0,75, 0,67. On multiplie par 0,8 : 1 000, 800, 640, 512, des rapports constants de 0,80. Sur le graphique, la droite rouge tombe à 0 au pas 5 ; la courbe verte reste au-dessus de 0. f(x) = 500e^(−0,1x) : f(10) ≈ 183,94 ; f(x) = 100 donne x ≈ 16,09."
+                "title": "Ajouter ou multiplier ?",
+                "labels": ["0", "1", "2", "3", "4", "5"],
+                "series": [
+                  {
+                    "label": "On ajoute − 200",
+                    "values": [1000, 800, 600, 400, 200, 0],
+                    "tone": "gold"
+                  },
+                  {
+                    "label": "On multiplie par 0,8",
+                    "values": [1000, 800, 640, 512, 409.6, 327.68],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "On ajoute : les rapports changent, 0,80, puis 0,75, puis 0,67. On multiplie : le rapport reste 0,80, et la courbe ne touche jamais 0.",
+                "kind": "line",
+                "description": "Deux séries partent de 1 000, un point par entier de 0 à 5. La première perd 200 à chaque pas et tombe à 0 au pas 5. La seconde est multipliée par 0,8 et vaut encore 327,68 au pas 5."
               }
             },
             "metadonnees": {
@@ -6368,10 +6798,48 @@
             "presentation": {
               "version": 2,
               "screenId": "B2-06-A3-04-ILLUSTRATION-AJUSTEMENT",
-              "renderer": "illustration",
+              "renderer": "scatter",
               "props": {
-                "image": "/assets/cours/b2-06/v1/la-courbe-devient-une-droite.webp",
-                "imageAlt": "Infographie « La courbe devient une droite ». Les points (x ; y) pour x de 0 à 4 valent 100, 74, 55, 41, 30 et dessinent une courbe. Le tableau z = ln y donne 4,605 ; 4,304 ; 4,007 ; 3,714 ; 3,401. Les points (x ; z) s’alignent sur une droite. z ≈ −0,30x + 4,61 ; y = e^β × e^(αx) ; a = e^4,61 ≈ 100 ; y ≈ 100e^(−0,30x). Piège : écrire a = β est faux."
+                "title": "La courbe devient une droite",
+                "subtitle": "y vaut 100, 74, 55, 41, puis 30 ; on trace z = ln y.",
+                "xLabel": "x",
+                "yLabel": "z = ln y",
+                "xRange": [-0.5, 4.5],
+                "yRange": [3, 5],
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 4.605,
+                    "label": "4,605"
+                  },
+                  {
+                    "x": 1,
+                    "y": 4.304,
+                    "label": "4,304"
+                  },
+                  {
+                    "x": 2,
+                    "y": 4.007,
+                    "label": "4,007"
+                  },
+                  {
+                    "x": 3,
+                    "y": 3.714,
+                    "label": "3,714"
+                  },
+                  {
+                    "x": 4,
+                    "y": 3.401,
+                    "label": "3,401"
+                  }
+                ],
+                "line": {
+                  "slope": -0.3,
+                  "intercept": 4.61,
+                  "label": "z = −0,30x + 4,61"
+                },
+                "reading": "Retour à y : a = e^4,61 ≈ 100, donc y ≈ 100e^(−0,30x). Écrire a = 4,61 serait faux.",
+                "description": "Cinq points presque alignés sur une droite qui descend : z vaut 4,605 en x = 0, puis 4,304, 4,007, 3,714 et 3,401 en x = 4."
               }
             },
             "metadonnees": {
@@ -6403,7 +6871,7 @@
                   {
                     "kind": "definition",
                     "title": "Le changement de variable z = ln y",
-                    "text": "Si y = a e^(kx), alors z = ln y vaut kx + ln a : les points (x ; z) sont alignés. On ajuste donc z en x par la méthode des moindres carrés du B2-02, z = αx + β, puis on revient à y en exponentiant : y = e^β × e^(αx). L’énoncé donne toujours le changement de variable.",
+                    "text": "Si y = a e^(kx), alors z = ln y vaut kx + ln a : les points (x ; z) sont alignés. On ajuste donc z en x par la méthode des moindres carrés, z = αx + β, puis on revient à y en exponentiant : y = e^β × e^(αx). L’énoncé donne toujours le changement de variable.",
                     "formula": "z = ln y · z = αx + β · y = e^β × e^(αx) : a = e^β et k = α"
                   },
                   {

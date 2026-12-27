@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "e761285b855c0f9790e943095efa8dea30080dd8b2503835c88dbde8a323eccd",
+  "empreinte": "0749eb28b3e91fa8f18fe4795e5af29318f18e9a2ddd1a45a10e2e9259215ca1",
   "sujet": {
     "id": "b2-07-derivee-optimisation",
     "titre": "Dérivée et optimisation",
@@ -67,7 +67,7 @@
                 "image": "/assets/cours/b2-07/v1/plante-qui-multiplie.webp",
                 "imageAlt": "Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.",
                 "paragraphs": [
-                  "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                  "En maths, on écrit : une suite géométrique s’écrit uₙ = u₀ × qⁿ, un modèle exponentiel f(x) = a e^(kx). À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
                 ]
               }
             },
@@ -808,7 +808,7 @@
         "donnees": {
           "question": {
             "id": "b2-07-a2-vote-vitesse",
-            "enonce": "Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
+            "enonce": "Les ventes en ligne de la gamme Sillage suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
             "options": [
               {
                 "id": "oui-0a904076",
@@ -887,7 +887,7 @@
                   {
                     "kind": "property",
                     "title": "La dérivée de e^(kx)",
-                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du B2-06.",
+                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du modèle a e^(kx).",
                     "formula": "(eˣ)′ = eˣ\n(e^(kx))′ = k e^(kx)\n(a e^(kx))′ = a k e^(kx)"
                   },
                   {
@@ -988,11 +988,11 @@
       {
         "id": "B2-07-A2-11-ATELIER-VENTES",
         "type": "questionnaire",
-        "titre": "Exercice 2 — La vitesse des ventes du B2-06",
+        "titre": "Exercice 2 — La vitesse des ventes en ligne",
         "duree": 10,
         "interactif": true,
         "donnees": {
-          "intitule": "Exercice 2 — La vitesse des ventes du B2-06",
+          "intitule": "Exercice 2 — La vitesse des ventes en ligne",
           "consigne": "Ventes en ligne du sac Sillage : V(x) = 400e^(0,06x) sacs au mois x. Ventes en boutique d’un ancien sac : W(x) = 900e^(−0,04x) sacs au mois x. Le mois x = 0 est janvier 2026.",
           "regime": "focus",
           "ordre": "fixe",
@@ -1292,7 +1292,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 3 — Le signe de B′ et les variations",
-          "consigne": "B(x) = −12x² + 456x − 2 880 et B′(x) = −24x + 456, pour un prix x de 12 € à 28 €.",
+          "consigne": "B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 €. Reprenez la dérivée B′ trouvée à l’exercice 1.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1301,7 +1301,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-07-a3-signe",
-                  "enonce": "Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?",
+                  "enonce": "Que donne la résolution de B′(x) ≥ 0 ?",
                   "options": [
                     {
                       "id": "x-19-b8e1dc00",
@@ -1320,7 +1320,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-07-a3-sens",
-                  "enonce": "Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?",
+                  "enonce": "Quand B′(x) est négatif, que fait le bénéfice ?",
                   "options": [
                     {
                       "id": "il-est-negatif-bf3f9138",
@@ -1389,7 +1389,7 @@
                 "promptData": {
                   "id": "b2-07-a4-reflexion-capacite",
                   "type": "reflection",
-                  "question": "Le bénéfice monte jusqu’au prix de 19 €, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à 19 € les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?",
+                  "question": "Le bénéfice monte jusqu’à un certain prix, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à ce prix les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?",
                   "placeholder": "Je proposerais…, parce que…",
                   "competency": "Raisonner · optimiser sous contrainte"
                 }
@@ -1686,7 +1686,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-07-a4-exemple-optimum",
-            "enonce": "On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation : f monte de 0 à 52, descend à 25, puis remonte à 77.",
+            "enonce": "On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation, dressé à l’exemple guidé précédent.",
             "etapes": [
               {
                 "id": "maximum-local",
@@ -1732,7 +1732,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 4 — Le prix optimal du cabas",
-          "consigne": "B(x) = −12x² + 456x − 2 880 croît sur [12 ; 19] et décroît sur [19 ; 28]. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.",
+          "consigne": "B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 € : reprenez son tableau de variation de l’exercice 3. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -2181,7 +2181,7 @@
                 "image": "/assets/cours/b2-07/v1/plante-qui-multiplie.webp",
                 "imageAlt": "Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.",
                 "paragraphs": [
-                  "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                  "En maths, on écrit : une suite géométrique s’écrit uₙ = u₀ × qⁿ, un modèle exponentiel f(x) = a e^(kx). À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
                 ]
               }
             },
@@ -3194,7 +3194,7 @@
         "donnees": {
           "question": {
             "id": "b2-07-a2-vote-vitesse",
-            "enonce": "Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
+            "enonce": "Les ventes en ligne de la gamme Sillage suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
             "options": [
               {
                 "id": "oui-0a904076",
@@ -3251,7 +3251,7 @@
         "questions": [
           {
             "id": "b2-07-a2-vote-vitesse",
-            "enonce": "Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
+            "enonce": "Les ventes en ligne de la gamme Sillage suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
             "options": [
               {
                 "id": "oui-0a904076",
@@ -3339,7 +3339,7 @@
                   {
                     "kind": "property",
                     "title": "La dérivée de e^(kx)",
-                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du B2-06.",
+                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du modèle a e^(kx).",
                     "formula": "(eˣ)′ = eˣ\n(e^(kx))′ = k e^(kx)\n(a e^(kx))′ = a k e^(kx)"
                   },
                   {
@@ -3447,11 +3447,11 @@
       {
         "id": "B2-07-A2-11-ATELIER-VENTES",
         "type": "questionnaire",
-        "titre": "Exercice 2 — La vitesse des ventes du B2-06",
+        "titre": "Exercice 2 — La vitesse des ventes en ligne",
         "duree": 10,
         "interactif": true,
         "donnees": {
-          "intitule": "Exercice 2 — La vitesse des ventes du B2-06",
+          "intitule": "Exercice 2 — La vitesse des ventes en ligne",
           "consigne": "Ventes en ligne du sac Sillage : V(x) = 400e^(0,06x) sacs au mois x. Ventes en boutique d’un ancien sac : W(x) = 900e^(−0,04x) sacs au mois x. Le mois x = 0 est janvier 2026.",
           "regime": "focus",
           "ordre": "fixe",
@@ -3648,7 +3648,7 @@
           },
           {
             "reference": "b2-07-a2-sens-boutique",
-            "texte": "W′(x) = 900 × (−0,04) × e^(−0,04x) = −36e^(−0,04x) : négatif, car e^(−0,04x) > 0. Les ventes baissent, comme au B2-06 quand k < 0."
+            "texte": "W′(x) = 900 × (−0,04) × e^(−0,04x) = −36e^(−0,04x) : négatif, car e^(−0,04x) > 0. Les ventes baissent : k < 0."
           },
           {
             "reference": "b2-07-a2-vitesse-boutique",
@@ -3959,7 +3959,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 3 — Le signe de B′ et les variations",
-          "consigne": "B(x) = −12x² + 456x − 2 880 et B′(x) = −24x + 456, pour un prix x de 12 € à 28 €.",
+          "consigne": "B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 €. Reprenez la dérivée B′ trouvée à l’exercice 1.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -3968,7 +3968,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-07-a3-signe",
-                  "enonce": "Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?",
+                  "enonce": "Que donne la résolution de B′(x) ≥ 0 ?",
                   "options": [
                     {
                       "id": "x-19-b8e1dc00",
@@ -3987,7 +3987,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-07-a3-sens",
-                  "enonce": "Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?",
+                  "enonce": "Quand B′(x) est négatif, que fait le bénéfice ?",
                   "options": [
                     {
                       "id": "il-est-negatif-bf3f9138",
@@ -4090,7 +4090,7 @@
         "questions": [
           {
             "id": "b2-07-a3-signe",
-            "enonce": "Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?",
+            "enonce": "Que donne la résolution de B′(x) ≥ 0 ?",
             "options": [
               {
                 "id": "x-19-b8e1dc00",
@@ -4104,7 +4104,7 @@
           },
           {
             "id": "b2-07-a3-sens",
-            "enonce": "Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?",
+            "enonce": "Quand B′(x) est négatif, que fait le bénéfice ?",
             "options": [
               {
                 "id": "il-est-negatif-bf3f9138",
@@ -4165,7 +4165,7 @@
                 "promptData": {
                   "id": "b2-07-a4-reflexion-capacite",
                   "type": "reflection",
-                  "question": "Le bénéfice monte jusqu’au prix de 19 €, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à 19 € les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?",
+                  "question": "Le bénéfice monte jusqu’à un certain prix, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à ce prix les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?",
                   "placeholder": "Je proposerais…, parce que…",
                   "competency": "Raisonner · optimiser sous contrainte"
                 }
@@ -4497,7 +4497,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-07-a4-exemple-optimum",
-            "enonce": "On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation : f monte de 0 à 52, descend à 25, puis remonte à 77.",
+            "enonce": "On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation, dressé à l’exemple guidé précédent.",
             "etapes": [
               {
                 "id": "maximum-local",
@@ -4550,7 +4550,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 4 — Le prix optimal du cabas",
-          "consigne": "B(x) = −12x² + 456x − 2 880 croît sur [12 ; 19] et décroît sur [19 ; 28]. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.",
+          "consigne": "B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 € : reprenez son tableau de variation de l’exercice 3. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -5776,7 +5776,7 @@
                 "image": "/assets/cours/b2-07/v1/plante-qui-multiplie.webp",
                 "imageAlt": "Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.",
                 "paragraphs": [
-                  "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                  "En maths, on écrit : une suite géométrique s’écrit uₙ = u₀ × qⁿ, un modèle exponentiel f(x) = a e^(kx). À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
                 ]
               }
             },
@@ -6383,7 +6383,7 @@
                   {
                     "kind": "property",
                     "title": "La dérivée de e^(kx)",
-                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du B2-06.",
+                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du modèle a e^(kx).",
                     "formula": "(eˣ)′ = eˣ\n(e^(kx))′ = k e^(kx)\n(a e^(kx))′ = a k e^(kx)"
                   },
                   {
@@ -6484,7 +6484,7 @@
       {
         "id": "B2-07-A2-11-ATELIER-VENTES",
         "type": "ecran-verrouille",
-        "titre": "Exercice 2 — La vitesse des ventes du B2-06",
+        "titre": "Exercice 2 — La vitesse des ventes en ligne",
         "duree": 10,
         "interactif": false,
         "donnees": {}

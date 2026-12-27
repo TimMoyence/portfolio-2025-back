@@ -47,6 +47,11 @@ export function auMoinsUn<T extends z.ZodType>(element: T): z.ZodTuple<[T], T> {
   return z.tuple([element], element);
 }
 
+export const strict = <F extends z.ZodRawShape>(forme: F) =>
+  z.object(forme).strict();
+export const textes = auMoinsUn(texte);
+export const titled = { title: texte, subtitle: texte.optional() };
+
 export type Signaleur = (
   chemin: readonly (string | number)[],
   message: string,
