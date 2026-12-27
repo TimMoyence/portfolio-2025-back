@@ -9,6 +9,15 @@ export const GRAVURE_DE_FIBONACCI = moteur.gravureDuDomainePublic({
   date: 'XIIIᵉ siècle',
 });
 
+export const GRAVURE_DE_HOLLERITH = moteur.gravureDuDomainePublic({
+  id: 'M7',
+  chemin: '/assets/cours/gravures/v1/hollerith-recensement-1890.jpg',
+  pageSource:
+    'https://commons.wikimedia.org/wiki/File:1890_Census_Hollerith_Electrical_Counting_Machines_Sci_Amer.jpg',
+  auteur: 'Scientific American, machines de Herman Hollerith',
+  date: '1890',
+});
+
 export const GRAVURE_DE_GALTON = moteur.gravureDuDomainePublic({
   id: 'M7',
   chemin: '/assets/cours/gravures/v1/galton-correlation-1875.jpg',

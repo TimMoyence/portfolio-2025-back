@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "ebc30d9bcbf9dbeb8f2c1ecef3e59f46e33a8282196fc8e61ad2e25c352b7f00",
+  "empreinte": "a44ddcd22ad442cca82c860778682fe4fe83579cdadf130e69e97d7ccf40ec9b",
   "sujet": {
     "id": "b1-06-suites-arithmetiques-geometriques",
     "titre": "Suites arithmétiques et géométriques",
@@ -1269,8 +1269,12 @@
                   "enonce": "2. c. « Donner, pour tout entier naturel n non nul, bₙ en fonction de n. »",
                   "options": [
                     {
-                      "id": "b-180-plus-1-06-n-moins-1-9cca9d17",
-                      "libelle": "bₙ = 180 + 1,06 × (n − 1)"
+                      "id": "b-180-plus-6-n-moins-1-a2ce7475",
+                      "libelle": "bₙ = 180 + 6 × (n − 1)"
+                    },
+                    {
+                      "id": "b-180-0-06-8cbc54e4",
+                      "libelle": "bₙ = 180 × 0,06ⁿ⁻¹"
                     },
                     {
                       "id": "b-180-1-06-1bdb1d0b",
@@ -1334,16 +1338,16 @@
                   "enonce": "3. « Quelle proposition est la plus avantageuse si le couple conserve son assurance pendant 10 ans ? Justifier la réponse. Toute trace de recherche, même non aboutie, sera prise en compte. » Et de combien ?",
                   "options": [
                     {
-                      "id": "la-proposition-a-de-14-11-eur-b8047f03",
-                      "libelle": "La proposition A, de 14,11 €"
+                      "id": "la-proposition-b-de-77-46-eur-17bc0c75",
+                      "libelle": "La proposition B, de 77,46 €"
                     },
                     {
                       "id": "la-proposition-b-de-91-56-eur-8af11c20",
                       "libelle": "La proposition B, de 91,56 €"
                     },
                     {
-                      "id": "la-proposition-b-de-77-46-eur-17bc0c75",
-                      "libelle": "La proposition B, de 77,46 €"
+                      "id": "la-proposition-a-de-14-11-eur-b8047f03",
+                      "libelle": "La proposition A, de 14,11 €"
                     }
                   ]
                 }
@@ -3604,8 +3608,12 @@
                   "enonce": "2. c. « Donner, pour tout entier naturel n non nul, bₙ en fonction de n. »",
                   "options": [
                     {
-                      "id": "b-180-plus-1-06-n-moins-1-9cca9d17",
-                      "libelle": "bₙ = 180 + 1,06 × (n − 1)"
+                      "id": "b-180-plus-6-n-moins-1-a2ce7475",
+                      "libelle": "bₙ = 180 + 6 × (n − 1)"
+                    },
+                    {
+                      "id": "b-180-0-06-8cbc54e4",
+                      "libelle": "bₙ = 180 × 0,06ⁿ⁻¹"
                     },
                     {
                       "id": "b-180-1-06-1bdb1d0b",
@@ -3669,16 +3677,16 @@
                   "enonce": "3. « Quelle proposition est la plus avantageuse si le couple conserve son assurance pendant 10 ans ? Justifier la réponse. Toute trace de recherche, même non aboutie, sera prise en compte. » Et de combien ?",
                   "options": [
                     {
-                      "id": "la-proposition-a-de-14-11-eur-b8047f03",
-                      "libelle": "La proposition A, de 14,11 €"
+                      "id": "la-proposition-b-de-77-46-eur-17bc0c75",
+                      "libelle": "La proposition B, de 77,46 €"
                     },
                     {
                       "id": "la-proposition-b-de-91-56-eur-8af11c20",
                       "libelle": "La proposition B, de 91,56 €"
                     },
                     {
-                      "id": "la-proposition-b-de-77-46-eur-17bc0c75",
-                      "libelle": "La proposition B, de 77,46 €"
+                      "id": "la-proposition-a-de-14-11-eur-b8047f03",
+                      "libelle": "La proposition A, de 14,11 €"
                     }
                   ]
                 }
@@ -3769,6 +3777,10 @@
               {
                 "id": "rang-decale",
                 "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              },
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
               },
               {
                 "id": "nature-de-suite-confondue",
@@ -3892,8 +3904,12 @@
             "enonce": "2. c. « Donner, pour tout entier naturel n non nul, bₙ en fonction de n. »",
             "options": [
               {
-                "id": "b-180-plus-1-06-n-moins-1-9cca9d17",
-                "libelle": "bₙ = 180 + 1,06 × (n − 1)"
+                "id": "b-180-plus-6-n-moins-1-a2ce7475",
+                "libelle": "bₙ = 180 + 6 × (n − 1)"
+              },
+              {
+                "id": "b-180-0-06-8cbc54e4",
+                "libelle": "bₙ = 180 × 0,06ⁿ⁻¹"
               },
               {
                 "id": "b-180-1-06-1bdb1d0b",
@@ -3920,16 +3936,16 @@
             "enonce": "3. « Quelle proposition est la plus avantageuse si le couple conserve son assurance pendant 10 ans ? Justifier la réponse. Toute trace de recherche, même non aboutie, sera prise en compte. » Et de combien ?",
             "options": [
               {
-                "id": "la-proposition-a-de-14-11-eur-b8047f03",
-                "libelle": "La proposition A, de 14,11 €"
+                "id": "la-proposition-b-de-77-46-eur-17bc0c75",
+                "libelle": "La proposition B, de 77,46 €"
               },
               {
                 "id": "la-proposition-b-de-91-56-eur-8af11c20",
                 "libelle": "La proposition B, de 91,56 €"
               },
               {
-                "id": "la-proposition-b-de-77-46-eur-17bc0c75",
-                "libelle": "La proposition B, de 77,46 €"
+                "id": "la-proposition-a-de-14-11-eur-b8047f03",
+                "libelle": "La proposition A, de 14,11 €"
               }
             ]
           }

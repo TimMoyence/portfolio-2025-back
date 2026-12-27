@@ -1,30 +1,10 @@
-import { buildCoursDuContenu } from '../../../../../../../test/factories/formations/cours/contenus-de-cours.factory';
+import { decrireUnCoursAAnnale } from '../../../../../../../test/helpers/formations/cours/corrige/cours-a-annale';
+import * as suites from '../../../../../../../test/helpers/formations/cours/corrige/suites-de-cours';
 import * as feuille from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
 import * as fiche from '../../../../../../../test/helpers/formations/cours/fiche-de-cours';
-import * as relecture from '../../../../../../../test/helpers/formations/cours/relecture-des-reponses';
 import { COURS_B1_06 } from './b1-06.cours';
 
-const COURS = buildCoursDuContenu(COURS_B1_06);
-
-type Suite = (rang: number) => number;
-
-const arithmetique =
-  (depart: number, raison: number, premierRang: number): Suite =>
-  (rang) =>
-    depart + (rang - premierRang) * raison;
-
-const geometrique =
-  (depart: number, raison: number, premierRang: number): Suite =>
-  (rang) =>
-    depart * raison ** (rang - premierRang);
-
-const somme = (suite: Suite, premier: number, dernier: number): number => {
-  let total = 0;
-  for (let rang = premier; rang <= dernier; rang += 1) {
-    total += suite(rang);
-  }
-  return total;
-};
+const { arithmetique, geometrique, enFrancais, sommeDesTermes: somme } = suites;
 
 const club = arithmetique(240, 35, 0);
 const avance = arithmetique(6300, -450, 1);
@@ -37,12 +17,6 @@ const propositionB = geometrique(180, 1.06, 1);
 
 const ecartDesTotaux = (annees: number): number =>
   somme(propositionA, 1, annees) - somme(propositionB, 1, annees);
-
-const enFrancais = (valeur: number, decimales: number): string =>
-  valeur
-    .toFixed(decimales)
-    .replace('.', ',')
-    .replace(/^(\d)(\d{3})(?!\d)/u, '$1 $2');
 
 const avantageDeB = (ecart: number): string =>
   `La proposition B, de ${enFrancais(ecart, 2)} €`;
@@ -270,36 +244,55 @@ const rangs = (nombre: number): number[] =>
   Array.from({ length: nombre }, (_, rang) => rang);
 
 describe('B106-1 · le cours se recalcule', () => {
-  fiche.decrireUnCoursPubliable(COURS, { ecrans: 26, minutes: 121 });
-
-  it('finit par l’annale, le rappel et la fiche mémo', () => {
-    expect(
-      COURS_B1_06.ecrans.slice(-3).map(({ screenId }) => screenId),
-    ).toEqual([
-      'B1-06-A4-06-CAS-NEUF',
-      'B1-06-A5-01-RAPPEL',
-      'B1-06-A5-02-FICHE-MEMO',
-    ]);
-  });
-
-  it('cite l’énoncé officiel de 2019 mot pour mot', () => {
-    const annale = feuille.texteDeLEcran(COURS_B1_06, 'B1-06-A4-06-CAS-NEUF');
-
-    ENONCE_OFFICIEL.forEach((phrase) => expect(annale).toContain(phrase));
-  });
-
-  it.each(DONNEES_DES_ECRANS)(
-    'écrit à %s les données que le calcul reprend',
-    (screenId, phrases) => {
-      const texte = feuille.texteDeLEcran(COURS_B1_06, screenId);
-
-      phrases.forEach((phrase) => expect(texte).toContain(phrase));
+  decrireUnCoursAAnnale(COURS_B1_06, {
+    enonceOfficiel: ENONCE_OFFICIEL,
+    donnees: DONNEES_DES_ECRANS,
+    inventes: ECRANS_INVENTES,
+    jugements: JUGEMENTS,
+    numeriques: {
+      'b1-06-a2-rang-trois': [club(3), club(2), club(4)],
+      'b1-06-a2-annee': [club(8), club(7), club(9)],
+      'b1-06-a2-neuf-septembre': [avance(9), avance(10), avance(8)],
+      'b1-06-a3-rang-deux': [
+        logiciel(2),
+        arithmetique(1200, 1200 * 0.05, 0)(2),
+        logiciel(1),
+      ],
+      'b1-06-a3-dix-ans': [
+        logiciel(10),
+        arithmetique(1200, 1200 * 0.05, 0)(10),
+        logiciel(9),
+      ],
+      'b1-06-a3-neuf-trois-ans': [
+        borne(3),
+        arithmetique(8000, -8000 * 0.15, 0)(3),
+        borne(2),
+      ],
+      'b1-06-a4-huitieme': [tournois(8), tournois(9), tournois(7)],
+      'b1-06-a4-total-tournois': [
+        somme(tournois, 1, 8),
+        tournois(8),
+        somme(tournois, 1, 7),
+      ],
+      'b1-06-a4-total-lots': [somme(lots, 1, 8), lots(8), somme(lots, 1, 7)],
+      'b1-06-a4-annale-a3': [propositionA(3), propositionA(2), propositionA(4)],
+      'b1-06-a4-annale-b3': [
+        propositionB(3),
+        propositionB(2),
+        arithmetique(180, 180 * 0.06, 1)(3),
+      ],
+      'b1-06-a4-annale-total-a': [
+        somme(propositionA, 1, 10),
+        propositionA(10),
+        somme(propositionA, 1, 9),
+      ],
+      'b1-06-a4-annale-total-b': [
+        somme(propositionB, 1, 10),
+        propositionB(10),
+        somme(propositionB, 1, 9),
+      ],
     },
-  );
-
-  it('propose deux mauvaises réponses au moins à chaque vote, et juge chaque bonne réponse', () => {
-    fiche.attendreDeuxPiegesParVote(fiche.votesDuContenu(COURS_B1_06));
-    relecture.attendreLesJugements(COURS_B1_06, JUGEMENTS);
+    egalites: 35,
   });
 
   it('recalcule les deux pièges du choix entre les assurances', () => {
@@ -323,14 +316,6 @@ describe('B106-1 · le cours se recalcule', () => {
       [`${enFrancais(2 * 10, 0)} %`, 'taux-successifs-additionnes'],
       [hausseCumulee(0.1, 1), 'rang-decale'],
     ]);
-  });
-
-  it('dit fictives les données de chaque écran inventé, jamais celles de l’annale', () => {
-    const fictif = (screenId: string): boolean =>
-      feuille.texteDeLEcran(COURS_B1_06, screenId).includes('Données fictives');
-
-    expect(ECRANS_INVENTES.filter((screenId) => !fictif(screenId))).toEqual([]);
-    expect(fictif('B1-06-A4-06-CAS-NEUF')).toBe(false);
   });
 
   it('nomme les deux totaux de l’annale comme une étape ajoutée', () => {
@@ -381,59 +366,7 @@ describe('B106-1 · le cours se recalcule', () => {
     const notes = COURS_B1_06.ecrans.map((ecran) => ecran.notes).join(' ');
 
     expect(notes).toContain(`= ${enFrancais(club(20), 0)} adhérents`);
-    expect(notes).toContain(
-      `≈ ${enFrancais(somme(logiciel, 0, 9), 2).replace(/^(\d{2})(\d{3})/u, '$1 $2')} €`,
-    );
-  });
-
-  it('recalcule chaque égalité écrite dans le cours', () => {
-    relecture.attendreDesEgalitesJustes(COURS_B1_06, 35);
-  });
-
-  it('recalcule chaque réponse numérique et ses pièges, terme par terme', () => {
-    fiche.attendreLesNumeriques(COURS, {
-      'b1-06-a2-rang-trois': [club(3), club(2), club(4)],
-      'b1-06-a2-annee': [club(8), club(7), club(9)],
-      'b1-06-a2-neuf-septembre': [avance(9), avance(10), avance(8)],
-      'b1-06-a3-rang-deux': [
-        logiciel(2),
-        arithmetique(1200, 1200 * 0.05, 0)(2),
-        logiciel(1),
-      ],
-      'b1-06-a3-dix-ans': [
-        logiciel(10),
-        arithmetique(1200, 1200 * 0.05, 0)(10),
-        logiciel(9),
-      ],
-      'b1-06-a3-neuf-trois-ans': [
-        borne(3),
-        arithmetique(8000, -8000 * 0.15, 0)(3),
-        borne(2),
-      ],
-      'b1-06-a4-huitieme': [tournois(8), tournois(9), tournois(7)],
-      'b1-06-a4-total-tournois': [
-        somme(tournois, 1, 8),
-        tournois(8),
-        somme(tournois, 1, 7),
-      ],
-      'b1-06-a4-total-lots': [somme(lots, 1, 8), lots(8), somme(lots, 1, 7)],
-      'b1-06-a4-annale-a3': [propositionA(3), propositionA(2), propositionA(4)],
-      'b1-06-a4-annale-b3': [
-        propositionB(3),
-        propositionB(2),
-        arithmetique(180, 180 * 0.06, 1)(3),
-      ],
-      'b1-06-a4-annale-total-a': [
-        somme(propositionA, 1, 10),
-        propositionA(10),
-        somme(propositionA, 1, 9),
-      ],
-      'b1-06-a4-annale-total-b': [
-        somme(propositionB, 1, 10),
-        propositionB(10),
-        somme(propositionB, 1, 9),
-      ],
-    });
+    expect(notes).toContain(`≈ ${enFrancais(somme(logiciel, 0, 9), 2)} €`);
   });
 
   it('dessine des suites qui obéissent à la règle qu’elles montrent', () => {

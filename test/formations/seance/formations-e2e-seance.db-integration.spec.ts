@@ -42,6 +42,7 @@ import {
   COURS_B1_04,
   COURS_B1_05,
   COURS_B1_06,
+  COURS_B1_07,
 } from '../../factories/formations/cours/contenus-publies';
 import { prefixeDuCours } from '../../factories/formations/cours/contenus-de-cours.factory';
 import {
@@ -1825,6 +1826,15 @@ seanceComplete(COURS_B1_06, {
   questionsNotees: 27,
   cellulesDesFeuilles: [],
   exerciceEnAvance: 'B1-06-A2-04-EXEMPLE',
+  jalons: 0,
+  enigmes: 0,
+});
+
+seanceComplete(COURS_B1_07, {
+  ...TRAME_DES_COURS_B2,
+  questionsNotees: 21,
+  cellulesDesFeuilles: [15],
+  exerciceEnAvance: 'B1-07-A2-04-EXEMPLE',
   jalons: 0,
   enigmes: 0,
 });

@@ -1032,7 +1032,8 @@ const ACTE_4: moteur.Acte = [
             'bₙ = 180 × 1,06ⁿ⁻¹',
             [
               ['bₙ = 180 × 1,06ⁿ', RANG],
-              ['bₙ = 180 + 1,06 × (n − 1)', NATURE],
+              ['bₙ = 180 × 0,06ⁿ⁻¹', TAUX],
+              ['bₙ = 180 + 6 × (n − 1)', NATURE],
             ],
           ),
           moteur.numerique(

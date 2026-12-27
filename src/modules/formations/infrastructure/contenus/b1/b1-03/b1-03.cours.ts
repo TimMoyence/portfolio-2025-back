@@ -59,17 +59,9 @@ import {
   type ResumeDUneSerie,
 } from './b1-03.donnees';
 import * as moteur from '../../briques';
+import { GRAVURE_DE_HOLLERITH as GRAVURE_DE_L_ACCROCHE } from '../../gravures';
 
 const DOSSIER_DES_IMAGES = '/assets/cours/b1-03/v1';
-
-const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
-  id: 'M7',
-  chemin: '/assets/cours/gravures/v1/hollerith-recensement-1890.jpg',
-  pageSource:
-    'https://commons.wikimedia.org/wiki/File:1890_Census_Hollerith_Electrical_Counting_Machines_Sci_Amer.jpg',
-  auteur: 'Scientific American, machines de Herman Hollerith',
-  date: '1890',
-});
 
 const pourComprendre = moteur.pourComprendreDans(DOSSIER_DES_IMAGES);
 
