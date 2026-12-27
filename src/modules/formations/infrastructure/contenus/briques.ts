@@ -539,6 +539,20 @@ export function mediasDesIllustrations(
   ];
 }
 
+export function mediasSansNombre(
+  dossier: string,
+  illustrations: Parameters<typeof mediasDesIllustrations>[1],
+  ...gravures: MediasDuCours
+): MediasDuCours {
+  return [
+    ...mediasDesIllustrations(dossier, illustrations).map((media) => ({
+      ...media,
+      nombres: [],
+    })),
+    ...gravures,
+  ];
+}
+
 export function gravureDuDomainePublic({
   id,
   chemin,

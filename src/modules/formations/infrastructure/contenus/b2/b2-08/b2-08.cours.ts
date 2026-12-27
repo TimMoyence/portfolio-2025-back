@@ -1281,12 +1281,11 @@ const ILLUSTRATIONS = [
 export const COURS_B2_08 = moteur.coursB2(
   [ACTE_1, ACTE_2, ACTE_3, ACTE_4, ACTE_5],
   REMEDIATIONS,
-  [
-    ...moteur
-      .mediasDesIllustrations(IMAGES_DU_B2_08, ILLUSTRATIONS)
-      .map((media) => ({ ...media, nombres: [] })),
+  moteur.mediasSansNombre(
+    IMAGES_DU_B2_08,
+    ILLUSTRATIONS,
     GRAVURE_DE_L_ACCROCHE,
-  ],
+  ),
   {
     slug: 'b2-08-derivees-composees-fonctions-economiques',
     titre: 'Dérivées composées et fonctions économiques',

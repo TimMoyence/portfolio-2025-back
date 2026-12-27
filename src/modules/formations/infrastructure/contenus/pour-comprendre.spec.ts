@@ -21,7 +21,7 @@ const COURS = [
   ['B2-09', COURS_B2_09, 8],
   ['B1-03', COURS_B1_03, 5],
   ['B1-04', COURS_B1_04, 5],
-  ['B1-05', COURS_B1_05, 6],
+  ['B1-05', COURS_B1_05, 1],
 ] as const;
 
 interface EcranDImage {

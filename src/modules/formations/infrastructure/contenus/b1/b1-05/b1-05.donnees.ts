@@ -28,7 +28,7 @@ export const POUR_TOUT_EN_AUCUN = 'negation-pour-tout-en-aucun';
 export const IL_EXISTE_GARDE = 'negation-il-existe-gardee';
 export const ORDRE = 'ordre-quantificateurs-inverse';
 
-export const RENVOI_AU_FICHIER_DES_CLIENTS = 'B1-05-A3-05-FICHIER-CLIENTS';
+export const RENVOI_AU_FICHIER_DES_CLIENTS = 'B1-05-A4-05-FICHIER-CLIENTS';
 
 export interface Client {
   readonly nom: string;
@@ -94,6 +94,43 @@ export const LIVRAISONS_ADDITIONNEES =
 export const LIVRAISONS_EXCLUSIVES = compter(
   (candidat) => livraisonAtteinte(candidat) !== candidat.abonne,
 );
+
+interface Soiree {
+  readonly jour: string;
+  readonly joueurs: number;
+  readonly animateurs: readonly string[];
+}
+
+const soiree = (
+  jour: string,
+  joueurs: number,
+  ...animateurs: readonly string[]
+): Soiree => ({ jour, joueurs, animateurs });
+
+const SOIREES: readonly Soiree[] = [
+  soiree('lundi', 24, 'Zoé'),
+  soiree('mercredi', 26, 'Zoé', 'Malik'),
+  soiree('jeudi', 22, 'Malik'),
+  soiree('vendredi', 18, 'Malik'),
+  soiree('samedi', 31, 'Malik'),
+  soiree('dimanche', 20, 'Zoé'),
+];
+const JOUEURS_POUR_DEUX_ANIMATEURS = 20;
+
+export const PLANNING_DES_SOIREES = SOIREES.map(
+  ({ jour, joueurs, animateurs }) =>
+    `${jour}, ${joueurs} joueurs, ${animateurs.join(' et ')}`,
+).join(' ; ');
+
+const soireesSeules = SOIREES.filter(({ animateurs }) => animateurs.length < 2);
+
+export const SOIREES_A_UN_ANIMATEUR = soireesSeules.length;
+export const SOIREES_EN_DEFAUT = soireesSeules.filter(
+  ({ joueurs }) => joueurs > JOUEURS_POUR_DEUX_ANIMATEURS,
+).length;
+export const SOIREES_A_LA_BORNE = soireesSeules.filter(
+  ({ joueurs }) => joueurs >= JOUEURS_POUR_DEUX_ANIMATEURS,
+).length;
 
 type PiegeDeCellule = readonly [number, ConfusionId];
 
@@ -209,7 +246,7 @@ export const FEUILLE_DES_CONTROLES = {
     'la feuille des contrôles attend au moins une cellule',
   ),
   plan: {
-    id: 'b1-05-a2-tableur-controles',
+    id: 'b1-05-a3-tableur-controles',
     intitule: 'Exercice 3 — Les contrôles des commandes au tableur',
     lignes: DERNIERE_LIGNE,
     colonnes: 6,

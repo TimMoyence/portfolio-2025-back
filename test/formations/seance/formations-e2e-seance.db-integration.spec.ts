@@ -1807,8 +1807,9 @@ seanceComplete(COURS_B1_04, {
 
 seanceComplete(COURS_B1_05, {
   ...TRAME_DES_COURS_B2,
-  questionsNotees: 15,
+  questionsNotees: 22,
   cellulesDesFeuilles: [12],
-  exerciceEnAvance: 'B1-05-A2-04-EXEMPLE-PRIME',
+  exerciceEnAvance: 'B1-05-A2-05-EXEMPLE',
+  jalons: 0,
   enigmes: 0,
 });

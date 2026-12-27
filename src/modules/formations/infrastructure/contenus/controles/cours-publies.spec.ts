@@ -43,7 +43,11 @@ describe('B3R-2 · quatorze cours, tous de BTS', () => {
           slug.slice(0, 5),
         ),
       ),
-    ).toEqual(new Set(COURS_DE_BTS.filter((code) => code !== 'b2-08')));
+    ).toEqual(
+      new Set(
+        COURS_DE_BTS.filter((code) => !['b1-05', 'b2-08'].includes(code)),
+      ),
+    );
   });
 
   it('garde un instantané par cours publié, aucun autre', () => {
