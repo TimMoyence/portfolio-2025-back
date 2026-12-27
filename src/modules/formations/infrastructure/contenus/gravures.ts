@@ -1,5 +1,14 @@
 import * as moteur from './briques';
 
+export const GRAVURE_DE_FIBONACCI = moteur.gravureDuDomainePublic({
+  id: 'M6',
+  chemin: '/assets/cours/gravures/v1/fibonacci-liber-abbaci.jpg',
+  pageSource:
+    'https://commons.wikimedia.org/wiki/File:Liber_abbaci_magliab_f124r.jpg',
+  auteur: 'Leonardo Fibonacci, Liber abbaci',
+  date: 'XIIIᵉ siècle',
+});
+
 export const GRAVURE_DE_GALTON = moteur.gravureDuDomainePublic({
   id: 'M7',
   chemin: '/assets/cours/gravures/v1/galton-correlation-1875.jpg',

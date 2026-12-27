@@ -3,10 +3,10 @@ import type { ContenuDeCours } from '../../../../src/modules/formations/domain/c
 import { votesDuContenu } from './fiche-de-cours';
 
 const EXPOSANTS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-const NOMBRE = String.raw`(?:\d{1,3}(?: \d{3})+|\d+(?:,\d+)?)[${EXPOSANTS}]*`;
+const NOMBRE = String.raw`(?:\d{1,3}(?: \d{3})+|\d+)(?:,\d+)?[${EXPOSANTS}]*`;
 const CALCUL = `${NOMBRE}(?: [+−×÷] ${NOMBRE})*`;
 const CALCUL_AVANT = new RegExp(`(?<![\\d,])${CALCUL}$`, 'u');
-const CALCUL_APRES = new RegExp(`^${CALCUL}(?![\\d,${EXPOSANTS}ⁿ])`, 'u');
+const CALCUL_APRES = new RegExp(`^${CALCUL}(?!\\d|,\\d|[${EXPOSANTS}ⁿ])`, 'u');
 const OPERATEUR = /[+−×÷]/u;
 
 export const lireLeNombre = (nombre: string): number =>

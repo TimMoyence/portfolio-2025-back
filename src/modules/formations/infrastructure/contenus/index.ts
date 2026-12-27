@@ -9,6 +9,7 @@ import { COURS_B1_02 } from './b1/b1-02/b1-02.cours';
 import { COURS_B1_03 } from './b1/b1-03/b1-03.cours';
 import { COURS_B1_04 } from './b1/b1-04/b1-04.cours';
 import { COURS_B1_05 } from './b1/b1-05/b1-05.cours';
+import { COURS_B1_06 } from './b1/b1-06/b1-06.cours';
 import { COURS_B2_01 } from './b2/b2-01/b2-01.cours';
 import { COURS_B2_02 } from './b2/b2-02.cours';
 import { COURS_B2_03 } from './b2/b2-03.cours';
@@ -35,6 +36,7 @@ export const CONTENUS: AuMoinsUn<ContenuDeCours> = mapperAuMoinsUn(
     COURS_B1_05,
     COURS_B2_08,
     COURS_B2_09,
+    COURS_B1_06,
   ],
   (contenu) => typographierEnProfondeur(contenu),
 );

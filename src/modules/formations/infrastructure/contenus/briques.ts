@@ -306,6 +306,31 @@ export function corrigeEtapeParEtape(
   };
 }
 
+export function exempleGuide(
+  {
+    screenId,
+    titre,
+    concepts,
+    dureeMinutes,
+  }: SocleNomme & Pick<EcranDExemple, 'dureeMinutes'>,
+  exemple: EcranDExemple['proprietes']['exemple'],
+  ...notes: string[]
+): EcranDExemple {
+  return corrigeEtapeParEtape(
+    {
+      screenId,
+      titre,
+      diffusion: 'seance',
+      brique: 'fp-worked',
+      dureeMinutes,
+      concepts,
+      notes: '',
+      proprietes: { modalite: 'solo', exemple, etayage: 0 },
+    },
+    { minutes: CORRECTION_DE_DEUX_MINUTES.minutes, notes },
+  );
+}
+
 export function corrigeSurPlace<E extends EcranDuCours>(
   exercice: E,
   { minutes, notes }: TempsDeCorrection,

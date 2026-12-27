@@ -42,6 +42,7 @@ const SANS_MINI_SITUATION: readonly string[] = [
   'b1-03-tcd-serie-une-variable',
   'b1-04-series-deux-variables',
   'b1-05-logique-conditions',
+  'b1-06-suites-arithmetiques-geometriques',
   'b2-05-mathematiques-financieres',
   'b2-06-exponentielle-logarithme',
 ];

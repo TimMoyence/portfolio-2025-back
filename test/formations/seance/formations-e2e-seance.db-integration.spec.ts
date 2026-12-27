@@ -41,6 +41,7 @@ import {
   COURS_B2_09,
   COURS_B1_04,
   COURS_B1_05,
+  COURS_B1_06,
 } from '../../factories/formations/cours/contenus-publies';
 import { prefixeDuCours } from '../../factories/formations/cours/contenus-de-cours.factory';
 import {
@@ -906,9 +907,13 @@ function seanceComplete(
           'ECRAN_NON_SERVI',
           'PHASE_FERMEE',
           'PHASE_NON_MONOTONE',
-          'PRODUCTION_VIDE',
           'SEANCE_COMPLETE',
           'SEANCE_NON_DEMARREE',
+          ...(cours.ecrans.some((ecran) =>
+            questionsDe(ecran).some(estProduction),
+          )
+            ? ['PRODUCTION_VIDE']
+            : []),
           ...(ecranFacultatif('fp-escape') === undefined
             ? []
             : ['ENIGME_VERROUILLEE', 'TENTATIVES_EPUISEES']),
@@ -1811,6 +1816,15 @@ seanceComplete(COURS_B1_05, {
   questionsNotees: 22,
   cellulesDesFeuilles: [12],
   exerciceEnAvance: 'B1-05-A2-05-EXEMPLE',
+  jalons: 0,
+  enigmes: 0,
+});
+
+seanceComplete(COURS_B1_06, {
+  ...TRAME_DES_COURS_B2,
+  questionsNotees: 27,
+  cellulesDesFeuilles: [],
+  exerciceEnAvance: 'B1-06-A2-04-EXEMPLE',
   jalons: 0,
   enigmes: 0,
 });

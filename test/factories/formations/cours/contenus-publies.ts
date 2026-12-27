@@ -17,6 +17,7 @@ export const [
   COURS_B1_05,
   COURS_B2_08,
   COURS_B2_09,
+  COURS_B1_06,
 ] = CONTENUS;
 
 export const PLAN_VISA_B2_03 = 'b2-03-a4-feuille-controle';

@@ -15,6 +15,7 @@ const COURS_DE_BTS = [
   'b1-03',
   'b1-04',
   'b1-05',
+  'b1-06',
   'b2-01',
   'b2-02',
   'b2-03',
@@ -26,10 +27,10 @@ const COURS_DE_BTS = [
   'b2-09',
 ];
 
-describe('B3R-2 · quatorze cours, tous de BTS', () => {
+describe('B3R-2 · quinze cours, tous de BTS', () => {
   const slugs = CONTENUS.map(({ slug }) => slug);
 
-  it('publie les cinq cours de première année et les neuf de seconde', () => {
+  it('publie les six cours de première année et les neuf de seconde', () => {
     expect(slugs).toHaveLength(COURS_DE_BTS.length);
     expect(new Set(slugs.map((slug) => slug.slice(0, 5)))).toEqual(
       new Set(COURS_DE_BTS),
@@ -46,7 +47,7 @@ describe('B3R-2 · quatorze cours, tous de BTS', () => {
     ).toEqual(
       new Set(
         COURS_DE_BTS.filter(
-          (code) => !['b1-05', 'b2-08', 'b2-09'].includes(code),
+          (code) => !['b1-05', 'b1-06', 'b2-08', 'b2-09'].includes(code),
         ),
       ),
     );

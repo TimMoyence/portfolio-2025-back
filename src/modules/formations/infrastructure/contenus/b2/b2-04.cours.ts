@@ -11,6 +11,7 @@ import type { AuMoinsUnModifiable } from '../../../../../common/domain/objets/au
 import type { ConceptId } from '../../../domain/cours/banque/concepts';
 import type { ContenuDeCours } from '../../../domain/cours/stockage/CoursStocke';
 import * as moteur from '../briques';
+import { GRAVURE_DE_FIBONACCI as GRAVURE_DE_L_ACCROCHE } from '../gravures';
 import {
   anneesEtRangs,
   avecVirgule,
@@ -57,15 +58,6 @@ const DERNIER_RANG_DE_LA_BOUTIQUE = 7;
 
 const NON_FIGEE = 'reference-relative-non-figee';
 const TAUX_POUR_RAISON = 'coefficient-confondu-avec-taux';
-
-const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
-  id: 'M6',
-  chemin: '/assets/cours/gravures/v1/fibonacci-liber-abbaci.jpg',
-  pageSource:
-    'https://commons.wikimedia.org/wiki/File:Liber_abbaci_magliab_f124r.jpg',
-  auteur: 'Leonardo Fibonacci, Liber abbaci',
-  date: 'XIIIᵉ siècle',
-});
 
 const DOSSIER_DES_ILLUSTRATIONS = '/assets/cours/b2-04/v1';
 
