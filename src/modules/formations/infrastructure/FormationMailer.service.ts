@@ -32,7 +32,10 @@ export class FormationMailerService
   async sendSyntheseFormateur(
     destinataire: string,
     rapport: SyntheseDeSeance,
-  ): Promise<void> {
+  ): Promise<boolean> {
+    if (!this.courrierConfigure || destinataire === '') {
+      return false;
+    }
     const csv = rapportEnCsv(rapport);
     await this.envoyer({
       to: destinataire,
@@ -41,6 +44,7 @@ export class FormationMailerService
       html: this.syntheseHtml(rapport),
       attachments: [pieceJointeCsv(csv.nom, csv.contenu)],
     });
+    return true;
   }
 
   private syntheseTexte(rapport: SyntheseDeSeance): string {

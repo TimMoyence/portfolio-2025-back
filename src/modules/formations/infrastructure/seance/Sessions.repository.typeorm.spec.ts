@@ -27,6 +27,8 @@ function ligne(
       code: CODE,
       etat: 'attente',
     }),
+    aCloreLe: null,
+    syntheseDueLe: null,
     ...overrides,
   };
 }

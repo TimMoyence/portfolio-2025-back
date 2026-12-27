@@ -1,5 +1,6 @@
 import type {
   ComptesJalon,
+  EtatDeLaSynthese,
   ProgressionEnigme,
   RegleDeNotation,
   ResultatsSeance,
@@ -48,6 +49,8 @@ export interface RapportQuestion extends RapportQuestionServie {
 }
 
 export type ResultatsDeSeance = SyntheseDeSeance & {
+  readonly syntheseParMail: EtatDeLaSynthese | null;
+  readonly effacementLe: Date | null;
   readonly resultats: ResultatsSeance;
   readonly statistiques: StatistiquesSeance;
   readonly notation: RegleDeNotation;

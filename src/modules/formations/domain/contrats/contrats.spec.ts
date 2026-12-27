@@ -928,6 +928,8 @@ describe('Contrats figés du cours B2-01 V3', () => {
             effectif: 3,
           },
         ],
+        syntheseParMail: 'envoyee',
+        effacementLe: new Date('2026-10-05T10:15:00.000Z'),
         resultats: RESULTATS,
         statistiques: STATISTIQUES,
         notation: NOTATION,

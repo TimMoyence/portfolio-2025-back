@@ -1,5 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { EntretienDesSeancesUseCase } from './application/seance/effacement/EntretienDesSeances.useCase';
+import { RemettreLaSyntheseUseCase } from './application/seance/effacement/RemettreLaSynthese.useCase';
+import { EntretienDesSeancesRepositoryTypeORM } from './infrastructure/entretien/EntretienDesSeances.repository.typeorm';
+import { PlanificateurDeLEntretienService } from './infrastructure/entretien/PlanificateurDeLEntretien.service';
 import { CloseSessionUseCase } from './application/seance/pilotage/CloseSession.useCase';
 import { ControlSessionUseCase } from './application/seance/pilotage/ControlSession.useCase';
 import { GetSessionResultsUseCase } from './application/seance/pilotage/GetSessionResults.useCase';
@@ -50,6 +54,7 @@ import {
   FREE_RESPONSES_REPOSITORY,
   PULSES_REPOSITORY,
   RAPPELS_SERVIS_REPOSITORY,
+  ENTRETIEN_DES_SEANCES,
   FORMATION_MAILER,
   IMPRIMERIE_DU_BILAN,
   INCIDENTS_REPOSITORY,
@@ -128,6 +133,13 @@ import { ParticipantTokenService } from './interfaces/etudiant/ParticipantToken.
     OpenSessionUseCase,
     ControlSessionUseCase,
     CloseSessionUseCase,
+    RemettreLaSyntheseUseCase,
+    EntretienDesSeancesUseCase,
+    PlanificateurDeLEntretienService,
+    {
+      provide: ENTRETIEN_DES_SEANCES,
+      useClass: EntretienDesSeancesRepositoryTypeORM,
+    },
     GetSessionResultsUseCase,
     JoinSessionUseCase,
     LireCoursPublicUseCase,

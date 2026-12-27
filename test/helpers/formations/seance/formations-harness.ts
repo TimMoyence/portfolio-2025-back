@@ -14,6 +14,9 @@ import { appliquerLesTraitementsGlobaux } from '../../../../src/common/interface
 import { PREFIXE_API_PAR_DEFAUT } from '../../../../src/config/prefixe-api';
 import { enregistrerLesReponsesServies } from '../../http/reponses-servies';
 import { lecteurDeTrames, type EvenementFlux } from './trames-sse';
+import { EntretienDesSeancesUseCase } from '../../../../src/modules/formations/application/seance/effacement/EntretienDesSeances.useCase';
+import { RemettreLaSyntheseUseCase } from '../../../../src/modules/formations/application/seance/effacement/RemettreLaSynthese.useCase';
+import type { IEntretienDesSeancesRepository } from '../../../../src/modules/formations/domain/seance/effacement/IEntretienDesSeances.repository';
 import { CloseSessionUseCase } from '../../../../src/modules/formations/application/seance/pilotage/CloseSession.useCase';
 import { ControlSessionUseCase } from '../../../../src/modules/formations/application/seance/pilotage/ControlSession.useCase';
 import { GetSessionResultsUseCase } from '../../../../src/modules/formations/application/seance/pilotage/GetSessionResults.useCase';
@@ -72,6 +75,7 @@ import {
   ANSWERS_REPOSITORY,
   CATALOGUE_COURS,
   CLASSEURS_DE_COURS,
+  ENTRETIEN_DES_SEANCES,
   FORMATION_MAILER,
   IMPRIMERIE_DU_BILAN,
   FREE_RESPONSES_REPOSITORY,
@@ -147,6 +151,7 @@ const LIMITE_THROTTLE_PAR_DEFAUT = 30;
 
 export interface DepotsFormations {
   sessions: ISessionsRepository;
+  entretien: IEntretienDesSeancesRepository;
   participants: IParticipantsRepository;
   answers: IAnswersRepository;
   incidents: IIncidentsRepository;
@@ -176,6 +181,9 @@ export function fournisseursFormations(
     OpenSessionUseCase,
     ControlSessionUseCase,
     CloseSessionUseCase,
+    RemettreLaSyntheseUseCase,
+    EntretienDesSeancesUseCase,
+    { provide: ENTRETIEN_DES_SEANCES, useValue: depots.entretien },
     GetSessionResultsUseCase,
     JoinSessionUseCase,
     SubmitAnswerUseCase,

@@ -70,5 +70,5 @@ export interface IFormationMailer {
   sendSyntheseFormateur(
     destinataire: string,
     rapport: SyntheseDeSeance,
-  ): Promise<void>;
+  ): Promise<boolean>;
 }

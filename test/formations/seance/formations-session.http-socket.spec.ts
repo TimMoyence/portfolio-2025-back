@@ -202,6 +202,7 @@ function creerSessionsRepo(): ISessionsRepository {
         revision: 0,
         capacite: input.capacite ?? 40,
         dernierEcranServi: false,
+        syntheseParMail: null,
         ouverteLe: new Date(),
         fermeeLe: null,
         majLe: new Date(),

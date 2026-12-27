@@ -240,7 +240,7 @@ describeDb('Formations face aux pannes du cours (db integration)', () => {
     await contexte.nettoyer();
     journal.length = 0;
     jest.clearAllMocks();
-    banc.mailer.sendSyntheseFormateur.mockResolvedValue(undefined);
+    banc.mailer.sendSyntheseFormateur.mockResolvedValue(true);
   });
 
   it(

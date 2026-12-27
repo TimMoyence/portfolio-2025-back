@@ -8,6 +8,10 @@ import type {
   RapportIncident,
 } from '../../../domain/bilan/IFormationMailer.port';
 import {
+  ETATS_DE_LA_SYNTHESE,
+  type EtatDeLaSynthese,
+} from '../../../domain/contrats/contrat-de-l-api';
+import {
   INCIDENT_TYPES,
   type IncidentType,
   type ValeurDeContexte,
@@ -296,6 +300,23 @@ export class SessionResultsResponseDto {
     description: 'Date de cloture, null tant que la seance est ouverte',
   })
   fermeeLe: Date | null;
+
+  @ApiProperty({
+    enum: ETATS_DE_LA_SYNTHESE,
+    nullable: true,
+    description:
+      'Mail de synthese au formateur : la seance ne s efface qu une fois ce mail parti. Null tant que la seance est ouverte',
+  })
+  syntheseParMail: EtatDeLaSynthese | null;
+
+  @ApiProperty({
+    type: String,
+    format: 'date-time',
+    nullable: true,
+    description:
+      'Heure a partir de laquelle la seance s efface, null tant que la synthese n est pas remise',
+  })
+  effacementLe: Date | null;
 
   @ApiProperty({
     type: [RapportParticipantResponseDto],

@@ -1,5 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { EntretienDesSeancesUseCase } from './application/seance/effacement/EntretienDesSeances.useCase';
+import { PlanificateurDeLEntretienService } from './infrastructure/entretien/PlanificateurDeLEntretien.service';
 import { CloseSessionUseCase } from './application/seance/pilotage/CloseSession.useCase';
 import { ControlSessionUseCase } from './application/seance/pilotage/ControlSession.useCase';
 import { GetSessionResultsUseCase } from './application/seance/pilotage/GetSessionResults.useCase';
@@ -74,6 +76,8 @@ const SERVICES = [
   OpenSessionUseCase,
   ControlSessionUseCase,
   CloseSessionUseCase,
+  EntretienDesSeancesUseCase,
+  PlanificateurDeLEntretienService,
   GetSessionResultsUseCase,
   JoinSessionUseCase,
   LireCoursPublicUseCase,

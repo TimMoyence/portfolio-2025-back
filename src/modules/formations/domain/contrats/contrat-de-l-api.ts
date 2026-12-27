@@ -27,6 +27,13 @@ export const PHASES_DE_VOTE = Object.freeze([
 ] as const);
 export type VotePhase = (typeof PHASES_DE_VOTE)[number];
 
+export const ETATS_DE_LA_SYNTHESE = Object.freeze([
+  'en-attente',
+  'envoyee',
+  'non-partie',
+] as const);
+export type EtatDeLaSynthese = (typeof ETATS_DE_LA_SYNTHESE)[number];
+
 export const PACING_MODES = Object.freeze(['pilote', 'libre'] as const);
 export type PacingMode = (typeof PACING_MODES)[number];
 

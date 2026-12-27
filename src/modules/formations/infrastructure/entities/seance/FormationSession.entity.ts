@@ -6,6 +6,7 @@ import {
   Index,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import type { EtatDeLaSynthese } from '../../../domain/contrats/contrat-de-l-api';
 import type { Bareme } from '../../../domain/contrats/bareme';
 import type { PilotageEcran } from '../../../domain/contrats/pilotage';
 import type {
@@ -66,6 +67,20 @@ export class FormationSessionEntity {
 
   @Column({ name: 'dernier_ecran_servi', type: 'boolean', default: false })
   dernierEcranServi: boolean;
+
+  @Column({ name: 'a_clore_le', type: 'timestamptz', nullable: true })
+  aCloreLe: Date | null;
+
+  @Column({
+    name: 'synthese_par_mail',
+    type: 'varchar',
+    length: 10,
+    nullable: true,
+  })
+  syntheseParMail: EtatDeLaSynthese | null;
+
+  @Column({ name: 'synthese_due_le', type: 'timestamptz', nullable: true })
+  syntheseDueLe: Date | null;
 
   @Column({ type: 'jsonb' })
   bareme: Bareme;

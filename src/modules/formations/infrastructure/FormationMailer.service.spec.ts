@@ -38,9 +38,21 @@ describe('FormationMailerService', () => {
     smtp.retirer();
 
     const service = new FormationMailerService();
-    await service.sendSyntheseFormateur('prof@example.com', buildRapport());
 
+    await expect(
+      service.sendSyntheseFormateur('prof@example.com', buildRapport()),
+    ).resolves.toBe(false);
     expect(mockedCreateTransport).not.toHaveBeenCalled();
+  });
+
+  it('dit la synthese partie une fois acceptee, jamais sans destinataire', async () => {
+    smtp.brancher();
+    const service = new FormationMailerService();
+    const envois = ['prof@example.com', ''].map((destinataire) =>
+      service.sendSyntheseFormateur(destinataire, buildRapport()),
+    );
+
+    expect(await Promise.all(envois)).toEqual([true, false]);
   });
 
   describe('sendSyntheseFormateur', () => {

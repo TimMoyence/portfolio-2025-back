@@ -1,3 +1,4 @@
+import type { IEntretienDesSeancesRepository } from '../../../src/modules/formations/domain/seance/effacement/IEntretienDesSeances.repository';
 import type { Piege } from '../../../src/modules/formations/domain/notation/AnswerGrading';
 import type { Bareme } from '../../../src/modules/formations/domain/notation/Bareme';
 import type {
@@ -221,6 +222,7 @@ export function buildSessionRecord(
     revision: 0,
     capacite: 40,
     dernierEcranServi: false,
+    syntheseParMail: null,
     bareme: buildBareme(),
     ouverteLe: new Date('2026-09-11T08:00:00.000Z'),
     fermeeLe: null,
@@ -681,15 +683,27 @@ export function createMockSessionStateCache(): jest.Mocked<ISessionStateCache> {
   };
 }
 
+export function createMockEntretienDesSeances(): jest.Mocked<IEntretienDesSeancesRepository> {
+  return {
+    listerLesOubliees: jest.fn().mockResolvedValue([]),
+    listerLesSynthesesDues: jest.fn().mockResolvedValue([]),
+    reserverLaSynthese: jest.fn().mockResolvedValue(true),
+    noterLaRemise: jest.fn().mockResolvedValue(undefined),
+    noterLEchec: jest.fn().mockResolvedValue(undefined),
+    effacerLesRemises: jest.fn().mockResolvedValue(0),
+  };
+}
+
 export function createMockFormationMailer(): jest.Mocked<IFormationMailer> {
   return {
-    sendSyntheseFormateur: jest.fn().mockResolvedValue(undefined),
+    sendSyntheseFormateur: jest.fn().mockResolvedValue(true),
   };
 }
 
 export function createMockDepotsFormations() {
   return {
     sessions: createMockSessionsRepo(),
+    entretien: createMockEntretienDesSeances(),
     participants: createMockParticipantsRepo(),
     answers: createMockAnswersRepo(),
     incidents: createMockIncidentsRepo(),

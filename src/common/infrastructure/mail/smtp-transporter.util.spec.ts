@@ -59,6 +59,21 @@ describe('createOptionalSmtpTransporter', () => {
     appliquer({ ...DEFAULT_SMTP_ENV, SMTP_SECURE: undefined });
   }
 
+  it('borne l attente d un relais muet, avant les dix minutes d une reservation d envoi, et lui laisse deux minutes pour confirmer', () => {
+    configureSmtp();
+
+    createOptionalSmtpTransporter(logger, 'Contexte');
+
+    expect(mockCreateTransport).toHaveBeenCalledWith(
+      expect.objectContaining({
+        dnsTimeout: 30_000,
+        connectionTimeout: 30_000,
+        greetingTimeout: 30_000,
+        socketTimeout: 120_000,
+      }),
+    );
+  });
+
   function lastOptions(): TransportOptions {
     return mockCreateTransport.mock.calls[0][0] as TransportOptions;
   }

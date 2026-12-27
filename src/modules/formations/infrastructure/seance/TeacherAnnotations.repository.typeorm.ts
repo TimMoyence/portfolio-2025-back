@@ -7,6 +7,7 @@ import type {
   TeacherAnnotationRecord,
 } from '../../domain/participants/ITeacherAnnotations.repository';
 import { DepotEnDomaine } from '../../../../common/infrastructure/typeorm/depots/DepotEnDomaine';
+import { SessionNotFoundError } from '../../domain/errors/FormationErrors';
 import { FormationTeacherAnnotationEntity } from '../entities/seance/FormationTeacherAnnotation.entity';
 
 const CLE_ANNOTATION = ['sessionId', 'screenId'];
@@ -29,15 +30,19 @@ export class TeacherAnnotationsRepositoryTypeORM
   async save(
     input: SaveTeacherAnnotationInput,
   ): Promise<TeacherAnnotationRecord> {
-    await this.repo.upsert(
-      {
-        sessionId: input.sessionId,
-        teacherId: input.teacherId,
-        screenId: input.screenId,
-        note: input.note,
-        updatedAt: new Date(),
-      },
-      CLE_ANNOTATION,
+    await this.sansOrphelin(
+      () =>
+        this.repo.upsert(
+          {
+            sessionId: input.sessionId,
+            teacherId: input.teacherId,
+            screenId: input.screenId,
+            note: input.note,
+            updatedAt: new Date(),
+          },
+          CLE_ANNOTATION,
+        ),
+      () => new SessionNotFoundError(input.sessionId),
     );
     return this.relire({
       sessionId: input.sessionId,

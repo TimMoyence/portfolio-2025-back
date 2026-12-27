@@ -3,6 +3,7 @@ import {
   questionsAAgreger,
   resumeDuBareme,
 } from '../../../domain/notation/Bareme';
+import { effacementPrevu } from '../../../domain/seance/effacement/delais';
 import type { ResultatsDeSeance } from '../../../domain/contrats/resultats';
 import { remediationsDe } from '../../../domain/cours/diffusion/DeroulePresentateur';
 import { agregerEnigmes } from '../../../domain/cours/defis/Enigmes';
@@ -126,6 +127,8 @@ export class GetSessionResultsUseCase {
       participants: participantsListe,
       resultats: {
         ...rapport,
+        syntheseParMail: session.syntheseParMail,
+        effacementLe: effacementPrevu(session),
         bilan: bilanDuFormateur(
           resultats.questions,
           enoncesDe(cours, session.bareme.graineReference),

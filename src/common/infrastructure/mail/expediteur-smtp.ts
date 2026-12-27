@@ -160,6 +160,10 @@ export abstract class ExpediteurSmtp {
     this.#expediteur = expediteurDeCourriels(this.logger, contexte);
   }
 
+  protected get courrierConfigure(): boolean {
+    return this.#expediteur.actif;
+  }
+
   protected envoyer(message: Omit<CourrielHtml, 'from'>): Promise<void> {
     return this.#expediteur.envoyer({ from: this.from, ...message });
   }

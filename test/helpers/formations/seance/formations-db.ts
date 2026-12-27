@@ -34,6 +34,7 @@ import { RetireLeStatutEtLesStrategiesDesReponsesLibres1792576513091 } from '../
 import { RetireLesScoresDeSeance1792660808302 } from '../../../../src/migrations/1792660808302-RetireLesScoresDeSeance';
 import { VideLesSeancesEtLesVersionsDeCours1793097907840 } from '../../../../src/migrations/1793097907840-VideLesSeancesEtLesVersionsDeCours';
 import { GardeLeSecondEssai1798382186952 } from '../../../../src/migrations/1798382186952-GardeLeSecondEssai';
+import { EffaceLesSeancesCloses1798386322416 } from '../../../../src/migrations/1798386322416-EffaceLesSeancesCloses';
 import { GardeLeDernierEcranServi1798384088253 } from '../../../../src/migrations/1798384088253-GardeLeDernierEcranServi';
 import {
   SynchroniserCoursUseCase,
@@ -65,6 +66,7 @@ import { FormationParticipantEntity } from '../../../../src/modules/formations/i
 import { FormationScreenContentEntity } from '../../../../src/modules/formations/infrastructure/entities/cours/FormationScreenContent.entity';
 import { FormationSessionEntity } from '../../../../src/modules/formations/infrastructure/entities/seance/FormationSession.entity';
 import { FormationTeacherAnnotationEntity } from '../../../../src/modules/formations/infrastructure/entities/seance/FormationTeacherAnnotation.entity';
+import { EntretienDesSeancesRepositoryTypeORM } from '../../../../src/modules/formations/infrastructure/entretien/EntretienDesSeances.repository.typeorm';
 import { FreeResponsesRepositoryTypeORM } from '../../../../src/modules/formations/infrastructure/reponses/FreeResponses.repository.typeorm';
 import { IncidentsRepositoryTypeORM } from '../../../../src/modules/formations/infrastructure/seance/Incidents.repository.typeorm';
 import { MasteryRepositoryTypeORM } from '../../../../src/modules/formations/infrastructure/reponses/Mastery.repository.typeorm';
@@ -131,6 +133,7 @@ const FORMATION_MIGRATIONS = [
   VideLesSeancesEtLesVersionsDeCours1793097907840,
   GardeLeSecondEssai1798382186952,
   GardeLeDernierEcranServi1798384088253,
+  EffaceLesSeancesCloses1798386322416,
 ];
 
 export const TABLES_DE_SEANCE = [
@@ -182,6 +185,7 @@ export async function inscrireParticipant(
 export interface ContexteFormations {
   dataSource: DataSource;
   sessions: SessionsRepositoryTypeORM;
+  entretien: EntretienDesSeancesRepositoryTypeORM;
   participants: ParticipantsRepositoryTypeORM;
   answers: AnswersRepositoryTypeORM;
   incidents: IncidentsRepositoryTypeORM;
@@ -247,6 +251,9 @@ export async function ouvrirContexteFormations(): Promise<ContexteFormations> {
   return {
     dataSource,
     sessions: new SessionsRepositoryTypeORM(
+      dataSource.getRepository(FormationSessionEntity),
+    ),
+    entretien: new EntretienDesSeancesRepositoryTypeORM(
       dataSource.getRepository(FormationSessionEntity),
     ),
     participants,

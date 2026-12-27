@@ -12,6 +12,7 @@ import {
   buildParticipantRecord,
   buildSessionRecord,
   createMockAnswersRepo,
+  createMockEntretienDesSeances,
   createMockEscapeRepo,
   createMockFormationMailer,
   createMockFreeResponsesRepo,
@@ -33,6 +34,7 @@ import {
   SessionNotOwnedError,
 } from '../../../domain/errors/FormationErrors';
 import type { RapportQuestion } from '../../../domain/bilan/IFormationMailer.port';
+import { RemettreLaSyntheseUseCase } from '../effacement/RemettreLaSynthese.useCase';
 import { CloseSessionUseCase } from './CloseSession.useCase';
 import { GetSessionResultsUseCase } from './GetSessionResults.useCase';
 
@@ -68,17 +70,20 @@ describe('CloseSessionUseCase', () => {
     cache = createMockSessionStateCache();
     sut = new CloseSessionUseCase(
       sessions,
-      new GetSessionResultsUseCase(
-        sessions,
-        participants,
-        answers,
-        incidents,
-        creerCatalogueDeTest(COURS),
-        createMockPulsesRepo(),
-        createMockEscapeRepo(),
-        createMockFreeResponsesRepo(),
+      new RemettreLaSyntheseUseCase(
+        createMockEntretienDesSeances(),
+        new GetSessionResultsUseCase(
+          sessions,
+          participants,
+          answers,
+          incidents,
+          creerCatalogueDeTest(COURS),
+          createMockPulsesRepo(),
+          createMockEscapeRepo(),
+          createMockFreeResponsesRepo(),
+        ),
+        mailer,
       ),
-      mailer,
       cache,
     );
   });
@@ -107,14 +112,6 @@ describe('CloseSessionUseCase', () => {
     );
     expect(mailer.sendSyntheseFormateur).not.toHaveBeenCalledWith(
       TEACHER_ID,
-      expect.anything(),
-    );
-  });
-
-  it('envoie la synthese a l adresse fournie plutot qu au formateur', async () => {
-    await sut.execute('session-uuid', TEACHER_ID, 'admin@example.com');
-    expect(mailer.sendSyntheseFormateur).toHaveBeenCalledWith(
-      'admin@example.com',
       expect.anything(),
     );
   });
@@ -280,22 +277,25 @@ describe('CloseSessionUseCase', () => {
       });
       sut = new CloseSessionUseCase(
         sessions,
-        new GetSessionResultsUseCase(
-          sessions,
-          participants,
-          answers,
-          incidents,
-          creerCatalogueAVersions({
-            [COURS.slug]: {
-              2: COURS,
-              3: { ...buildCoursDeClasse(2), slug: COURS.slug },
-            },
-          }),
-          createMockPulsesRepo(),
-          createMockEscapeRepo(),
-          createMockFreeResponsesRepo(),
+        new RemettreLaSyntheseUseCase(
+          createMockEntretienDesSeances(),
+          new GetSessionResultsUseCase(
+            sessions,
+            participants,
+            answers,
+            incidents,
+            creerCatalogueAVersions({
+              [COURS.slug]: {
+                2: COURS,
+                3: { ...buildCoursDeClasse(2), slug: COURS.slug },
+              },
+            }),
+            createMockPulsesRepo(),
+            createMockEscapeRepo(),
+            createMockFreeResponsesRepo(),
+          ),
+          mailer,
         ),
-        mailer,
         cache,
       );
 

@@ -1,7 +1,9 @@
+import { QueryFailedError } from 'typeorm';
 import {
   buildTeacherAnnotationEntity,
   mockTypeOrmRepository,
 } from '../../../../../test/factories/formations/formation-entities.factory';
+import { SessionNotFoundError } from '../../domain/errors/FormationErrors';
 import type { FormationTeacherAnnotationEntity } from '../entities/seance/FormationTeacherAnnotation.entity';
 import { TeacherAnnotationsRepositoryTypeORM } from './TeacherAnnotations.repository.typeorm';
 
@@ -53,6 +55,18 @@ describe('TeacherAnnotationsRepositoryTypeORM', () => {
         screenId: ANNOTATION.screenId,
       },
     });
+  });
+
+  it('dit la seance introuvable quand elle vient d etre effacee, et laisse passer les autres pannes', async () => {
+    upsert.mockRejectedValueOnce(
+      new QueryFailedError('INSERT', [], {
+        code: '23503',
+      } as unknown as Error),
+    );
+    await expect(sut.save(ANNOTATION)).rejects.toThrow(SessionNotFoundError);
+
+    upsert.mockRejectedValueOnce(new Error('connexion perdue'));
+    await expect(sut.save(ANNOTATION)).rejects.toThrow('connexion perdue');
   });
 
   it('ne relit que les annotations d ecran du formateur demande', async () => {
