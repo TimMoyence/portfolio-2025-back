@@ -8,7 +8,7 @@ import {
   COURS_B2_04,
   COURS_B2_05,
   COURS_B2_06,
-} from '../../../../../../../test/factories/formations/cours/contenus-sources';
+} from '../../../../../../../test/helpers/formations/cours/contenus-sources';
 import {
   proprietesV2,
   texteDeLEcran,

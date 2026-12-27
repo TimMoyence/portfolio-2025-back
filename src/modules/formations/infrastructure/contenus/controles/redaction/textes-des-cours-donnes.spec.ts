@@ -10,7 +10,7 @@ import {
   COURS_B2_05,
   COURS_B2_06,
   COURS_B2_07,
-} from '../../../../../../../test/factories/formations/cours/contenus-sources';
+} from '../../../../../../../test/helpers/formations/cours/contenus-sources';
 import { buildCoursDuContenu } from '../../../../../../../test/factories/formations/cours/contenus-de-cours.factory';
 import {
   proprietesV2,
