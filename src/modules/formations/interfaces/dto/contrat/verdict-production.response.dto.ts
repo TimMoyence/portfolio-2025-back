@@ -1,4 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { phraseEtudiante } from '../../../domain/cours/banque/confusions';
+import { CorrectionDuPosteResponseDto } from '../reponses/retour-etudiant.response.dto';
 
 export class DetailVerdictResponseDto {
   @ApiProperty({
@@ -13,12 +15,12 @@ export class DetailVerdictResponseDto {
   @ApiProperty({
     nullable: true,
     type: String,
-    example: 'Confondre le taux 70 % et la valeur 0,7.',
+    example: phraseEtudiante('taux-valeur-facteur-cent'),
   })
   libelleConfusion: string | null;
 }
 
-export class SubmitProductionResponseDto {
+export class SubmitProductionResponseDto extends CorrectionDuPosteResponseDto {
   @ApiProperty({ example: false })
   correcte: boolean;
 
@@ -32,7 +34,8 @@ export class SubmitProductionResponseDto {
   details: readonly DetailVerdictResponseDto[];
 
   @ApiProperty({
-    description: 'Libelle de la confusion la plus frequente du detail',
+    description:
+      'Phrase ecrite pour l etudiant sur la confusion la plus frequente du detail',
     nullable: true,
     type: String,
   })

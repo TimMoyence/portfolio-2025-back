@@ -3,6 +3,7 @@ import type {
   DetailProduction,
   ValeurReponse,
 } from '../../../domain/contrats/resultats';
+import type { SecondEssai } from '../../../domain/reponses/IAnswers.repository';
 import { LigneDeParticipant } from '../seance/ligne-de-participant';
 
 @Entity({ name: 'formation_answers' })
@@ -44,6 +45,17 @@ export class FormationAnswerEntity extends LigneDeParticipant(
   @Column({ type: 'int', default: 1 })
   soumissions: number;
 
+  @Column({
+    name: 'confusion_reprise',
+    type: 'varchar',
+    length: 120,
+    nullable: true,
+  })
+  confusionReprise: string | null;
+
   @CreateDateColumn({ name: 'soumis_le', type: 'timestamptz' })
   soumisLe: Date;
+
+  @Column({ name: 'second_essai', type: 'jsonb', nullable: true })
+  secondEssai: SecondEssai | null;
 }

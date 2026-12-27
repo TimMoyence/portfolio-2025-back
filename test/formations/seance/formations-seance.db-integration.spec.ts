@@ -4,7 +4,8 @@ import request from 'supertest';
 import type { Response } from 'supertest';
 import { solutionsDuTirage } from '../../../src/modules/formations/domain/notation/Bareme';
 import type { Bareme } from '../../../src/modules/formations/domain/contrats/bareme';
-import { libelleDeConfusion } from '../../../src/modules/formations/domain/cours/banque/confusions';
+import { nombreAffiche } from '../../../src/common/domain/nombres/ecriture-francaise';
+import { phraseEtudiante } from '../../../src/modules/formations/domain/cours/banque/confusions';
 import { questionsDuCours } from '../../../src/modules/formations/domain/cours/structure/Cours';
 import { NOMBRE_TIRAGES_DISTRIBUES } from '../../../src/modules/formations/domain/cours/tirage/OuvertureTirages';
 import { tirer } from '../../../src/modules/formations/domain/cours/tirage/Tirage';
@@ -118,6 +119,22 @@ function estPiege(etudiant: number, question: number): boolean {
 function valeurEnvoyee(etudiant: Etudiant, question: number): number {
   const valeurs = etudiant.valeurs[question];
   return estPiege(etudiant.index, question) ? valeurs.piege : valeurs.juste;
+}
+
+function verdictAttendu(piege: boolean, { juste }: ValeursTirees) {
+  const phrase = piege ? phraseEtudiante(CONFUSION_PIEGE) : null;
+  return {
+    correcte: !piege,
+    misconception: piege ? CONFUSION_PIEGE : null,
+    libelleConfusion: phrase,
+    indice: phrase,
+    secondEssaiOuvert: piege,
+    calcul: null,
+    bonneReponse: piege
+      ? null
+      : nombreAffiche(juste - ECART_DANS_LA_TOLERANCE, 6),
+    lecon: null,
+  };
 }
 
 function dureeDe(question: number): number {
@@ -236,10 +253,10 @@ function verifierRapport(
 
 function verifierSynthese(
   etudiants: readonly Etudiant[],
-  courriels: readonly CourrielEnvoye[],
+  rapport: RapportSession,
+  synthese: readonly CourrielEnvoye[],
 ): void {
-  const synthese = courriels.filter((courriel) => courriel.to === SYNTHESE_A);
-  expect(synthese).toHaveLength(1);
+  expect(synthese.map(({ to }) => to)).toEqual([SYNTHESE_A]);
   const corps = `${synthese[0].text ?? ''}${synthese[0].html ?? ''}`;
   const csv = synthese[0].attachments?.[0].content?.toString('utf8') ?? '';
   const emailEtQuestionParLigne = csv
@@ -247,8 +264,10 @@ function verifierSynthese(
     .slice(1)
     .map((ligne) => ligne.split(';').slice(2, 4).join(';'));
   expect(emailEtQuestionParLigne).toEqual(
-    etudiants.flatMap((etudiant) => [
-      ...QUESTIONS_NOTEES.map(({ id }) => `"${etudiant.email}";"${id}"`),
+    etudiants.flatMap((etudiant, rang) => [
+      ...rapport.participants[rang].reponses.map(
+        ({ enonce }) => `"${etudiant.email}";"${enonce}"`,
+      ),
       ...(etudiant.index % PERIODE_PIEGE_ETUDIANT === 0
         ? [`"${etudiant.email}";"incident"`]
         : []),
@@ -257,35 +276,6 @@ function verifierSynthese(
   for (const etudiant of etudiants) {
     expect(corps).toContain(etudiant.nom);
   }
-}
-
-function verifierCopies(
-  etudiants: readonly Etudiant[],
-  courriels: readonly CourrielEnvoye[],
-): void {
-  const copies = courriels.filter((courriel) => courriel.to !== SYNTHESE_A);
-  expect(trierAdresses(copies.map((copie) => copie.to ?? ''))).toEqual(
-    trierAdresses(etudiants.map((etudiant) => etudiant.email)),
-  );
-  for (const copie of copies) {
-    const corps = JSON.stringify(copie);
-    const destinataire = etudiants.find(
-      (etudiant) => etudiant.email === copie.to,
-    );
-    expect(destinataire?.prenom ?? '').not.toBe('');
-    expect(corps).toContain(destinataire?.prenom ?? 'aucun destinataire');
-    for (const autre of etudiants.filter(
-      (etudiant) => etudiant.email !== copie.to,
-    )) {
-      expect(corps).not.toContain(autre.nom);
-      expect(corps).not.toContain(autre.email);
-      expect(corps).not.toContain(autre.prenom);
-    }
-  }
-}
-
-function trierAdresses(adresses: readonly string[]): string[] {
-  return [...adresses].sort((gauche, droite) => gauche.localeCompare(droite));
 }
 
 function trierParCle<T extends { cle: string }>(lignes: readonly T[]): T[] {
@@ -469,13 +459,9 @@ describeDb(
               })
               .expect(201),
           );
-          expect(verdict.body).toEqual({
-            correcte: !piege,
-            misconception: piege ? CONFUSION_PIEGE : null,
-            libelleConfusion: piege
-              ? libelleDeConfusion(CONFUSION_PIEGE)
-              : null,
-          });
+          expect(verdict.body).toEqual(
+            verdictAttendu(piege, etudiant.valeurs[question]),
+          );
         }
         noter(
           await request(serveur())
@@ -541,8 +527,7 @@ describeDb(
 
       await verifierMaitrise(contexte, etudiants);
       verifierRapport(etudiants, rapport);
-      verifierSynthese(etudiants, courriels);
-      verifierCopies(etudiants, courriels);
+      verifierSynthese(etudiants, rapport, courriels);
 
       const corrige = seance ? corrigeComplet(seance.bareme) : [];
       expect(corrige).toHaveLength(TIRAGES_DU_CORRIGE * NB_QUESTIONS);

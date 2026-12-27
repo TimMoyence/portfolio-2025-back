@@ -136,7 +136,7 @@ export class FormationsPresenterController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({
     summary:
-      'Cloture la session, enregistre les scores, envoie la synthese et les copies',
+      'Cloture la session, enregistre les scores, envoie la synthese au formateur',
   })
   @ApiNoContentResponse({ description: 'Session cloturee' })
   @ApiConflictResponse({ description: 'Seance deja terminee' })

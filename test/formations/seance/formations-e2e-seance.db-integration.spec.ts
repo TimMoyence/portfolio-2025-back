@@ -1533,7 +1533,6 @@ function seanceComplete(
             jalons: Object.keys(bilan.jalons).length,
             enigmes: bilan.enigmes.length,
             synthese: banc.mailer.sendSyntheseFormateur.mock.calls.length,
-            copies: banc.mailer.sendCopieEtudiant.mock.calls.length,
           }).toEqual({
             apresCloture: [CONFLIT, 'SEANCE_TERMINEE'],
             etat: 'terminee',
@@ -1544,7 +1543,6 @@ function seanceComplete(
             jalons: attendu.jalons,
             enigmes: attendu.enigmes,
             synthese: 1,
-            copies: CAPACITE,
           });
           expect(JSON.stringify(bilan)).not.toContain('[object Object]');
 

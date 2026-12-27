@@ -10,12 +10,27 @@ import {
   SCHEMAS_DE_PRODUCTION,
 } from './submit-production.request.dto';
 import { ParticipantDeSeanceResponseDto } from '../participants/participant-de-seance.response.dto';
+import { ReferenceOuNul } from '../../../../../common/interfaces/dto/reference-ou-nul.decorator';
+import type { AnswerValue } from '../../../domain/notation/GradingCore';
+import { RetourEtudiantResponseDto } from '../reponses/retour-etudiant.response.dto';
 import { VerdictDeReponse } from '../verdict-de-reponse.decorator';
 import { DetailVerdictResponseDto } from './verdict-production.response.dto';
 import { EtatDesEnigmesResponseDto } from './defis/tentative-enigme.response.dto';
 
-@ApiExtraModels(...MODELES_DE_PRODUCTION)
-export class ReponseParticipantResponseDto {
+export class SecondEssaiResponseDto {
+  @ApiProperty({
+    description: 'Nombre, identifiant d option ou « je ne sais pas »',
+    oneOf: [{ type: 'number' }, { type: 'string' }],
+    example: 20,
+  })
+  valeur: AnswerValue;
+
+  @ApiProperty({ example: true })
+  correcte: boolean;
+}
+
+@ApiExtraModels(...MODELES_DE_PRODUCTION, SecondEssaiResponseDto)
+export class ReponseParticipantResponseDto extends RetourEtudiantResponseDto {
   @ApiProperty({ example: 'b2-01-a4-feuille-canaux' })
   questionId: string;
 
@@ -42,6 +57,12 @@ export class ReponseParticipantResponseDto {
 
   @ApiProperty({ nullable: true, type: String })
   libelleConfusion: string | null;
+
+  @ReferenceOuNul(
+    [SecondEssaiResponseDto],
+    'Seconde reponse, gardee a part de la premiere',
+  )
+  secondEssai: SecondEssaiResponseDto | null;
 }
 
 export class ReponseLibreParticipantResponseDto {

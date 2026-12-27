@@ -40,6 +40,10 @@ import { RecordIncidentsUseCase } from '../../application/seance/RecordIncidents
 import { SaveFreeResponseUseCase } from '../../application/reponses/SaveFreeResponse.useCase';
 import { StreamSessionUseCase } from '../../application/seance/pilotage/StreamSession.useCase';
 import { SubmitAnswerUseCase } from '../../application/reponses/SubmitAnswer.useCase';
+import type { SubmitAnswerCommand } from '../../application/dto/SubmitAnswer.command';
+import { SecondEssaiUseCase } from '../../application/reponses/second-essai/SecondEssai.useCase';
+import { BilanEtudiantUseCase } from '../../application/bilan/BilanEtudiant.useCase';
+import { TYPES_DE_FICHIER } from '../../../../common/domain/types/types-de-fichier';
 import { SubmitProductionUseCase } from '../../application/reponses/SubmitProduction.useCase';
 import { EvaluerFeuilleUseCase } from '../../application/reponses/EvaluerFeuille.useCase';
 import { EvaluerTableauUseCase } from '../../application/reponses/EvaluerTableau.useCase';
@@ -64,6 +68,7 @@ import { ReportIncidentsRequestDto } from '../dto/participants/report-incidents.
 import { SaveFreeResponseRequestDto } from '../dto/reponses/save-free-response.request.dto';
 import { SubmitAnswerRequestDto } from '../dto/reponses/submit-answer.request.dto';
 import { SubmitAnswerResponseDto } from '../dto/reponses/submit-answer.response.dto';
+import { BilanEtudiantResponseDto } from '../dto/reponses/bilan-etudiant.response.dto';
 import { DeclarerJalonRequestDto } from '../dto/contrat/defis/declarer-jalon.request.dto';
 import { EtatParticipantResponseDto } from '../dto/contrat/etat-participant.response.dto';
 import { RappelsResponseDto } from '../dto/contrat/defis/rappels.response.dto';
@@ -141,6 +146,8 @@ export class FormationsStudentController {
   constructor(
     private readonly joinSession: JoinSessionUseCase,
     private readonly submitAnswer: SubmitAnswerUseCase,
+    private readonly secondEssai: SecondEssaiUseCase,
+    private readonly bilanEtudiant: BilanEtudiantUseCase,
     private readonly submitProduction: SubmitProductionUseCase,
     private readonly evaluerFeuille: EvaluerFeuilleUseCase,
     private readonly evaluerTableau: EvaluerTableauUseCase,
@@ -231,17 +238,78 @@ export class FormationsStudentController {
     @IdentiteDuJeton() { participantId }: IdentiteSignee,
     @Body() dto: SubmitAnswerRequestDto,
   ): Promise<SubmitAnswerResponseDto> {
-    const verdict = await this.submitAnswer.execute({
-      sessionId,
-      participantId,
-      questionId: dto.questionId,
-      valeur: dto.valeur,
-      dureeMs: dto.dureeMs,
-    });
+    const verdict = await this.submitAnswer.execute(
+      reponseRecue(sessionId, participantId, dto),
+    );
+    return verdictEmis(verdict);
+  }
+
+  @LimiteParParticipant(LIMITE_REPONSES_PAR_PARTICIPANT)
+  @Post('sessions/:id/second-essai')
+  @ApiOperation({
+    summary:
+      'Garde a part l unique seconde reponse, apres une premiere reponse fausse',
+  })
+  @ApiCreatedResponse({ type: SubmitAnswerResponseDto })
+  @ApiBadRequestResponse({
+    description:
+      'Saisie illisible, sans consommer l essai : code SAISIE_NON_NUMERIQUE, ou option inconnue',
+  })
+  @ApiConflictResponse({
+    description:
+      'Second essai refuse, cause dans le champ code du corps : SEANCE_NON_DEMARREE, SEANCE_TERMINEE, VERDICT_RETENU, PHASE_FERMEE, PREMIERE_REPONSE_ABSENTE, REPONSE_DEJA_JUSTE, SECOND_ESSAI_DEJA_ENVOYE ou SECOND_ESSAI_IMPOSSIBLE',
+  })
+  @ApiNotFoundResponse({
+    description:
+      'Ecran non encore projete par le formateur : code ECRAN_NON_SERVI',
+  })
+  @RouteParticipant()
+  async reprendre(
+    @Param('id', ParseUUIDPipe) sessionId: string,
+    @Body() dto: SubmitAnswerRequestDto,
+    @IdentiteDuJeton() { participantId }: IdentiteSignee,
+  ): Promise<SubmitAnswerResponseDto> {
+    const verdict = await this.secondEssai.execute(
+      reponseRecue(sessionId, participantId, dto),
+    );
+    return verdictEmis(verdict);
+  }
+
+  @LimiteParParticipant(LIMITE_ETAT_PAR_PARTICIPANT)
+  @Get('sessions/:id/bilan')
+  @ApiOperation({ summary: 'Sert au participant le bilan de sa seance' })
+  @ApiOkResponse({ type: BilanEtudiantResponseDto })
+  @ApiNotFoundResponse({
+    description:
+      'Dernier ecran pas encore servi (ECRAN_NON_SERVI), ou seance effacee (SEANCE_EFFACEE)',
+  })
+  @RouteParticipant()
+  async bilan(
+    @Param('id', ParseUUIDPipe) sessionId: string,
+    @IdentiteDuJeton() { participantId }: IdentiteSignee,
+  ): Promise<BilanEtudiantResponseDto> {
+    return this.bilanEtudiant.execute({ sessionId, participantId });
+  }
+
+  @LimiteParParticipant(LIMITE_PIECES_JOINTES_PAR_PARTICIPANT)
+  @Get('sessions/:id/bilan/pdf')
+  @TelechargementDePieceJointe('Telecharge le bilan du participant en PDF')
+  @ApiNotFoundResponse({
+    description:
+      'Dernier ecran pas encore servi (ECRAN_NON_SERVI), ou seance effacee (SEANCE_EFFACEE)',
+  })
+  @RouteParticipant()
+  async bilanEnPdf(
+    @Param('id', ParseUUIDPipe) sessionId: string,
+    @IdentiteDuJeton() { participantId }: IdentiteSignee,
+  ): Promise<ClasseurTelecharge> {
     return {
-      correcte: verdict.correcte,
-      misconception: verdict.misconception,
-      libelleConfusion: verdict.libelleConfusion,
+      nom: 'bilan-de-seance.pdf',
+      type: TYPES_DE_FICHIER.pdf,
+      contenu: await this.bilanEtudiant.telecharger({
+        sessionId,
+        participantId,
+      }),
     };
   }
 
@@ -612,6 +680,29 @@ export class FormationsStudentController {
       identite.generation,
     );
   }
+}
+
+function reponseRecue(
+  sessionId: string,
+  participantId: string,
+  { questionId, valeur, dureeMs }: SubmitAnswerRequestDto,
+): SubmitAnswerCommand {
+  return { sessionId, participantId, questionId, valeur, dureeMs };
+}
+
+function verdictEmis(
+  verdict: SubmitAnswerResponseDto,
+): SubmitAnswerResponseDto {
+  return {
+    correcte: verdict.correcte,
+    misconception: verdict.misconception,
+    libelleConfusion: verdict.libelleConfusion,
+    indice: verdict.indice,
+    secondEssaiOuvert: verdict.secondEssaiOuvert,
+    calcul: verdict.calcul,
+    bonneReponse: verdict.bonneReponse,
+    lecon: verdict.lecon,
+  };
 }
 
 function estCodeSansSeance(error: unknown): boolean {

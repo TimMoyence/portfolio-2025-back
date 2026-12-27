@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "da8863479321579c2c946ced0906f8d33ec5828df4635cc565059bc4346d305a",
+  "empreinte": "1a9f0a2f04369114f1f7892ede6e94f8b40ec1b6c6ecb90662de533db17378c8",
   "sujet": {
     "id": "b1-05-logique-conditions",
     "titre": "Logique : conditions et contrôles",
@@ -43,6 +43,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -73,6 +77,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -110,6 +118,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -167,6 +179,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -207,6 +223,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -239,6 +259,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -294,6 +318,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -326,6 +354,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -381,6 +413,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -434,6 +470,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -531,6 +571,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -622,6 +666,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -642,6 +690,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -675,6 +727,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -707,6 +763,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -762,6 +822,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -794,6 +858,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -849,6 +917,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -902,6 +974,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -997,6 +1073,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1168,6 +1248,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1188,6 +1272,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1225,6 +1313,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1257,6 +1349,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1312,6 +1408,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1344,6 +1444,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1399,6 +1503,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1452,6 +1560,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1549,6 +1661,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1656,7 +1772,11 @@
             }
           ]
         },
-        "renvoi": "B1-05-A3-05-FICHIER-CLIENTS"
+        "renvoi": "B1-05-A3-05-FICHIER-CLIENTS",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A3-07-JALON",
@@ -1676,6 +1796,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1702,6 +1826,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -1784,6 +1912,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]
@@ -1830,6 +1962,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du collège : ≥ se lit « supérieur ou égal ».\n• Annoncer « seule la participation compte ».\n• Papier : la question est en tête du livret ; vote à main levée.",
         "diffusion": "seance",
@@ -1895,6 +2031,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.\n• Raconter : en 1854, George Boole écrit les lois de la pensée comme des calculs, avec des vrais et des faux. Chaque formule SI d’un tableur en descend.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -1938,6 +2078,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Correction de « Oui » : elle remplit les deux conditions, « ou » l’accepte.\n• Correction de « Non » : il peut être annulé pour une autre raison.",
         "diffusion": "seance",
@@ -2055,6 +2199,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire souligner les mots « et », « ou », « si… alors » dans les règles.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2102,6 +2250,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : pas de calcul, des phrases. Enjeu : chaque remise de trop coûte à la boutique.\n• Question 3 : ne pas trancher, c’est la notion 1.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2140,6 +2292,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « Celui qui passe la tête par les deux portes est-il entré ? » Oui : le « ou » de la logique l’accepte.",
         "diffusion": "catalogue",
@@ -2203,6 +2359,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : « ou » accepte les deux.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2241,6 +2401,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « Le chemin est mouillé : a-t-il plu ? » Pas forcément : le tuyau.",
         "diffusion": "catalogue",
@@ -2304,6 +2468,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : un seul cas faux.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2363,6 +2531,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• S’arrêter sur le contrôle (étape 4) et la réciproque (étape 5).\n• Transition : « Les tables de vérité des cinq connecteurs, puis l’exercice 1. »",
         "diffusion": "seance",
@@ -2468,6 +2640,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min : faire lire la seule ligne fausse de P ⇒ Q et la ligne où « ou » est vrai deux fois.",
         "diffusion": "seance",
         "seuil": null,
@@ -2565,6 +2741,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Réflexion : écrire chaque règle avec ses lettres P et Q.\n• Pièges : borne stricte ; « ou » exclusif ; implication jugée fausse quand sa condition l’est ; réciproque.\n• Papier : exercice 1 du livret.\n• Faire montrer la ligne de la table de vérité qui tranche chaque question.",
         "diffusion": "seance",
@@ -2713,6 +2893,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la ligne fausse de l’implication après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -2752,6 +2936,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Ne rien trancher : la trace écrite suivante répond.\n• Relance : « Un abonné à 30 € paie-t-il avec la règle de Théo ? »\n• Papier : cadre de réponse du livret.",
         "diffusion": "seance",
@@ -2798,6 +2986,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Faut-il n’avoir ni billet ni casque pour rester dehors ? » Non : un seul manque suffit.",
         "diffusion": "catalogue",
@@ -2861,6 +3053,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : nier, puis échanger.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2899,6 +3095,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Celui qui touche pile la barre est-il du côté des refusés ? » Non : la négation de « ≥ » est « < ».",
         "diffusion": "catalogue",
@@ -2962,6 +3162,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : la borne change de camp.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3021,6 +3225,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• S’arrêter sur l’échange du connecteur (étape 3).\n• Transition : « Nier les règles de Partie Libre : exercice 2. »",
         "diffusion": "seance",
@@ -3123,6 +3331,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Réflexion : écrire chaque règle avec P et Q avant de la nier.\n• Pièges : connecteur gardé ; borne gardée du même côté.\n• Papier : exercice 2 du livret.\n• Transition : « Ces règles au tableur : exercice 3. »",
         "diffusion": "seance",
@@ -3430,6 +3642,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la règle de F2 avec Morgan avant de la taper.\n• Erreurs à chercher : OU à la place de ET ; > à la place de >= ; contraire sans Morgan ; textes sans guillemets.\n• Papier : formules écrites sur la copie avec la grille des cellules.\n• Transition : jalon 2.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3629,6 +3845,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la trace écrite A2-02 sur Morgan.",
         "diffusion": "seance",
         "seuil": null,
@@ -3672,6 +3892,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Correction de « Non » : la seconde affirme un seul animateur pour toutes les tables.",
         "diffusion": "seance",
@@ -3764,6 +3988,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « Faut-il que toutes les pommes soient gâtées pour dire que le panier n’est pas parfait ? » Non : une seule suffit.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3826,6 +4054,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : un contre-exemple suffit.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3864,6 +4096,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Question : « Quatre clés différentes font-elles un passe-partout ? » Non : la seconde phrase est plus exigeante.",
         "diffusion": "catalogue",
@@ -3927,6 +4163,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : qui choisit en second dépend du premier.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3986,6 +4226,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• S’arrêter sur le contraire de « tous » (étape 2).\n• Transition : « Le fichier des clients, puis l’exercice 4. »",
         "diffusion": "seance",
@@ -4090,6 +4334,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• 1 min : faire lire une ligne à voix haute, sans rien compter ; l’exercice 4 compte.",
         "diffusion": "seance",
@@ -4205,6 +4453,10 @@
           ]
         },
         "renvoi": "B1-05-A3-05-FICHIER-CLIENTS",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Réflexion : pour chaque règle, écrire quelles lignes la contredisent.\n• Pièges : condition fausse comptée comme contre-exemple ; « ou » compté deux fois ; quantificateurs niés ou échangés.\n• Papier : exercice 4 du livret, fichier imprimé.\n• Faire nommer au pupitre chaque contre-exemple du fichier.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4371,6 +4623,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -4403,6 +4659,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Correction de « Fausse » : « et » exige les deux.\n• Correction de « Vraie » : « ou » accepte les deux.\n• Correction de « 19 » : 15 + 9 − 5.\n• Correction de « Vraie » : seule « P vraie et Q fausse » la rend fausse.\n• Correction de « Pas forcément » : la réciproque n’est pas affirmée.\n• Correction de « Oui » : ≥ inclut 50.\n• Correction de « Non » : la seconde affirme un tuteur unique pour tous.",
         "diffusion": "seance",
@@ -4795,6 +5055,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4824,7 +5088,11 @@
         "titre": "Diagnostic : le contraire d’une condition",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A1-02-ACCROCHE",
@@ -4854,6 +5122,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4862,7 +5134,11 @@
         "titre": "Vote : « ou » et « si… alors »",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A1-04-DOSSIER",
@@ -4919,6 +5195,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4927,7 +5207,11 @@
         "titre": "Votre mission : une règle mal écrite",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A1-06-ENFANT-SERRURES",
@@ -4959,6 +5243,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5014,6 +5302,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5046,6 +5338,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5101,6 +5397,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5109,7 +5409,11 @@
         "titre": "Exemple guidé : la carte cadeau d’Angers",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A1-09-TABLES-DE-VERITE",
@@ -5117,7 +5421,11 @@
         "titre": "Les tables de vérité des cinq connecteurs",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A1-10-ATELIER-CONNECTEURS",
@@ -5125,7 +5433,11 @@
         "titre": "Exercice 1 — Les règles appliquées à quatre clients",
         "duree": 14,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A1-11-JALON",
@@ -5133,7 +5445,11 @@
         "titre": "Jalon 1 : lire une règle à deux conditions",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A2-01-REFLEXION-CONTRAIRE",
@@ -5141,7 +5457,11 @@
         "titre": "Réfléchir : qui paie sa livraison ?",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A2-02-ENFANT-PORTILLON",
@@ -5173,6 +5493,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5228,6 +5552,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5260,6 +5588,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5315,6 +5647,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5323,7 +5659,11 @@
         "titre": "Exemple guidé : la prime des animateurs",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A2-05-ATELIER-NEGATIONS",
@@ -5331,7 +5671,11 @@
         "titre": "Exercice 2 — Le contraire des règles",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A2-06-TABLEUR-CONTROLES",
@@ -5339,7 +5683,11 @@
         "titre": "Exercice 3 — Les contrôles des commandes au tableur",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A2-07-JALON",
@@ -5347,7 +5695,11 @@
         "titre": "Jalon 2 : nier une règle",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A3-01-VOTE-QUANTIFICATEURS",
@@ -5355,7 +5707,11 @@
         "titre": "Vote : tous, au moins un",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A3-02-ENFANT-PANIER",
@@ -5387,6 +5743,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5442,6 +5802,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5474,6 +5838,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5529,6 +5897,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5537,7 +5909,11 @@
         "titre": "Exemple guidé : le stock du bar de Tours",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A3-05-FICHIER-CLIENTS",
@@ -5545,7 +5921,11 @@
         "titre": "Le fichier des clients de la boutique en ligne",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A3-06-ATELIER-CLIENTS",
@@ -5553,7 +5933,11 @@
         "titre": "Exercice 4 — Contrôler le fichier des clients",
         "duree": 13,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A3-07-JALON",
@@ -5561,7 +5945,11 @@
         "titre": "Jalon 3 : contrôler avec des quantificateurs",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A4-01-RAPPEL",
@@ -5569,7 +5957,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B1-05-A4-02-FICHE-MEMO",
@@ -5651,6 +6043,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]

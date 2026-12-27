@@ -1810,7 +1810,7 @@
             "bearer": []
           }
         ],
-        "summary": "Cloture la session, enregistre les scores, envoie la synthese et les copies",
+        "summary": "Cloture la session, enregistre les scores, envoie la synthese au formateur",
         "tags": [
           "formations"
         ]
@@ -2033,7 +2033,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Classeur réservé à la séance, en pièce jointe",
+            "description": "Fichier réservé à la séance, en pièce jointe",
             "content": {
               "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
                 "schema": {
@@ -2144,7 +2144,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Classeur réservé à la séance, en pièce jointe",
+            "description": "Fichier réservé à la séance, en pièce jointe",
             "content": {
               "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
                 "schema": {
@@ -2701,6 +2701,170 @@
           }
         },
         "summary": "Soumet une reponse, corrigee cote serveur",
+        "tags": [
+          "formations"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/formations/sessions/{id}/second-essai": {
+      "post": {
+        "operationId": "FormationsStudentController_reprendre",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitAnswerRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitAnswerResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Saisie illisible, sans consommer l essai : code SAISIE_NON_NUMERIQUE, ou option inconnue"
+          },
+          "401": {
+            "description": "Jeton de participant invalide"
+          },
+          "403": {
+            "description": "Participant evince par le formateur, cause dans le champ code du corps : PARTICIPANT_EVINCE"
+          },
+          "404": {
+            "description": "Ecran non encore projete par le formateur : code ECRAN_NON_SERVI"
+          },
+          "409": {
+            "description": "Second essai refuse, cause dans le champ code du corps : SEANCE_NON_DEMARREE, SEANCE_TERMINEE, VERDICT_RETENU, PHASE_FERMEE, PREMIERE_REPONSE_ABSENTE, REPONSE_DEJA_JUSTE, SECOND_ESSAI_DEJA_ENVOYE ou SECOND_ESSAI_IMPOSSIBLE"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "summary": "Garde a part l unique seconde reponse, apres une premiere reponse fausse",
+        "tags": [
+          "formations"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/formations/sessions/{id}/bilan": {
+      "get": {
+        "operationId": "FormationsStudentController_bilan",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BilanEtudiantResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Jeton de participant invalide"
+          },
+          "403": {
+            "description": "Participant evince par le formateur, cause dans le champ code du corps : PARTICIPANT_EVINCE"
+          },
+          "404": {
+            "description": "Dernier ecran pas encore servi (ECRAN_NON_SERVI), ou seance effacee (SEANCE_EFFACEE)"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "summary": "Sert au participant le bilan de sa seance",
+        "tags": [
+          "formations"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/formations/sessions/{id}/bilan/pdf": {
+      "get": {
+        "operationId": "FormationsStudentController_bilanEnPdf",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fichier réservé à la séance, en pièce jointe",
+            "content": {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "text/csv; charset=utf-8": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "text/plain; charset=utf-8": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Jeton de participant invalide"
+          },
+          "403": {
+            "description": "Participant evince par le formateur, cause dans le champ code du corps : PARTICIPANT_EVINCE"
+          },
+          "404": {
+            "description": "Dernier ecran pas encore servi (ECRAN_NON_SERVI), ou seance effacee (SEANCE_EFFACEE)"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "summary": "Telecharge le bilan du participant en PDF",
         "tags": [
           "formations"
         ]
@@ -3400,7 +3564,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Classeur réservé à la séance, en pièce jointe",
+            "description": "Fichier réservé à la séance, en pièce jointe",
             "content": {
               "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
                 "schema": {
@@ -6071,6 +6235,25 @@
           }
         }
       },
+      "PartieResponseDto": {
+        "type": "object",
+        "properties": {
+          "rang": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 1
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 1,
+            "example": 4
+          }
+        },
+        "required": [
+          "rang",
+          "total"
+        ]
+      },
       "FormeMemeQueResponseDto": {
         "type": "object",
         "properties": {
@@ -6643,6 +6826,14 @@
             "type": "string",
             "description": "Ecran dont celui-ci porte la correction",
             "example": "B3-01-A2-03-ATELIER"
+          },
+          "partie": {
+            "description": "Partie du cours, absente d un cours ecrit sans actes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PartieResponseDto"
+              }
+            ]
           },
           "resoluPar": {
             "description": "Ecrans qui corrigent celui-ci",
@@ -7540,6 +7731,11 @@
             "type": "number",
             "example": 21
           },
+          "repris": {
+            "type": "number",
+            "description": "Etudiants repris au second essai",
+            "example": 2
+          },
           "neSaitPas": {
             "type": "number",
             "example": 2
@@ -7623,6 +7819,7 @@
           "questionId",
           "total",
           "correctes",
+          "repris",
           "neSaitPas",
           "confusions",
           "ecranId",
@@ -7996,6 +8193,57 @@
           "total"
         ]
       },
+      "LigneDuBilanResponseDto": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "description": "Cle d echange, jamais affichee",
+            "example": "Q-M2-PIVOT"
+          },
+          "enonce": {
+            "type": "string",
+            "example": "Sur 200 clients, 40 ont payé par carte. Quelle part ?"
+          },
+          "reussite": {
+            "type": "string",
+            "example": "25 % au premier essai, 2 repris"
+          },
+          "erreurs": {
+            "type": "string",
+            "nullable": true,
+            "example": "3 étudiants s’y sont trompés"
+          }
+        },
+        "required": [
+          "questionId",
+          "enonce",
+          "reussite",
+          "erreurs"
+        ]
+      },
+      "BilanDuFormateurResponseDto": {
+        "type": "object",
+        "properties": {
+          "lignes": {
+            "description": "Questions repondues, de la plus manquee a la moins manquee",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LigneDuBilanResponseDto"
+            }
+          },
+          "sansReponse": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LigneDuBilanResponseDto"
+            }
+          }
+        },
+        "required": [
+          "lignes",
+          "sansReponse"
+        ]
+      },
       "ConceptFragileResponseDto": {
         "type": "object",
         "properties": {
@@ -8031,6 +8279,11 @@
             "type": "string",
             "example": "b3-01-a3-regles:regle-visualiser"
           },
+          "enonce": {
+            "type": "string",
+            "description": "Titre de l ecran qui porte l activite",
+            "example": "Votre cahier de règles"
+          },
           "reponse": {
             "type": "string",
             "example": "Je lis le dictionnaire des données avant de calculer."
@@ -8039,6 +8292,7 @@
         "required": [
           "screenId",
           "activityId",
+          "enonce",
           "reponse"
         ]
       },
@@ -8106,6 +8360,11 @@
             "type": "string",
             "example": "Q-OUV-RAPPEL"
           },
+          "enonce": {
+            "type": "string",
+            "description": "Enonce lu par cet etudiant, ou titre de l ecran",
+            "example": "Sur 200 clients, 40 ont payé par carte. Quelle part ?"
+          },
           "concept": {
             "type": "string",
             "example": "evolutions-successives"
@@ -8123,6 +8382,11 @@
           "correcte": {
             "type": "boolean",
             "example": true
+          },
+          "repris": {
+            "type": "boolean",
+            "description": "Premiere reponse fausse, second essai juste",
+            "example": false
           },
           "misconception": {
             "type": "string",
@@ -8155,10 +8419,12 @@
         },
         "required": [
           "questionId",
+          "enonce",
           "concept",
           "valeur",
           "reponse",
           "correcte",
+          "repris",
           "misconception",
           "libelleConfusion",
           "dureeMs",
@@ -8285,6 +8551,9 @@
       "SessionResultsResponseDto": {
         "type": "object",
         "properties": {
+          "bilan": {
+            "$ref": "#/components/schemas/BilanDuFormateurResponseDto"
+          },
           "courseSlug": {
             "type": "string",
             "example": "b2-01-traitement-information-chiffree"
@@ -8354,6 +8623,7 @@
           }
         },
         "required": [
+          "bilan",
           "courseSlug",
           "code",
           "ouverteLe",
@@ -8512,6 +8782,14 @@
             "type": "string",
             "description": "Ecran dont celui-ci porte la correction",
             "example": "B3-01-A2-03-ATELIER"
+          },
+          "partie": {
+            "description": "Partie du cours, absente d un cours ecrit sans actes",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PartieResponseDto"
+              }
+            ]
           },
           "resoluPar": {
             "description": "Ecrans qui corrigent celui-ci",
@@ -9341,19 +9619,25 @@
           "PIECE_JOINTE_RETENUE",
           "PLACE_DEJA_PRISE",
           "PLAFOND_DE_FLUX_ATTEINT",
+          "PREMIERE_REPONSE_ABSENTE",
           "PRODUCTION_INVALIDE",
           "PRODUCTION_VIDE",
           "REPONSE_DEJA_ENREGISTREE",
+          "REPONSE_DEJA_JUSTE",
           "REPONSE_INTROUVABLE",
           "REPRISES_EPUISEES",
           "REVISION_OBSOLETE",
           "SAISIE_NON_NUMERIQUE",
           "SEANCE_COMPLETE",
+          "SEANCE_EFFACEE",
           "SEANCE_INTROUVABLE",
           "SEANCE_NON_DEMARREE",
           "SEANCE_TERMINEE",
+          "SECOND_ESSAI_DEJA_ENVOYE",
+          "SECOND_ESSAI_IMPOSSIBLE",
           "TENTATIVES_EPUISEES",
-          "TYPE_DE_QUESTION"
+          "TYPE_DE_QUESTION",
+          "VERDICT_RETENU"
         ],
         "description": "Motif métier du refus, que le client traduit"
       },
@@ -9519,6 +9803,35 @@
       "SubmitAnswerResponseDto": {
         "type": "object",
         "properties": {
+          "calcul": {
+            "type": "string",
+            "nullable": true,
+            "description": "Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas",
+            "example": "40 ÷ 200 = 0,2, soit 20 %"
+          },
+          "bonneReponse": {
+            "type": "string",
+            "nullable": true,
+            "description": "Bonne reponse, servie au meme moment que le calcul",
+            "example": "20 %"
+          },
+          "lecon": {
+            "type": "string",
+            "nullable": true,
+            "description": "Titre de la lecon qui reprend la confusion reperee",
+            "example": "Proportion : la partie sur le tout"
+          },
+          "indice": {
+            "type": "string",
+            "nullable": true,
+            "description": "Indice de 110 signes au plus, sans la bonne reponse",
+            "example": "40 est un nombre de clients. Quelle part des 200 représente-t-il ?"
+          },
+          "secondEssaiOuvert": {
+            "type": "boolean",
+            "description": "La question attend encore son unique second essai",
+            "example": true
+          },
           "correcte": {
             "type": "boolean",
             "description": "Verdict de la reponse, null tant que l ecran d un vote a deux tours n est pas revele",
@@ -9533,15 +9846,113 @@
           },
           "libelleConfusion": {
             "type": "string",
-            "description": "Libelle humain de la confusion detectee",
-            "example": "Confondre le taux et la valeur en pourcentage",
+            "description": "Phrase ecrite pour l etudiant sur la confusion detectee",
+            "example": "Vous avez l’écart en valeur. Que représente-t-il par rapport à la valeur de départ ?",
             "nullable": true
           }
         },
         "required": [
+          "calcul",
+          "bonneReponse",
+          "lecon",
+          "indice",
+          "secondEssaiOuvert",
           "correcte",
           "misconception",
           "libelleConfusion"
+        ]
+      },
+      "QuestionDuBilanResponseDto": {
+        "type": "object",
+        "properties": {
+          "calcul": {
+            "type": "string",
+            "nullable": true,
+            "description": "Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas",
+            "example": "40 ÷ 200 = 0,2, soit 20 %"
+          },
+          "bonneReponse": {
+            "type": "string",
+            "nullable": true,
+            "description": "Bonne reponse, servie au meme moment que le calcul",
+            "example": "20 %"
+          },
+          "lecon": {
+            "type": "string",
+            "nullable": true,
+            "description": "Titre de la lecon qui reprend la confusion reperee",
+            "example": "Proportion : la partie sur le tout"
+          },
+          "questionId": {
+            "type": "string",
+            "description": "Cle d echange, jamais affichee",
+            "example": "b1-01-a1-diagnostic-part"
+          },
+          "enonce": {
+            "type": "string",
+            "description": "Enonce lu par l etudiant, titre de l ecran d une production",
+            "example": "Sur 200 clients, 40 ont payé par carte. Quelle part ?"
+          },
+          "mention": {
+            "type": "string",
+            "nullable": true,
+            "example": "repris au second essai"
+          },
+          "aReprendre": {
+            "type": "boolean",
+            "description": "La question accepte encore un envoi",
+            "example": false
+          }
+        },
+        "required": [
+          "calcul",
+          "bonneReponse",
+          "lecon",
+          "questionId",
+          "enonce",
+          "mention",
+          "aReprendre"
+        ]
+      },
+      "BilanEtudiantResponseDto": {
+        "type": "object",
+        "properties": {
+          "cours": {
+            "type": "string",
+            "example": "Proportions et pourcentages : parmi qui ?"
+          },
+          "acquis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuestionDuBilanResponseDto"
+            }
+          },
+          "aRevoir": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuestionDuBilanResponseDto"
+            }
+          },
+          "aVenir": {
+            "description": "Questions dont la correction est encore retenue",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuestionDuBilanResponseDto"
+            }
+          },
+          "sansReponse": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuestionDuBilanResponseDto"
+            }
+          }
+        },
+        "required": [
+          "cours",
+          "acquis",
+          "aRevoir",
+          "aVenir",
+          "sansReponse"
         ]
       },
       "SaveFreeResponseRequestDto": {
@@ -9794,7 +10205,7 @@
           "libelleConfusion": {
             "type": "string",
             "nullable": true,
-            "example": "Confondre le taux 70 % et la valeur 0,7."
+            "example": "Regardez l’unité : votre nombre est-il en pourcentage ou en écriture décimale ?"
           }
         },
         "required": [
@@ -9806,6 +10217,24 @@
       "SubmitProductionResponseDto": {
         "type": "object",
         "properties": {
+          "calcul": {
+            "type": "string",
+            "nullable": true,
+            "description": "Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas",
+            "example": "40 ÷ 200 = 0,2, soit 20 %"
+          },
+          "bonneReponse": {
+            "type": "string",
+            "nullable": true,
+            "description": "Bonne reponse, servie au meme moment que le calcul",
+            "example": "20 %"
+          },
+          "lecon": {
+            "type": "string",
+            "nullable": true,
+            "description": "Titre de la lecon qui reprend la confusion reperee",
+            "example": "Proportion : la partie sur le tout"
+          },
           "correcte": {
             "type": "boolean",
             "example": false
@@ -9823,11 +10252,14 @@
           },
           "libelleConfusion": {
             "type": "string",
-            "description": "Libelle de la confusion la plus frequente du detail",
+            "description": "Phrase ecrite pour l etudiant sur la confusion la plus frequente du detail",
             "nullable": true
           }
         },
         "required": [
+          "calcul",
+          "bonneReponse",
+          "lecon",
           "correcte",
           "score",
           "details",
@@ -10044,38 +10476,6 @@
           "dureeMs"
         ]
       },
-      "EtatDEnigme": {
-        "type": "string",
-        "enum": [
-          "resolue",
-          "epuisee",
-          "ouverte",
-          "verrouillee"
-        ]
-      },
-      "EtatDEnigmeResponseDto": {
-        "type": "object",
-        "properties": {
-          "etat": {
-            "example": "ouverte",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/EtatDEnigme"
-              }
-            ]
-          },
-          "tentativesRestantes": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 10,
-            "example": 9
-          }
-        },
-        "required": [
-          "etat",
-          "tentativesRestantes"
-        ]
-      },
       "TentativeEnigmeResponseDto": {
         "type": "object",
         "properties": {
@@ -10103,6 +10503,24 @@
             "description": "Parcours fini : plus aucune enigme ouverte",
             "example": false
           },
+          "calcul": {
+            "type": "string",
+            "nullable": true,
+            "description": "Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas",
+            "example": "40 ÷ 200 = 0,2, soit 20 %"
+          },
+          "bonneReponse": {
+            "type": "string",
+            "nullable": true,
+            "description": "Bonne reponse, servie au meme moment que le calcul",
+            "example": "20 %"
+          },
+          "lecon": {
+            "type": "string",
+            "nullable": true,
+            "description": "Titre de la lecon qui reprend la confusion reperee",
+            "example": "Proportion : la partie sur le tout"
+          },
           "correcte": {
             "type": "boolean",
             "example": true
@@ -10124,6 +10542,9 @@
           "etats",
           "enigmeOuverte",
           "acheve",
+          "calcul",
+          "bonneReponse",
+          "lecon",
           "correcte",
           "fragment",
           "tentativesRestantes"
@@ -10211,9 +10632,63 @@
           "strategies"
         ]
       },
+      "SecondEssaiResponseDto": {
+        "type": "object",
+        "properties": {
+          "valeur": {
+            "description": "Nombre, identifiant d option ou « je ne sais pas »",
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "example": 20
+          },
+          "correcte": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "valeur",
+          "correcte"
+        ]
+      },
       "ReponseParticipantResponseDto": {
         "type": "object",
         "properties": {
+          "calcul": {
+            "type": "string",
+            "nullable": true,
+            "description": "Explication de la question, null tant qu un envoi reste possible ou que la version publiee n en porte pas",
+            "example": "40 ÷ 200 = 0,2, soit 20 %"
+          },
+          "bonneReponse": {
+            "type": "string",
+            "nullable": true,
+            "description": "Bonne reponse, servie au meme moment que le calcul",
+            "example": "20 %"
+          },
+          "lecon": {
+            "type": "string",
+            "nullable": true,
+            "description": "Titre de la lecon qui reprend la confusion reperee",
+            "example": "Proportion : la partie sur le tout"
+          },
+          "indice": {
+            "type": "string",
+            "nullable": true,
+            "description": "Indice de 110 signes au plus, sans la bonne reponse",
+            "example": "40 est un nombre de clients. Quelle part des 200 représente-t-il ?"
+          },
+          "secondEssaiOuvert": {
+            "type": "boolean",
+            "description": "La question attend encore son unique second essai",
+            "example": true
+          },
           "questionId": {
             "type": "string",
             "example": "b2-01-a4-feuille-canaux"
@@ -10263,15 +10738,30 @@
           "libelleConfusion": {
             "type": "string",
             "nullable": true
+          },
+          "secondEssai": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SecondEssaiResponseDto"
+              }
+            ],
+            "description": "Seconde reponse, gardee a part de la premiere"
           }
         },
         "required": [
+          "calcul",
+          "bonneReponse",
+          "lecon",
+          "indice",
+          "secondEssaiOuvert",
           "questionId",
           "valeur",
           "correcte",
           "score",
           "details",
-          "libelleConfusion"
+          "libelleConfusion",
+          "secondEssai"
         ]
       },
       "ReponseLibreParticipantResponseDto": {
@@ -10310,6 +10800,38 @@
         "required": [
           "sondageId",
           "etat"
+        ]
+      },
+      "EtatDEnigme": {
+        "type": "string",
+        "enum": [
+          "resolue",
+          "epuisee",
+          "ouverte",
+          "verrouillee"
+        ]
+      },
+      "EtatDEnigmeResponseDto": {
+        "type": "object",
+        "properties": {
+          "etat": {
+            "example": "ouverte",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EtatDEnigme"
+              }
+            ]
+          },
+          "tentativesRestantes": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10,
+            "example": 9
+          }
+        },
+        "required": [
+          "etat",
+          "tentativesRestantes"
         ]
       },
       "EnigmeResolueResponseDto": {

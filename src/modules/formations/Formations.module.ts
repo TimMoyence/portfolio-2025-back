@@ -16,6 +16,9 @@ import { RecordIncidentsUseCase } from './application/seance/RecordIncidents.use
 import { SaveFreeResponseUseCase } from './application/reponses/SaveFreeResponse.useCase';
 import { StreamSessionUseCase } from './application/seance/pilotage/StreamSession.useCase';
 import { SubmitAnswerUseCase } from './application/reponses/SubmitAnswer.useCase';
+import { SecondEssaiUseCase } from './application/reponses/second-essai/SecondEssai.useCase';
+import { BilanEtudiantUseCase } from './application/bilan/BilanEtudiant.useCase';
+import { ImprimerieDuBilanService } from './infrastructure/ImprimerieDuBilan.service';
 import { DeclarerJalonUseCase } from './application/defis/DeclarerJalon.useCase';
 import { DefisUseCase } from './application/defis/Defis.useCase';
 import { LectureDeSeance } from './application/seance/lecture/LectureDeSeance';
@@ -48,6 +51,7 @@ import {
   PULSES_REPOSITORY,
   RAPPELS_SERVIS_REPOSITORY,
   FORMATION_MAILER,
+  IMPRIMERIE_DU_BILAN,
   INCIDENTS_REPOSITORY,
   MASTERY_REPOSITORY,
   PARTICIPANTS_REPOSITORY,
@@ -129,6 +133,8 @@ import { ParticipantTokenService } from './interfaces/etudiant/ParticipantToken.
     LireCoursPublicUseCase,
     LireLivretUseCase,
     SubmitAnswerUseCase,
+    SecondEssaiUseCase,
+    BilanEtudiantUseCase,
     SubmitProductionUseCase,
     EvaluerFeuilleUseCase,
     EvaluerTableauUseCase,
@@ -202,6 +208,10 @@ import { ParticipantTokenService } from './interfaces/etudiant/ParticipantToken.
     {
       provide: FORMATION_MAILER,
       useClass: FormationMailerService,
+    },
+    {
+      provide: IMPRIMERIE_DU_BILAN,
+      useClass: ImprimerieDuBilanService,
     },
     {
       provide: SESSION_STATE_CACHE,

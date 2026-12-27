@@ -296,6 +296,9 @@ export const PARCOURS_AVANT_TOUTE_TENTATIVE = {
 };
 
 export const VERDICT_DE_LA_PREMIERE_ENIGME_RESOLUE = {
+  calcul: null,
+  bonneReponse: '23.4',
+  lecon: null,
   correcte: true,
   fragment: 'F0',
   tentativesRestantes: TENTATIVES_MAX_DE_TEST - 1,

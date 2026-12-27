@@ -1,7 +1,7 @@
 import type { QuestionDeBareme } from '../../notation/Bareme';
 import type { Cours, Ecran } from '../../contrats/cours';
 import type { GradingResult } from '../../notation/GradingCore';
-import { libelleLisible } from '../banque/confusions';
+import { phraseDeConfusion } from '../banque/confusions';
 import { correctionsDe, ecranCorrigePar } from '../correction/Corrections';
 import { REGLE_DE_NOTATION } from '../../notation/RegleDeNotation';
 import { estReservee, questionsDe } from '../structure/Cours';
@@ -64,7 +64,7 @@ const VERDICT_RETENU: VerdictServi = {
   libelleConfusion: null,
 };
 
-function verdictRevele(
+export function verdictRevele(
   seance: Pick<SeancePilotee, 'etat' | 'pilotageEcrans'>,
   question: QuestionDeBareme | null,
 ): boolean {
@@ -89,7 +89,7 @@ export function verdictServiDe(
   return {
     correcte: verdict.correcte,
     misconception: verdict.misconception,
-    libelleConfusion: libelleLisible(verdict.misconception),
+    libelleConfusion: phraseDeConfusion(verdict.misconception),
   };
 }
 

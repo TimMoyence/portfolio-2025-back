@@ -143,6 +143,60 @@ export class AnswerAlreadySubmittedError extends ResourceConflictError {
   }
 }
 
+export class VerdictRetenuError extends ResourceConflictError {
+  readonly code: CodeDErreur = 'VERDICT_RETENU';
+
+  constructor() {
+    super(
+      'Le verdict de cette question arrive à la révélation : elle ne se reprend pas.',
+    );
+  }
+}
+
+export class PremiereReponseAbsenteError extends ResourceConflictError {
+  readonly code: CodeDErreur = 'PREMIERE_REPONSE_ABSENTE';
+
+  constructor() {
+    super(
+      'Répondez d’abord à cette question : le second essai vient après une première réponse.',
+    );
+  }
+}
+
+export class ReponseDejaJusteError extends ResourceConflictError {
+  readonly code: CodeDErreur = 'REPONSE_DEJA_JUSTE';
+
+  constructor() {
+    super('Votre première réponse est juste : il n’y a rien à reprendre.');
+  }
+}
+
+export class SecondEssaiDejaEnvoyeError extends ResourceConflictError {
+  readonly code: CodeDErreur = 'SECOND_ESSAI_DEJA_ENVOYE';
+
+  constructor() {
+    super('Votre second essai est déjà envoyé : il n’y en a qu’un.');
+  }
+}
+
+export class SecondEssaiImpossibleError extends ResourceConflictError {
+  readonly code: CodeDErreur = 'SECOND_ESSAI_IMPOSSIBLE';
+
+  constructor() {
+    super(
+      'Cette question n’a que deux réponses possibles : elle ne se reprend pas.',
+    );
+  }
+}
+
+export class SeanceEffaceeError extends ResourceNotFoundError {
+  readonly code: CodeDErreur = 'SEANCE_EFFACEE';
+
+  constructor() {
+    super('Cette séance est terminée et effacée');
+  }
+}
+
 export class ReprisesEpuiseesError extends ResourceConflictError {
   readonly code: CodeDErreur = 'REPRISES_EPUISEES';
 

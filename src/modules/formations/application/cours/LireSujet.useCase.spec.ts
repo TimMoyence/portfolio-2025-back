@@ -303,6 +303,7 @@ describe('LireSujetUseCase — écrans de correction (SEC-1)', () => {
     await expect(correctionServie()).resolves.toEqual({
       id: `${ATELIER.screenId}-CORRECTION`,
       type: 'ecran-verrouille',
+      partie: { rang: 1, total: 1 },
       titre: 'Écran fp-worked',
       duree: 2,
       interactif: false,

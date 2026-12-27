@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "ac6b937a5be568e199320e0ad0d11cc717448749a6ac2fbd91bf8ff4611dee1e",
+  "empreinte": "31a26013470149ca78ee7f4354bf026010c9242fd47237377920fc9b24313f46",
   "sujet": {
     "id": "b2-08-derivees-composees-fonctions-economiques",
     "titre": "Dérivées composées et fonctions économiques",
@@ -47,6 +47,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -79,6 +83,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -111,6 +119,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -143,6 +155,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -180,6 +196,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -212,6 +232,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -244,6 +268,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -297,6 +325,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -337,6 +369,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -369,6 +405,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -424,6 +464,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -471,6 +515,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -562,6 +610,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -599,6 +651,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -631,6 +687,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -690,6 +750,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -783,6 +847,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -803,6 +871,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -840,6 +912,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1416,6 +1492,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1483,6 +1563,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1542,6 +1626,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1589,6 +1677,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1658,7 +1750,11 @@
             }
           ]
         },
-        "renvoi": "B2-08-A2-01-DOSSIER"
+        "renvoi": "B2-08-A2-01-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A3-07-VOTE-MARCHE",
@@ -1695,6 +1791,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1764,6 +1864,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1827,6 +1931,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1896,7 +2004,11 @@
             }
           ]
         },
-        "renvoi": "B2-08-A2-01-DOSSIER"
+        "renvoi": "B2-08-A2-01-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A3-11-JALON",
@@ -1916,6 +2028,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1953,6 +2069,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -2285,6 +2405,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -2690,6 +2814,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -2722,6 +2850,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -2781,6 +2913,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -2828,6 +2964,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -2916,7 +3056,11 @@
             }
           ]
         },
-        "renvoi": "B2-08-A2-01-DOSSIER"
+        "renvoi": "B2-08-A2-01-DOSSIER",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A4-08-TABLEUR-BALAYAGE",
@@ -3022,6 +3166,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -3042,6 +3190,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -3067,6 +3219,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         }
       },
       {
@@ -3154,6 +3310,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         }
       }
     ]
@@ -3205,6 +3365,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• Annoncer le plan : douze minutes pour reprendre la dérivée du cours 7 en images, puis trois notions, chacune en trois temps (réfléchir, comprendre, s’exercer), et la fiche mémo.\n• Annoncer les deux pauses de 15 minutes, après l’acte 2 et après l’acte 3.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3243,6 +3407,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Question : « L’altitude du vélo, est-ce f(a) ou f′(a) ? » f(a) ; la pente sous la roue, c’est f′(a).",
         "diffusion": "catalogue",
@@ -3283,6 +3451,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• Question : « Que vaut la dérivée de x³ ? » 3x² : le 3 saute devant, l’exposant perd un.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3321,6 +3493,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Question : « Quel est le signe de la dérivée de 40e^(−0,5x) ? » Négatif : 40 × (−0,5) < 0.",
         "diffusion": "catalogue",
@@ -3365,6 +3541,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Avant la révélation, faire dériver 5x³ − 2x + 7 au tableau à main levée : 15x² − 2, le 3 saute devant.\n• À la révélation, revenir sur l’écran d’image de chaque erreur : la boule de neige, puis le sommet.\n• Correction de « Non » : il faut que f′ change de signe en 4.",
         "diffusion": "seance",
@@ -3457,6 +3637,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• Question : « Une fonction positive peut-elle décroître ? » Oui : c’est le signe de f′ qui compte.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3495,6 +3679,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Transition : « La dérivée du cours 7 est en place. Place au dossier du jour. »",
         "diffusion": "catalogue",
@@ -3556,6 +3744,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3603,6 +3795,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que le coût d’une voile de plus n’est pas le coût moyen d’une voile.\n• Question 2 : faire dire que le prix agit deux fois sur la recette, par le prix et par la quantité : un produit à dériver.\n• Question 3 : laisser ouvert ; c’est l’acte 4.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -3641,6 +3837,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• Question : « Que gagne-t-on en surface, si seule la longueur grandit ? » Une bande : u′v.",
         "diffusion": "catalogue",
@@ -3704,6 +3904,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Faire écrire u, v, u′, v′ sur quatre lignes avant toute formule.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3757,6 +3961,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• S’arrêter sur l’étape 2 : deux termes ajoutés, jamais u′ × v′.\n• Transition : « À vous : exercice 1. »",
         "diffusion": "seance",
@@ -3855,6 +4063,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• Réflexion : écrire u, v, u′, v′ pour chaque fonction avant la calculatrice.\n• Pièges : u′ × v′ ; le numérateur du quotient à l’envers ; le carré du dénominateur oublié ; f(a) au lieu de f′(a).\n• Papier : exercice 1 du livret.\n• Transition : « Et quand l’exponentielle contient une fonction ? Un vote pour le deviner. »",
         "diffusion": "seance",
@@ -4022,6 +4234,10 @@
             ]
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Correction de « 1/x » : 3/(3x).",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4113,6 +4329,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Question : « Si la petite roue ne tourne pas, que fait la grande ? » Rien : sans u′, pas de dérivée.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4178,6 +4398,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• Montrer une sortie de calcul formel au vidéoprojecteur, puis la vérifier en une valeur simple.",
         "diffusion": "catalogue",
@@ -4278,6 +4502,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• Réflexion : écrire u et u′ avant tout calcul ; pour la sortie du logiciel, la vérifier en x = 0.\n• Pièges : u′ oublié ; f(a) au lieu de f′(a) ; un extremum conclu dès que f′ s’annule.\n• Papier : exercice 2 du livret.",
         "diffusion": "seance",
@@ -4412,6 +4640,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’écran du potager après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -4455,6 +4687,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "• Correction de « 30 € » : l’écart entre les deux coûts totaux.",
         "diffusion": "seance",
@@ -5091,6 +5327,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Faire glisser q de 0 à 24 : la tangente roule sur la courbe ; sa pente est le coût marginal.\n• Faire dire où la pente est la plus faible : en q = 6, là où la courbe passe de « ralentit » à « accélère ».",
         "diffusion": "catalogue",
         "seuil": null,
@@ -5165,6 +5405,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Faire lire le point de rencontre : le coût moyen y est le plus bas.\n• Faire dire pourquoi : tant qu’une unité de plus coûte moins que la moyenne, elle fait baisser la moyenne.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -5231,6 +5475,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Relier aux deux graphiques : la pente de la tangente, puis le croisement des deux courbes.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -5284,6 +5532,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "• S’arrêter sur l’étape 3 : le minimum se justifie par le changement de signe.\n• Transition : « À vous : exercice 3. »",
         "diffusion": "seance",
@@ -5361,6 +5613,10 @@
           ]
         },
         "renvoi": "B2-08-A2-01-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Réflexion : écrire C′(q) et CM(q) avant de calculer.\n• Pièges : coût moyen et coût marginal confondus ; q donné pour le coût.\n• Papier : exercice 3 du livret.\n• Transition : « Du coût au prix : un vote sur la recette et l’équilibre. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -5481,6 +5737,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "",
         "diffusion": "seance",
@@ -5610,6 +5870,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Faire dire le sens de chaque courbe : la demande baisse avec le prix, l’offre monte.\n• Faire lire le prix au croisement, puis la quantité.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -5679,6 +5943,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "• Relier au graphique : le croisement est la solution de D(p) = O(p).",
         "diffusion": "catalogue",
@@ -5756,6 +6024,10 @@
           ]
         },
         "renvoi": "B2-08-A2-01-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Réflexion : écrire l’équation d’équilibre et R(p) avant la calculatrice.\n• Pièges : les k ajoutés au lieu d’être soustraits ; u′ × v′ ; la quantité prise pour la recette ; le prix donné pour la recette.\n• Papier : exercice 4 du livret.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -5860,6 +6132,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre le graphique du coût moyen après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -5903,6 +6179,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "",
         "diffusion": "seance",
@@ -6294,6 +6574,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "• Faire monter k et compter les points de rencontre : deux sous le sommet, aucun au-dessus. Faire dire ce que donnerait k égal au sommet, environ 73,58 : une seule rencontre.\n• Faire dire que le tableau de variation suffit à compter les solutions, sans tracer.",
         "diffusion": "catalogue",
@@ -6707,6 +6991,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Faire décrire la courbe : elle monte vite, puis de plus en plus lentement, sans dépasser 1 000.\n• Faire glisser k : une seule rencontre, toujours. Annoncer la question : où, précisément ?",
         "diffusion": "catalogue",
         "seuil": null,
@@ -6745,6 +7033,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "• Question : « Combien de coupes pour passer de 100 nombres à un seul ? » Sept, car 2⁷ = 128.",
         "diffusion": "catalogue",
@@ -6812,6 +7104,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Faire justifier « une seule solution » par les trois mots : strictement monotone, k entre les valeurs aux bornes.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -6865,6 +7161,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "• S’arrêter sur chaque choix de moitié : on garde celle aux bornes de laquelle L(t) − 700 change de signe.\n• Transition : « À vous : exercice 5. »",
         "diffusion": "seance",
@@ -6961,6 +7261,10 @@
           ]
         },
         "renvoi": "B2-08-A2-01-DOSSIER",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Réflexion : écrire les variations de N et les valeurs aux bornes avant de calculer.\n• Pièges : compter les solutions sans les variations ; garder la mauvaise moitié ; la valeur par excès au lieu de la valeur par défaut.\n• Papier : exercice 5 du livret, calculatrice en mode table.\n• Transition : « Le balayage, maintenant au tableur : exercice 6. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -7176,6 +7480,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Réflexion : écrire sur papier la formule de B2, parenthèses du dénominateur comprises.\n• Erreurs à chercher : EXP(0,5*A2) sans le signe moins ; les parenthèses du dénominateur oubliées.\n• Papier : formule écrite sur la copie, puis les valeurs à la calculatrice en mode table.\n• Projeter la feuille d’un poste volontaire : N passe 2 500 entre les lignes de 9,9 et de 10.\n• Transition : jalon 3.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -7360,6 +7668,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’exemple guidé couper en deux.",
         "diffusion": "seance",
         "seuil": null,
@@ -7391,6 +7703,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         },
         "notes": "• Tous reçoivent les deux questions obligatoires (dérivée d’un produit, nombre de solutions de f(x) = k), en plus de leurs points faibles.\n• Correction de « u′v + uv′ » : on dérive l’un en gardant l’autre, puis l’inverse.\n• Correction de « u′v − uv′ » : on commence par la dérivée du haut.\n• Correction de « v² » : le dénominateur au carré.\n• Correction de « 6x e^(3x²) » : on multiplie par u′ = 6x.\n• Correction de « 5/(5x + 1) » : u′ sur u.\n• Correction de « 3,4 » : la borne de gauche.",
         "diffusion": "seance",
@@ -7788,6 +8104,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -7844,6 +8164,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -7876,6 +8200,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -7908,6 +8236,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -7940,6 +8272,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -7948,7 +8284,11 @@
         "titre": "Vote : la dérivée du cours 7, deux questions",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A1-06-ENFANT-PANNEAU",
@@ -7980,6 +8320,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -8012,6 +8356,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -8065,6 +8413,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -8073,7 +8425,11 @@
         "titre": "Votre mission : coûts, prix et abonnés",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A2-03-ENFANT-POTAGER",
@@ -8105,6 +8461,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -8160,6 +8520,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -8168,7 +8532,11 @@
         "titre": "Exemple guidé : un produit avec une exponentielle",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A2-06-ATELIER-PRODUIT",
@@ -8176,7 +8544,11 @@
         "titre": "Exercice 1 — Produits et quotients",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A2-07-VOTE-COMPOSEE",
@@ -8184,7 +8556,11 @@
         "titre": "Vote : dériver e^u et ln u",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A2-08-ENFANT-ENGRENAGES",
@@ -8216,6 +8592,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -8275,6 +8655,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -8283,7 +8667,11 @@
         "titre": "Exercice 2 — e^u, ln u et calcul formel",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A2-11-JALON",
@@ -8291,7 +8679,11 @@
         "titre": "Jalon 1 : les dérivées",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A3-01-VOTE-MARGINAL",
@@ -8299,7 +8691,11 @@
         "titre": "Vote : que coûte une unité de plus ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A3-02-GRAPHE-TANGENTE",
@@ -8875,6 +9271,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -8942,6 +9342,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -9001,6 +9405,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -9009,7 +9417,11 @@
         "titre": "Exemple guidé : le minimum du coût moyen",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A3-06-ATELIER-COUTS",
@@ -9017,7 +9429,11 @@
         "titre": "Exercice 3 — Les coûts de la voile Brise",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A3-07-VOTE-MARCHE",
@@ -9025,7 +9441,11 @@
         "titre": "Vote : recette et équilibre du marché",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A3-08-GRAPHE-MARCHE",
@@ -9094,6 +9514,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -9157,6 +9581,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -9165,7 +9593,11 @@
         "titre": "Exercice 4 — Le prix du sac Bordée",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A3-11-JALON",
@@ -9173,7 +9605,11 @@
         "titre": "Jalon 2 : les fonctions économiques",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A4-01-VOTE-SOLUTIONS",
@@ -9181,7 +9617,11 @@
         "titre": "Vote : combien de solutions, et où ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A4-02-GRAPHE-DROITE-K",
@@ -9513,6 +9953,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -9918,6 +10362,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -9950,6 +10398,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -10009,6 +10461,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -10017,7 +10473,11 @@
         "titre": "Exemple guidé : couper en deux",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A4-07-ATELIER-SOLUTIONS",
@@ -10025,7 +10485,11 @@
         "titre": "Exercice 5 — Quand atteindra-t-on 2 500 abonnés ?",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A4-08-TABLEUR-BALAYAGE",
@@ -10033,7 +10497,11 @@
         "titre": "Exercice 6 — Le balayage au tableur",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A4-09-JALON",
@@ -10041,7 +10509,11 @@
         "titre": "Jalon 3 : les solutions approchées",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A5-01-RAPPEL",
@@ -10049,7 +10521,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
       },
       {
         "id": "B2-08-A5-02-FICHE-MEMO",
@@ -10136,6 +10612,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         }
       }
     ]

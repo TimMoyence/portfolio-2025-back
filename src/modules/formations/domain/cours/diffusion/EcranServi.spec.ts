@@ -13,7 +13,9 @@ import {
   ecranDuCours,
   rangDuCours,
 } from '../../../../../../test/helpers/formations/cours/lecture-de-cours';
-import { tirer } from '../tirage/Tirage';
+import { questionsDe } from '../structure/Cours';
+import { tirer, tirerEnDetail } from '../tirage/Tirage';
+import { enonceDe, enoncesDe, intitulesDe } from './Enonces';
 import {
   buildCasAQuestionsLibres,
   buildCorrectionDExemple,
@@ -54,7 +56,7 @@ import {
 } from '../../../../../../test/factories/formations/votes-des-cours-servis.factory';
 import { decrireLeVerdictDesVotesServis } from '../../../../../../test/helpers/formations/seance/verdict-des-votes-servis';
 import type { SessionState } from '../../seance/etat/SessionState';
-import { libelleLisible } from '../banque/confusions';
+import { phraseEtudiante } from '../banque/confusions';
 
 const PILOTE: DiffusionDeSeance = {
   etat: 'en_cours',
@@ -492,6 +494,35 @@ describe('pieceJointeServieAuPoste', () => {
   });
 });
 
+describe('énoncés d un cours', () => {
+  const cours = lireCoursStocke(
+    buildCoursDeBriques([
+      buildEcranDeBrique('fp-numeric', { screenId: 'E-NUM' }),
+    ]),
+  );
+  const [ecran] = cours.ecrans;
+  const [{ id }] = questionsDe(ecran);
+
+  it('donne l énoncé tiré, et le titre de l écran sans tirage', () => {
+    const [, enonceTire] = Object.entries(tirerEnDetail(cours, 7).enonces).find(
+      ([question]) => question === id,
+    ) ?? ['', ''];
+
+    expect(enonceTire).not.toBe('');
+    expect(enonceDe(enoncesDe(cours, 7), id)).toBe(enonceTire);
+    expect(enonceDe(intitulesDe(cours), id)).toBe(ecran.titre);
+  });
+
+  it.each(['absente', 'toString'])(
+    'dit retirée la question %s, sans montrer son identifiant',
+    (question) => {
+      expect(enonceDe(enoncesDe(cours, 7), question)).toBe(
+        'Question retirée du cours',
+      );
+    },
+  );
+});
+
 describe('QA-12 · verdict servi d un vote des cours servis', () => {
   const CONFUSION = 'base-arrivee';
   const RETENU = {
@@ -502,7 +533,7 @@ describe('QA-12 · verdict servi d un vote des cours servis', () => {
   const SERVI = {
     correcte: false,
     misconception: CONFUSION,
-    libelleConfusion: libelleLisible(CONFUSION),
+    libelleConfusion: phraseEtudiante(CONFUSION),
   };
 
   const servi = (

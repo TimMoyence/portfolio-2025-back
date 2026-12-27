@@ -21,25 +21,58 @@ const CONTAINER_SAFE_CHROMIUM_ARGS = [
   '--disable-dev-shm-usage',
 ];
 
+const PAGES_SIMULTANEES = 2;
+
 export abstract class ImprimeriePdf implements OnModuleDestroy {
   private readonly logger = new Logger(this.constructor.name);
   #browserPromise: Promise<Browser> | null = null;
+  #pagesEnCours = 0;
+  readonly #enAttente: (() => void)[] = [];
 
   protected async imprimer(html: EscapedHtml): Promise<Buffer> {
     const document = htmlEmis(html);
-    const browser = await this.#getBrowser();
-    const page = await browser.newPage();
+    let pageOuverte = false;
+    await this.#prendreSonTour();
     try {
-      await page.setContent(document, { waitUntil: 'networkidle0' });
-      const pdf = await page.pdf({
-        format: 'A4',
-        printBackground: true,
-        margin: PAGE_MARGINS,
-        preferCSSPageSize: false,
-      });
-      return Buffer.from(pdf);
+      const browser = await this.#getBrowser();
+      const page = await browser.newPage();
+      pageOuverte = true;
+      try {
+        await page.setContent(document, { waitUntil: 'networkidle0' });
+        const pdf = await page.pdf({
+          format: 'A4',
+          printBackground: true,
+          margin: PAGE_MARGINS,
+          preferCSSPageSize: false,
+        });
+        return Buffer.from(pdf);
+      } finally {
+        await page.close();
+      }
+    } catch (error) {
+      if (!pageOuverte) {
+        this.#browserPromise = null;
+      }
+      throw error;
     } finally {
-      await page.close();
+      this.#rendreSonTour();
+    }
+  }
+
+  #prendreSonTour(): Promise<void> {
+    if (this.#pagesEnCours < PAGES_SIMULTANEES) {
+      this.#pagesEnCours += 1;
+      return Promise.resolve();
+    }
+    return new Promise((resoudre) => this.#enAttente.push(resoudre));
+  }
+
+  #rendreSonTour(): void {
+    const suivante = this.#enAttente.shift();
+    if (suivante === undefined) {
+      this.#pagesEnCours -= 1;
+    } else {
+      suivante();
     }
   }
 

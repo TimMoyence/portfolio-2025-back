@@ -27,6 +27,8 @@ export function createMockFormationsStudentDependances() {
     submitAnswer: { execute: jest.fn() },
     submitProduction: { execute: jest.fn() },
     evaluerFeuille: { execute: jest.fn() },
+    secondEssai: { execute: jest.fn() },
+    bilanEtudiant: { execute: jest.fn(), telecharger: jest.fn() },
     evaluerTableau: { execute: jest.fn() },
     evaluerMachine: { execute: jest.fn() },
     tenterEnigme: { execute: jest.fn() },
@@ -54,6 +56,8 @@ export function buildFormationsStudentController(
   return new FormationsStudentController(
     dependances.joinSession as never,
     dependances.submitAnswer as never,
+    dependances.secondEssai as never,
+    dependances.bilanEtudiant as never,
     dependances.submitProduction as never,
     dependances.evaluerFeuille as never,
     dependances.evaluerTableau as never,

@@ -614,6 +614,7 @@ describe('buildRapportSession', () => {
         {
           screenId: CAHIER,
           activityId: 'b3-01-a3-regles:regle-visualiser',
+          enonce: 'Écran fp-pro',
           reponse: 'Règle de p2 pour b3-01-a3-regles:regle-visualiser',
         },
       ]);

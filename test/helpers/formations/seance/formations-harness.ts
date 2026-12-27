@@ -29,6 +29,9 @@ import { OpenSessionUseCase } from '../../../../src/modules/formations/applicati
 import { RecordIncidentsUseCase } from '../../../../src/modules/formations/application/seance/RecordIncidents.useCase';
 import { SaveFreeResponseUseCase } from '../../../../src/modules/formations/application/reponses/SaveFreeResponse.useCase';
 import { StreamSessionUseCase } from '../../../../src/modules/formations/application/seance/pilotage/StreamSession.useCase';
+import { BilanEtudiantUseCase } from '../../../../src/modules/formations/application/bilan/BilanEtudiant.useCase';
+import { SecondEssaiUseCase } from '../../../../src/modules/formations/application/reponses/second-essai/SecondEssai.useCase';
+import { ImprimerieDuBilanService } from '../../../../src/modules/formations/infrastructure/ImprimerieDuBilan.service';
 import { SubmitAnswerUseCase } from '../../../../src/modules/formations/application/reponses/SubmitAnswer.useCase';
 import { DeclarerJalonUseCase } from '../../../../src/modules/formations/application/defis/DeclarerJalon.useCase';
 import { DefisUseCase } from '../../../../src/modules/formations/application/defis/Defis.useCase';
@@ -70,6 +73,7 @@ import {
   CATALOGUE_COURS,
   CLASSEURS_DE_COURS,
   FORMATION_MAILER,
+  IMPRIMERIE_DU_BILAN,
   FREE_RESPONSES_REPOSITORY,
   INCIDENTS_REPOSITORY,
   MASTERY_REPOSITORY,
@@ -175,6 +179,8 @@ export function fournisseursFormations(
     GetSessionResultsUseCase,
     JoinSessionUseCase,
     SubmitAnswerUseCase,
+    SecondEssaiUseCase,
+    BilanEtudiantUseCase,
     SubmitProductionUseCase,
     EvaluerFeuilleUseCase,
     EvaluerTableauUseCase,
@@ -214,6 +220,7 @@ export function fournisseursFormations(
     { provide: PULSES_REPOSITORY, useValue: depots.pulses },
     { provide: RAPPELS_SERVIS_REPOSITORY, useValue: depots.rappels },
     { provide: FORMATION_MAILER, useValue: depots.mailer },
+    { provide: IMPRIMERIE_DU_BILAN, useClass: ImprimerieDuBilanService },
     { provide: CATALOGUE_COURS, useValue: catalogue },
     { provide: SESSION_STATE_CACHE, useClass: SessionStateCacheService },
     { provide: CLASSEURS_DE_COURS, useClass: ClasseursSurDisque },

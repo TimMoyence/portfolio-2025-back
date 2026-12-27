@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { findQuestion } from '../../domain/notation/Bareme';
 import { detailsLisibles } from '../../domain/cours/banque/confusions';
+import { retourEtudiant } from '../../domain/cours/correction/RetourEtudiant';
 import type { Cours } from '../../domain/contrats/cours';
 import type { EtatParticipant } from '../../domain/contrats/pilotage';
 import { cleDeJalon } from '../../domain/cours/diffusion/CleDeJalon';
@@ -75,7 +76,9 @@ export class LireEtatParticipantUseCase {
       sessionId,
       participantId,
       revision: session.revision,
-      reponses: reponses.map((reponse) => this.reponseLue(session, reponse)),
+      reponses: reponses.map((reponse) =>
+        this.reponseLue(session, cours, reponse, progressions),
+      ),
       reponsesLibres: libres
         .filter((libre) => ecranDeDefi(cours, libre.activityId) === null)
         .map((libre) => ({
@@ -98,21 +101,39 @@ export class LireEtatParticipantUseCase {
 
   private reponseLue(
     session: SessionRecord,
+    cours: Cours,
     reponse: AnswerRecord,
+    progressions: readonly ProgressionEnigmeRecord[],
   ): EtatParticipant['reponses'][number] {
     const { correcte, libelleConfusion } = verdictServiDe(
       session,
       findQuestion(session.bareme, reponse.questionId),
       reponse,
     );
+    const retenu = correcte === null;
     return {
       questionId: reponse.questionId,
       valeur: reponse.valeur,
       correcte,
-      score: reponse.score,
+      score: retenu ? null : reponse.score,
       details:
-        reponse.details === null ? null : detailsLisibles(reponse.details),
+        retenu || reponse.details === null
+          ? null
+          : detailsLisibles(reponse.details),
       libelleConfusion,
+      secondEssai:
+        reponse.secondEssai === null
+          ? null
+          : {
+              valeur: reponse.secondEssai.valeur,
+              correcte: reponse.secondEssai.correcte,
+            },
+      ...retourEtudiant(session, cours, {
+        ...reponse,
+        enigme: progressionDesLignes(progressions).find(
+          ({ enigmeId }) => enigmeId === reponse.questionId,
+        ),
+      }),
     };
   }
 

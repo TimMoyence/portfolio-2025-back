@@ -1,9 +1,15 @@
-import { ApiExtraModels, ApiProperty, getSchemaPath } from '@nestjs/swagger';
+import {
+  ApiExtraModels,
+  ApiProperty,
+  getSchemaPath,
+  IntersectionType,
+} from '@nestjs/swagger';
 import type {
   EtatDesEnigmes,
   EtatEnigme,
 } from '../../../../domain/contrats/pilotage';
 import { ETATS_D_ENIGME } from '../../../../domain/contrats/pilotage';
+import { CorrectionDuPosteResponseDto } from '../../reponses/retour-etudiant.response.dto';
 
 export class EtatDEnigmeResponseDto {
   @ApiProperty({
@@ -43,7 +49,10 @@ export class EtatDesEnigmesResponseDto implements EtatDesEnigmes {
   acheve: boolean;
 }
 
-export class TentativeEnigmeResponseDto extends EtatDesEnigmesResponseDto {
+export class TentativeEnigmeResponseDto extends IntersectionType(
+  EtatDesEnigmesResponseDto,
+  CorrectionDuPosteResponseDto,
+) {
   @ApiProperty({ example: true })
   correcte: boolean;
 

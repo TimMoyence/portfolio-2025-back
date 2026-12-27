@@ -47,7 +47,7 @@ export function TelechargementDePieceJointe(resume: string): MethodDecorator {
     ApiOperation({ summary: resume }),
     ApiProduces(...Object.values(TYPES_DE_FICHIER)),
     ApiOkResponse({
-      description: 'Classeur réservé à la séance, en pièce jointe',
+      description: 'Fichier réservé à la séance, en pièce jointe',
       schema: { type: 'string', format: 'binary' },
     }),
   );

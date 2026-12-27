@@ -22,10 +22,8 @@ import {
   SessionNotStartedError,
   TypeDeQuestionError,
 } from '../../domain/errors/FormationErrors';
-import {
-  SOUMISSIONS_MAX_PAR_PRODUCTION,
-  SubmitProductionUseCase,
-} from './SubmitProduction.useCase';
+import { SOUMISSIONS_MAX_PAR_PRODUCTION } from '../../domain/cours/evaluation/ProductionSoumise';
+import { SubmitProductionUseCase } from './SubmitProduction.useCase';
 
 const COURS = buildCoursAvecProductions();
 const DERNIER_ECRAN = COURS.ecrans.length - 1;
@@ -125,6 +123,9 @@ describe('SubmitProductionUseCase', () => {
     });
 
     expect(verdict).toEqual({
+      calcul: null,
+      bonneReponse: null,
+      lecon: null,
       correcte: false,
       score: 0,
       details: [

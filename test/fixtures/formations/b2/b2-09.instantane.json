@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "22fcff21269fd1d2f77667d4d366b04e277d6c16cebed635158635c38112503b",
+  "empreinte": "02d1c4f6ca1cd82f85314fd1996c0814a357404c49fb05503b80b4d0507f0bb4",
   "sujet": {
     "id": "b2-09-probabilites-conditionnelles",
     "titre": "Probabilités conditionnelles",
@@ -41,6 +41,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -73,6 +77,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -105,6 +113,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -137,6 +149,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -174,6 +190,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -206,6 +226,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -241,6 +265,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -297,6 +325,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -337,6 +369,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -369,6 +405,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -433,6 +473,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -493,6 +537,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -540,6 +588,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -637,6 +689,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -674,6 +730,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -706,6 +766,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -761,6 +825,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -873,6 +941,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -893,6 +965,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -930,6 +1006,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -994,6 +1074,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1054,6 +1138,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1101,6 +1189,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1173,6 +1265,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1210,6 +1306,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1277,6 +1377,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1335,6 +1439,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1409,6 +1517,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1429,6 +1541,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1466,6 +1582,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1530,6 +1650,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1597,6 +1721,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1629,6 +1757,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1689,6 +1821,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1730,6 +1866,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1800,6 +1940,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1876,6 +2020,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1896,6 +2044,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1921,6 +2073,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         }
       },
       {
@@ -1997,6 +2153,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         }
       }
     ]
@@ -2042,6 +2202,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• Annoncer le plan : douze minutes pour reprendre les probabilités du lycée en images, puis trois notions, chacune en trois temps (réfléchir, comprendre, s’exercer), et la fiche mémo.\n• Annoncer les deux pauses de 15 minutes, après l’acte 2 et après l’acte 3.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2080,6 +2244,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Question : « Si toutes les parts portaient une fraise, que vaudrait P(A) ? » 1 : l’événement est certain.",
         "diffusion": "catalogue",
@@ -2120,6 +2288,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• Question : « Que faut-il pour obtenir la part des billes qui ne sont pas rouges ? » Retirer la part des rouges du tout.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2158,6 +2330,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Question : « Un jouet du seul cerceau rouge est-il dans A ∩ B ? » Non : il est dans A, pas dans B.",
         "diffusion": "catalogue",
@@ -2202,6 +2378,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Avant la révélation, faire dire au tableau ce que vaut la probabilité de l’univers : 1.\n• À la révélation, revenir sur l’écran d’image de chaque erreur : le sac de billes, puis les cerceaux.\n• Correction de « 0,85 » : 1 − 0,15.\n• Correction de « 0,75 » : 0,5 + 0,4 − 0,15.",
         "diffusion": "seance",
@@ -2294,6 +2474,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• Question : « Si les cerceaux ne se touchent pas, que vaut P(A ∪ B) ? » P(A) + P(B) : il n’y a rien à retirer.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2335,6 +2519,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Transition : « Les probabilités du lycée sont en place. Place au dossier du jour. »",
         "diffusion": "catalogue",
@@ -2399,6 +2587,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2446,6 +2638,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Lecture à voix haute du courriel (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que « parmi les clients de la lettre » restreint le groupe qu’on regarde.\n• Question 2 : faire dire qu’un atelier qui coud peu de voiles peut produire beaucoup des défectueuses.\n• Question 3 : laisser ouvert ; c’est l’acte 4.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2484,6 +2680,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• Question : « Toute l’eau de la source arrive-t-elle dans les bassins ? » Oui : les quatre produits somment à 1.",
         "diffusion": "catalogue",
@@ -2556,6 +2756,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Lire l’arbre de gauche à droite : la première génération, puis la seconde, puis les produits.\n• Faire vérifier que chaque nœud somme à 1, et que les quatre produits aussi.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2623,6 +2827,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Faire lire P_A(B) à voix haute : « probabilité de B sachant A ».",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2676,6 +2884,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• S’arrêter sur l’étape 2 : « d’entre eux » annonce une probabilité conditionnelle.\n• Transition : « À vous : exercice 1. »",
         "diffusion": "seance",
@@ -2780,6 +2992,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• Réflexion : dessiner l’arbre sur papier, chaque nœud complété à 1, avant toute question.\n• Pièges : lire P(L ∩ A) sur une branche ; additionner le long d’un chemin ; compléter avec la branche d’un autre nœud.\n• Papier : exercice 1 du livret.\n• Transition : « Et quand les données arrivent en effectifs ? Un vote pour le deviner. »",
         "diffusion": "seance",
@@ -2943,6 +3159,10 @@
             ]
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Correction de « 0,25 » : 40 ÷ 160.\n• Correction de « Par le nombre d’acheteurs » : la condition est l’achat.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3034,6 +3254,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Question : « Par quel nombre divise-t-on : le total du registre, ou le total de la ligne ? » Le total de la ligne.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3095,6 +3319,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• Faire montrer du doigt la ligne de la condition avant chaque division.",
         "diffusion": "catalogue",
@@ -3214,6 +3442,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• Réflexion : écrire sur papier quelle ligne porte 35 %, et laquelle 20 %.\n• Piège : prendre 35 % des 1 000 commandes au lieu des commandes de la ligne.\n• Papier : tableau du livret, rempli à la main.\n• Projeter le tableau juste ; faire vérifier que chaque colonne de saisie redonne son total.",
         "diffusion": "seance",
@@ -3336,6 +3568,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’écran des ruisseaux après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -3379,6 +3615,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "• Correction de « Deux » : l’un passe par M, l’autre par M̄.",
         "diffusion": "seance",
@@ -3503,6 +3743,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Faire repasser au doigt les deux chemins qui finissent par C.\n• Faire dire pourquoi on n’ajoute pas 0,8 et 0,65 : ce sont des parts de deux groupes de tailles différentes.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3570,6 +3814,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• 2 min après l’arbre des deux chemins ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.\n• Faire nommer la partition avant d’écrire la formule.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3623,6 +3871,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "• S’arrêter sur l’étape 3 : une probabilité au-dessus de 1 signale l’oubli de la pondération.\n• Transition : « À vous, sur les voiles : exercice 3. »",
         "diffusion": "seance",
@@ -3702,6 +3954,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "• Réflexion : dessiner l’arbre des ateliers, puis repérer les chemins qui finissent par D.\n• Pièges : additionner 0,04 et 0,09 ; ne garder que le chemin de La Rochelle.\n• Papier : exercice 3 du livret.\n• Transition : « Une voile revient défectueuse : d’où vient-elle ? Un vote pour le deviner. »",
         "diffusion": "seance",
@@ -3832,6 +4088,10 @@
             ]
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Correction de « P_D(F) » : on sait déjà que la voile est défectueuse.\n• Correction de « Non » : parmi les défectueuses, Rochefort pèse davantage.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3958,6 +4218,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Lire l’arbre dans l’autre sens : on sait que le client revient, d’où vient-il ?\n• Faire dire que P_V(R) ne se lit sur aucune branche : il se calcule.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4022,6 +4286,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "• 2 min après l’arbre des retours ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.\n• Faire souligner la condition dans chaque phrase avant de diviser.",
         "diffusion": "catalogue",
@@ -4103,6 +4371,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "• Réflexion : écrire P_D(F) avec sa condition en indice, puis la formule, avant de calculer.\n• Pièges : répondre 0,09, lue sur la branche ; répondre 0,3, la part de Rochefort sans condition.\n• Papier : exercice 4 du livret.\n• Faire remarquer que Rochefort, qui coud 30 % des voiles, fournit près de la moitié des défectueuses.",
         "diffusion": "seance",
@@ -4216,6 +4488,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’exemple guidé des paiements par carte après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -4259,6 +4535,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "• Correction de « Non » : savoir R rend F impossible.",
         "diffusion": "seance",
@@ -4383,6 +4663,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Faire remarquer que S porte la même probabilité sous L et sous L̄.\n• Faire dire ce que cela signifie : savoir L ne change rien à la chance de S.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4457,6 +4741,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Faire calculer la part des sacs sur chaque ligne : la même sur toutes.\n• C’est le même exemple que l’arbre précédent, en effectifs.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4495,6 +4783,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "• Question : « Une pièce peut-elle tomber à la fois sur pile et sur face ? » Non : pile et face sont incompatibles, et pas indépendants.",
         "diffusion": "catalogue",
@@ -4563,6 +4855,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Faire écrire les deux justifications possibles, puis l’erreur à ne pas faire : indépendants n’est pas incompatibles.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4610,6 +4906,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "• S’arrêter sur l’étape 3 : on compare P_L(S) à P(S), pas à P(L).\n• Transition : « À vous : exercice 5. »",
         "diffusion": "seance",
@@ -4687,6 +4987,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "• Réflexion : écrire les deux nombres à comparer avant de calculer.\n• Pièges : conclure sans calcul ; confondre indépendants et incompatibles ; répondre P(M ∩ B), lue dans l’énoncé ; diviser par P(B) au lieu de P(M).\n• Papier : exercice 5 du livret.\n• Transition : « Une dernière situation reprend tout le cours : exercice 6. »",
         "diffusion": "seance",
@@ -4857,6 +5161,10 @@
             }
           ]
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Réflexion : dessiner l’arbre T, T̄ puis R, R̄ avant de calculer.\n• Pièges : additionner 0,16 et 0,05 ; répondre 0,16, lue sur la branche ; conclure sans comparer.\n• Papier : exercice 6 du livret.\n• Faire remarquer que 30 % des clients fournissent plus de la moitié des retards.\n• Transition : jalon 3.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4965,6 +5273,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’exemple guidé de la lettre et des sacs.",
         "diffusion": "seance",
         "seuil": null,
@@ -4996,6 +5308,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         },
         "notes": "• Tous reçoivent les deux questions obligatoires (lire P_A(B), pondérer les probabilités totales), en plus de leurs points faibles.\n• Correction de « P(A) + P(B) − P(A ∩ B) » : la part commune est comptée deux fois, on la retire une fois.\n• Correction de « P(A) × P_A(B) + P(Ā) × P_Ā(B) » : chaque chemin est multiplié par la probabilité de sa première branche.\n• Correction de « P_achat(lettre) » : la condition est l’achat.\n• Correction de « Ils sont indépendants » : B ne dépend pas de A.",
         "diffusion": "seance",
@@ -5382,6 +5698,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -5432,6 +5752,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5464,6 +5788,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5496,6 +5824,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5528,6 +5860,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5536,7 +5872,11 @@
         "titre": "Vote : les probabilités du lycée, deux questions",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A1-06-ENFANT-REUNION",
@@ -5568,6 +5908,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5603,6 +5947,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5659,6 +6007,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -5667,7 +6019,11 @@
         "titre": "Votre mission : lire les clients par groupes",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A2-03-ENFANT-RUISSEAUX",
@@ -5699,6 +6055,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -5763,6 +6123,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -5823,6 +6187,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -5831,7 +6199,11 @@
         "titre": "Exemple guidé : construire l’arbre des paiements",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A2-07-ATELIER-ARBRE",
@@ -5839,7 +6211,11 @@
         "titre": "Exercice 1 — L’arbre des clients de la lettre",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A2-08-VOTE-TABLEAU",
@@ -5847,7 +6223,11 @@
         "titre": "Vote : parmi qui compte-t-on ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A2-09-ENFANT-LOUPE",
@@ -5879,6 +6259,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -5934,6 +6318,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -5942,7 +6330,11 @@
         "titre": "Exercice 2 — Le tableau croisé des 1 000 commandes",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A2-12-JALON",
@@ -5950,7 +6342,11 @@
         "titre": "Jalon 1 : arbres et tableaux",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A3-01-VOTE-TOTALES",
@@ -5958,7 +6354,11 @@
         "titre": "Vote : combien de chemins mènent à B ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A3-02-ARBRE-TOTALES",
@@ -6022,6 +6422,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -6082,6 +6486,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -6090,7 +6498,11 @@
         "titre": "Exemple guidé : la part des paiements par carte",
         "duree": 7,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A3-05-ATELIER-TOTALES",
@@ -6098,7 +6510,11 @@
         "titre": "Exercice 3 — Les voiles défectueuses",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A3-06-VOTE-REMONTER",
@@ -6106,7 +6522,11 @@
         "titre": "Vote : sachant quoi ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A3-07-ARBRE-REMONTER",
@@ -6173,6 +6593,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -6231,6 +6655,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -6239,7 +6667,11 @@
         "titre": "Exercice 4 — D’où vient la voile défectueuse ?",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A3-10-JALON",
@@ -6247,7 +6679,11 @@
         "titre": "Jalon 2 : probabilités totales",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A4-01-VOTE-INDEPENDANCE",
@@ -6255,7 +6691,11 @@
         "titre": "Vote : indépendants ou incompatibles ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A4-02-ARBRE-INDEPENDANT",
@@ -6319,6 +6759,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -6386,6 +6830,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -6418,6 +6866,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -6478,6 +6930,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -6486,7 +6942,11 @@
         "titre": "Exemple guidé : la lettre et les sacs",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A4-07-ATELIER-INDEPENDANCE",
@@ -6494,7 +6954,11 @@
         "titre": "Exercice 5 — Lettre, mobile et sac : indépendants ?",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A4-08-ATELIER-SYNTHESE",
@@ -6502,7 +6966,11 @@
         "titre": "Exercice 6 — Le paiement en trois fois",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A4-09-JALON",
@@ -6510,7 +6978,11 @@
         "titre": "Jalon 3 : l’indépendance",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A5-01-RAPPEL",
@@ -6518,7 +6990,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
       },
       {
         "id": "B2-09-A5-02-FICHE-MEMO",
@@ -6594,6 +7070,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         }
       }
     ]

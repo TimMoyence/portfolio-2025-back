@@ -4,7 +4,10 @@ import {
   buildParticipantRecord,
   createMockParticipantsRepo,
 } from '../../../../../test/factories/formations/formation.factory';
-import { ParticipantEvinceError } from '../../domain/errors/FormationErrors';
+import {
+  ParticipantEvinceError,
+  SeanceEffaceeError,
+} from '../../domain/errors/FormationErrors';
 import { installerSecretDeSignature } from '../../../../../test/helpers/formations/seance/env-formations';
 import { appliquer } from '../../../../../test/helpers/depot/environnement';
 import {
@@ -88,12 +91,12 @@ describe('ParticipantTokenService', () => {
     ).resolves.toEqual({ participantId: PARTICIPANT, generation: 1 });
   });
 
-  it('refuse le jeton d un participant absent de la seance', async () => {
+  it('ESS-4 · dit la séance effacée au jeton authentique dont le participant a disparu', async () => {
     participants.findById.mockResolvedValue(null);
 
     await expect(
       service.verifierIdentite(SESSION, service.sign(SESSION, PARTICIPANT, 0)),
-    ).rejects.toThrow(UnauthorizedException);
+    ).rejects.toThrow(SeanceEffaceeError);
   });
 
   it('refuse en PARTICIPANT_EVINCE le jeton authentique d un participant evince', async () => {

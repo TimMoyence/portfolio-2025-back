@@ -27,6 +27,7 @@ export function ecranVerrouille(ecran: EcranPublic): EcranPublic {
     ...(ecran.ecranCorrige === undefined
       ? {}
       : { ecranCorrige: ecran.ecranCorrige }),
+    ...(ecran.partie === undefined ? {} : { partie: ecran.partie }),
   };
 }
 

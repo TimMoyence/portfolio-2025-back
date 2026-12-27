@@ -12,7 +12,7 @@ import type { AnswerValue } from '../notation/GradingCore';
 import type { AnswerRecord as AnswerRecordServi } from '../reponses/IAnswers.repository';
 import type {
   RapportQuestion as RapportQuestionServie,
-  RapportSession,
+  SyntheseDeSeance,
 } from '../bilan/IFormationMailer.port';
 import type { ConfusionId } from '../cours/banque/confusions';
 
@@ -47,7 +47,7 @@ export interface RapportQuestion extends RapportQuestionServie {
   score: number | null;
 }
 
-export type ResultatsDeSeance = RapportSession & {
+export type ResultatsDeSeance = SyntheseDeSeance & {
   readonly resultats: ResultatsSeance;
   readonly statistiques: StatistiquesSeance;
   readonly notation: RegleDeNotation;

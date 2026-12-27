@@ -329,6 +329,7 @@ const RESULTAT_QUESTION = {
     'plus-bas-que-le-depart-1a2b3c4d': 15,
     __je_ne_sais_pas__: 2,
   },
+  repris: 3,
   scoreMoyen: null,
   parCle: null,
   confusionDominante: 'hausse-baisse-symetriques',
@@ -882,9 +883,14 @@ describe('Contrats figés du cours B2-01 V3', () => {
         details: [DETAIL],
         dureeMs: 600000,
         soumisLe: new Date('2026-10-05T09:12:00.000Z'),
+        secondEssai: null,
+        soumissions: 2,
+        confusionReprise: null,
       } satisfies AnswerRecord;
       const rapport = {
         questionId: 'b2-01-a4-feuille-canaux',
+        enonce: 'Le tableau des canaux',
+        repris: false,
         concept: 'proportion',
         valeur: 'production',
         reponse: 'Feuille : 13/17 cellules justes',
@@ -914,6 +920,7 @@ describe('Contrats figés du cours B2-01 V3', () => {
         ouverteLe: new Date('2026-10-05T07:00:00.000Z'),
         fermeeLe: new Date('2026-10-05T10:30:00.000Z'),
         participants: [],
+        bilan: { lignes: [], sansReponse: [] },
         conceptsFragiles: [
           {
             concept: 'evolutions-successives',
@@ -982,6 +989,12 @@ describe('Contrats figés du cours B2-01 V3', () => {
               },
             ],
             libelleConfusion: 'Confondre le taux et la valeur.',
+            secondEssai: null,
+            indice: 'Un taux se lit sur cent.',
+            secondEssaiOuvert: false,
+            calcul: null,
+            bonneReponse: null,
+            lecon: null,
           },
         ],
         reponsesLibres: [

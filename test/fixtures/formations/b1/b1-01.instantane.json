@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "4b0dc72889c6a5c77987f2380b70b9b7fb5e03836dbe1394954c01469f5e7da9",
+  "empreinte": "2d8c4a3b54be65beea525f85c5b2abfeacfe354730ab35b8fcd968f8ea5a810a",
   "sujet": {
     "id": "b1-01-proportions-pourcentages",
     "titre": "Proportions et pourcentages",
@@ -49,6 +49,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -79,6 +83,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -124,6 +132,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -181,6 +193,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -221,6 +237,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -261,6 +281,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -316,6 +340,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -344,6 +372,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -398,6 +430,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -451,6 +487,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -537,7 +577,11 @@
             }
           ]
         },
-        "renvoi": "B1-01-A1-04-DOSSIER"
+        "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-10-TABLEUR-CLIENTS",
@@ -635,6 +679,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -655,6 +703,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -689,7 +741,11 @@
             }
           }
         },
-        "renvoi": "B1-01-A1-04-DOSSIER"
+        "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-02-ILLUSTRATION-SALLE",
@@ -733,6 +789,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -788,6 +848,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -836,6 +900,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -891,6 +959,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -944,6 +1016,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1095,7 +1171,11 @@
             }
           }
         },
-        "renvoi": "B1-01-A1-04-DOSSIER"
+        "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-06-ATELIER-FIDELITE",
@@ -1181,7 +1261,11 @@
             }
           ]
         },
-        "renvoi": "B1-01-A1-04-DOSSIER"
+        "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-07-JALON",
@@ -1201,6 +1285,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1238,6 +1326,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1266,6 +1358,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1320,6 +1416,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1348,6 +1448,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1403,6 +1507,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1456,6 +1564,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1555,6 +1667,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1575,6 +1691,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1601,6 +1721,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -1683,6 +1807,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]
@@ -1735,6 +1863,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• 4 min : c’est le premier écran de leur BTS ; écrire au tableau l’adresse et le code de séance.\n• Attendre au pupitre que tous les postes aient rejoint avant de lancer.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.",
         "diffusion": "seance",
@@ -1808,6 +1940,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.\n• Dire que la trace écrite est imprimée dans le livret : on lit, on ne recopie pas.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -1859,6 +1995,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Sans calculatrice : repérer au pupitre les postes sous 50 %.",
         "diffusion": "seance",
@@ -1992,6 +2132,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire de quoi parle chaque ligne : des salariés, des clients, des porteurs de carte.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2039,6 +2183,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : un bilan faux part chez l’expert-comptable sous le nom de l’alternant.\n• Question 2 : faire dire « 40 % de quoi ? » ; c’est la page 2 de la trace écrite.\n• Question 3 : ne pas trancher, c’est l’acte 2.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2085,6 +2233,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Avant de lire : « 10 sur 25, c’est plus ou moins de la moitié ? »",
         "diffusion": "catalogue",
@@ -2148,6 +2300,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : partie en haut, tout en bas.\n• Lien au dossier : « 10 alternants sur 40 salariés : quel calcul ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2182,6 +2338,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « Les 120 filles, c’est 60 % ou 15 % ? » Les deux : tout dépend du tout.",
         "diffusion": "catalogue",
@@ -2244,6 +2404,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : « parmi qui ? » devant chaque pourcentage du dossier.\n• Faire taper la formule sans $ sur un poste volontaire, puis la recopier : l’erreur fixe la règle.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2303,6 +2467,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• S’arrêter sur le sens de la division (étape 2) et sur le changement de tout (étape 4).\n• Transition : « À vous, sur les salariés de Partie Libre : exercice 1. »",
         "diffusion": "seance",
@@ -2397,6 +2565,10 @@
           ]
         },
         "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : souligner le tout de chaque question avant de calculer.\n• Pièges : tout divisé par la partie ; 0,25 écrit pour 25 % ; mauvais tout.\n• Papier : exercice 1 du livret.\n• Transition : « Faisons calculer toutes les parts par le tableur : exercice 2. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -2603,6 +2775,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la formule de C2, puis ce qu’elle devient en C3 une fois recopiée.\n• Erreurs à chercher : B6 sans $ (#DIV/0! dès C3) ; total tapé au clavier ; part sans × 100 ; ARRONDI oublié.\n• Papier : formules écrites sur la copie, puis les parts à la calculatrice.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -2726,6 +2902,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la page A1-07 sur le tout, après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -2767,6 +2947,10 @@
           }
         },
         "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Ne rien trancher : la trace écrite suivante répond.\n• Relance : « Les porteurs de la carte sont-ils plus ou moins nombreux que les clients ? »\n• Papier : cadre de réponse du livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2824,6 +3008,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Les 40 %, ce sont 40 % de qui ? » Des moins de 18 ans, pas de la salle.",
         "diffusion": "catalogue",
@@ -2887,6 +3075,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Question : « 30 % + 40 % = 70 % de la salle ? » Non : il n’y a que 24 personnes.\n• Faire répéter le moyen mnémotechnique : « parmi », je multiplie.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2941,6 +3133,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Pourquoi pas 65 % ? » La classe B, plus nombreuse, pèse plus.",
         "diffusion": "catalogue",
@@ -3004,6 +3200,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : des personnes, pas des pourcentages.\n• Relier à la question 3 de la mission : la moyenne de Théo.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3063,6 +3263,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• S’arrêter sur la moyenne simple (étape 4) et sur la part d’une part (étape 5).\n• Transition : « À vous, sur la carte Pass Partie : exercice 3. »",
         "diffusion": "seance",
@@ -3222,6 +3426,10 @@
           }
         },
         "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : dire en français ce qu’on saisit : des personnes, pas des pourcentages.\n• Pièges : le taux saisi tel quel ; les clients divisés par le taux.\n• Papier : tableau du livret, rempli à la main.\n• Projeter le tableau juste ; comparer le taux global, 54 %, à la moyenne des quatre taux, 57,5 %.\n• Transition : « Le taux global est trouvé : exercice 4. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3444,6 +3652,10 @@
           ]
         },
         "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : pour chaque question, écrire « parmi qui ? » avant de calculer.\n• Pièges : taux additionnés ; moyenne simple ; mauvais tout.\n• Papier : exercice 4 du livret.\n• Transition : jalon 2.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3572,6 +3784,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’exemple des deux classes de la trace écrite A2-03.",
         "diffusion": "seance",
         "seuil": null,
@@ -3615,6 +3831,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "",
         "diffusion": "seance",
@@ -3703,6 +3923,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « De 60 % à 66 %, + 6 % ou + 10 % ? » Laisser venir les deux réponses avant de lire.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3764,6 +3988,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Relier au diagnostic A1-03 : une évolution se divise par la valeur de départ.\n• Faire répéter le moyen mnémotechnique : deux % qu’on soustrait, ce sont des points.\n• Les évolutions reviennent au B1-02.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3798,6 +4026,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Question : « 15 € de marge : 150 % ou 60 % ? » Les deux, selon le prix par lequel on divise.",
         "diffusion": "catalogue",
@@ -3861,6 +4093,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : la marque se lit sur l’étiquette.\n• Lien au dossier : « La console à 150 € et 240 € : quel taux voit le client ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3920,6 +4156,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• S’arrêter sur le diviseur de chaque taux (étapes 2 et 3) et sur les points (étape 5).\n• Transition : « À vous : exercice 5. »",
         "diffusion": "seance",
@@ -4026,6 +4266,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Réflexion : écrire « proportion », « évolution » ou « marge, marque » devant chaque question.\n• Pièges : points écrits en % ; évolution divisée par l’arrivée ; marge et marque inversées.\n• Papier : exercice 5 du livret.\n• Transition : « Faisons le point : points, marge et marque. »",
         "diffusion": "seance",
@@ -4142,6 +4386,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -4174,6 +4422,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Correction de « 30 % » : 15 ÷ 50 = 0,3.\n• Correction de « 0,04 » : 4 ÷ 100.\n• Correction de « 30 % » : 12 ÷ 40 = 0,3.\n• Correction de « 10 % » : 0,5 × 0,2 = 0,1.\n• Correction de « 50 % » : (2 + 18) ÷ 40 = 0,5.\n• Correction de « 25 % » : 10 ÷ 40 = 0,25.\n• Correction de « 20 % » : 10 ÷ 50 = 0,2.",
         "diffusion": "seance",
@@ -4566,6 +4818,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4597,7 +4853,11 @@
         "titre": "Diagnostic : une part, sans calculatrice",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-02-ACCROCHE",
@@ -4627,6 +4887,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4635,7 +4899,11 @@
         "titre": "Vote : deux pourcentages du lycée",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-04-DOSSIER",
@@ -4692,6 +4960,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4700,7 +4972,11 @@
         "titre": "Votre mission : vérifier le bilan de rentrée",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-06-ILLUSTRATION-CLASSE",
@@ -4740,6 +5016,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4795,6 +5075,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4823,6 +5107,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4877,6 +5165,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4885,7 +5177,11 @@
         "titre": "Exemple guidé : le stock d’Angers",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-09-ATELIER-ALTERNANTS",
@@ -4893,7 +5189,11 @@
         "titre": "Exercice 1 — Les alternants du réseau",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-10-TABLEUR-CLIENTS",
@@ -4901,7 +5201,11 @@
         "titre": "Exercice 2 — La répartition des clients au tableur",
         "duree": 9,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-11-JALON",
@@ -4909,7 +5213,11 @@
         "titre": "Jalon 1 : la part d’un tout",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-01-REFLEXION-CARTE",
@@ -4917,7 +5225,11 @@
         "titre": "Réfléchir : la carte et la réservation en ligne",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-02-ILLUSTRATION-SALLE",
@@ -4961,6 +5273,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5016,6 +5332,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5064,6 +5384,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5119,6 +5443,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5127,7 +5455,11 @@
         "titre": "Exemple guidé : les soirées jeux de Tours",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-05-TABLEAU-FIDELITE",
@@ -5135,7 +5467,11 @@
         "titre": "Exercice 3 — Le taux de fidélité du réseau",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-06-ATELIER-FIDELITE",
@@ -5143,7 +5479,11 @@
         "titre": "Exercice 4 — Fidélité et réservations",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-07-JALON",
@@ -5151,7 +5491,11 @@
         "titre": "Jalon 2 : la part d’une part, le taux global",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A3-01-VOTE-POURCENTAGES",
@@ -5159,7 +5503,11 @@
         "titre": "Vote : de quel pourcentage parle-t-on ?",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A3-02-ILLUSTRATION-CODE",
@@ -5187,6 +5535,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5241,6 +5593,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5269,6 +5625,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5324,6 +5684,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5332,7 +5696,11 @@
         "titre": "Exemple guidé : un jeu de société à 36 €",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A3-05-ATELIER-VENTES",
@@ -5340,7 +5708,11 @@
         "titre": "Exercice 5 — Jeunes clients et manettes",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A3-07-JALON",
@@ -5348,7 +5720,11 @@
         "titre": "Jalon 3 : points, marge et marque",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A4-04-RAPPEL",
@@ -5356,7 +5732,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A4-05-FICHE-MEMO",
@@ -5438,6 +5818,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]

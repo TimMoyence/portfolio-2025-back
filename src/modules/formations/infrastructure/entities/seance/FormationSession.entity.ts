@@ -64,6 +64,9 @@ export class FormationSessionEntity {
   @Column({ type: 'smallint', default: 40 })
   capacite: number;
 
+  @Column({ name: 'dernier_ecran_servi', type: 'boolean', default: false })
+  dernierEcranServi: boolean;
+
   @Column({ type: 'jsonb' })
   bareme: Bareme;
 

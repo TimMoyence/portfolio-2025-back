@@ -215,6 +215,7 @@ export interface OptionStockee {
   readonly id: string;
   readonly libelle: string;
   readonly confusion: ConfusionId | null;
+  readonly indice?: string;
 }
 
 export interface VoteStockee {
@@ -240,5 +241,6 @@ export interface NumeriqueStockee {
   readonly pieges: AuMoinsUn<{
     readonly valeur: number;
     readonly confusion: ConfusionId;
+    readonly indice?: string;
   }>;
 }

@@ -19,6 +19,8 @@ import {
 import { saisiesRetenues } from './FeuilleEvaluee';
 import { estUneValeurDeVerite } from '../stockage/PlansStockes';
 
+export const SOUMISSIONS_MAX_PAR_PRODUCTION = 3;
+
 export interface EcranDeProduction {
   readonly ecran: Extract<
     Ecran,

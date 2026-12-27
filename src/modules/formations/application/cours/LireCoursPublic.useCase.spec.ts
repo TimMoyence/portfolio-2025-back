@@ -105,6 +105,7 @@ describe('LireCoursPublicUseCase', () => {
     expect(ecrans[1]).toEqual({
       id: 'B2-01-A1-01-FP-CARDSORT',
       type: 'ecran-verrouille',
+      partie: { rang: 1, total: 1 },
       titre: 'Écran fp-cardsort',
       duree: 8,
       interactif: false,

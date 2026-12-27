@@ -206,7 +206,8 @@ describeDb('Formations repositories (db integration)', () => {
     expect(avant['formation_sessions']).toBe(1);
     expect(avant['formation_course_contents']).toBeGreaterThan(0);
 
-    await contexte.rejouerMigration();
+    await annulerJusquA('VideLesSeancesEtLesVersionsDeCours1793097907840');
+    await contexte.dataSource.runMigrations({ transaction: 'all' });
 
     expect(await compter()).toEqual(
       Object.fromEntries(FORMATION_TABLES.map((table) => [table, 0])),
@@ -586,7 +587,7 @@ describeDb('Formations repositories (db integration)', () => {
     ).resolves.toHaveLength(1);
   });
 
-  it('SEC-4.1 · plafonne les reprises concurrentes d une production sans en perdre le compte', async () => {
+  const premiereReponseFausse = async () => {
     const seance = await ouvrirSeance('4271');
     const participant = await inscrire(seance.id, CLE_ETUDIANT, 1001);
     const premiere = await repondre(
@@ -595,6 +596,11 @@ describeDb('Formations repositories (db integration)', () => {
       'Q-CAP-03',
       false,
     );
+    return { seance, participant, premiere };
+  };
+
+  it('SEC-4.1 · plafonne les reprises concurrentes d une production sans en perdre le compte', async () => {
+    const { premiere } = await premiereReponseFausse();
 
     const reprises = await Promise.all(
       [true, true, true].map((correcte) =>
@@ -609,6 +615,79 @@ describeDb('Formations repositories (db integration)', () => {
         [premiere.id],
       );
     expect(soumissions).toBe(3);
+  });
+
+  it('ESS-1 · ne garde qu un second essai parmi des envois simultanés, sans toucher à la première réponse', async () => {
+    const { seance, participant, premiere } = await premiereReponseFausse();
+    await repondre(seance.id, participant.id, 'Q-CAP-04', true);
+    const reprendre = (questionId: string, valeur: number) =>
+      contexte.answers.garderSecondEssai(participant.id, questionId, {
+        valeur,
+        correcte: valeur === 1,
+        misconception: null,
+      });
+
+    const gardes = await Promise.all(
+      [1, 2, 3].map((valeur) => reprendre('Q-CAP-03', valeur)),
+    );
+
+    expect(gardes.filter(Boolean)).toHaveLength(1);
+    await expect(reprendre('Q-CAP-04', 1)).resolves.toBe(false);
+    const relues = await contexte.answers.listBySession(seance.id);
+    expect(
+      relues.find(({ questionId }) => questionId === 'Q-CAP-03'),
+    ).toMatchObject({
+      valeur: premiere.valeur,
+      correcte: false,
+      secondEssai: { valeur: gardes.indexOf(true) + 1 },
+    });
+  });
+
+  it('ESS-2 · garde la confusion de la première soumission quand la reprise est juste', async () => {
+    const { seance, premiere } = await premiereReponseFausse();
+    const soumettre = (misconception: string | null) =>
+      contexte.answers.remplacer({ ...premiere, misconception }, 4);
+
+    await soumettre('interet-simple');
+    await soumettre(null);
+    await soumettre(null);
+
+    const [relue] = await contexte.answers.listBySession(seance.id);
+    expect(relue).toMatchObject({
+      misconception: null,
+      confusionReprise: 'interet-simple',
+      soumissions: 4,
+    });
+  });
+
+  it('ESS-2 · garde la première confusion reconnue après une tentative qui n en révèle aucune', async () => {
+    const { seance, premiere } = await premiereReponseFausse();
+    const reconnaitre = (confusion: string) =>
+      contexte.answers.garderConfusionReprise(
+        premiere.participantId,
+        premiere.questionId,
+        confusion,
+      );
+
+    await reconnaitre('interet-simple');
+    await reconnaitre('base-arrivee');
+
+    const [relue] = await contexte.answers.listBySession(seance.id);
+    expect(relue).toMatchObject({
+      misconception: premiere.misconception,
+      confusionReprise: 'interet-simple',
+      soumissions: 1,
+    });
+  });
+
+  it('ESS-4 · garde en base que le dernier écran a été servi', async () => {
+    const seance = await ouvrirSeance('4271');
+    await contexte.sessions.update(seance.id, { dernierEcranServi: true });
+
+    expect(seance.dernierEcranServi).toBe(false);
+    await expect(contexte.sessions.findById(seance.id)).resolves.toMatchObject({
+      dernierEcranServi: true,
+    });
   });
 
   it('relit des nombres et non des chaines depuis la base', async () => {

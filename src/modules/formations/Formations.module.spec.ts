@@ -14,6 +14,8 @@ import { OpenSessionUseCase } from './application/seance/pilotage/OpenSession.us
 import { RecordIncidentsUseCase } from './application/seance/RecordIncidents.useCase';
 import { SaveFreeResponseUseCase } from './application/reponses/SaveFreeResponse.useCase';
 import { StreamSessionUseCase } from './application/seance/pilotage/StreamSession.useCase';
+import { BilanEtudiantUseCase } from './application/bilan/BilanEtudiant.useCase';
+import { SecondEssaiUseCase } from './application/reponses/second-essai/SecondEssai.useCase';
 import { SubmitAnswerUseCase } from './application/reponses/SubmitAnswer.useCase';
 import { DeclarerJalonUseCase } from './application/defis/DeclarerJalon.useCase';
 import { DefisUseCase } from './application/defis/Defis.useCase';
@@ -76,6 +78,8 @@ const SERVICES = [
   JoinSessionUseCase,
   LireCoursPublicUseCase,
   SubmitAnswerUseCase,
+  SecondEssaiUseCase,
+  BilanEtudiantUseCase,
   SubmitProductionUseCase,
   EvaluerFeuilleUseCase,
   EvaluerTableauUseCase,

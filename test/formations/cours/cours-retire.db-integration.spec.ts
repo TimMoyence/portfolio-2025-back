@@ -112,9 +112,8 @@ describeDb(
       expect(JSON.stringify(avant.resultats)).toContain(
         COURS_RETIRE.libelleDuConcept,
       );
-      expect(avant.csv).toContain(
-        `"${question}";"${COURS_RETIRE.concept}";"219,9";"non"`,
-      );
+      expect(avant.csv).toContain(`"${COURS_RETIRE.concept}";"219,9";"non"`);
+      expect(avant.csv).not.toContain(question);
     });
 
     it('laisse finir la séance ouverte pendant le démarrage', async () => {

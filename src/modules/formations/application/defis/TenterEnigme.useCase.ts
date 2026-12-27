@@ -1,4 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
+import {
+  correctionServieAuPoste,
+  type CorrectionDuPoste,
+} from '../../domain/cours/correction/RetourEtudiant';
 import type { EtatDesEnigmes } from '../../domain/contrats/pilotage';
 import {
   corrigerEnigme,
@@ -28,7 +32,10 @@ import {
   ESCAPE_REPOSITORY,
   MASTERY_REPOSITORY,
 } from '../../domain/token';
-import { EnregistrementDeReponse } from '../reponses/EnregistrementDeReponse';
+import {
+  EnregistrementDeReponse,
+  PREMIER_ENVOI,
+} from '../reponses/EnregistrementDeReponse';
 import { ParticipationEnSeance } from '../participants/ParticipationEnSeance';
 
 export interface TenterEnigmeCommand {
@@ -40,7 +47,7 @@ export interface TenterEnigmeCommand {
   readonly dureeMs: number;
 }
 
-export interface TenterEnigmeResult extends EtatDesEnigmes {
+export interface TenterEnigmeResult extends EtatDesEnigmes, CorrectionDuPoste {
   correcte: boolean;
   fragment: string | null;
   tentativesRestantes: number;
@@ -61,11 +68,12 @@ export class TenterEnigmeUseCase extends EnregistrementDeReponse {
   }
 
   async execute(command: TenterEnigmeCommand): Promise<TenterEnigmeResult> {
-    const { cible } = await this.participation.cibleOuverteAuxProductions(
-      command.sessionId,
-      { id: command.parcoursId, trouver: ecranDEnigmes },
-      (parcoursId) => new EnigmeInconnueError(parcoursId, command.enigmeId),
-    );
+    const { session, cours, cible } =
+      await this.participation.cibleOuverteAuxProductions(
+        command.sessionId,
+        { id: command.parcoursId, trouver: ecranDEnigmes },
+        (parcoursId) => new EnigmeInconnueError(parcoursId, command.enigmeId),
+      );
 
     const visee = enigmeVisee(cible, command.enigmeId);
     if (visee === null) {
@@ -103,20 +111,18 @@ export class TenterEnigmeUseCase extends EnregistrementDeReponse {
       saisie: command.reponse,
       correcte: verdict.correcte,
     });
-    await this.noterLaPremiereTentative(
-      {
-        sessionId: command.sessionId,
-        participantId: command.participantId,
-        questionId: command.enigmeId,
-        concept: visee.question.concept,
-        valeur: command.reponse,
-        seed: participant.seed,
-        correcte: verdict.correcte,
-        misconception: verdict.confusion,
-        dureeMs: command.dureeMs,
-      },
-      participant.studentKey,
-    );
+    const tentative: CreateAnswerInput = {
+      sessionId: command.sessionId,
+      participantId: command.participantId,
+      questionId: command.enigmeId,
+      concept: visee.question.concept,
+      valeur: command.reponse,
+      seed: participant.seed,
+      correcte: verdict.correcte,
+      misconception: verdict.confusion,
+      dureeMs: command.dureeMs,
+    };
+    await this.noterLaTentative(tentative, participant.studentKey);
     if (verdict.correcte) {
       await this.escape.marquerResolue(command.participantId, command.enigmeId);
     }
@@ -127,7 +133,14 @@ export class TenterEnigmeUseCase extends EnregistrementDeReponse {
       tentatives,
       resolue: verdict.correcte,
     };
+    const premiere = await this.reponseGardee(tentative);
     return {
+      ...correctionServieAuPoste(session, cours, {
+        ...tentative,
+        ...PREMIER_ENVOI,
+        ...premiere,
+        enigme: apres,
+      }),
       correcte: verdict.correcte,
       fragment: verdict.correcte ? visee.corrige.fragment : null,
       tentativesRestantes: tentativesRestantes(cible, tentatives),
@@ -166,21 +179,27 @@ export class TenterEnigmeUseCase extends EnregistrementDeReponse {
     );
   }
 
-  private async noterLaPremiereTentative(
+  private async noterLaTentative(
     reponse: CreateAnswerInput,
     studentKey: string,
   ): Promise<void> {
-    if (
-      await this.answers.existsFor(reponse.participantId, reponse.questionId)
-    ) {
-      return;
-    }
-    try {
-      await this.enregistrerPremiereReponse(reponse, studentKey);
-    } catch (erreur) {
-      if (!(erreur instanceof AnswerAlreadySubmittedError)) {
-        throw erreur;
+    const { participantId, questionId, misconception } = reponse;
+    if (!(await this.answers.existsFor(participantId, questionId))) {
+      try {
+        await this.enregistrerPremiereReponse(reponse, studentKey);
+        return;
+      } catch (erreur) {
+        if (!(erreur instanceof AnswerAlreadySubmittedError)) {
+          throw erreur;
+        }
       }
+    }
+    if (misconception !== null) {
+      await this.answers.garderConfusionReprise(
+        participantId,
+        questionId,
+        misconception,
+      );
     }
   }
 }

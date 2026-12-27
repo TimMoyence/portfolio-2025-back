@@ -114,6 +114,7 @@ export interface ResultatQuestion {
   readonly noteCompte: boolean;
   readonly total: number;
   readonly correctes: number;
+  readonly repris: number;
   readonly neSaitPas: number;
   readonly confusions: readonly ConfusionComptee[];
   readonly parOption: Readonly<Record<string, number>> | null;

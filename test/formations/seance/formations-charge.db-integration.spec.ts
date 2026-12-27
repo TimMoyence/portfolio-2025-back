@@ -301,9 +301,6 @@ describeDb('Formations sous charge de classe (db integration)', () => {
 
       expect(cloture.status).toBe(SANS_CONTENU);
       expect(banc.mailer().sendSyntheseFormateur.mock.calls).toHaveLength(1);
-      expect(banc.mailer().sendCopieEtudiant.mock.calls).toHaveLength(
-        TAILLE_CLASSE,
-      );
       exigerDuree(
         `cloture de ${TAILLE_CLASSE * QUESTIONS.length} reponses`,
         duree,

@@ -60,6 +60,7 @@ export class SessionsRepositoryTypeORM
         pilotageEcrans: {},
         revision: 0,
         capacite: input.capacite ?? CAPACITE_PAR_DEFAUT,
+        dernierEcranServi: false,
         fermeeLe: null,
         majLe: new Date(),
       });
@@ -131,6 +132,7 @@ export class SessionsRepositoryTypeORM
       code: entity.code,
       ...etatDe(entity),
       capacite: entity.capacite,
+      dernierEcranServi: entity.dernierEcranServi,
       bareme: entity.bareme,
       ouverteLe: entity.ouverteLe,
       fermeeLe: entity.fermeeLe,

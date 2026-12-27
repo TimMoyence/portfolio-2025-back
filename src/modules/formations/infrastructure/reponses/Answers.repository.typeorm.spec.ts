@@ -80,13 +80,17 @@ describe('AnswersRepositoryTypeORM', () => {
         details: [],
         dureeMs: 42000,
         soumissions: expect.any(Function) as unknown,
+        confusionReprise: expect.any(Function) as unknown,
       },
     );
     const [, modifications] = update.mock.calls[0] as [
       unknown,
-      { soumissions: () => string },
+      { soumissions: () => string; confusionReprise: () => string },
     ];
     expect(modifications.soumissions()).toBe('soumissions + 1');
+    expect(modifications.confusionReprise()).toBe(
+      'COALESCE(misconception, confusion_reprise)',
+    );
   });
 
   it('SEC-4.1 · refuse la reprise d une production qui a atteint le plafond de soumissions', async () => {

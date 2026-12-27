@@ -19,7 +19,7 @@ import type {
   IFormationMailer,
   RapportParticipant,
   RapportQuestion,
-  RapportSession,
+  SyntheseDeSeance,
 } from '../../../src/modules/formations/domain/bilan/IFormationMailer.port';
 import type {
   FreeResponseRecord,
@@ -220,6 +220,7 @@ export function buildSessionRecord(
     pilotageEcrans: {},
     revision: 0,
     capacite: 40,
+    dernierEcranServi: false,
     bareme: buildBareme(),
     ouverteLe: new Date('2026-09-11T08:00:00.000Z'),
     fermeeLe: null,
@@ -315,6 +316,9 @@ export function buildAnswerRecord(
     score: null,
     details: null,
     soumisLe: new Date('2026-09-11T08:10:00.000Z'),
+    secondEssai: null,
+    soumissions: 1,
+    confusionReprise: null,
     ...overrides,
   };
 }
@@ -367,6 +371,7 @@ export function buildResultatQuestion(
     noteCompte: true,
     total: 0,
     correctes: 0,
+    repris: 0,
     neSaitPas: 0,
     confusions: [],
     parOption: null,
@@ -396,9 +401,10 @@ export function buildRapportParticipant(
 }
 
 export function buildRapportSession(
-  overrides: Partial<RapportSession> = {},
-): RapportSession {
+  overrides: Partial<SyntheseDeSeance> = {},
+): SyntheseDeSeance {
   return {
+    bilan: { lignes: [], sansReponse: [] },
     courseSlug: 'b1-09-interets-composes',
     code: '4271',
     ouverteLe: new Date('2026-09-11T08:00:00.000Z'),
@@ -425,12 +431,14 @@ export function buildRapportQuestion(
 ): RapportQuestion {
   return {
     questionId: 'Q-1',
+    enonce: 'Que vaut le capital au bout de deux ans ?',
     concept: 'capitalisation',
     type: 'numeric',
     score: null,
     valeur: '10',
     reponse: '10',
     correcte: true,
+    repris: false,
     misconception: null,
     libelleConfusion: null,
     dureeMs: 1000,
@@ -441,7 +449,7 @@ export function buildRapportQuestion(
 export function buildRapportAvecReponses(
   reponses: readonly RapportQuestion[],
   participantOverrides: Partial<RapportParticipant> = {},
-): RapportSession {
+): SyntheseDeSeance {
   return buildRapportSession({
     participants: [
       buildRapportParticipant({ ...participantOverrides, reponses }),
@@ -523,6 +531,8 @@ export function createMockAnswersRepo(): jest.Mocked<IAnswersRepository> {
       ),
     existsFor: jest.fn().mockResolvedValue(false),
     remplacer: jest.fn().mockResolvedValue(true),
+    garderSecondEssai: jest.fn().mockResolvedValue(true),
+    garderConfusionReprise: jest.fn().mockResolvedValue(undefined),
     listBySession: jest.fn().mockResolvedValue([buildAnswerRecord()]),
   };
 }
@@ -674,7 +684,6 @@ export function createMockSessionStateCache(): jest.Mocked<ISessionStateCache> {
 export function createMockFormationMailer(): jest.Mocked<IFormationMailer> {
   return {
     sendSyntheseFormateur: jest.fn().mockResolvedValue(undefined),
-    sendCopieEtudiant: jest.fn().mockResolvedValue(undefined),
   };
 }
 

@@ -1,4 +1,5 @@
 import type { TypeQuestion } from '../contrats/cours';
+import type { BilanDuFormateur } from './bilan-du-formateur';
 import type {
   IncidentType,
   ValeurDeContexte,
@@ -6,12 +7,14 @@ import type {
 
 export interface RapportQuestion {
   questionId: string;
+  enonce: string;
   concept: string;
   type: TypeQuestion;
   score: number | null;
   valeur: string;
   reponse: string;
   correcte: boolean;
+  repris: boolean;
   misconception: string | null;
   libelleConfusion: string | null;
   dureeMs: number;
@@ -36,6 +39,7 @@ export interface RapportIncident {
 export interface RapportReponseLibre {
   screenId: string;
   activityId: string;
+  enonce: string;
   reponse: string;
 }
 
@@ -48,6 +52,10 @@ export interface RapportSession {
   conceptsFragiles: readonly ConceptFragile[];
 }
 
+export interface SyntheseDeSeance extends RapportSession {
+  bilan: BilanDuFormateur;
+}
+
 export interface ConceptFragile {
   concept: string;
   libelle: string;
@@ -58,23 +66,9 @@ export function conceptsFragilesLisibles(rapport: RapportSession): string {
   return rapport.conceptsFragiles.map(({ libelle }) => libelle).join(', ');
 }
 
-/**
- * La copie d un etudiant ne porte que sa propre copie. Le rapport complet
- * — nom, adresse et completion de chaque camarade — reste a la synthese du
- * formateur : le jour ou le corps du message gagnera un classement, la
- * donnee des autres ne sera pas deja dans la main de celui qui redige
- * (CloseSession.useCase.ts).
- */
-export interface CopieEtudiant {
-  courseSlug: string;
-  code: string;
-  participant: RapportParticipant;
-}
-
 export interface IFormationMailer {
   sendSyntheseFormateur(
     destinataire: string,
-    rapport: RapportSession,
+    rapport: SyntheseDeSeance,
   ): Promise<void>;
-  sendCopieEtudiant(copie: CopieEtudiant): Promise<void>;
 }

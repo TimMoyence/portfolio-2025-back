@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "ef08b3e73495e03ecb59ed6b5031806749265e3d064112be78a8fb957dc21c4f",
+  "empreinte": "e7dde2d2beb4a7d11837d6dad6928a28664b625e925da6d9fcd412dea70b664b",
   "sujet": {
     "id": "b2-01-traitement-information-chiffree",
     "titre": "Lire, contrôler et décider avec l’information chiffrée",
@@ -60,6 +60,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -90,6 +94,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -130,6 +138,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -201,6 +213,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -286,6 +302,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -369,7 +389,11 @@
             "lignes": [0, 1, 2, 3, 4, 5]
           }
         },
-        "resoluPar": ["B2-01-A1-05-CORRECTION"]
+        "resoluPar": ["B2-01-A1-05-CORRECTION"],
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A1-05-CORRECTION",
@@ -474,7 +498,11 @@
             }
           }
         },
-        "ecranCorrige": "B2-01-A1-05-ANATOMIE"
+        "ecranCorrige": "B2-01-A1-05-ANATOMIE",
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A1-06-FICHE-INDICATEUR",
@@ -538,6 +566,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -577,6 +609,10 @@
           "extrait": {
             "champs": ["situation"]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -619,6 +655,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -642,7 +682,11 @@
             }
           }
         },
-        "renvoi": "B2-01-A1-09-DIAPOSITIVE"
+        "renvoi": "B2-01-A1-09-DIAPOSITIVE",
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A1-11-JALON-1",
@@ -662,6 +706,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -702,6 +750,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         }
       },
       {
@@ -792,6 +844,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         }
       },
       {
@@ -871,7 +927,11 @@
             }
           ]
         },
-        "renvoi": "B2-01-A1-09-DIAPOSITIVE"
+        "renvoi": "B2-01-A1-09-DIAPOSITIVE",
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-03-ATELIER-1-SUITE",
@@ -949,6 +1009,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         }
       },
       {
@@ -1000,7 +1064,11 @@
             }
           }
         },
-        "renvoi": "B2-01-A1-05-CORRECTION"
+        "renvoi": "B2-01-A1-05-CORRECTION",
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-06-POINTS",
@@ -1053,6 +1121,10 @@
           "extrait": {
             "lignes": [3]
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         }
       },
       {
@@ -1127,7 +1199,11 @@
             }
           }
         },
-        "resoluPar": ["B2-01-A2-07-CORRECTION"]
+        "resoluPar": ["B2-01-A2-07-CORRECTION"],
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-07-CORRECTION",
@@ -1230,7 +1306,11 @@
             }
           }
         },
-        "ecranCorrige": "B2-01-A2-07-JEU-COMPARABLE"
+        "ecranCorrige": "B2-01-A2-07-JEU-COMPARABLE",
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-08-JALON-2",
@@ -1250,6 +1330,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         }
       },
       {
@@ -1295,6 +1379,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         }
       },
       {
@@ -5005,6 +5093,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         }
       },
       {
@@ -5059,7 +5151,11 @@
             }
           }
         },
-        "renvoi": "B2-01-A3-01-VOTE-HAUSSE-BAISSE"
+        "renvoi": "B2-01-A3-01-VOTE-HAUSSE-BAISSE",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-04-FIL-TECHNIQUE",
@@ -5118,6 +5214,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         }
       },
       {
@@ -5167,6 +5267,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         }
       },
       {
@@ -5220,6 +5324,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         }
       },
       {
@@ -5293,7 +5401,11 @@
             }
           ]
         },
-        "renvoi": "B2-01-A3-05-INFLATION-RYTHME"
+        "renvoi": "B2-01-A3-05-INFLATION-RYTHME",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-07-ATELIER-2-SUITE",
@@ -5349,7 +5461,11 @@
             }
           ]
         },
-        "renvoi": "B2-01-A3-05-INFLATION-RYTHME"
+        "renvoi": "B2-01-A3-05-INFLATION-RYTHME",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-08-INDICE-PRIX",
@@ -5403,7 +5519,11 @@
             }
           }
         },
-        "renvoi": "B2-01-A3-05-INFLATION-RYTHME"
+        "renvoi": "B2-01-A3-05-INFLATION-RYTHME",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-09-NOTE-CONJONCTURE",
@@ -5438,7 +5558,11 @@
             }
           }
         },
-        "renvoi": "B2-01-A3-08-INDICE-PRIX"
+        "renvoi": "B2-01-A3-08-INDICE-PRIX",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-10-JALON-3",
@@ -5462,6 +5586,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         }
       },
       {
@@ -5502,6 +5630,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         }
       },
       {
@@ -5647,6 +5779,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         }
       },
       {
@@ -5708,6 +5844,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         }
       },
       {
@@ -5769,6 +5909,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         }
       },
       {
@@ -5821,6 +5965,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         }
       },
       {
@@ -6033,6 +6181,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         }
       },
       {
@@ -6053,6 +6205,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         }
       },
       {
@@ -6091,6 +6247,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         }
       },
       {
@@ -6150,6 +6310,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         }
       },
       {
@@ -6195,6 +6359,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         }
       },
       {
@@ -6654,6 +6822,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         }
       },
       {
@@ -6735,6 +6907,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         }
       },
       {
@@ -6815,6 +6991,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         }
       },
       {
@@ -6877,7 +7057,11 @@
             }
           ]
         },
-        "renvoi": "B2-01-A5-05-TCD"
+        "renvoi": "B2-01-A5-05-TCD",
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-07-CONTROLE-DISCRIMINANT",
@@ -6954,7 +7138,11 @@
             }
           }
         },
-        "resoluPar": ["B2-01-A5-07-CORRECTION"]
+        "resoluPar": ["B2-01-A5-07-CORRECTION"],
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-07-CORRECTION",
@@ -7061,7 +7249,11 @@
             }
           }
         },
-        "ecranCorrige": "B2-01-A5-07-CONTROLE-DISCRIMINANT"
+        "ecranCorrige": "B2-01-A5-07-CONTROLE-DISCRIMINANT",
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-08-DOSSIER-COMITE",
@@ -7117,6 +7309,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         }
       },
       {
@@ -7140,7 +7336,11 @@
             }
           }
         },
-        "renvoi": "B2-01-A5-08-DOSSIER-COMITE"
+        "renvoi": "B2-01-A5-08-DOSSIER-COMITE",
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-09-JALON-5",
@@ -7160,6 +7360,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         }
       },
       {
@@ -7199,6 +7403,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 6,
+          "total": 6
         }
       },
       {
@@ -7253,6 +7461,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 6,
+          "total": 6
         }
       },
       {
@@ -7284,6 +7496,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 6,
+          "total": 6
         }
       },
       {
@@ -7372,6 +7588,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 6,
+          "total": 6
         }
       },
       {
@@ -7470,6 +7690,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 6,
+          "total": 6
         }
       }
     ]
@@ -7533,6 +7757,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         },
         "notes": "• Avant de lancer : vérifier au pupitre que tous les postes ont rejoint la séance.\n• Annoncer « seule la participation compte ». Les propositions s’affichent d’emblée : chacun choisit son pourcentage.\n• Piège dominant : « +20 % » (division par 100, la valeur d’arrivée). Contrôle à faire dire : 80 × 1,25 = 100.\n• Ne pas s’attarder : la situation revient en atelier 1 (Q6, taux de marge) et en atelier 2 (Q5, à l’envers).",
         "diffusion": "seance",
@@ -7614,6 +7842,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 6
+        },
         "notes": "• Présenter Atelier Rivage en une phrase ; faire sortir les calculatrices.\n• Question à la classe : « À quoi sert un tableau de bord ? » (à décider).\n• Transition : « Voici le courriel reçu ce matin. »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -7660,6 +7892,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         },
         "notes": "• Lecture à voix haute (90 s), puis 2 min d’écriture individuelle.\n• Au pupitre, lire deux réponses à « Que mesure chaque chiffre ? » : l’une parle d’un montant, l’autre d’un taux. « Gagner plus » peut vouloir dire les deux : c’est le fil de la séance.\n• Transition : « Voici le chemin : six actes pour répondre à Hélène, en commençant par le tableau de bord tel qu’il a été envoyé. »",
         "diffusion": "seance",
@@ -7738,6 +7974,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         },
         "notes": "",
         "diffusion": "catalogue",
@@ -7831,6 +8071,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 6
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien commenter, ne rien corriger.\n• Anomalies à laisser trouver au tri : « −2,3 % » (écart de deux taux), « +1 200 » et « 4,9 » (sans unité), « Taux de marge » (lequel ?), toile à 20,80 € (le vrai prix, 20,70 €, sort en acte 4).\n• Transition : « Avant de discuter des chiffres, classons-les. »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -7921,6 +8165,10 @@
           }
         },
         "resoluPar": ["B2-01-A1-05-CORRECTION"],
+        "partie": {
+          "rang": 1,
+          "total": 6
+        },
         "notes": "• Binômes, 5 min de tri ; annoncer « plus qu’une minute » à 4 min. Chacun envoie depuis son poste.\n• Cartes les plus ratées : « Taux de marge : −2,3 % » (des points) et « Inflation : 4,9 » (ambigu, pas une évolution).\n• Relance pour toute carte discutée : « Rapporté à quoi ? »\n• Les 3 dernières minutes : débriefing sur l’écran de correction suivant.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -8083,6 +8331,10 @@
           }
         },
         "ecranCorrige": "B2-01-A1-05-ANATOMIE",
+        "partie": {
+          "rang": 1,
+          "total": 6
+        },
         "notes": "• Commencer par les deux cartes les plus ratées (taux d’erreur au pupitre).\n• Faire dire à un binôme pourquoi sa carte bordée de rouge change de colonne.\n• Transition : « Un taux n’est une information que si l’on connaît sa fiche d’identité. »",
         "diffusion": "seance",
         "seuil": null,
@@ -8154,6 +8406,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 6
+        },
         "notes": "• Retourner les six cartes une à une, classe entière.\n• Calcul à faire dire : 289 800 ÷ 1 050 000 = 0,276, soit « pour 100 € de CA HT, 27,60 € de marge brute ».\n• Relances : « Que manque-t-il à \"Inflation : 4,9\" ? » (unité, période, source) ; « Quel dénominateur écrire à côté de \"Taux de marge\" chez Samir ? » (le CA HT).\n• Piège : taux de marge (÷ coût d’achat) ≠ taux de marque (÷ prix de vente) ; il revient en atelier 1, Q6.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -8199,6 +8455,10 @@
           "extrait": {
             "champs": ["situation"]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         },
         "notes": "• 2 min d’écriture individuelle, puis lire trois réponses au pupitre.\n• Refuser toute réponse sans période (2024 → 2025) ou sans dénominateur (CA HT).\n• Attendu : deux mesures, un montant (marge brute en €) et un taux (marge ÷ CA HT).\n• Transition : « Samir a déjà répondu à sa façon : avec une diapositive. »",
         "diffusion": "seance",
@@ -8256,6 +8516,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 6
+        },
         "notes": "• 30 s de projection sans commentaire, puis : « Peut-on la montrer jeudi ? » Pas de réponse orale : on écrit à l’écran suivant.\n• Chiffre de contrôle : sur un axe de 284 000 à 292 000 €, la barre 2025 est 7 fois plus haute que celle de 2022 (7 000 € contre 1 000 € au-dessus de l’origine), pour +2,1 % réel.\n• Transition : « Écrivez ce que vous vérifieriez avant de répondre à Hélène. »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -8286,6 +8550,10 @@
           }
         },
         "renvoi": "B2-01-A1-09-DIAPOSITIVE",
+        "partie": {
+          "rang": 1,
+          "total": 6
+        },
         "notes": "• 2 min d’écriture individuelle, puis révélation au pupitre.\n• Repérer ceux qui citent l’axe et ceux qui ne citent que la couleur ou le titre.\n• Avant de révéler, faire trouver la piste fausse : changer la couleur ne corrige rien.\n• 1 min de mise en commun : faire lire à voix haute deux vérifications justes.\n• Avant de comparer des hauteurs, on lit l’axe ; avant de parler de croissance, on calcule l’évolution.\n• Ne pas donner l’évolution réelle (+2,1 %) : c’est la première question de l’atelier 1.\n• Transition : jalon 1.",
         "diffusion": "seance",
         "seuil": null,
@@ -8364,6 +8632,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 6
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la fiche A1-06 en 2 min sur « Inflation : 4,9 ».\n• Transition : « Acte 2 · Auditer : comparer sans tromper. Retour en 1786. »",
         "diffusion": "seance",
         "seuil": null,
@@ -8410,6 +8682,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         },
         "notes": "• Raconter en 1 min ; montrer que l’écart entre les deux courbes est la balance commerciale.\n• Relance : « Qu’est-ce qui manque à la diapositive de Samir ? » (une échelle honnête).\n• Transition : « Déplacez vous-même l’origine de l’axe. »",
         "diffusion": "catalogue",
@@ -8508,6 +8784,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 6
+        },
         "notes": "• Faire comparer « Axe de Samir » et « Axe à zéro » : à l’écran, chacun bascule de l’un à l’autre ; sur le livret, les deux figures sont côte à côte.\n• Faire lire le rapport des hauteurs : ×7 avec l’axe à 284 000 €, ≈ ×1,02 avec l’axe à zéro ; la barre 2025 vaut toujours 291 000 €.\n• Phrase à faire dire : « L’échelle change l’impression, pas la donnée ».",
         "diffusion": "catalogue",
         "seuil": null,
@@ -8594,6 +8874,10 @@
           ]
         },
         "renvoi": "B2-01-A1-09-DIAPOSITIVE",
+        "partie": {
+          "rang": 2,
+          "total": 6
+        },
         "notes": "• 5 min de travail sur les questions 1 à 3 (annoncer « plus qu’une minute » à 4 min), puis 1 min de comparaison avec le voisin.\n• Pièges : Q1 « sept fois plus » (axe) ; Q3 « 84 % des commandes, donc 84 % du CA ».\n• Contrôle à faire dire : 1 150 000 × 0,455 ≈ 523 000.\n• Commencer par la question la moins réussie (score affiché sous chaque correction).\n• Rapprocher Q2 et Q3 : la marketplace fait 84 % des commandes mais 45,5 % du CA ; même canal, deux populations de référence.\n• Q1 : si « +6 000 € : une forte croissance » domine, faire rapporter l’écart à 285 000 € : +2,1 %.\n• Transition : « Trois questions de plus : deux évolutions, puis marge et marque. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -8781,6 +9065,10 @@
             }
           ]
         },
+        "partie": {
+          "rang": 2,
+          "total": 6
+        },
         "notes": "• 5 min seul, puis 1 min avec le voisin (le pupitre numérote ces questions 1 à 3).\n• Pièges : sur-mesure (Q4) −21,66 % (÷ 397 000) ou 17,81 sans signe ; commandes (Q5) ≈ +31 % (÷ 4 200) ; marque et marge (Q6) inversées.\n• Contrôles à faire dire : 483 000 × 0,822 ≈ 397 000 ; 80 × 1,25 = 100.\n• Commencer par la question la moins réussie ; à l’écran, elles sont numérotées 1 à 3.\n• Sur-mesure : nommer les deux erreurs, −21,66 % (÷ 397 000, la valeur d’arrivée) et 17,81 sans signe moins.\n• Revenir à la diapositive de Samir : de 285 000 € à 291 000 €, la marge brute gagne +6 000 €, soit +2,1 % en trois ans. Faire nommer les quatre exigences d’un graphique de référence : titre descriptif, unité, source, phrase de lecture chiffrée.\n• Transition : « Cinq écritures reviennent sans cesse : fixons-les. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -8949,6 +9237,10 @@
           }
         },
         "renvoi": "B2-01-A1-05-CORRECTION",
+        "partie": {
+          "rang": 2,
+          "total": 6
+        },
         "notes": "• Faire associer chaque écriture à une carte du tri A1-05.\n• Relance : « Quelle écriture aurait dû remplacer \"−2,3 %\" dans le tableau de bord ? » (−2,3 points).\n• Piège : confondre +9,5 % (évolution) et 20 % (proportion) : les deux s’écrivent en %.\n• Exemples à citer : 100 000 € (hausse du CA HT en 2025) ; 20 % (l’entretien dans le CA 2025) ; +9,5 % (CA HT 2024 → 2025) ; −2,3 points (taux de marge brute 2024 → 2025).",
         "diffusion": "seance",
         "seuil": null,
@@ -9008,6 +9300,10 @@
           "extrait": {
             "lignes": [3]
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         },
         "notes": "• À l’étape 1, guetter « −2,3 % » : exiger « points ».\n• Révéler une étape à la fois (« Corriger une étape de plus »), après avoir lu une réponse d’élève à l’étape.\n• S’arrêter sur l’étape 3 : la phrase du comité donne les points et l’évolution relative, jamais « −2,3 % ».\n• Transition : « Mini-jeu : tout n’est pas comparable. »",
         "diffusion": "seance",
@@ -9090,6 +9386,10 @@
           }
         },
         "resoluPar": ["B2-01-A2-07-CORRECTION"],
+        "partie": {
+          "rang": 2,
+          "total": 6
+        },
         "notes": "• Binômes, chrono de 5 min (annoncer la dernière minute), puis débriefing sur l’écran de correction.\n• Cartes à risque : « semestre / année » (activité saisonnière : doubler un semestre ne donne pas l’année) et « inflation » (4,9 = inflation 2023, pas 2025).",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -9255,6 +9555,10 @@
           }
         },
         "ecranCorrige": "B2-01-A2-07-JEU-COMPARABLE",
+        "partie": {
+          "rang": 2,
+          "total": 6
+        },
         "notes": "• Commencer par les deux cartes les plus ratées (pupitre).\n• Pour chaque retraitement, faire dire l’opération : TTC ÷ 1,2 ; prix du rouleau ÷ 50 ; CA 2025 − 523 000 €.\n• Transition : jalon 2, puis acte 3.",
         "diffusion": "seance",
         "seuil": null,
@@ -9281,6 +9585,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la Q3 de l’atelier 1 (commandes ≠ CA) et la Q6 (coût ≠ prix de vente).\n• Transition : « Acte 3 : un prix monte, puis redescend. »",
         "diffusion": "seance",
@@ -9333,6 +9641,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         },
         "notes": "• Vote 1 individuel, sans calculatrice.\n• Puis question 2, sans débat entre les deux ; la révélation suit.\n• Pièges : « identique » (+10 % puis −10 % s’annuleraient) ; « 12 % » (remises additionnées). Contrôles : 110 × 0,90 = 99 ; 4 000 × 0,882 = 3 528 € HT.\n• Relance CG : une seconde remise « sur le net » reste une réduction commerciale, pas un escompte.",
         "diffusion": "seance",
@@ -13119,6 +13431,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 6
+        },
         "notes": "• Faire tester +50 % puis −50 % : on arrive à 75, soit −25 % (1,5 × 0,5 = 0,75).\n• Faire formuler : on multiplie les coefficients ; taux global = coefficient global − 1.\n• Transition : « Conséquence pour la marge du sac. »",
         "diffusion": "seance",
         "seuil": null,
@@ -13180,6 +13496,10 @@
           }
         },
         "renvoi": "B2-01-A3-01-VOTE-HAUSSE-BAISSE",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        },
         "notes": "• 45 s, sur la seule courbe de marge.\n• Chiffre clé : −1 % sur le prix = −5 % sur la marge ((19 − 20) ÷ 20), car la marge ne fait que 20 % du prix.\n• Transition : « Même raisonnement sur un achat : le fil technique. »",
         "diffusion": "seance",
         "seuil": null,
@@ -13246,6 +13566,10 @@
           },
           "etayage": 0
         },
+        "partie": {
+          "rang": 3,
+          "total": 6
+        },
         "notes": "• Pièges : étapes 4-5, retirer 10 % de 13,75 € (12,375 € au lieu de 12,50 €) ; étape 6, retirer 20 % du TTC (2 880 € au lieu de 3 000 €).\n• « Corriger une étape de plus » : passer vite sur les étapes 1 à 3, s’arrêter sur 4 à 6 (l’opération inverse).\n• Réflexe à faire dire : retour au montant connu, 12,50 × 1,10 = 13,75.\n• L’étape 5 prépare la question « retour de 100 € à 80 € » de l’atelier 2.\n• Transition : « Et quand tous les prix montent ? L’inflation. »",
         "diffusion": "seance",
         "seuil": null,
@@ -13301,6 +13625,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         },
         "notes": "• Lire la série sans commenter le niveau des prix : chaque barre est une hausse sur un an.\n• Faire repérer que le « 4,9 » du tableau de bord de Samir est l’inflation de 2023, pas celle de 2025 (0,9 %).\n• Transition : « Comment passer d’une série de taux à un indice et à un taux moyen ? »",
         "diffusion": "catalogue",
@@ -13361,6 +13689,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         },
         "notes": "• Pièges : lire 119,10 comme +119,10 % ; diviser 19,10 par 3 (6,37 %).\n• Vérifier que chacun sait taper 1,19102 ^ (1 ÷ 3) sur sa calculatrice.\n• « Corriger une étape de plus » : 5 étapes en 2 min ; s’arrêter sur la 5ᵉ (19,10 ÷ 3).\n• Distinguer à voix haute le niveau (indice 119,10), le taux global (+19,10 %) et le rythme (+6 % par an).\n• Transition : « Même méthode sur les prix en France depuis 2019 : atelier 2. »",
         "diffusion": "seance",
@@ -13442,6 +13774,10 @@
           ]
         },
         "renvoi": "B2-01-A3-05-INFLATION-RYTHME",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        },
         "notes": "• 4 min individuelles sur les questions 1 à 3.\n• Pièges : Q1 « plus bas » (rythme lu comme niveau) ; Q2 112,2 et Q3 15,1 % (taux additionnés).\n• Commencer par la question la moins réussie.\n• Ne pas citer le taux moyen ni 1,025⁶ : c’est la question suivante. Laisser 1,1597 en vue, elle en part.\n• Niveau des prix : si « plus bas » domine, faire dire que 0,9 % reste une hausse (le mot « désinflation » viendra en A3-08).\n• Transition : « Deux questions de plus : le rythme moyen, puis le retour en arrière. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -13590,6 +13926,10 @@
           ]
         },
         "renvoi": "B2-01-A3-05-INFLATION-RYTHME",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        },
         "notes": "• 3 min seul, puis 1 min avec le voisin (le pupitre numérote ces questions 1 et 2).\n• Pièges : taux moyen (Q4) 2,66 % (15,97 ÷ 6) ; réparation (Q5) « baisse de 25 % » (même taux à l’envers).\n• La réparation est le diagnostic du début à l’envers : +25 % à l’aller, −20 % au retour.\n• Taux moyen : la moyenne des six taux annuels (2,52 %) tombe près de 2,50 % parce que les taux sont petits ; la méthode reste fausse (A6-04 : 33,25 % au lieu de 32,6 %).\n• Transition : « Voici la courbe que vous venez de calculer. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -13712,6 +14052,10 @@
           }
         },
         "renvoi": "B2-01-A3-05-INFLATION-RYTHME",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        },
         "notes": "• Faire superposer : les barres de A3-05 baissent depuis 2023, la courbe de l’indice monte toujours.\n• Mot à fixer : désinflation (le rythme ralentit, les prix montent encore) ≠ déflation (les prix baissent).\n• Lecture à dire : les prix de 2025 sont en moyenne 16,0 % plus élevés qu’en 2019 ; le rythme ralentit depuis 2023, mais l’indice continue de monter.\n• Transition : « Répondez à Samir, qui veut baisser les tarifs. »",
         "diffusion": "seance",
         "seuil": null,
@@ -13754,6 +14098,10 @@
           }
         },
         "renvoi": "B2-01-A3-08-INDICE-PRIX",
+        "partie": {
+          "rang": 3,
+          "total": 6
+        },
         "notes": "• 90 s de rédaction, puis lire deux réponses.\n• Écarter les phrases sans source ou qui ne parlent que du rythme.\n• Calcul attendu : 1 ÷ 1,1597 − 1 ≈ −13,8 % de valeur réelle pour des tarifs inchangés depuis 2019.",
         "diffusion": "seance",
         "seuil": null,
@@ -13791,6 +14139,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         },
         "notes": "• Si plus de 30 % « Perdu » : au retour de pause, rejouer la machine à coefficients (A3-02) et l’étape « Taux annuel moyen » de A3-06.\n• Annoncer la pause de 15 min ; au retour, acte 4 au tableur.",
         "diffusion": "seance",
@@ -13838,6 +14190,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         },
         "notes": "• Projeter en plein écran, sous-titres activés (2 min 30).\n• Après la vidéo : « Que devient =C2/C6 recopiée d’une ligne ? » (=C3/C7, d’où #DIV/0!) ; « Que détecte chaque contrôle ? » (les parts : les formules ; le compte de résultat : les données).\n• Transition : « À vous, sur le tableau de bord d’Atelier Rivage. »",
         "diffusion": "catalogue",
@@ -13990,6 +14346,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         },
         "notes": "• Binômes ; circuler. À 9 min, projeter la grille d’un binôme volontaire.\n• Erreurs à chercher : #DIV/0! en E3 ($C$5 oublié) ; taux saisis × 100 (−17,8 au lieu de −0,178) ; valeurs tapées sans formule.\n• Valeurs de contrôle : D2 −0,178 ; E4 0,455 ; G5 291 000 ; F5 0,253 ; B7 = C7 = 1.\n• F5 = 0,267 : moyenne simple des trois taux ; renvoyer à « marge totale ÷ CA total ».",
         "diffusion": "seance",
@@ -14272,6 +14632,10 @@
             }
           ]
         },
+        "partie": {
+          "rang": 4,
+          "total": 6
+        },
         "notes": "• 3 min de travail sur la forme et le titre.\n• Piège principal : un titre qui conclut (« La marketplace s’envole… ») ; exiger un titre qui décrit, avec l’unité.\n• Faire justifier la forme par la question posée : une évolution dans le temps.\n• Transition : « Il reste l’axe et la phrase de lecture. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -14414,6 +14778,10 @@
             }
           ]
         },
+        "partie": {
+          "rang": 4,
+          "total": 6
+        },
         "notes": "• 3 min seul.\n• Pièges : l’axe à 49 000 € (le geste de la diapositive de Samir) ; « 167 % du CA » (167 milliers d’euros lus comme un pourcentage).\n• Pour les plus rapides : « Les quatre trimestres redonnent-ils le CA annuel ? » (397, 230 et 523 k€ : oui).\n• « Le sur-mesure s’effondre » est même faux au 3ᵉ trimestre : il remonte de 95 à 102 k€.\n• Relance sur « 167 % du CA » : quelle est la vraie part ? 167 ÷ 318 ≈ 52,5 % (on la retrouvera dans le TCD).\n• Transition : « Voici le graphique retenu pour le dossier. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -14546,6 +14914,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         },
         "notes": "• Comparer au choix de l’atelier 3 : courbes étiquetées directement, axe à zéro.\n• Rappeler : la phrase de lecture décrit, elle n’explique pas (pas de « parce que »).\n• Transition : « Deuxième tâche : le prix de la toile, révision après révision. »",
         "diffusion": "seance",
@@ -14766,6 +15138,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 6
+        },
         "notes": "• Individuel, 7 min ; la synthèse se corrige ensuite sur ce même écran.\n• Piège : recalculer chaque prix depuis 20,00 € (20,60 ; 21,40 ; 20,80 €). Le 20,80 € du tableau de bord de Samir vient de là.\n• Contrôles : 21,60 ; 20,52 ; 21,34 ; 20,70 € ; coefficients 1,08 ; 0,95 ; 1,04 ; 0,97 ; évolution réelle +3,50 % contre « +4 % ».\n• Boucler avec la carte « toile » du tri A1-05, laissée « à vérifier à l’acte 4 » : +3,50 %, et non +4 %.\n• Comparaison à l’inflation : prendre le glissement de l’IPC sur l’année (décembre à décembre, ≈ +0,8 %), pas la moyenne annuelle de 0,9 %.\n• Transition : jalon 4, puis l’acte 5.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -14974,6 +15350,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 6
+        },
         "notes": "• Si plus de 30 % « Perdu » : rejouer la capsule de 1 min 02 à 1 min 34 (#DIV/0!, puis $C$6).\n• Transition : « Acte 5 : défendre une décision. D’abord, une infirmière en 1858. »",
         "diffusion": "seance",
         "seuil": null,
@@ -15018,6 +15398,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         },
         "notes": "• Raconter en 45 s ; montrer un mois où le bleu (maladies évitables) écrase le rouge (blessures).\n• Relance : « Quelle décision le comité doit-il prendre jeudi ? » (investir ou non dans la marketplace).\n• Transition : « Prouvons d’où vient la baisse du taux de marge. »",
         "diffusion": "catalogue",
@@ -15085,6 +15469,10 @@
           },
           "etayage": 0
         },
+        "partie": {
+          "rang": 5,
+          "total": 6
+        },
         "notes": "• Étapes difficiles : 5 (que serait la marge avec la répartition de 2024 ?) et 6 (négation d’un « si… alors » : « il existe… et… »).\n• « Corriger une étape de plus » : vite sur les étapes 1 à 4, s’arrêter sur 5 (effet de répartition) et 6 (négation).\n• Contrôle à écrire au tableau : effet volume +27 600 € (100 000 × 27,6 %) + effet de répartition −26 400 € = +1 200 € de marge.\n• Transition : « Vérifions que la classe sait l’expliquer : vote. »",
         "diffusion": "seance",
         "seuil": null,
@@ -15136,6 +15524,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         },
         "notes": "• Vote 1 (2 min), vote 2 sur le lycée (2 min), révélation et commentaire des deux corrections (4 min).\n• Grille du commentaire : un argument complet associe taux stables, poids modifiés et un exemple chiffré.\n• Transition : « Faites varier la part de la marketplace. »",
         "diffusion": "seance",
@@ -15671,6 +16063,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 5,
+          "total": 6
+        },
         "notes": "• Réponses : part de marketplace qui garde 27,6 % → 34 % (celle de 2024) ; taux de marketplace qui redonne 27,6 % à 45,5 % de part → ≈ 21 %.\n• Pente à faire lire : chaque point de part gagné par la marketplace coûte 0,2 point de taux global (part 20 % → 30,4 %).\n• Transition : « Le tableur fait ce calcul, à condition de choisir le bon total. »",
         "diffusion": "seance",
         "seuil": null,
@@ -15759,6 +16155,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 5,
+          "total": 6
+        },
         "notes": "• Faire dire ce que calcule chaque colonne de droite au total : la moyenne des trois taux (26,7 %) ; la marge totale ÷ le CA total (77 160 ÷ 318 000 = 24,3 %).\n• Pourquoi 24,3 % < 26,7 % : ce trimestre, la marketplace (16 %) pèse 52,5 % du CA.\n• Annoncer le devoir à déposer : refaire ce TCD sur l’année (taux au total attendu : 25,3 %).\n• Transition : « Atelier 4 : du constat à la preuve. »",
         "diffusion": "seance",
         "seuil": null,
@@ -15845,6 +16245,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         },
         "notes": "• 3 min de travail sur les questions 1 à 3.\n• Pièges : Q1 45,5 % (part du CA, pas de la marge) ; Q2 −86 000 € (écart de CA, pas de marge) ; Q3 « c’est prouvé ».\n• Chiffre absent de l’écran : la marketplace apporte +26 560 € de marge (83 680 − 57 120) ; c’est l’argument contre « arrêter la marketplace ».\n• Contrôle par canal : −30 960 + 5 600 + 26 560 = +1 200 €, la hausse de marge du tableau de bord.\n• Transition : « Deux questions de plus, pour rédiger le dossier. »",
         "diffusion": "seance",
@@ -16004,6 +16408,10 @@
           ]
         },
         "renvoi": "B2-01-A5-05-TCD",
+        "partie": {
+          "rang": 5,
+          "total": 6
+        },
         "notes": "• 2 min seul, puis 1 min avec le voisin (le pupitre numérote ces questions 1 et 2).\n• Phrase du dossier (Q4) : pièges « recule de 2,3 % » (des points) et « la rentabilité progresse » (un montant ne dit rien d’un taux).\n• TCD (Q5) : piège 26,7 %, la moyenne simple qui met les trois canaux à égalité.\n• Faire relire la phrase retenue à voix haute : c’est celle du dossier.\n• Transition : « Quel contrôle pour chaque anomalie du dossier ? »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -16162,6 +16570,10 @@
           }
         },
         "resoluPar": ["B2-01-A5-07-CORRECTION"],
+        "partie": {
+          "rang": 5,
+          "total": 6
+        },
         "notes": "• Binômes, 5 min de tri (annoncer la dernière minute), puis écran de correction.\n• Cartes à risque : « factures de mars » et « compensation de février » (preuve par la pièce, pas recalcul) ; « détourne nos clients » (seule une donnée par client tranche).\n• Relance : « Ce contrôle permet-il de trancher, ou seulement de soupçonner ? »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -16331,6 +16743,10 @@
           }
         },
         "ecranCorrige": "B2-01-A5-07-CONTROLE-DISCRIMINANT",
+        "partie": {
+          "rang": 5,
+          "total": 6
+        },
         "notes": "• Commencer par « factures », « compensation » et « détourne nos clients ».\n• Point clé : un total qui concorde ne prouve pas chaque ligne (+100 € et −100 € se compensent) ; un indice oriente, une pièce tranche.\n• Transition : « Rédigez votre recommandation. »",
         "diffusion": "seance",
         "seuil": null,
@@ -16394,6 +16810,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 5,
+          "total": 6
+        },
         "notes": "• 1 min de lecture silencieuse, sans commentaire.\n• Relance : « Si la marketplace double à taux constant, combien de marge en plus ? » (+83 680 €, face à 40 000 € investis).\n• « Et le taux global ? » (≈ 22,4 % : le taux baisse encore, la marge en euros monte).\n• Transition : « À vous de recommander, en trois phrases. »",
         "diffusion": "seance",
         "seuil": null,
@@ -16424,6 +16844,10 @@
           }
         },
         "renvoi": "B2-01-A5-08-DOSSIER-COMITE",
+        "partie": {
+          "rang": 5,
+          "total": 6
+        },
         "notes": "• 3 min d’écriture, révélation, 1 min d’échange.\n• Piège : recommander d’arrêter la marketplace parce qu’elle fait baisser le taux ; elle apporte +26 560 € de marge.\n• Exiger un chiffre ou une pièce dans chaque phrase ; la décision porte sur la marge en euros, pas sur le CA.\n• Transition : jalon 5.",
         "diffusion": "seance",
         "seuil": null,
@@ -16490,6 +16914,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 5,
+          "total": 6
+        },
         "notes": "• Si plus de 30 % « Perdu » : refaire au tableau l’étape « Taux global 2024 » de A5-03 (poids × taux).\n• Transition : « Jeudi, 13 h 30. Avant d’entrer, un détour par Venise. »",
         "diffusion": "seance",
         "seuil": null,
@@ -16535,6 +16963,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 6,
+          "total": 6
         },
         "notes": "• Écrire au tableau (10a + b) − (10b + a) = 9 × (a − b), avec 1 263 saisi 1 623 : écart de 360 = 9 × 40.\n• Relances : « Que prouve un total juste ? » (une cohérence, pas l’exactitude de chaque ligne) ; « 360 ÷ 9 = 40 : où est l’inversion ? » (centaines et dizaines).\n• Transition : « Quatre vérifications ouvrent la salle du comité. »",
         "diffusion": "seance",
@@ -16596,6 +17028,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 6,
+          "total": 6
         },
         "notes": "• Lancer ; indices disponibles après 60 s. À 7 min, projeter l’énigme la moins résolue.\n• Pièges : E1 26,7 % (moyenne simple) ; E2 −10,7 (en %, pas en points) ; E3 1 032,57 € (÷ 1,02, taux additionnés).\n• E3 : le prix du 1ᵉʳ janvier 2026 est celui du 31 décembre 2025 : 20,70 €/m² × 50 m² = 1 035,00 € ; contrôle 1 035 × 1,06 × 0,96 = 1 053,22.\n• E4 : l’écart de 90 € vient de F004 (12 430 saisi pour 12 340 : inversion, 90 = 9 × 10). TVA = 48 705 × 0,20 = 9 741 €, pas 9 759 € (base du grand livre).\n• S’attarder sur l’énigme la moins résolue (pupitre).\n• Faire relier chaque énigme à son acte : E1 la moyenne pondérée (A5-03), E2 les points (A2-06), E3 le 20,70 €/m² de la tâche de tableur 2 (A4-05), E4 l’inversion de Pacioli (A6-01).\n• Transition : « Un dernier rappel, de mémoire. »",
         "diffusion": "seance",
@@ -16698,6 +17134,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 6,
+          "total": 6
         },
         "notes": "• 2 min 30 individuelles, puis projeter la carte de maîtrise.\n• Tous reçoivent les deux questions obligatoires (compensation, multiple de 9), en plus de leurs points faibles.\n• Annoncer que les concepts restés en boîte 1 pour plus de 30 % de la classe ouvriront B2-02.\n• Correction de « +1 point » : +25 % en valeur relative.",
         "diffusion": "seance",
@@ -17213,6 +17653,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 6,
+          "total": 6
+        },
         "notes": "• Montrer les cartes « Une ligne = une observation » et « SIERREUR ».\n• Rappeler le devoir : refaire le TCD du 3ᵉ trimestre sur l’année ; les liens Excel et LibreOffice de l’écran montrent la manipulation.\n• Transition : « La fiche mémo, pour finir. »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -17318,6 +17762,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 6,
+          "total": 6
+        },
         "notes": "• Relance : « Quelle carte pour \"le taux global baisse alors que chaque taux est stable\" ? » (moyenne pondérée).",
         "diffusion": "seance",
         "seuil": null,
@@ -17356,7 +17804,11 @@
         "titre": "Diagnostic : le prix d’une réparation",
         "duree": 3,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A1-02-ACCROCHE",
@@ -17386,6 +17838,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -17394,7 +17850,11 @@
         "titre": "Votre mission chez Atelier Rivage",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A1-07-PLAN",
@@ -17465,6 +17925,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -17550,6 +18014,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -17558,7 +18026,11 @@
         "titre": "Que dit chaque chiffre du tableau de bord ?",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A1-05-CORRECTION",
@@ -17567,7 +18039,11 @@
         "duree": 1,
         "interactif": false,
         "donnees": {},
-        "ecranCorrige": "B2-01-A1-05-ANATOMIE"
+        "ecranCorrige": "B2-01-A1-05-ANATOMIE",
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A1-06-FICHE-INDICATEUR",
@@ -17631,6 +18107,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -17639,7 +18119,11 @@
         "titre": "La question d’Hélène, en chiffres",
         "duree": 3,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A1-09-DIAPOSITIVE",
@@ -17681,6 +18165,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 6
         }
       },
       {
@@ -17689,7 +18177,11 @@
         "titre": "Audit de la diapositive",
         "duree": 3,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A1-11-JALON-1",
@@ -17697,7 +18189,11 @@
         "titre": "Jalon 1 : où en êtes-vous ?",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-01-PLAYFAIR",
@@ -17737,6 +18233,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         }
       },
       {
@@ -17827,6 +18327,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 6
         }
       },
       {
@@ -17835,7 +18339,11 @@
         "titre": "Atelier 1 — Lire, rapporter, estimer",
         "duree": 7,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-03-ATELIER-1-SUITE",
@@ -17843,7 +18351,11 @@
         "titre": "Atelier 1 — Lire, rapporter, estimer (suite)",
         "duree": 7,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-05-ECRITURES",
@@ -17851,7 +18363,11 @@
         "titre": "Cinq écritures, cinq questions",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-06-POINTS",
@@ -17859,7 +18375,11 @@
         "titre": "Points ou pourcentage : la phrase du comité",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-07-JEU-COMPARABLE",
@@ -17867,7 +18387,11 @@
         "titre": "Mini-jeu : comparable ou pas ?",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-07-CORRECTION",
@@ -17876,7 +18400,11 @@
         "duree": 1,
         "interactif": false,
         "donnees": {},
-        "ecranCorrige": "B2-01-A2-07-JEU-COMPARABLE"
+        "ecranCorrige": "B2-01-A2-07-JEU-COMPARABLE",
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A2-08-JALON-2",
@@ -17884,7 +18412,11 @@
         "titre": "Jalon 2 : où en êtes-vous ?",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-01-VOTE-HAUSSE-BAISSE",
@@ -17892,7 +18424,11 @@
         "titre": "Vote : +10 %, puis −10 %",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-02-MACHINE-COEFFICIENTS",
@@ -17900,7 +18436,11 @@
         "titre": "La machine à coefficients",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-03-PRIX-SAC",
@@ -17908,7 +18448,11 @@
         "titre": "Le sac étanche : prix et marge",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-04-FIL-TECHNIQUE",
@@ -17916,7 +18460,11 @@
         "titre": "Le fil technique : choisir l’opération inverse",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-05-INFLATION-RYTHME",
@@ -17965,6 +18513,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 6
         }
       },
       {
@@ -17973,7 +18525,11 @@
         "titre": "Le loyer de l’atelier : lire un indice et un rythme",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-07-ATELIER-2",
@@ -17981,7 +18537,11 @@
         "titre": "Atelier 2 — Rythme, niveau, indice",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-07-ATELIER-2-SUITE",
@@ -17989,7 +18549,11 @@
         "titre": "Atelier 2 — Rythme, niveau, indice (suite)",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-08-INDICE-PRIX",
@@ -17997,7 +18561,11 @@
         "titre": "Rythme et niveau : l’indice des prix depuis 2019",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-09-NOTE-CONJONCTURE",
@@ -18005,7 +18573,11 @@
         "titre": "Note de conjoncture pour Hélène",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A3-10-JALON-3",
@@ -18013,7 +18585,11 @@
         "titre": "Jalon 3 : où en êtes-vous ?",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A4-01-CAPSULE",
@@ -18053,6 +18629,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 6
         }
       },
       {
@@ -18061,7 +18641,11 @@
         "titre": "Tâche de tableur 1 — Tableau de bord par canal",
         "duree": 13,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A4-03-ATELIER-3",
@@ -18069,7 +18653,11 @@
         "titre": "Atelier 3 — Habiller le graphique du comité",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A4-03-ATELIER-3-SUITE",
@@ -18077,7 +18665,11 @@
         "titre": "Atelier 3 — Habiller le graphique du comité (suite)",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A4-04-CA-TRIMESTRIEL",
@@ -18085,7 +18677,11 @@
         "titre": "Le graphique retenu pour le dossier du comité",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A4-05-INDICE-TOILE",
@@ -18093,7 +18689,11 @@
         "titre": "Tâche de tableur 2 — Prix et indice de la toile",
         "duree": 11,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A4-06-JALON-4",
@@ -18101,7 +18701,11 @@
         "titre": "Jalon 4 : où en êtes-vous ?",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-01-NIGHTINGALE",
@@ -18139,6 +18743,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 6
         }
       },
       {
@@ -18147,7 +18755,11 @@
         "titre": "Prouver l’effet de répartition",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-02-VOTE-PARADOXE",
@@ -18155,7 +18767,11 @@
         "titre": "Vote : le paradoxe du taux global",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-04-SIMULATEUR-MIX",
@@ -18163,7 +18779,11 @@
         "titre": "Simulateur : la part de la marketplace",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-05-TCD",
@@ -18171,7 +18791,11 @@
         "titre": "Tableau croisé dynamique : deux totaux de taux",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-06-ATELIER-4",
@@ -18179,7 +18803,11 @@
         "titre": "Atelier 4 — Du constat à la preuve",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-06-ATELIER-4-SUITE",
@@ -18187,7 +18815,11 @@
         "titre": "Atelier 4 — Du constat à la preuve (suite)",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-07-CONTROLE-DISCRIMINANT",
@@ -18195,7 +18827,11 @@
         "titre": "Quel contrôle pour chaque anomalie ?",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-07-CORRECTION",
@@ -18204,7 +18840,11 @@
         "duree": 1,
         "interactif": false,
         "donnees": {},
-        "ecranCorrige": "B2-01-A5-07-CONTROLE-DISCRIMINANT"
+        "ecranCorrige": "B2-01-A5-07-CONTROLE-DISCRIMINANT",
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-08-DOSSIER-COMITE",
@@ -18212,7 +18852,11 @@
         "titre": "Le dossier du comité en une page",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-08-RECOMMANDATION",
@@ -18220,7 +18864,11 @@
         "titre": "Votre recommandation au comité",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A5-09-JALON-5",
@@ -18228,7 +18876,11 @@
         "titre": "Jalon 5 : où en êtes-vous ?",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A6-01-PACIOLI",
@@ -18236,7 +18888,11 @@
         "titre": "1494 : Pacioli et la méthode du contrôle",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 6,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A6-02-COFFRE",
@@ -18244,7 +18900,11 @@
         "titre": "Le coffre du comité",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 6,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A6-05-RAPPEL",
@@ -18252,7 +18912,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 3,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 6,
+          "total": 6
+        }
       },
       {
         "id": "B2-01-A6-07-BOITE-A-OUTILS",
@@ -18340,6 +19004,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 6,
+          "total": 6
         }
       },
       {
@@ -18348,7 +19016,11 @@
         "titre": "Fiche mémo : quelle méthode pour quelle question ?",
         "duree": 2,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 6,
+          "total": 6
+        }
       }
     ]
   }

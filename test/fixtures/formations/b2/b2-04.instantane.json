@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "990a0c23c1b942980ff9021ee4866599b7b880d30ed3773ad40cf8f2f08f4b29",
+  "empreinte": "472b90230e891acf40f79a39fda4f54a50491680392b020256a40cd5e4a47aec",
   "sujet": {
     "id": "b2-04-suites",
     "titre": "Suites : modéliser une évolution régulière",
@@ -50,6 +50,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -80,6 +84,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -117,6 +125,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -179,6 +191,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -264,6 +280,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -308,6 +328,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -336,6 +360,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -393,6 +421,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -421,6 +453,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -470,6 +506,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -523,6 +563,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -615,7 +659,11 @@
             }
           ]
         },
-        "renvoi": "B2-04-A1-05-HISTORIQUE"
+        "renvoi": "B2-04-A1-05-HISTORIQUE",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A1-11-TABLEUR-ARITHMETIQUE",
@@ -737,6 +785,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -757,6 +809,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -791,7 +847,11 @@
             }
           }
         },
-        "renvoi": "B2-04-A1-05-HISTORIQUE"
+        "renvoi": "B2-04-A1-05-HISTORIQUE",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A2-02-ILLUSTRATION-LIVRET",
@@ -819,6 +879,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -876,6 +940,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -929,6 +997,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1021,7 +1093,11 @@
             }
           ]
         },
-        "renvoi": "B2-04-A1-05-HISTORIQUE"
+        "renvoi": "B2-04-A1-05-HISTORIQUE",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A2-06-TABLEUR-GEOMETRIQUE",
@@ -1168,6 +1244,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1188,6 +1268,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1236,6 +1320,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1273,6 +1361,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1352,6 +1444,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1408,6 +1504,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1436,6 +1536,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1482,6 +1586,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1535,6 +1643,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1670,6 +1782,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1762,7 +1878,11 @@
             }
           ]
         },
-        "renvoi": "B2-04-A3-01-GRAPHIQUE"
+        "renvoi": "B2-04-A3-01-GRAPHIQUE",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A3-09-JALON",
@@ -1782,6 +1902,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1847,6 +1971,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -2005,7 +2133,11 @@
             }
           }
         },
-        "renvoi": "B2-04-A4-01-SITUATION-BOUTIQUE"
+        "renvoi": "B2-04-A4-01-SITUATION-BOUTIQUE",
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A4-03-COFFRE-BOUTIQUE",
@@ -2059,7 +2191,11 @@
             }
           }
         },
-        "renvoi": "B2-04-A4-01-SITUATION-BOUTIQUE"
+        "renvoi": "B2-04-A4-01-SITUATION-BOUTIQUE",
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A4-04-RAPPEL",
@@ -2085,6 +2221,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -2167,6 +2307,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]
@@ -2220,6 +2364,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Avant de lancer : vérifier au pupitre que tous les postes ont rejoint la séance.\n• Annoncer « seule la participation compte ». Chacun répond sans calculatrice.\n• Piège : prendre le taux (0,06) pour le coefficient ; tout l’acte 2 repose sur cette distinction.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « Par 1,06 » : le coefficient multiplicateur 1 + 6 ÷ 100.",
         "diffusion": "seance",
@@ -2289,6 +2437,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Rappeler en une phrase le B2-03 : Atelier Rivage a contrôlé ses factures ; Hélène prépare maintenant un dossier de prêt.\n• Annoncer le plan : un rappel rapide des trois premiers cours, puis trois notions, chacune en trois temps (réfléchir, comprendre, s’exercer), et une mini-situation.\n• Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2332,6 +2484,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Dire où chaque acquis resservira : la pente dans l’hypothèse A, la négation dans la boucle « Tant que ».",
         "diffusion": "seance",
@@ -2454,6 +2610,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 2 min : lire la dernière ligne de chaque colonne, c’est le fil du cours.\n• Question : « Lequel de ces trois acquis servira à écrire + 6 % par an ? » Le coefficient multiplicateur.\n• Ne pas refaire les trois cours : renvoyer à leurs fiches mémo.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2546,6 +2706,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire comparer les deux dernières colonnes : ni les hausses en k€ ni les hausses en % ne sont constantes ; un modèle simplifie la réalité.\n• Relier aux rappels : la pente 43,9 donnera l’hypothèse A, le taux moyen donnera l’hypothèse B.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2597,6 +2761,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : trop optimiste, la banque finance un atelier que les ventes ne rempliront pas ; trop prudent, le prêt est refusé.\n• Question 1 : faire dire « on ajoute toujours le même montant ».\n• Question 2 : faire dire que 6 % d’un chiffre d’affaires qui grossit représentent de plus en plus de k€.\n• Question 3 : faire émerger l’idée d’avancer année après année jusqu’au seuil ; c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2631,6 +2799,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Avant de lire : « Pour 2035, faut-il calculer les dix loyers ? » Laisser venir « dix fois 15 € ».",
         "diffusion": "catalogue",
@@ -2696,6 +2868,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : A comme Arithmétique, A comme Ajouter.\n• Insister sur le rang 0 : c’est l’année de départ, pas la première année du plan.\n• Lien au dossier : « L’hypothèse de Marc, est-ce une suite arithmétique ? De quelle raison ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2730,6 +2906,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Préciser : même forme que la droite d’ajustement du B2-02 (pente ≈ 44), mais pas la même droite : l’hypothèse A part de 826 k€.",
         "diffusion": "catalogue",
@@ -2786,6 +2966,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Relier au vote de rappel : la pente 43,9 de la droite du B2-02 est la raison, arrondie à 44.\n• Faire taper la formule sans $ sur un poste volontaire, puis la recopier : la colonne se bloque, l’erreur fixe la règle.",
         "diffusion": "catalogue",
@@ -2846,6 +3030,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• S’arrêter sur le rang 0 (étape 3) et sur la conversion du rang en année (étape 4).\n• Transition : « À vous, sur l’hypothèse de Marc : exercice 1. »",
         "diffusion": "seance",
@@ -2946,6 +3134,10 @@
           ]
         },
         "renvoi": "B2-04-A1-05-HISTORIQUE",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire u₀, la raison et ce que représente le rang 0 avant de calculer.\n• Pièges : un rang de trop ; u₀ et r échangés ; répondre par l’année quand on demande un nombre d’années.\n• Papier : exercice 1 du livret.\n• Transition : « Faisons calculer tout le plan par le tableur : exercice 2. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3189,6 +3381,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la formule de C3, puis ce qu’elle devient en C4 une fois recopiée.\n• Erreurs à chercher : la raison écrite en dur (44) ; F1 sans $ : la colonne reste bloquée à 870.\n• Papier : formule écrite sur la copie, puis les cinq valeurs calculées à la main.\n• Projeter la feuille d’un poste volontaire et relire la formule de C3, puis celle de C7.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3299,6 +3495,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la trace écrite A1-07 après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -3340,6 +3540,10 @@
           }
         },
         "renvoi": "B2-04-A1-05-HISTORIQUE",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Ne rien trancher : la trace écrite suivante répond.\n• Relance : « En 2027, les 6 % se calculent-ils sur 826 k€ ? »\n• Papier : cadre de réponse du livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -3381,6 +3585,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Le livret à 3 %, par combien multiplie-t-on chaque année ? » 1,03, pas 0,03. Faire faire u₁₀ à la calculatrice : repérer la touche puissance.",
         "diffusion": "catalogue",
@@ -3446,6 +3654,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• 3 min après l’illustration ; garder la réflexion précédente sous les yeux.\n• Faire répéter le moyen mnémotechnique : on multiplie par q, on n’additionne jamais les taux.\n• Question : « − 5 % par an : la raison est-elle négative ? » Non : 0,95, positive et plus petite que 1.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3505,6 +3717,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• S’arrêter sur la raison 0,95 (étape 1) et sur l’écart avec le calcul additif (étape 5).\n• Transition : « À vous, sur l’hypothèse de Samir : exercice 3. »",
         "diffusion": "seance",
@@ -3605,6 +3821,10 @@
           ]
         },
         "renvoi": "B2-04-A1-05-HISTORIQUE",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire v₀ et la raison, puis poser le calcul de v₃ sans l’effectuer.\n• Pièges : raison 0,06 ; taux ajoutés (3 × 6 % = 18 %) ; un rang de trop.\n• Papier : exercice 3 du livret.\n• Transition : « Mettons les deux hypothèses côte à côte au tableur : exercice 4. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3873,6 +4093,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la formule de D3, puis ce qu’elle devient en D4 une fois recopiée.\n• Erreurs à chercher : =D2*$G$2 (le taux seul) ; G2 sans $ ; G1 sans $ : la colonne C reste bloquée à 870,06 à partir de C4 ; le taux écrit en dur.\n• Papier : les trois formules écrites sur la copie, puis les valeurs de 2026 et 2030 à la calculatrice.\n• Projeter la feuille d’un poste volontaire ; faire lire la colonne des écarts de haut en bas.\n• Transition : jalon 2.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4117,6 +4341,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la trace écrite A2-02 sur la raison et le taux.",
         "diffusion": "seance",
         "seuil": null,
@@ -4172,6 +4400,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• 2 min : faire décrire les deux courbes avant de lire la légende.\n• Question : « Laquelle est une droite ? Pourquoi ? » L’hypothèse A : on ajoute toujours le même montant.\n• Signaler l’axe tronqué (B2-01) : l’écart paraît plus grand qu’il ne l’est.\n• Transition : « Aucune n’atteint 1 200 k€ en 2030. Comment savoir quand ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4215,6 +4447,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Correction de « Sur 220 » : la première valeur qui n’est plus inférieure à 200.\n• Correction de « Cinq nombres » : un par année, de 2026 à 2030.",
         "diffusion": "seance",
@@ -4354,6 +4590,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Dérouler la tirelire au tableau, une ligne par passage : c’est le geste de l’exercice 5.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4417,6 +4657,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : « Tant que » veut dire « pas encore atteint ».\n• Relier au rappel du B2-03 : la condition de la boucle est la négation de l’objectif.\n• Question : « Que se passe-t-il si l’on écrit Tant que u ≥ 200 ? » La boucle ne démarre pas.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4451,6 +4695,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Question : « De 2026 à 2028 inclus, combien de loyers ? » Trois, pas deux.",
         "diffusion": "catalogue",
@@ -4504,6 +4752,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Insister : un terme est la valeur d’une année, une somme est un total sur plusieurs années.",
         "diffusion": "catalogue",
@@ -4564,6 +4816,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• S’arrêter sur la condition inversée (étape 1) et sur le nombre de termes (étape 4).\n• Transition : « À vous : déroulez l’algorithme de l’hypothèse A, exercice 5. »",
         "diffusion": "seance",
@@ -4706,6 +4962,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Réflexion : lire l’algorithme à voix basse et dire ce qu’il cherche.\n• Pièges : écrire le u d’avant le calcul ; répondre V au dernier passage.\n• Papier : tableau du livret, V ou F à entourer dans la dernière colonne.\n• Projeter le tableau juste, ligne par ligne ; faire dire ce qu’affiche l’algorithme.\n• Transition : « Même question pour le seuil de la banque : exercice 6. »",
         "diffusion": "seance",
@@ -4941,6 +5201,10 @@
           ]
         },
         "renvoi": "B2-04-A3-01-GRAPHIQUE",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire la condition de la boucle, puis la liste des années du cumul, sans rien calculer.\n• Pièges : s’arrêter un terme trop tôt ; l’année à la place du nombre d’années ; le terme de 2030 pris pour le cumul ; 2025 compté en trop.\n• Papier : exercice 6 du livret.\n• Conclure pour Hélène : 2032 avec l’hypothèse B, 2034 avec l’hypothèse A ; deux ans d’écart sur le second atelier.\n• Transition : « Faisons le point : seuils et cumuls. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -5086,6 +5350,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -5157,6 +5425,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Mini-situation de 33 min (tableur 16, coffre 14, lecture 3), calculatrice, poste individuel ; barème sur 10 : tableur 3, énigmes 2, 2, 1,5 et 1,5.\n• Papier : la situation est en tête de la partie 4 du livret.",
         "diffusion": "catalogue",
@@ -5323,6 +5595,10 @@
           }
         },
         "renvoi": "B2-04-A4-01-SITUATION-BOUTIQUE",
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "• Réflexion : chacun écrit sur papier la nature de la suite, sa raison, puis les trois formules à saisir.\n• Erreurs à chercher : le taux seul à la place de 1 + taux ; F1 ou H1 sans $ ; « Oui » sans guillemets ; la plage du cumul décalée d’une ligne.\n• Papier : formules écrites sur la copie, valeurs calculées à la calculatrice .\n• Projeter la feuille d’un poste volontaire et relire chaque formule.\n• Transition : « Avec cette feuille, ouvrez le coffre de la mini-situation. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -5610,6 +5886,10 @@
           }
         },
         "renvoi": "B2-04-A4-01-SITUATION-BOUTIQUE",
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "• Réflexion : relire le dossier et noter, pour chaque question, s’il s’agit d’un terme, d’un rang ou d’une somme.\n• Indices disponibles après 60 s. À 8 min, projeter l’énigme la moins résolue.\n• Papier : quatre questions rédigées du livret, sans code de coffre.\n• Dévoiler énigme par énigme, en s’attardant sur la moins résolue (pupitre).\n• Finir sur la décision d’Hélène : l’embauche se prépare pour 2031.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -5706,6 +5986,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Correction de « Géométrique » : chaque terme est le précédent multiplié par 1,1.\n• Correction de « q = 0,80 » : 1 − 0,20.\n• Correction de « 1 040,40 € » : 1 000 × 1,02 × 1,02.\n• Correction de « À 2029 » : quatre années après 2025.\n• Correction de « Il affiche 2 » : u vaut alors 30.\n• Correction de « Sept termes » : 9 − 3 + 1.\n• Correction de « 36 k€ » : la somme des trois mois.\n• Correction de « Elle décroît » : chaque terme perd 3 %.",
         "diffusion": "seance",
@@ -6106,6 +6390,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -6138,7 +6426,11 @@
         "titre": "Rappel : augmenter de 6 %",
         "duree": 3,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A1-02-ACCROCHE",
@@ -6168,6 +6460,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6176,7 +6472,11 @@
         "titre": "Vote : deux rappels, séries statistiques et logique",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A1-04-ACQUIS",
@@ -6238,6 +6538,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6323,6 +6627,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6331,7 +6639,11 @@
         "titre": "Votre mission : le plan à cinq ans",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A1-07-ILLUSTRATION-LOYER",
@@ -6359,6 +6671,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6416,6 +6732,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6444,6 +6764,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6493,6 +6817,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -6501,7 +6829,11 @@
         "titre": "Exemple guidé : la production de voiles",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A1-10-ATELIER-ARITHMETIQUE",
@@ -6509,7 +6841,11 @@
         "titre": "Exercice 1 — L’hypothèse A, année par année",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A1-11-TABLEUR-ARITHMETIQUE",
@@ -6517,7 +6853,11 @@
         "titre": "Exercice 2 — L’hypothèse A au tableur",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A1-12-JALON",
@@ -6525,7 +6865,11 @@
         "titre": "Jalon 1 : suites arithmétiques",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A2-01-REFLEXION-TAUX",
@@ -6533,7 +6877,11 @@
         "titre": "Réfléchir : +6 % par an pendant cinq ans",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A2-02-ILLUSTRATION-LIVRET",
@@ -6561,6 +6909,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -6618,6 +6970,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -6626,7 +6982,11 @@
         "titre": "Exemple guidé : la consommation d’électricité",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A2-05-ATELIER-GEOMETRIQUE",
@@ -6634,7 +6994,11 @@
         "titre": "Exercice 3 — L’hypothèse B, année par année",
         "duree": 11,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A2-06-TABLEUR-GEOMETRIQUE",
@@ -6642,7 +7006,11 @@
         "titre": "Exercice 4 — Les deux hypothèses au tableur",
         "duree": 12,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A2-07-JALON",
@@ -6650,7 +7018,11 @@
         "titre": "Jalon 2 : suites géométriques",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A3-01-GRAPHIQUE",
@@ -6698,6 +7070,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6706,7 +7082,11 @@
         "titre": "Vote : s’arrêter et additionner",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A3-03-ILLUSTRATION-TIRELIRE",
@@ -6785,6 +7165,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6841,6 +7225,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6869,6 +7257,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6915,6 +7307,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -6923,7 +7319,11 @@
         "titre": "Exemple guidé : passer sous un seuil",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A3-06-TABLEAU-ALGORITHME",
@@ -6931,7 +7331,11 @@
         "titre": "Exercice 5 — Dérouler l’algorithme",
         "duree": 7,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A3-07-ATELIER-SEUIL",
@@ -6939,7 +7343,11 @@
         "titre": "Exercice 6 — Seuil et cumul des deux hypothèses",
         "duree": 11,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A3-09-JALON",
@@ -6947,7 +7355,11 @@
         "titre": "Jalon 3 : seuils et cumuls",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A4-01-SITUATION-BOUTIQUE",
@@ -7012,6 +7424,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -7020,7 +7436,11 @@
         "titre": "Question tableur (3 points sur 10) : le plan de la boutique",
         "duree": 16,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A4-03-COFFRE-BOUTIQUE",
@@ -7028,7 +7448,11 @@
         "titre": "Mini-situation : conclure le plan de la boutique",
         "duree": 14,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A4-04-RAPPEL",
@@ -7036,7 +7460,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B2-04-A4-05-FICHE-MEMO",
@@ -7118,6 +7546,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]

@@ -32,18 +32,22 @@ export function demandeDeCorrection(
     : demande;
 }
 
+export function questionCorrigee(
+  pilotage: Readonly<Record<string, PilotageEcran>>,
+  ecran: Ecran,
+  questionId: string,
+): boolean {
+  return explicationsRevelees(ecran, pilotage[ecran.id]).some(
+    (explication) => explication.reference === questionId,
+  );
+}
+
 export function assertQuestionNonCorrigee(
   pilotage: Readonly<Record<string, PilotageEcran>>,
   ecran: Ecran | undefined,
   questionId: string,
 ): void {
-  if (ecran === undefined) {
-    return;
-  }
-  const corrigee = explicationsRevelees(ecran, pilotage[ecran.id]).some(
-    (explication) => explication.reference === questionId,
-  );
-  if (corrigee) {
+  if (ecran !== undefined && questionCorrigee(pilotage, ecran, questionId)) {
     throw new PhaseFermeeError(ecran.id);
   }
 }

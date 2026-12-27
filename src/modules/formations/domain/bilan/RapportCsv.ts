@@ -17,11 +17,13 @@ const ENTETES = [
   'concept',
   'réponse',
   'correcte',
+  'second_essai',
   'confusion',
   'durée_ms',
   'horodatage',
 ];
 
+const REPRIS = 'repris au second essai';
 const CONCEPT_D_UNE_REPONSE_LIBRE = 'réponse libre';
 const QUESTION_D_UN_INCIDENT = 'incident';
 
@@ -31,19 +33,21 @@ export function rapportEnCsv(rapport: RapportSession): ClasseurTelecharge {
     return [
       ...participant.reponses.map((reponse) => [
         ...etudiant,
-        reponse.questionId,
+        reponse.enonce,
         reponse.concept,
         reponseDansLeCsv(reponse),
         reponse.correcte ? 'oui' : 'non',
+        reponse.repris ? REPRIS : '',
         reponse.libelleConfusion ?? '',
         String(reponse.dureeMs),
         '',
       ]),
       ...participant.reponsesLibres.map((libre) => [
         ...etudiant,
-        libre.activityId,
+        libre.enonce,
         CONCEPT_D_UNE_REPONSE_LIBRE,
         libre.reponse,
+        '',
         '',
         '',
         '',
@@ -54,6 +58,7 @@ export function rapportEnCsv(rapport: RapportSession): ClasseurTelecharge {
         QUESTION_D_UN_INCIDENT,
         incident.type,
         contexteDansLeCsv(incident.contexte),
+        '',
         '',
         '',
         '',

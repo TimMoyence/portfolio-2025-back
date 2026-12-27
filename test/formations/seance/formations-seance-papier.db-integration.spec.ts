@@ -131,8 +131,7 @@ describeDb('Seance du B2-02 en mode papier (db integration)', () => {
         etat: seance?.etat,
         participants: bilan.participants.length,
         synthese: banc.mailer.sendSyntheseFormateur.mock.calls.length,
-        copies: banc.mailer.sendCopieEtudiant.mock.calls.length,
-      }).toEqual({ etat: 'terminee', participants: 0, synthese: 1, copies: 0 });
+      }).toEqual({ etat: 'terminee', participants: 0, synthese: 1 });
       expect(JSON.stringify(bilan)).not.toContain('[object Object]');
     },
     DELAI_TEST_MS,

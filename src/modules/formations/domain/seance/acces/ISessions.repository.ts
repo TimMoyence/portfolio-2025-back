@@ -16,6 +16,7 @@ export interface SessionRecord {
   pilotageEcrans: Readonly<Record<string, PilotageEcran>>;
   revision: number;
   capacite: number;
+  dernierEcranServi: boolean;
   bareme: Bareme;
   ouverteLe: Date;
   fermeeLe: Date | null;
@@ -50,6 +51,7 @@ export interface UpdateSessionInput {
   intervalleLibre?: FreeRange | null;
   pilotageEcrans?: Readonly<Record<string, PilotageEcran>>;
   fermeeLe?: Date | null;
+  dernierEcranServi?: boolean;
 }
 
 export interface ISessionsRepository {

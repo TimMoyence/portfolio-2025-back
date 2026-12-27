@@ -21,6 +21,8 @@ import type {
   ISessionsRepository,
   SessionRecord,
 } from '../../../domain/seance/acces/ISessions.repository';
+import { bilanDuFormateur } from '../../../domain/bilan/bilan-du-formateur';
+import { enoncesDe } from '../../../domain/cours/diffusion/Enonces';
 import { rapportEnCsv } from '../../../domain/bilan/RapportCsv';
 import { REGLE_DE_NOTATION } from '../../../domain/notation/RegleDeNotation';
 import { agregerResultats } from '../../../domain/bilan/ResultatsSeance';
@@ -124,6 +126,10 @@ export class GetSessionResultsUseCase {
       participants: participantsListe,
       resultats: {
         ...rapport,
+        bilan: bilanDuFormateur(
+          resultats.questions,
+          enoncesDe(cours, session.bareme.graineReference),
+        ),
         resultats,
         statistiques: calculerStatistiquesSeance(
           rapport.participants,

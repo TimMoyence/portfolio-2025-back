@@ -36,7 +36,7 @@ import { installerSecretDeJalons } from '../../../../../test/helpers/formations/
 import { verifierSeanceIntrouvable } from '../../../../../test/helpers/formations/seance/gardes-de-seance';
 import type { Cours } from '../../domain/contrats/cours';
 import type { PilotageEcran } from '../../domain/contrats/pilotage';
-import { libelleLisible } from '../../domain/cours/banque/confusions';
+import { phraseEtudiante } from '../../domain/cours/banque/confusions';
 import { cleDeJalon } from '../../domain/cours/diffusion/CleDeJalon';
 import type { SessionState } from '../../domain/seance/etat/SessionState';
 import { TENTATIVES_MAX_PAR_ENIGME } from '../../domain/cours/defis/Enigmes';
@@ -340,7 +340,7 @@ describe('LireEtatParticipantUseCase', () => {
     const RETENU = { correcte: null, libelleConfusion: null };
     const SERVI = {
       correcte: false,
-      libelleConfusion: libelleLisible(CONFUSION),
+      libelleConfusion: phraseEtudiante(CONFUSION),
     };
 
     const verdictLu = async (

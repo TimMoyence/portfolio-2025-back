@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { LessThan, Repository, type FindOptionsOrder } from 'typeorm';
+import { IsNull, LessThan, Repository, type FindOptionsOrder } from 'typeorm';
 import {
   AnswerAlreadySubmittedError,
   ReponseIntrouvableError,
@@ -9,6 +9,7 @@ import type {
   AnswerRecord,
   CreateAnswerInput,
   IAnswersRepository,
+  SecondEssai,
 } from '../../domain/reponses/IAnswers.repository';
 import { DepotEnDomaine } from '../../../../common/infrastructure/typeorm/depots/DepotEnDomaine';
 import { aAffecte } from '../../../../common/infrastructure/typeorm/depots/lignes-affectees';
@@ -66,7 +67,11 @@ export class AnswersRepositoryTypeORM
         questionId: input.questionId,
         soumissions: LessThan(soumissionsMax),
       },
-      { ...correctionDe(input), soumissions: () => 'soumissions + 1' },
+      {
+        ...correctionDe(input),
+        soumissions: () => 'soumissions + 1',
+        confusionReprise: () => 'COALESCE(misconception, confusion_reprise)',
+      },
     );
     if (aAffecte(resultat)) {
       return true;
@@ -82,6 +87,30 @@ export class AnswersRepositoryTypeORM
       where: { participantId, questionId },
     });
     return total > 0;
+  }
+
+  async garderSecondEssai(
+    participantId: string,
+    questionId: string,
+    secondEssai: SecondEssai,
+  ): Promise<boolean> {
+    return aAffecte(
+      await this.repo.update(
+        { participantId, questionId, correcte: false, secondEssai: IsNull() },
+        { secondEssai },
+      ),
+    );
+  }
+
+  async garderConfusionReprise(
+    participantId: string,
+    questionId: string,
+    confusion: string,
+  ): Promise<void> {
+    await this.repo.update(
+      { participantId, questionId, confusionReprise: IsNull() },
+      { confusionReprise: confusion },
+    );
   }
 
   listBySession(sessionId: string): Promise<readonly AnswerRecord[]> {
@@ -113,6 +142,9 @@ export class AnswersRepositoryTypeORM
       details: entity.details,
       dureeMs: entity.dureeMs,
       soumisLe: entity.soumisLe,
+      secondEssai: entity.secondEssai ?? null,
+      soumissions: entity.soumissions,
+      confusionReprise: entity.confusionReprise ?? null,
     };
   }
 }

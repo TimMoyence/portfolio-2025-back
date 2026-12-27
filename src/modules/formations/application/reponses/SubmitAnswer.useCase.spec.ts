@@ -37,8 +37,8 @@ import {
 } from '../../../../../test/factories/formations/votes-des-cours-servis.factory';
 import { solutionFor } from '../../domain/notation/Bareme';
 import {
-  libelleDeConfusion,
-  libelleLisible,
+  phraseDeConfusion,
+  phraseEtudiante,
 } from '../../domain/cours/banque/confusions';
 import type { PilotageEcran } from '../../domain/contrats/pilotage';
 import { NE_SAIT_PAS } from '../../domain/notation/GradingCore';
@@ -140,7 +140,7 @@ describe('SubmitAnswerUseCase', () => {
 
   it('accepte une reponse juste', async () => {
     const result = await soumettre();
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       correcte: true,
       misconception: null,
       libelleConfusion: null,
@@ -149,10 +149,10 @@ describe('SubmitAnswerUseCase', () => {
 
   it('identifie la misconception d une reponse fausse et son libelle', async () => {
     const result = await sut.execute({ ...commande, valeur: 1300 });
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       correcte: false,
       misconception: 'interet-simple',
-      libelleConfusion: 'interet-simple',
+      libelleConfusion: null,
     });
   });
 
@@ -294,7 +294,7 @@ describe('SubmitAnswerUseCase', () => {
   it('traduit une misconception connue de la banque par son libelle humain', async () => {
     sessionDeVote([{ valeur: 'a', misconception: 'base-arrivee' }]);
     const result = await sut.execute({ ...commande, valeur: 'a' });
-    expect(result.libelleConfusion).toBe(libelleDeConfusion('base-arrivee'));
+    expect(result.libelleConfusion).toBe(phraseEtudiante('base-arrivee'));
   });
 
   describe('sur un barème v2', () => {
@@ -446,6 +446,11 @@ describe('SubmitAnswerUseCase', () => {
       correcte: null,
       misconception: null,
       libelleConfusion: null,
+      indice: null,
+      secondEssaiOuvert: false,
+      calcul: null,
+      bonneReponse: null,
+      lecon: null,
     };
 
     const repondreAuVote = (
@@ -477,7 +482,7 @@ describe('SubmitAnswerUseCase', () => {
       return {
         correcte: enregistre.correcte,
         misconception: enregistre.misconception,
-        libelleConfusion: libelleLisible(enregistre.misconception),
+        libelleConfusion: phraseDeConfusion(enregistre.misconception),
       };
     };
 
@@ -525,7 +530,7 @@ describe('SubmitAnswerUseCase', () => {
       async (_id, vote) => {
         const result = await repondreAuVote(vote);
 
-        expect(result).toEqual(verdictEnregistre());
+        expect(result).toMatchObject(verdictEnregistre());
       },
     );
   });

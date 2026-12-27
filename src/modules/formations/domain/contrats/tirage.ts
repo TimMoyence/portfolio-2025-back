@@ -30,6 +30,7 @@ export interface EcranPublic extends EcranPublicActuel {
   readonly cadrageDuRenvoi?: CadrageDuRenvoi;
   readonly pieceJointe?: PieceJointeServie;
   readonly ecranCorrige?: string;
+  readonly partie?: { readonly rang: number; readonly total: number };
   readonly resoluPar?: readonly string[];
   readonly correction?: CorrectionServie;
 }

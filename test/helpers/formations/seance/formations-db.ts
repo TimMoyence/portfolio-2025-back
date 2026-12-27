@@ -33,6 +33,8 @@ import { RetireLaDerniereVueDeLaMaitrise1792576513090 } from '../../../../src/mi
 import { RetireLeStatutEtLesStrategiesDesReponsesLibres1792576513091 } from '../../../../src/migrations/1792576513091-RetireLeStatutEtLesStrategiesDesReponsesLibres';
 import { RetireLesScoresDeSeance1792660808302 } from '../../../../src/migrations/1792660808302-RetireLesScoresDeSeance';
 import { VideLesSeancesEtLesVersionsDeCours1793097907840 } from '../../../../src/migrations/1793097907840-VideLesSeancesEtLesVersionsDeCours';
+import { GardeLeSecondEssai1798382186952 } from '../../../../src/migrations/1798382186952-GardeLeSecondEssai';
+import { GardeLeDernierEcranServi1798384088253 } from '../../../../src/migrations/1798384088253-GardeLeDernierEcranServi';
 import {
   SynchroniserCoursUseCase,
   type IssueDeSynchronisation,
@@ -127,6 +129,8 @@ const FORMATION_MIGRATIONS = [
   RetireLeStatutEtLesStrategiesDesReponsesLibres1792576513091,
   RetireLesScoresDeSeance1792660808302,
   VideLesSeancesEtLesVersionsDeCours1793097907840,
+  GardeLeSecondEssai1798382186952,
+  GardeLeDernierEcranServi1798384088253,
 ];
 
 export const TABLES_DE_SEANCE = [

@@ -1,9 +1,8 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import type {
   IFormationMailer,
-  RapportSession,
+  SyntheseDeSeance,
 } from '../../../domain/bilan/IFormationMailer.port';
-import type { ParticipantRecord } from '../../../domain/participants/IParticipants.repository';
 import type { ISessionStateCache } from '../../../domain/seance/etat/ISessionStateCache.port';
 import type { ISessionsRepository } from '../../../domain/seance/acces/ISessions.repository';
 import {
@@ -43,13 +42,12 @@ export class CloseSessionUseCase {
 
     this.cache.drop(sessionId, misAJour.revision);
 
-    const bilan = await this.results.bilanDe(misAJour);
+    const { resultats } = await this.results.bilanDe(misAJour);
 
     this.envoyerSynthese(
       this.resolveDestinataireFormateur(destinataireFormateur),
-      bilan.resultats,
+      resultats,
     );
-    this.envoyerCopies(bilan.participants, bilan.resultats);
   }
 
   /**
@@ -69,32 +67,14 @@ export class CloseSessionUseCase {
     );
   }
 
-  private envoyerSynthese(destinataire: string, rapport: RapportSession): void {
+  private envoyerSynthese(
+    destinataire: string,
+    rapport: SyntheseDeSeance,
+  ): void {
     enArrierePlan(
       this.mailer.sendSyntheseFormateur(destinataire, rapport),
       `Envoi de la synthese formateur echoue pour ${destinataire}`,
       this.logger,
     );
-  }
-
-  private envoyerCopies(
-    participantsListe: readonly ParticipantRecord[],
-    rapport: RapportSession,
-  ): void {
-    participantsListe.forEach((participant, index) => {
-      const rapportParticipant = rapport.participants[index];
-      if (!rapportParticipant) {
-        return;
-      }
-      enArrierePlan(
-        this.mailer.sendCopieEtudiant({
-          courseSlug: rapport.courseSlug,
-          code: rapport.code,
-          participant: rapportParticipant,
-        }),
-        `Envoi de la copie echoue pour ${participant.email}`,
-        this.logger,
-      );
-    });
   }
 }

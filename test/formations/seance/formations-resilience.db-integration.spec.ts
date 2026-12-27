@@ -241,7 +241,6 @@ describeDb('Formations face aux pannes du cours (db integration)', () => {
     journal.length = 0;
     jest.clearAllMocks();
     banc.mailer.sendSyntheseFormateur.mockResolvedValue(undefined);
-    banc.mailer.sendCopieEtudiant.mockResolvedValue(undefined);
   });
 
   it(
@@ -282,13 +281,12 @@ describeDb('Formations face aux pannes du cours (db integration)', () => {
       banc.mailer.sendSyntheseFormateur.mockRejectedValue(
         new Error(PANNE_SMTP),
       );
-      banc.mailer.sendCopieEtudiant.mockRejectedValue(new Error(PANNE_SMTP));
 
       const cloture = await commander(`/sessions/${seance.sessionId}/close`);
       const lecture = await lireResultats(seance.sessionId);
       const echecs = await attendre(() => {
         const lignes = journal.filter((ligne) => ligne.includes(PANNE_SMTP));
-        return lignes.length >= 2 ? lignes : undefined;
+        return lignes.length >= 1 ? lignes : undefined;
       });
 
       expect(cloture.status).toBe(SANS_CONTENU);
@@ -299,9 +297,6 @@ describeDb('Formations face aux pannes du cours (db integration)', () => {
       expect(echecs.filter((ligne) => ligne.includes(SYNTHESE_A))).toHaveLength(
         1,
       );
-      expect(
-        echecs.filter((ligne) => ligne.includes('resilience-0@example.test')),
-      ).toHaveLength(1);
       const session = await contexte.sessions.findById(seance.sessionId);
       expect(session?.etat).toBe('terminee');
     },
