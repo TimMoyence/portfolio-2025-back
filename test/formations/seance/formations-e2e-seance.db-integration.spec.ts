@@ -1727,7 +1727,7 @@ seanceComplete(COURS_B2_03, {
 seanceComplete(COURS_B2_04, {
   ...TRAME_DES_COURS_B2,
   questionsNotees: 17,
-  cellulesDesFeuilles: [5, 10, 16],
+  cellulesDesFeuilles: [5, 15, 16],
   exerciceEnAvance: 'B2-04-A2-04-EXEMPLE-GEOMETRIQUE',
 });
 
