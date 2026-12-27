@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "79e0457bed35cebbf3d119888386c95b6b91a9059cc198edcacc7d2d2f67d969",
+  "empreinte": "f1a3e896ac4238db076286983da3d5302180c3a22a7dd6ce1d19db3b2e9720a5",
   "sujet": {
     "id": "b2-06-exponentielle-logarithme",
     "titre": "Exponentielle et logarithme",
@@ -1578,7 +1578,7 @@
                 "subtitle": "y vaut 100, 74, 55, 41, puis 30 ; on trace z = ln y.",
                 "xLabel": "x",
                 "yLabel": "z = ln y",
-                "xRange": [-0.5, 4.5],
+                "xRange": [0, 5],
                 "yRange": [3, 5],
                 "points": [
                   {
@@ -4655,7 +4655,7 @@
                 "subtitle": "y vaut 100, 74, 55, 41, puis 30 ; on trace z = ln y.",
                 "xLabel": "x",
                 "yLabel": "z = ln y",
-                "xRange": [-0.5, 4.5],
+                "xRange": [0, 5],
                 "yRange": [3, 5],
                 "points": [
                   {
@@ -6804,7 +6804,7 @@
                 "subtitle": "y vaut 100, 74, 55, 41, puis 30 ; on trace z = ln y.",
                 "xLabel": "x",
                 "yLabel": "z = ln y",
-                "xRange": [-0.5, 4.5],
+                "xRange": [0, 5],
                 "yRange": [3, 5],
                 "points": [
                   {

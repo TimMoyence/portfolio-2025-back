@@ -1231,7 +1231,7 @@ const ACTE_3: moteur.Acte = [
       subtitle: 'y vaut 100, 74, 55, 41, puis 30 ; on trace z = ln y.',
       xLabel: 'x',
       yLabel: 'z = ln y',
-      xRange: [-0.5, 4.5],
+      xRange: [0, 5],
       yRange: [3, 5],
       points: [
         { x: 0, y: 4.605, label: '4,605' },

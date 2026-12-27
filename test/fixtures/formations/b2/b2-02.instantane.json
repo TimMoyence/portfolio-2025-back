@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "810699e9583e9328aee23916c9bdd31b9baa79414e41618af92f5f0fddbbd0f9",
+  "empreinte": "b3666748932410fda59602302970c247df8c7b8e0b375a6c1213bd7b1fd4e655",
   "sujet": {
     "id": "b2-02-series-statistiques",
     "titre": "Séries statistiques : résumer, relier, prévoir",
@@ -1508,7 +1508,7 @@
                 "xLabel": "Rang de l’année (1 pour 2022)",
                 "yLabel": "Chiffre d’affaires (milliers d’euros)",
                 "xRange": [0, 8],
-                "yRange": [0, 22],
+                "yRange": [0, 25],
                 "points": [
                   {
                     "x": 1,
@@ -4336,7 +4336,7 @@
                 "xLabel": "Rang de l’année (1 pour 2022)",
                 "yLabel": "Chiffre d’affaires (milliers d’euros)",
                 "xRange": [0, 8],
-                "yRange": [0, 22],
+                "yRange": [0, 25],
                 "points": [
                   {
                     "x": 1,
@@ -6485,7 +6485,7 @@
                 "xLabel": "Rang de l’année (1 pour 2022)",
                 "yLabel": "Chiffre d’affaires (milliers d’euros)",
                 "xRange": [0, 8],
-                "yRange": [0, 22],
+                "yRange": [0, 25],
                 "points": [
                   {
                     "x": 1,

@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "bb8b3e276e6396d2f88210925a4322506bdaaf9c4d6c51687001eb0f5d947e9e",
+  "empreinte": "4b0dc72889c6a5c77987f2380b70b9b7fb5e03836dbe1394954c01469f5e7da9",
   "sujet": {
     "id": "b1-01-proportions-pourcentages",
     "titre": "Proportions et pourcentages",
@@ -807,18 +807,18 @@
                 "title": "Deux classes, un taux : 34 reçus sur 50",
                 "groups": [
                   {
-                    "label": "Classe A : 50 % reçus",
+                    "label": "Classe A",
                     "size": 20,
                     "marked": {
-                      "label": "Reçus",
+                      "label": "Reçus (50 %)",
                       "size": 10
                     }
                   },
                   {
-                    "label": "Classe B : 80 % reçus",
+                    "label": "Classe B",
                     "size": 30,
                     "marked": {
-                      "label": "Reçus",
+                      "label": "Reçus (80 %)",
                       "size": 24
                     }
                   }
@@ -2912,18 +2912,18 @@
                 "title": "Deux classes, un taux : 34 reçus sur 50",
                 "groups": [
                   {
-                    "label": "Classe A : 50 % reçus",
+                    "label": "Classe A",
                     "size": 20,
                     "marked": {
-                      "label": "Reçus",
+                      "label": "Reçus (50 %)",
                       "size": 10
                     }
                   },
                   {
-                    "label": "Classe B : 80 % reçus",
+                    "label": "Classe B",
                     "size": 30,
                     "marked": {
-                      "label": "Reçus",
+                      "label": "Reçus (80 %)",
                       "size": 24
                     }
                   }
@@ -5035,18 +5035,18 @@
                 "title": "Deux classes, un taux : 34 reçus sur 50",
                 "groups": [
                   {
-                    "label": "Classe A : 50 % reçus",
+                    "label": "Classe A",
                     "size": 20,
                     "marked": {
-                      "label": "Reçus",
+                      "label": "Reçus (50 %)",
                       "size": 10
                     }
                   },
                   {
-                    "label": "Classe B : 80 % reçus",
+                    "label": "Classe B",
                     "size": 30,
                     "marked": {
-                      "label": "Reçus",
+                      "label": "Reçus (80 %)",
                       "size": 24
                     }
                   }

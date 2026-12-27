@@ -692,14 +692,14 @@ const ACTE_2: moteur.Acte = [
       title: 'Deux classes, un taux : 34 reçus sur 50',
       groups: [
         {
-          label: 'Classe A : 50 % reçus',
+          label: 'Classe A',
           size: 20,
-          marked: { label: 'Reçus', size: 10 },
+          marked: { label: 'Reçus (50 %)', size: 10 },
         },
         {
-          label: 'Classe B : 80 % reçus',
+          label: 'Classe B',
           size: 30,
-          marked: { label: 'Reçus', size: 24 },
+          marked: { label: 'Reçus (80 %)', size: 24 },
         },
       ],
       total: 50,

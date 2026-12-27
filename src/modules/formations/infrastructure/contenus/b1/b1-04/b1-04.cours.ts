@@ -1108,7 +1108,7 @@ const ACTE_3: moteur.Acte = [
       xLabel: 'Rang de l’année',
       yLabel: 'Espérance de vie (années)',
       xRange: [0, 20],
-      yRange: [83.8, 86.4],
+      yRange: [83.5, 86.5],
       points: ESPERANCES_DE_VIE.map((y, x) => ({
         x,
         y,

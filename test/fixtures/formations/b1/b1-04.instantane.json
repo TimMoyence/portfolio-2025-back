@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "8a31a4e64a7fb0593361ba2cfe80885f10a148f1a25cfe74b525358b18b1f95f",
+  "empreinte": "fc8a1519f15a9782e87b911ab26a1e5d7ab3f5fa26a0e1e02dfe03cc8534d7fe",
   "sujet": {
     "id": "b1-04-series-deux-variables",
     "titre": "Séries à deux variables : ajuster et prévoir",
@@ -1673,7 +1673,7 @@
                 "xLabel": "Rang de l’année",
                 "yLabel": "Espérance de vie (années)",
                 "xRange": [0, 20],
-                "yRange": [83.8, 86.4],
+                "yRange": [83.5, 86.5],
                 "points": [
                   {
                     "x": 0,
@@ -4275,7 +4275,7 @@
                 "xLabel": "Rang de l’année",
                 "yLabel": "Espérance de vie (années)",
                 "xRange": [0, 20],
-                "yRange": [83.8, 86.4],
+                "yRange": [83.5, 86.5],
                 "points": [
                   {
                     "x": 0,

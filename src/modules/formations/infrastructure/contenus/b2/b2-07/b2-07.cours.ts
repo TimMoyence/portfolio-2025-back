@@ -1076,7 +1076,7 @@ const ACTE_4: moteur.Acte = [
         xLabel: 'x',
         yLabel: 'f(x)',
         xRange: [0, 15],
-        yRange: [0, 220],
+        yRange: [0, 250],
         points: tracer(PARABOLE, [0, 15], 0.5),
         tangents: [tangenteEn(PARABOLE, 10, 'sommet : f(10) = 205')],
         zone: { from: 12, to: 15, label: 'contrainte x ≥ 12' },

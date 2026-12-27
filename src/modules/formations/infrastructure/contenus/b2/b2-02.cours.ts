@@ -1215,7 +1215,7 @@ const ACTE_3: moteur.Acte = [
       xLabel: 'Rang de l’année (1 pour 2022)',
       yLabel: 'Chiffre d’affaires (milliers d’euros)',
       xRange: [0, 8],
-      yRange: [0, 22],
+      yRange: [0, 25],
       points: [
         { x: 1, y: 4 },
         { x: 2, y: 5 },
