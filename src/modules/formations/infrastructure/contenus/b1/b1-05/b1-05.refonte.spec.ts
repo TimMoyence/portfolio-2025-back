@@ -6,7 +6,6 @@ import {
   texteDeLEcran,
 } from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
 import { cueillirDansArbre } from '../../../../domain/cours/confidentialite/ArbreDeValeurs';
-import { verifierStructure } from '../../../../domain/cours/structure/StructureCours';
 import { evaluerFeuille } from '../../../../domain/cours/formule/Formule';
 import { formulesDuTexte } from '../../../../../../../test/helpers/formations/cours/relecture-de-cours';
 import { implique } from '../../../../../../common/domain/logique/implique';
@@ -14,30 +13,9 @@ import { COURS_B1_05 } from './b1-05.cours';
 
 const COURS = buildCoursDuContenu(COURS_B1_05);
 
-interface OptionDeVote {
-  readonly libelle: string;
-  readonly confusion: string | null;
-}
+const VOTES = fiche.votesDuContenu(COURS_B1_05);
 
-interface VoteStocke {
-  readonly id: string;
-  readonly type: 'vote';
-  readonly enonce: string;
-  readonly options: readonly OptionDeVote[];
-}
-
-const estUnVote = (noeud: unknown): noeud is VoteStocke =>
-  typeof noeud === 'object' &&
-  noeud !== null &&
-  'type' in noeud &&
-  noeud.type === 'vote';
-
-const VOTES = cueillirDansArbre({ ecrans: COURS_B1_05.ecrans }, (_, element) =>
-  estUnVote(element) ? [element] : null,
-);
-
-const voteDe = (id: string): VoteStocke | undefined =>
-  VOTES.find((vote) => vote.id === id);
+const voteDe = (id: string) => VOTES.find((vote) => vote.id === id);
 
 const choixDe = (id: string): Record<string, string | null> =>
   Object.fromEntries(
@@ -317,18 +295,10 @@ const texteAvant = (screenId: string): string =>
     .join('\n');
 
 describe('B105-1 · le cours se recalcule', () => {
-  it('tient en 26 écrans et 121 minutes, et passe tous les contrôles de publication', () => {
-    expect(COURS.gabarit).toBe('v4');
-    expect(COURS.ecrans.length).toBeLessThanOrEqual(26);
-    expect(COURS.dureeMinutes).toBeLessThanOrEqual(121);
-    expect(verifierStructure(COURS)).toEqual([]);
-  });
+  fiche.decrireUnCoursPubliable(COURS, { ecrans: 26, minutes: 121 });
 
   it('propose deux mauvaises réponses au moins à chaque vote, jamais « vrai ou faux » seul', () => {
-    expect(VOTES.length).toBeGreaterThan(0);
-    expect(
-      VOTES.filter(({ options }) => options.length < 3).map(({ id }) => id),
-    ).toEqual([]);
+    fiche.attendreDeuxPiegesParVote(VOTES);
   });
 
   it('garde à Inès Marchal son rôle de gérante, jamais celui d’une étudiante', () => {

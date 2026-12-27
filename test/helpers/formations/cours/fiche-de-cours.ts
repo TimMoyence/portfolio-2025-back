@@ -8,6 +8,8 @@ import {
   questionsDuCours,
   type Gabarit,
 } from '../../../../src/modules/formations/domain/cours/structure/Cours';
+import { cueillirDansArbre } from '../../../../src/modules/formations/domain/cours/confidentialite/ArbreDeValeurs';
+import { verifierStructure } from '../../../../src/modules/formations/domain/cours/structure/StructureCours';
 import type { ContenuDeCours } from '../../../../src/modules/formations/domain/cours/stockage/CoursStocke';
 import { projeterCatalogue } from '../../../../src/modules/formations/domain/cours/diffusion/Diffusion';
 import {
@@ -280,6 +282,46 @@ export function ecranDuContenu<
   E extends { readonly screenId: string } = ContenuDeCours['ecrans'][number],
 >(contenu: ContenuDEcrans<E>, screenId: string): E {
   return contenu.ecrans[rangDuContenu(contenu, screenId)];
+}
+
+interface VoteStocke {
+  readonly id: string;
+  readonly type: 'vote';
+  readonly enonce: string;
+  readonly options: readonly {
+    readonly libelle: string;
+    readonly confusion: string | null;
+  }[];
+}
+
+const estUnVote = (noeud: unknown): noeud is VoteStocke =>
+  typeof noeud === 'object' &&
+  noeud !== null &&
+  'type' in noeud &&
+  noeud.type === 'vote';
+
+export const votesDuContenu = ({ ecrans }: ContenuDeCours): VoteStocke[] =>
+  cueillirDansArbre({ ecrans }, (_, element) =>
+    estUnVote(element) ? [element] : null,
+  );
+
+export function attendreDeuxPiegesParVote(votes: readonly VoteStocke[]): void {
+  expect(votes.length).toBeGreaterThan(0);
+  expect(
+    votes.filter(({ options }) => options.length < 3).map(({ id }) => id),
+  ).toEqual([]);
+}
+
+export function decrireUnCoursPubliable(
+  cours: Cours,
+  budget: { readonly ecrans: number; readonly minutes: number },
+): void {
+  it(`tient en ${budget.ecrans} écrans et ${budget.minutes} minutes, et passe tous les contrôles de publication`, () => {
+    expect(cours.gabarit).toBe('v4');
+    expect(cours.ecrans.length).toBeLessThanOrEqual(budget.ecrans);
+    expect(cours.dureeMinutes).toBeLessThanOrEqual(budget.minutes);
+    expect(verifierStructure(cours)).toEqual([]);
+  });
 }
 
 export interface CoupleDeTri {

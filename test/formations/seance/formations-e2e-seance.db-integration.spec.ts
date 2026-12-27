@@ -1765,9 +1765,10 @@ seanceComplete(COURS_B2_08, {
 
 seanceComplete(COURS_B2_09, {
   ...TRAME_DES_COURS_B2,
-  questionsNotees: 17,
+  questionsNotees: 21,
   cellulesDesFeuilles: [],
-  exerciceEnAvance: 'B2-09-A2-06-EXEMPLE-ARBRE',
+  exerciceEnAvance: 'B2-09-A2-05-EXEMPLE',
+  jalons: 0,
   enigmes: 0,
 });
 

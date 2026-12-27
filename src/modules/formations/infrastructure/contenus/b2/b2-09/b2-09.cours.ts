@@ -10,8 +10,8 @@ import {
   CONCEPTS_DU_COURS,
   CONDITION_IGNOREE,
   CORRIGE_DU_TABLEAU,
-  DEFECTUEUSE_DE_LA_ROCHELLE,
   DEFECTUEUSE_DE_ROCHEFORT,
+  DEVIS_PARMI_LES_PROPRIETAIRES,
   INCOMPATIBILITE,
   INCOMPLETES,
   INTERSECTION,
@@ -21,13 +21,14 @@ import {
   PAIEMENTS_EN_RETARD,
   PLAN_DU_TABLEAU_CROISE,
   PREMIER_EFFECTIF,
+  PROPRIETAIRES_PARMI_LES_DEVIS,
+  REPRISE_EN_TOILE_EPAISSE,
   RETARD_EN_TROIS_FOIS,
   REUNION,
   SAC_SUR_MOBILE,
   SANS_CALCUL,
   SANS_PONDERATION,
   VOILES_DEFECTUEUSES,
-  VOILES_SANS_DEFAUT,
 } from './b2-09.donnees';
 
 const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
@@ -40,10 +41,13 @@ const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
 });
 
 const IMAGES_DU_B2_09 = '/assets/cours/b2-09/v1';
-
 const pourComprendre = moteur.pourComprendreDans(IMAGES_DU_B2_09);
-
 const SOURCE_DES_EXEMPLES = 'Exemple de cours, données fictives.';
+
+const RAPPEL_DU_LYCEE = 'B2-09-A1-05-RAPPEL-LYCEE';
+const COURS_CONDITIONNELLE = 'B2-09-A2-04-COURS';
+const COURS_TOTALES = 'B2-09-A3-03-COURS';
+const COURS_INDEPENDANCE = 'B2-09-A4-04-COURS';
 
 const PAIEMENTS = avecLesProduits([
   {
@@ -83,21 +87,21 @@ const RETOURS = avecLesProduits([
   },
 ]);
 
-const LETTRE_ET_SAC = avecLesProduits([
+const LETTRE_ET_AVIS = avecLesProduits([
   {
     evenement: 'L',
-    probabilite: 0.35,
+    probabilite: 0.28,
     branches: [
-      { evenement: 'S', probabilite: 0.5 },
-      { evenement: 'S̄', probabilite: 0.5 },
+      { evenement: 'S', probabilite: 0.65 },
+      { evenement: 'S̄', probabilite: 0.35 },
     ],
   },
   {
     evenement: 'L̄',
-    probabilite: 0.65,
+    probabilite: 0.72,
     branches: [
-      { evenement: 'S', probabilite: 0.5 },
-      { evenement: 'S̄', probabilite: 0.5 },
+      { evenement: 'S', probabilite: 0.65 },
+      { evenement: 'S̄', probabilite: 0.35 },
     ],
   },
 ]);
@@ -111,7 +115,7 @@ const ACTE_1: moteur.Acte = [
       dureeMinutes: 1,
       concepts: ['probabilite-conditionnelle', 'independance'],
       notes: moteur.puces(
-        'Annoncer le plan : douze minutes pour reprendre les probabilités du lycée en images, puis trois notions, chacune en trois temps (réfléchir, comprendre, s’exercer), et la fiche mémo.',
+        'Annoncer le chemin de chaque notion : on essaie, on comprend, on refait sur un cas neuf.',
         'Annoncer les deux pauses de 15 minutes, après l’acte 2 et après l’acte 3.',
       ),
     },
@@ -119,125 +123,15 @@ const ACTE_1: moteur.Acte = [
     {
       title: 'Probabilités conditionnelles : arbres, tableaux, indépendance',
       subtitle:
-        'Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ? Le mode de paiement change-t-il le risque de retard ? Une probabilité change quand on sait déjà quelque chose : c’est la probabilité conditionnelle.',
+        'Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ? Le mode de paiement change-t-il le risque de retard ?',
       bgImage: GRAVURE_DE_L_ACCROCHE.chemins[0],
       bgImageAlt:
         'Page de titre de l’Ars Conjectandi de Jacques Bernoulli, publié à Bâle en 1713, l’un des premiers livres consacrés au calcul des probabilités',
     },
   ),
-  pourComprendre(
-    {
-      screenId: 'B2-09-A1-02-ENFANT-PART',
-      titre: 'La part du gâteau',
-      concepts: ['probabilite-d-un-evenement'],
-    },
-    {
-      fichier: 'part-du-gateau.webp',
-      imageAlt:
-        'Un gâteau rond vu de dessus, coupé en parts toutes égales. Quelques parts portent une fraise, les autres non. Une main tend une assiette vers une part prise au hasard.',
-      regle:
-        'P(A) = nombre de cas de A ÷ nombre de cas en tout, quand tous les cas ont la même chance. Une probabilité est toujours entre 0 et 1.',
-    },
-    'Question : « Si toutes les parts portaient une fraise, que vaudrait P(A) ? » 1 : l’événement est certain.',
-  ),
-  pourComprendre(
-    {
-      screenId: 'B2-09-A1-03-ENFANT-CONTRAIRE',
-      titre: 'Le sac de billes',
-      concepts: ['probabilite-d-un-evenement'],
-    },
-    {
-      fichier: 'sac-de-billes.webp',
-      imageAlt:
-        'Un sac en toile ouvert, rempli de billes. Les billes rouges sont regroupées d’un côté, toutes les autres, bleues, vertes et jaunes, de l’autre. Une étiquette « pas rouge » entoure le second groupe.',
-      regle:
-        'P(Ā) = 1 − P(A) : le contraire Ā regroupe tous les cas où A n’arrive pas.',
-    },
-    'Question : « Que faut-il pour obtenir la part des billes qui ne sont pas rouges ? » Retirer la part des rouges du tout.',
-  ),
-  pourComprendre(
-    {
-      screenId: 'B2-09-A1-04-ENFANT-INTERSECTION',
-      titre: 'Les deux cerceaux',
-      concepts: ['probabilite-d-un-evenement'],
-    },
-    {
-      fichier: 'deux-cerceaux.webp',
-      imageAlt:
-        'Deux cerceaux posés au sol, un rouge et un bleu, qui se chevauchent. Des jouets sont rangés dedans : certains dans le seul cerceau rouge, d’autres dans le seul bleu, quelques-uns dans la partie commune.',
-      regle:
-        'A ∩ B, « A et B », regroupe les cas où A et B arrivent à la fois : la partie commune.',
-    },
-    'Question : « Un jouet du seul cerceau rouge est-il dans A ∩ B ? » Non : il est dans A, pas dans B.',
-  ),
-  moteur.voteQuiOuvre(
-    {
-      screenId: 'B2-09-A1-05-VOTE-LYCEE',
-      titre: 'Vote : les probabilités du lycée, deux questions',
-      dureeMinutes: 6,
-      concepts: ['probabilite-d-un-evenement'],
-      notes: moteur.puces(
-        'Avant la révélation, faire dire au tableau ce que vaut la probabilité de l’univers : 1.',
-        'À la révélation, revenir sur l’écran d’image de chaque erreur : le sac de billes, puis les cerceaux.',
-        'Correction de « 0,85 » : 1 − 0,15.',
-        'Correction de « 0,75 » : 0,5 + 0,4 − 0,15.',
-      ),
-    },
-    [
-      moteur.vote(
-        'b2-09-a1-vote-contraire',
-        'probabilite-d-un-evenement',
-        false,
-        'Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?',
-        '0,85',
-        [['0,15', COMPLEMENT]],
-      ),
-      moteur.vote(
-        'b2-09-a1-vote-reunion',
-        'probabilite-d-un-evenement',
-        false,
-        'P(A) = 0,5, P(B) = 0,4 et P(A ∩ B) = 0,15. Que vaut P(A ∪ B) ?',
-        '0,75',
-        [['0,9', REUNION]],
-      ),
-    ],
-  ),
-  pourComprendre(
-    {
-      screenId: 'B2-09-A1-06-ENFANT-REUNION',
-      titre: 'Les cerceaux réunis',
-      concepts: ['probabilite-d-un-evenement'],
-    },
-    {
-      fichier: 'cerceaux-reunis.webp',
-      imageAlt:
-        'Les deux cerceaux qui se chevauchent, vus de dessus. Une main compte les jouets un à un : ceux de la partie commune portent une seule pastille, pas deux.',
-      regle:
-        'P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : A ∪ B, « A ou B », ne compte qu’une fois la partie commune.',
-    },
-    'Question : « Si les cerceaux ne se touchent pas, que vaut P(A ∪ B) ? » P(A) + P(B) : il n’y a rien à retirer.',
-  ),
-  pourComprendre(
-    {
-      screenId: 'B2-09-A1-07-ENFANT-TABLEAU',
-      titre: 'La commode à tiroirs',
-      concepts: ['probabilite-d-un-evenement', 'probabilite-conditionnelle'],
-    },
-    {
-      fichier: 'commode-a-tiroirs.webp',
-      imageAlt:
-        'Une grande commode en bois : chaque rangée de tiroirs porte une taille de chaussettes, chaque colonne une couleur. Une étiquette sur chaque tiroir indique combien de paires il contient, et une étiquette au bout de chaque rangée en donne le total.',
-      regle:
-        'Un tableau croisé compte dans chaque case les cas de A ∩ B ; les totaux des lignes et des colonnes redonnent l’effectif total.',
-    },
-    'Transition : « Les probabilités du lycée sont en place. Place au dossier du jour. »',
-  ),
-];
-
-const ACTE_2: moteur.Acte = [
   moteur.ecranV2(
     {
-      screenId: 'B2-09-A2-01-DOSSIER',
+      screenId: 'B2-09-A1-02-DOSSIER',
       titre: 'Le dossier des clients de l’atelier',
       diffusion: 'catalogue',
       dureeMinutes: 2,
@@ -271,7 +165,7 @@ const ACTE_2: moteur.Acte = [
     },
   ),
   {
-    screenId: 'B2-09-A2-02-MISSION',
+    screenId: 'B2-09-A1-03-MISSION',
     titre: 'Votre mission : lire les clients par groupes',
     diffusion: 'seance',
     brique: 'fp-pro',
@@ -280,7 +174,6 @@ const ACTE_2: moteur.Acte = [
     notes: moteur.puces(
       'Lecture à voix haute du courriel (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.',
       'Question 1 : faire dire que « parmi les clients de la lettre » restreint le groupe qu’on regarde.',
-      'Question 2 : faire dire qu’un atelier qui coud peu de voiles peut produire beaucoup des défectueuses.',
       'Question 3 : laisser ouvert ; c’est l’acte 4.',
       'Papier : trois lignes d’écriture dans le livret.',
     ),
@@ -295,19 +188,19 @@ const ACTE_2: moteur.Acte = [
         'Confondre les groupes fait viser le mauvais atelier ou la mauvaise lettre d’information.',
       questionsLibres: [
         {
-          id: 'b2-09-a2-mission:lettre',
+          id: 'b2-09-a1-mission:lettre',
           question:
             '« Parmi les clients de la lettre, la part qui achète » : sur quel groupe compte-t-on ?',
           placeholder: 'On compte sur…',
         },
         {
-          id: 'b2-09-a2-mission:atelier',
+          id: 'b2-09-a1-mission:atelier',
           question:
-            'Si Rochefort coud peu de voiles mais beaucoup de défectueuses, d’où vient le plus souvent une voile défectueuse ?',
-          placeholder: 'Plutôt de…, parce que…',
+            'Un atelier qui coud peu de voiles peut-il fournir beaucoup des défectueuses ?',
+          placeholder: 'Oui ou non, parce que…',
         },
         {
-          id: 'b2-09-a2-mission:retard',
+          id: 'b2-09-a1-mission:retard',
           question:
             'Comment savoir si le paiement en trois fois change le risque de retard ?',
           placeholder: 'On pourrait comparer…',
@@ -315,9 +208,115 @@ const ACTE_2: moteur.Acte = [
       ],
     },
   },
+  moteur.voteQuiOuvre(
+    {
+      screenId: 'B2-09-A1-04-VOTE-LYCEE',
+      titre: 'Vote : les probabilités du lycée, deux questions',
+      dureeMinutes: 6,
+      concepts: ['probabilite-d-un-evenement'],
+      notes: moteur.puces(
+        'Avant la révélation, faire dire ce que vaut la probabilité de l’univers : 1.',
+        'Correction de « 0,85 » : 1 − 0,15.',
+        'Correction de « 0,75 » : 0,5 + 0,4 − 0,15.',
+      ),
+    },
+    [
+      moteur.vote(
+        'b2-09-a1-vote-contraire',
+        'probabilite-d-un-evenement',
+        false,
+        'Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?',
+        '0,85',
+        [
+          ['0,15', COMPLEMENT],
+          ['1,15', COMPLEMENT],
+        ],
+      ),
+      moteur.vote(
+        'b2-09-a1-vote-reunion',
+        'probabilite-d-un-evenement',
+        false,
+        'P(A) = 0,5, P(B) = 0,4 et P(A ∩ B) = 0,15. Que vaut P(A ∪ B) ?',
+        '0,75',
+        [
+          ['0,9', REUNION],
+          ['1,05', REUNION],
+        ],
+      ),
+    ],
+  ),
+  moteur.ecranV2(
+    {
+      screenId: RAPPEL_DU_LYCEE,
+      titre: 'Ce que l’on reprend du lycée',
+      diffusion: 'catalogue',
+      dureeMinutes: 2,
+      concepts: ['probabilite-d-un-evenement'],
+      notes: moteur.puces(
+        'Question : « Si A et B n’ont aucun cas commun, que vaut P(A ∪ B) ? » P(A) + P(B).',
+      ),
+    },
+    'lesson',
+    {
+      title: 'Ce que l’on reprend du lycée',
+      blocks: [
+        {
+          kind: 'property',
+          title: 'Le contraire',
+          text: 'Ā regroupe tous les cas où A n’arrive pas.',
+          formula: 'P(Ā) = 1 − P(A)',
+        },
+        {
+          kind: 'property',
+          title: 'A et B, A ou B',
+          text: 'A ∩ B : les deux arrivent. A ∪ B : au moins un arrive ; la partie commune ne se compte qu’une fois.',
+          formula: 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)',
+        },
+      ],
+    },
+  ),
+];
+
+const ACTE_2: moteur.Acte = [
+  moteur.voteQuiOuvre(
+    {
+      screenId: 'B2-09-A2-01-QUESTION',
+      titre: 'Vote : parmi qui compte-t-on ?',
+      dureeMinutes: 4,
+      concepts: ['probabilite-conditionnelle'],
+      notes: moteur.puces(
+        'Correction de « 0,25 » : 40 ÷ 160.',
+        'Correction de « Par le nombre d’acheteurs » : la condition est l’achat.',
+      ),
+    },
+    [
+      moteur.vote(
+        'b2-09-a2-vote-groupe',
+        'probabilite-conditionnelle',
+        false,
+        'Sur 800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?',
+        '0,25',
+        [
+          ['0,05', MAUVAIS_TOTAL],
+          ['0,3', CONDITION_IGNOREE],
+        ],
+      ),
+      moteur.vote(
+        'b2-09-a2-vote-sens',
+        'probabilite-conditionnelle',
+        false,
+        '« Parmi les acheteurs, la part venue du réseau social. » Par quoi divise-t-on ?',
+        'Par le nombre d’acheteurs',
+        [
+          ['Par le nombre de visiteurs venus du réseau', INVERSEE],
+          ['Par le nombre total de visiteurs', MAUVAIS_TOTAL],
+        ],
+      ),
+    ],
+  ),
   pourComprendre(
     {
-      screenId: 'B2-09-A2-03-ENFANT-RUISSEAUX',
+      screenId: 'B2-09-A2-02-ENFANT-RUISSEAUX',
       titre: 'Les ruisseaux qui se partagent',
       concepts: ['probabilite-conditionnelle'],
     },
@@ -332,7 +331,7 @@ const ACTE_2: moteur.Acte = [
   ),
   moteur.ecranV2(
     {
-      screenId: 'B2-09-A2-04-ARBRE-EXEMPLE',
+      screenId: 'B2-09-A2-03-ARBRE-PAIEMENTS',
       titre: 'Un arbre pondéré, produits au bout des chemins',
       diffusion: 'catalogue',
       dureeMinutes: 1,
@@ -355,95 +354,79 @@ const ACTE_2: moteur.Acte = [
   ),
   moteur.ecranV2(
     {
-      screenId: 'B2-09-A2-05-COURS-ARBRE',
-      titre: 'Cours : l’arbre pondéré et P_A(B)',
+      screenId: COURS_CONDITIONNELLE,
+      titre: 'Cours : la probabilité de B sachant A',
       diffusion: 'catalogue',
-      dureeMinutes: 2,
+      dureeMinutes: 3,
       concepts: ['probabilite-conditionnelle'],
       notes: moteur.puces(
         'Faire lire P_A(B) à voix haute : « probabilité de B sachant A ».',
+        'Faire souligner la condition dans la phrase : « parmi… », « sachant… ».',
       ),
     },
     'lesson',
     {
-      title: 'L’arbre pondéré et P_A(B)',
+      title: 'La probabilité de B sachant A',
       blocks: [
         {
           kind: 'definition',
-          title: 'Probabilité conditionnelle',
-          text: 'P_A(B), lue « probabilité de B sachant A », est la probabilité de B quand on sait que A est réalisé : la part des B parmi les A. Elle n’existe que si P(A) n’est pas nul.',
+          title: 'Sachant A',
+          text: 'P_A(B) est la part des B parmi les A. A est la condition : P_A(B) n’est pas P_B(A).',
+          formula:
+            'P_A(B) = P(A ∩ B) ÷ P(A)\nP_A(B) = effectif de A ∩ B ÷ effectif de A',
         },
         {
           kind: 'property',
-          title: 'L’arbre pondéré',
-          text: 'La première génération porte P(A) et P(Ā) ; la seconde porte P_A(B), P_A(B̄), P_Ā(B), P_Ā(B̄). Les branches d’un même nœud somment à 1. On multiplie le long d’un chemin.',
+          title: 'Sur l’arbre',
+          text: 'La branche de A vers B porte P_A(B). Le bout du chemin porte P(A ∩ B) : on multiplie. Un nœud somme à 1.',
           formula: 'P(A ∩ B) = P(A) × P_A(B)',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : le paiement sur la boutique',
-          text: 'M : le client paie sur mobile ; C : il paie par carte.',
-          steps: [
-            'Première génération : P(M) = 0,35 et P(M̄) = 1 − 0,35 = 0,65.',
-            'Seconde génération sous M : P_M(C) = 0,8 et P_M(C̄) = 0,2.',
-            'Chemin M puis C : P(M ∩ C) = 0,35 × 0,8 = 0,28.',
-          ],
-        },
-        {
-          kind: 'piege',
-          title: 'Les pièges de l’arbre',
-          text: 'Pièges : lire P(A ∩ B) sur une branche, où l’on lit P_A(B) ; additionner le long d’un chemin ; compléter un nœud avec la branche d’un autre nœud.',
-          steps: [
-            'Nommer les événements avec une lettre et une phrase.',
-            'Compléter chaque nœud à 1.',
-            'Multiplier le long du chemin demandé.',
-          ],
         },
       ],
     },
   ),
   moteur.corrigeEtapeParEtape(
     {
-      screenId: 'B2-09-A2-06-EXEMPLE-ARBRE',
-      titre: 'Exemple guidé : construire l’arbre des paiements',
+      screenId: 'B2-09-A2-05-EXEMPLE',
+      titre: 'Exemple guidé : les envois en point relais',
       diffusion: 'seance',
       brique: 'fp-worked',
-      dureeMinutes: 4,
+      dureeMinutes: 5,
       concepts: ['probabilite-conditionnelle'],
       notes: '',
       proprietes: {
         modalite: 'solo',
         exemple: {
-          id: 'b2-09-a2-exemple-arbre',
+          id: 'b2-09-a2-exemple-envois',
           enonce:
-            'Sur la boutique, 35 % des clients paient sur mobile (M). 80 % d’entre eux paient par carte (C) ; parmi les autres, 65 %. Construire l’arbre, puis calculer P(M ∩ C).',
+            '45 % des colis partent en point relais (R). 90 % d’entre eux arrivent à l’heure (H) ; parmi les autres, 70 %. Construire l’arbre, puis calculer P(R ∩ H).',
           etapes: [
             {
               id: 'premiere-generation',
               intitule: 'La première génération',
-              raisonnement: 'P(M) = 0,35 et P(M̄) = 1 − 0,35 = 0,65.',
-              invite: 'Écrivez les deux branches issues de la racine.',
+              raisonnement: 'P(R) = 0,45 et P(R̄) = 1 − 0,45 = 0,55.',
+              invite: 'Quelles branches partent de la racine ?',
             },
             {
               id: 'seconde-generation',
               intitule: 'La seconde génération',
               raisonnement:
-                'Sous M : P_M(C) = 0,8 et P_M(C̄) = 0,2. Sous M̄ : P_M̄(C) = 0,65 et P_M̄(C̄) = 0,35. « 80 % d’entre eux » est une part parmi les M : une probabilité sachant M.',
-              invite: 'Écrivez les quatre branches de la seconde génération.',
-            },
-            {
-              id: 'noeuds',
-              intitule: 'Contrôler les nœuds',
-              raisonnement:
-                '0,35 + 0,65 = 1 ; 0,8 + 0,2 = 1 ; 0,65 + 0,35 = 1. Chaque nœud somme à 1.',
-              invite: 'Vérifiez chaque nœud.',
+                '« 90 % d’entre eux » est une part parmi les R : P_R(H) = 0,9 et P_R(H̄) = 0,1. Sous R̄ : 0,7 et 0,3.',
+              invite: 'Quelles sont les quatre branches suivantes ?',
             },
             {
               id: 'chemin',
-              intitule: 'Le chemin M puis C',
+              intitule: 'Le chemin R puis H',
               raisonnement:
-                'P(M ∩ C) = P(M) × P_M(C) = 0,35 × 0,8 = 0,28 : 28 % des clients paient sur mobile et par carte. 0,8 est P_M(C), pas P(M ∩ C).',
-              invite: 'Multipliez le long du chemin.',
+                'P(R ∩ H) = 0,45 × 0,9 = 0,405. 0,9 est P_R(H), sur la branche, pas P(R ∩ H).',
+              invite: 'Que vaut P(R ∩ H) ?',
+            },
+            {
+              id: 'effectifs',
+              intitule: 'Le même calcul en effectifs',
+              raisonnement:
+                'Sur 2 000 colis : 900 en point relais, dont 810 à l’heure. P_R(H) = 810 ÷ 900 = 0,9 : on divise par la ligne R, pas par 2 000.',
+              invite:
+                'Sur 2 000 colis, 900 sont en point relais, dont 810 à l’heure. Comment retrouver P_R(H) ?',
             },
           ],
         },
@@ -454,21 +437,19 @@ const ACTE_2: moteur.Acte = [
       minutes: 2,
       notes: [
         'S’arrêter sur l’étape 2 : « d’entre eux » annonce une probabilité conditionnelle.',
-        'Transition : « À vous : exercice 1. »',
       ],
     },
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-09-A2-07-ATELIER-ARBRE',
+      screenId: 'B2-09-A2-06-EXERCICE',
       titre: 'Exercice 1 — L’arbre des clients de la lettre',
       diffusion: 'seance',
       brique: 'questionnaire',
-      dureeMinutes: 8,
+      dureeMinutes: 7,
       concepts: ['probabilite-conditionnelle', 'probabilite-d-un-evenement'],
       notes: moteur.puces(
-        'Réflexion : dessiner l’arbre sur papier, chaque nœud complété à 1, avant toute question.',
-        'Pièges : lire P(L ∩ A) sur une branche ; additionner le long d’un chemin ; compléter avec la branche d’un autre nœud.',
+        'Faire dessiner l’arbre sur papier, chaque nœud complété à 1, avant toute question.',
         'Papier : exercice 1 du livret.',
       ),
       proprietes: {
@@ -505,7 +486,10 @@ const ACTE_2: moteur.Acte = [
             true,
             'Que vaut P_L̄(Ā), la part des non-acheteurs parmi les clients venus autrement ?',
             '0,8',
-            [['0,45', COMPLEMENT]],
+            [
+              ['0,45', COMPLEMENT],
+              ['0,2', COMPLEMENT],
+            ],
           ),
           moteur.numerique(
             'b2-09-a2-chemin',
@@ -520,16 +504,11 @@ const ACTE_2: moteur.Acte = [
         ],
       },
     },
-    {
-      minutes: 2,
-      notes: [
-        'Transition : « Et quand les données arrivent en effectifs ? Un vote pour le deviner. »',
-      ],
-    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
     [
       [
         'b2-09-a2-lecture',
-        '« Parmi eux, 55 % » est une part parmi les clients de la lettre : 0,55 est P_L(A), sur la branche de L vers A. P(L ∩ A) se lit au bout du chemin, pas sur la branche.',
+        '« Parmi eux, 55 % » est une part parmi les clients de la lettre : 0,55 est P_L(A), sur la branche de L vers A.',
       ],
       [
         'b2-09-a2-intersection',
@@ -537,114 +516,24 @@ const ACTE_2: moteur.Acte = [
       ],
       [
         'b2-09-a2-complement',
-        'Le nœud L̄ porte A, 0,2, et Ā : P_L̄(Ā) = 1 − 0,2 = 0,8. Le 0,55 appartient au nœud L, pas à celui-ci.',
+        'Le nœud L̄ porte A, 0,2, et Ā : P_L̄(Ā) = 1 − 0,2 = 0,8. 0,45 complète le nœud L, pas celui-ci.',
       ],
       [
         'b2-09-a2-chemin',
-        'P(L̄) = 1 − 0,4 = 0,6, puis P(L̄ ∩ Ā) = 0,6 × 0,8 = 0,48. Prendre 0,2 au lieu de 0,8 donne 0,12 ; additionner donne 1,4, plus que 1.',
+        'P(L̄) = 1 − 0,4 = 0,6, puis P(L̄ ∩ Ā) = 0,6 × 0,8 = 0,48. Additionner donne 1,4, plus que 1.',
       ],
     ],
-  ),
-  moteur.voteQuiOuvre(
-    {
-      screenId: 'B2-09-A2-08-VOTE-TABLEAU',
-      titre: 'Vote : parmi qui compte-t-on ?',
-      dureeMinutes: 4,
-      concepts: ['probabilite-conditionnelle'],
-      notes: moteur.puces(
-        'Correction de « 0,25 » : 40 ÷ 160.',
-        'Correction de « Par le nombre d’acheteurs » : la condition est l’achat.',
-      ),
-    },
-    [
-      moteur.vote(
-        'b2-09-a2-vote-groupe',
-        'probabilite-conditionnelle',
-        false,
-        'Sur 800 visiteurs, 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?',
-        '0,25',
-        [['0,05', MAUVAIS_TOTAL]],
-      ),
-      moteur.vote(
-        'b2-09-a2-vote-sens',
-        'probabilite-conditionnelle',
-        false,
-        '« Parmi les acheteurs, la part venue du réseau social. » Par quoi divise-t-on ?',
-        'Par le nombre d’acheteurs',
-        [['Par le nombre de visiteurs venus du réseau', INVERSEE]],
-      ),
-    ],
-  ),
-  pourComprendre(
-    {
-      screenId: 'B2-09-A2-09-ENFANT-LOUPE',
-      titre: 'La loupe sur une ligne',
-      concepts: ['probabilite-conditionnelle'],
-    },
-    {
-      fichier: 'loupe-sur-une-ligne.webp',
-      imageAlt:
-        'Un grand registre ouvert sur une table, couvert de lignes et de colonnes cochées. Une loupe posée dessus grossit une seule ligne ; le reste de la page est flou.',
-      regle:
-        'P_A(B) = effectif de A ∩ B ÷ effectif de A : sachant A, on ne regarde que la ligne A.',
-    },
-    'Question : « Par quel nombre divise-t-on : le total du registre, ou le total de la ligne ? » Le total de la ligne.',
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B2-09-A2-10-COURS-TABLEAU',
-      titre: 'Cours : du tableau croisé à P_A(B)',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['probabilite-conditionnelle'],
-      notes: moteur.puces(
-        'Faire montrer du doigt la ligne de la condition avant chaque division.',
-      ),
-    },
-    'lesson',
-    {
-      title: 'Du tableau croisé à P_A(B)',
-      blocks: [
-        {
-          kind: 'property',
-          title: 'Dans un tableau croisé',
-          text: 'Sachant A, on ne garde que la ligne A : on divise l’effectif de A ∩ B par l’effectif de A, jamais par l’effectif total.',
-          formula: 'P_A(B) = P(A ∩ B) ÷ P(A)',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : 400 visiteurs',
-          text: '250 visiteurs sur mobile (M), dont 100 achètent (A) ; 150 sur ordinateur, dont 30 achètent.',
-          steps: [
-            'La ligne de la condition : les 250 visiteurs sur mobile.',
-            'P_M(A) = 100 ÷ 250 = 0,4.',
-            'Diviser par 400 donnerait P(M ∩ A), la part des visiteurs à la fois sur mobile et acheteurs, pas P_M(A).',
-          ],
-        },
-        {
-          kind: 'piege',
-          title: 'Les pièges du tableau',
-          text: 'Pièges : diviser par l’effectif total ; diviser par la colonne au lieu de la ligne, ce qui donne P_B(A).',
-          steps: [
-            'Souligner la condition dans la phrase : « parmi… », « sachant… ».',
-            'Repérer sa ligne ou sa colonne et son total.',
-            'Diviser l’effectif de la case par ce total.',
-          ],
-        },
-      ],
-    },
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-09-A2-11-TABLEAU-CROISE',
+      screenId: 'B2-09-A2-07-TABLEAU-CROISE',
       titre: 'Exercice 2 — Le tableau croisé des 1 000 commandes',
       diffusion: 'seance',
       brique: 'fp-table-build',
-      dureeMinutes: 8,
+      dureeMinutes: 7,
       concepts: ['probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Réflexion : écrire sur papier quelle ligne porte 35 %, et laquelle 20 %.',
-        'Piège : prendre 35 % des 1 000 commandes au lieu des commandes de la ligne.',
+        'Faire écrire sur papier quelle ligne porte 35 %, et laquelle 20 %.',
         'Papier : tableau du livret, rempli à la main.',
       ),
       proprietes: {
@@ -663,7 +552,7 @@ const ACTE_2: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'Projeter le tableau juste ; faire vérifier que chaque colonne de saisie redonne son total.',
+        'Projeter le tableau juste ; faire vérifier que les totaux des deux colonnes saisies redonnent 1 000.',
       ],
     },
     [
@@ -673,30 +562,88 @@ const ACTE_2: moteur.Acte = [
       ],
     ],
   ),
-  moteur.pulsation(
+  moteur.corrigeSurPlace(
     {
-      screenId: 'B2-09-A2-12-JALON',
-      titre: 'Jalon 1 : arbres et tableaux',
+      screenId: 'B2-09-A2-08-CAS-NEUF',
+      titre: 'Cas neuf : les devis du salon nautique',
+      diffusion: 'seance',
+      brique: 'questionnaire',
+      dureeMinutes: 7,
       concepts: ['probabilite-conditionnelle'],
+      notes: moteur.puces(
+        'Faire dresser le tableau croisé avant de diviser : combien de devis en tout ?',
+        'Papier : cas neuf 1 du livret.',
+        'Transition : « On sait descendre l’arbre. Comment obtenir P(B) toute seule, puis remonter ? »',
+      ),
+      proprietes: {
+        intitule: 'Cas neuf : les devis du salon nautique',
+        consigne:
+          '500 visiteurs du salon nautique : 200 ont déjà un bateau (B), dont 62 demandent un devis (D). Parmi les 300 autres, 99 demandent un devis.',
+        regime: 'focus',
+        ordre: 'fixe',
+        questions: [
+          moteur.numerique(
+            'b2-09-a2-neuf-ligne',
+            'probabilite-conditionnelle',
+            'Combien vaut P_B(D) ? Arrondir au centième.',
+            null,
+            DEVIS_PARMI_LES_PROPRIETAIRES.solution,
+            moteur.DEUX_DECIMALES,
+            '0,31',
+            DEVIS_PARMI_LES_PROPRIETAIRES.pieges,
+          ),
+          moteur.numerique(
+            'b2-09-a2-neuf-colonne',
+            'probabilite-conditionnelle',
+            'Combien vaut P_D(B) ? Arrondir au centième.',
+            null,
+            PROPRIETAIRES_PARMI_LES_DEVIS.solution,
+            moteur.DEUX_DECIMALES,
+            '0,39',
+            PROPRIETAIRES_PARMI_LES_DEVIS.pieges,
+          ),
+          moteur.vote(
+            'b2-09-a2-neuf-lecture',
+            'probabilite-conditionnelle',
+            true,
+            'Que représente 99 ÷ 300 ?',
+            'P_B̄(D)',
+            [
+              ['P(B̄ ∩ D)', INTERSECTION],
+              ['P_D(B̄)', INVERSEE],
+            ],
+          ),
+        ],
+      },
     },
-    {
-      id: 'b2-09-a2-jalon',
-      invite:
-        'Je sais construire un arbre pondéré ou un tableau croisé, et y lire P_A(B).',
-    },
-    'Si plus de 30 % « Perdu » : reprendre l’écran des ruisseaux après la pause.',
+    moteur.CORRECTION_DE_DEUX_MINUTES,
+    [
+      [
+        'b2-09-a2-neuf-ligne',
+        'Sachant B, on ne garde que les 200 propriétaires : 62 ÷ 200 = 0,31. Diviser par 500 donne P(B ∩ D).',
+      ],
+      [
+        'b2-09-a2-neuf-colonne',
+        'Sachant D, on ne garde que les devis : 62 + 99 = 161, puis 62 ÷ 161 ≈ 0,39. La condition a changé, le diviseur aussi.',
+      ],
+      [
+        'b2-09-a2-neuf-lecture',
+        '300 est l’effectif des visiteurs sans bateau : c’est la part des devis parmi eux, P_B̄(D).',
+      ],
+    ],
   ),
 ];
 
 const ACTE_3: moteur.Acte = [
   moteur.voteQuiOuvre(
     {
-      screenId: 'B2-09-A3-01-VOTE-TOTALES',
-      titre: 'Vote : combien de chemins mènent à B ?',
+      screenId: 'B2-09-A3-01-QUESTION',
+      titre: 'Vote : descendre, puis remonter',
       dureeMinutes: 4,
-      concepts: ['probabilites-totales'],
+      concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
       notes: moteur.puces(
         'Correction de « Deux » : l’un passe par M, l’autre par M̄.',
+        'Correction de « P_D(F) » : on sait déjà que la voile est défectueuse.',
       ),
     },
     [
@@ -704,141 +651,123 @@ const ACTE_3: moteur.Acte = [
         'b2-09-a3-vote-chemins',
         'probabilites-totales',
         false,
-        'Sur l’arbre des paiements, combien de chemins finissent par C, « paie par carte » ?',
+        'Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Sur cet arbre, combien de chemins finissent par C ?',
         'Deux',
-        [['Un seul, celui qui passe par M', INCOMPLETES]],
+        [
+          ['Un seul, celui qui passe par M', INCOMPLETES],
+          ['Un seul, celui qui passe par M̄', INCOMPLETES],
+        ],
       ),
       moteur.vote(
-        'b2-09-a3-vote-ponderer',
-        'probabilites-totales',
+        'b2-09-a3-vote-condition',
+        'probabilite-conditionnelle',
         false,
-        'Pour obtenir P(C), que fait-on de ces chemins ?',
-        'On multiplie le long de chacun, puis on additionne les produits',
+        'D : la voile est défectueuse ; F : elle vient de Rochefort. Une voile revient défectueuse. Quelle probabilité dit si elle vient de Rochefort ?',
+        'P_D(F)',
         [
-          [
-            'On additionne les deux probabilités de C sur les branches',
-            SANS_PONDERATION,
-          ],
+          ['P_F(D)', INVERSEE],
+          ['P(F)', CONDITION_IGNOREE],
         ],
       ),
     ],
   ),
   moteur.ecranV2(
     {
-      screenId: 'B2-09-A3-02-ARBRE-TOTALES',
-      titre: 'Deux chemins mènent à C',
+      screenId: 'B2-09-A3-02-ARBRE-RETOURS',
+      titre: 'Deux chemins mènent à V',
       diffusion: 'catalogue',
       dureeMinutes: 1,
-      concepts: ['probabilites-totales'],
+      concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Faire repasser au doigt les deux chemins qui finissent par C.',
-        'Faire dire pourquoi on n’ajoute pas 0,8 et 0,65 : ce sont des parts de deux groupes de tailles différentes.',
+        'Faire repasser au doigt les deux chemins qui finissent par V.',
+        'Faire dire que P_V(R) ne se lit sur aucune branche : il se calcule.',
       ),
     },
     'arbre',
     {
-      title: 'Le paiement par carte, par les deux chemins',
+      title: 'Les clients qui reviennent',
       subtitle: SOURCE_DES_EXEMPLES,
-      branches: PAIEMENTS,
+      branches: RETOURS,
       reading:
-        'P(C) = 0,28 + 0,4225 : le chemin M puis C, plus le chemin M̄ puis C.',
+        'R : le client est de la région ; V : il revient. P(V) = 0,325 + 0,07 = 0,395, puis P_V(R) = 0,325 ÷ 0,395 ≈ 0,82.',
       description:
-        'Le même arbre des paiements : M, 0,35, et M̄, 0,65 ; sous M, C, 0,8 ; sous M̄, C, 0,65. Les deux chemins qui finissent par C portent 0,28 et 0,4225 ; leur somme est la probabilité de payer par carte.',
+        'Arbre pondéré à deux générations. R, le client est de la région : 0,65 ; R̄ : 0,35. Sous R : V, il revient, 0,5, et V̄, 0,5. Sous R̄ : V, 0,2, et V̄, 0,8. Produits : 0,325 ; 0,325 ; 0,07 ; 0,28.',
     },
   ),
   moteur.ecranV2(
     {
-      screenId: 'B2-09-A3-03-COURS-TOTALES',
-      titre: 'Cours : les probabilités totales',
+      screenId: COURS_TOTALES,
+      titre: 'Cours : les probabilités totales, puis remonter l’arbre',
       diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['probabilites-totales'],
+      dureeMinutes: 3,
+      concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
       notes: moteur.puces(
-        '2 min après l’arbre des deux chemins ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.',
         'Faire nommer la partition avant d’écrire la formule.',
       ),
     },
     'lesson',
     {
-      title: 'Les probabilités totales',
+      title: 'Probabilités totales, puis remonter l’arbre',
       blocks: [
         {
-          kind: 'definition',
-          title: 'Partition',
-          text: 'A et Ā forment une partition de l’univers : tout cas est dans l’un des deux, et dans un seul. Plus largement, des événements forment une partition s’ils ne se chevauchent pas et couvrent tous les cas.',
-        },
-        {
           kind: 'property',
-          title: 'Formule des probabilités totales',
-          text: 'P(B) est la somme des chemins qui finissent par B, chacun multiplié le long de ses branches.',
+          title: 'Les probabilités totales',
+          text: 'A et Ā forment une partition : tout cas est dans l’un, et un seul. P(B) additionne tous les chemins qui finissent par B, chacun multiplié.',
           formula: 'P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B)',
         },
         {
-          kind: 'example',
-          title: 'Pour débuter : le paiement par carte',
-          text: 'L’arbre des paiements, de partition M, M̄.',
-          steps: [
-            'Chemin M puis C : 0,35 × 0,8 = 0,28.',
-            'Chemin M̄ puis C : 0,65 × 0,65 = 0,4225.',
-            'P(C) = 0,28 + 0,4225 = 0,7025.',
-          ],
-        },
-        {
-          kind: 'piege',
-          title: 'Les pièges des probabilités totales',
-          text: 'Pièges : additionner les probabilités conditionnelles sans les pondérer ; oublier un chemin ; sommer sur des événements qui ne forment pas une partition.',
-          steps: [
-            'Nommer la partition.',
-            'Écrire un produit par chemin qui finit par B.',
-            'Additionner, puis vérifier que le résultat est entre 0 et 1.',
-          ],
+          kind: 'property',
+          title: 'Remonter l’arbre',
+          text: 'On sait que B est arrivé : on divise le chemin A puis B par P(B).',
+          formula: 'P_B(A) = P(A ∩ B) ÷ P(B)',
         },
       ],
     },
   ),
   moteur.corrigeEtapeParEtape(
     {
-      screenId: 'B2-09-A3-04-EXEMPLE-TOTALES',
-      titre: 'Exemple guidé : la part des paiements par carte',
+      screenId: 'B2-09-A3-04-EXEMPLE',
+      titre: 'Exemple guidé : les rouleaux de toile refusés',
       diffusion: 'seance',
       brique: 'fp-worked',
       dureeMinutes: 5,
-      concepts: ['probabilites-totales'],
+      concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
       notes: '',
       proprietes: {
         modalite: 'solo',
         exemple: {
-          id: 'b2-09-a3-exemple-totales',
+          id: 'b2-09-a3-exemple-rouleaux',
           enonce:
-            'Avec l’arbre des paiements, calculer P(C), puis la contrôler par P(C̄).',
+            '75 % des rouleaux de toile viennent du fournisseur habituel (H), les autres d’un nouveau. 4 % des rouleaux habituels sont refusés (X), contre 14 % des nouveaux. Calculer P(X), puis P_X(H).',
           etapes: [
             {
               id: 'partition',
               intitule: 'La partition',
               raisonnement:
-                'Un client paie sur mobile ou non : M et M̄ forment une partition.',
-              invite: 'Nommez la partition.',
+                'Un rouleau vient du fournisseur habituel ou non : H et H̄ forment une partition. P(H̄) = 1 − 0,75 = 0,25.',
+              invite: 'Quelle est la partition ?',
             },
             {
               id: 'chemins',
-              intitule: 'Les deux chemins vers C',
+              intitule: 'Les deux chemins vers X',
               raisonnement:
-                'M puis C : 0,35 × 0,8 = 0,28. M̄ puis C : 0,65 × 0,65 = 0,4225.',
-              invite: 'Calculez chaque chemin.',
+                'H puis X : 0,75 × 0,04 = 0,03. H̄ puis X : 0,25 × 0,14 = 0,035.',
+              invite: 'Que vaut chaque chemin ?',
             },
             {
               id: 'somme',
               intitule: 'La somme',
               raisonnement:
-                'P(C) = 0,28 + 0,4225 = 0,7025. Ajouter 0,8 et 0,65 donnerait 1,45 : plus que 1, donc faux.',
-              invite: 'Additionnez les chemins.',
+                'P(X) = 0,03 + 0,035 = 0,065. Ajouter 0,04 et 0,14 oublierait que les deux groupes n’ont pas la même taille.',
+              invite: 'Que vaut P(X) ?',
             },
             {
-              id: 'controle',
-              intitule: 'Le contrôle par le contraire',
+              id: 'remonter',
+              intitule: 'Remonter l’arbre',
               raisonnement:
-                'P(C̄) = 0,07 + 0,2275 = 0,2975, et 1 − 0,2975 = 0,7025 : on retrouve P(C).',
-              invite: 'Contrôlez par P(C̄).',
+                'P_X(H) = 0,03 ÷ 0,065 ≈ 0,46. La branche, 0,04, est P_H(X) : l’autre sens.',
+              invite:
+                'Un rouleau est refusé. Quelle est la probabilité qu’il soit du fournisseur habituel ?',
             },
           ],
         },
@@ -848,22 +777,20 @@ const ACTE_3: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'S’arrêter sur l’étape 3 : une probabilité au-dessus de 1 signale l’oubli de la pondération.',
-        'Transition : « À vous, sur les voiles : exercice 3. »',
+        'S’arrêter sur l’étape 4 : 0,46 est plus petit que 0,75 ; savoir X a changé la probabilité de H.',
       ],
     },
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-09-A3-05-ATELIER-TOTALES',
+      screenId: 'B2-09-A3-05-EXERCICE',
       titre: 'Exercice 3 — Les voiles défectueuses',
       diffusion: 'seance',
       brique: 'questionnaire',
-      dureeMinutes: 6,
-      concepts: ['probabilites-totales'],
+      dureeMinutes: 9,
+      concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Réflexion : dessiner l’arbre des ateliers, puis repérer les chemins qui finissent par D.',
-        'Pièges : additionner 0,04 et 0,09 ; ne garder que le chemin de La Rochelle.',
+        'Faire dessiner l’arbre des ateliers, puis repérer les chemins qui finissent par D.',
         'Papier : exercice 3 du livret.',
       ),
       proprietes: {
@@ -894,165 +821,16 @@ const ACTE_3: moteur.Acte = [
             '0,055',
             VOILES_DEFECTUEUSES.pieges,
           ),
-          moteur.numerique(
-            'b2-09-a3-sans-defaut',
-            'probabilite-d-un-evenement',
-            'Combien vaut P(D̄), la probabilité qu’une voile soit sans défaut ? Arrondir au millième.',
-            null,
-            VOILES_SANS_DEFAUT.solution,
-            moteur.TROIS_DECIMALES,
-            '0,945',
-            VOILES_SANS_DEFAUT.pieges,
-          ),
-        ],
-      },
-    },
-    {
-      minutes: 2,
-      notes: [
-        'Transition : « Une voile revient défectueuse : d’où vient-elle ? Un vote pour le deviner. »',
-      ],
-    },
-    [
-      [
-        'b2-09-a3-formule',
-        'R et F forment une partition : P(D) somme les deux chemins, chacun multiplié. Ajouter 0,04 et 0,09 oublie que les ateliers n’ont pas la même taille ; garder 0,7 × 0,04 oublie Rochefort.',
-      ],
-      [
-        'b2-09-a3-defaut',
-        'P(D) = 0,7 × 0,04 + 0,3 × 0,09 = 0,028 + 0,027 = 0,055. Sans pondération, 0,13 ; avec le seul chemin de La Rochelle, 0,028.',
-      ],
-      [
-        'b2-09-a3-sans-defaut',
-        'P(D̄) = 1 − P(D) = 0,945. Le complément de 0,13 donne 0,87 : il hérite de l’oubli de la pondération.',
-      ],
-    ],
-  ),
-  moteur.voteQuiOuvre(
-    {
-      screenId: 'B2-09-A3-06-VOTE-REMONTER',
-      titre: 'Vote : sachant quoi ?',
-      dureeMinutes: 4,
-      concepts: ['probabilite-conditionnelle'],
-      notes: moteur.puces(
-        'Correction de « P_D(F) » : on sait déjà que la voile est défectueuse.',
-        'Correction de « Non » : parmi les défectueuses, Rochefort pèse davantage.',
-      ),
-    },
-    [
-      moteur.vote(
-        'b2-09-a3-vote-condition',
-        'probabilite-conditionnelle',
-        false,
-        'Une voile revient défectueuse. Pour savoir si elle vient de Rochefort, quelle probabilité cherche-t-on ?',
-        'P_D(F)',
-        [['P_F(D)', INVERSEE]],
-      ),
-      moteur.vote(
-        'b2-09-a3-vote-ignoree',
-        'probabilite-conditionnelle',
-        false,
-        'Parmi les voiles défectueuses, la part de Rochefort est-elle la part de Rochefort parmi toutes les voiles ?',
-        'Non',
-        [['Oui', CONDITION_IGNOREE]],
-      ),
-    ],
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B2-09-A3-07-ARBRE-REMONTER',
-      titre: 'Remonter l’arbre',
-      diffusion: 'catalogue',
-      dureeMinutes: 1,
-      concepts: ['probabilite-conditionnelle', 'probabilites-totales'],
-      notes: moteur.puces(
-        'Lire l’arbre dans l’autre sens : on sait que le client revient, d’où vient-il ?',
-        'Faire dire que P_V(R) ne se lit sur aucune branche : il se calcule.',
-      ),
-    },
-    'arbre',
-    {
-      title: 'Les clients qui reviennent',
-      subtitle: SOURCE_DES_EXEMPLES,
-      branches: RETOURS,
-      reading:
-        'P(V) = 0,325 + 0,07 = 0,395, puis P_V(R) = 0,325 ÷ 0,395 ≈ 0,82 : parmi les clients qui reviennent, environ 82 % sont de la région.',
-      description:
-        'Arbre pondéré à deux générations. R, le client est de la région : 0,65 ; R̄ : 0,35. Sous R : V, il revient, 0,5, et V̄, 0,5. Sous R̄ : V, 0,2, et V̄, 0,8. Produits : 0,325 ; 0,325 ; 0,07 ; 0,28.',
-    },
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B2-09-A3-08-COURS-REMONTER',
-      titre: 'Cours : remonter l’arbre, P_B(A)',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['probabilite-conditionnelle', 'probabilites-totales'],
-      notes: moteur.puces(
-        '2 min après l’arbre des retours ; la trace écrite est imprimée dans le livret : on lit et on commente, on ne recopie pas.',
-        'Faire souligner la condition dans chaque phrase avant de diviser.',
-      ),
-    },
-    'lesson',
-    {
-      title: 'Remonter l’arbre : P_B(A)',
-      blocks: [
-        {
-          kind: 'property',
-          title: 'Remonter l’arbre',
-          text: 'L’arbre donne P_A(B). Pour P_B(A), on divise le chemin A puis B par P(B), obtenue par les probabilités totales.',
-          formula: 'P_B(A) = P(A ∩ B) ÷ P(B)',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : les clients qui reviennent',
-          text: 'R : le client est de la région ; V : il revient.',
-          steps: [
-            'Chemin R puis V : 0,65 × 0,5 = 0,325.',
-            'P(V) = 0,325 + 0,35 × 0,2 = 0,325 + 0,07 = 0,395.',
-            'P_V(R) = 0,325 ÷ 0,395 ≈ 0,82.',
-          ],
-        },
-        {
-          kind: 'piege',
-          title: 'Les pièges du sens',
-          text: 'Pièges : répondre P_A(B), lue sur la branche, quand on demande P_B(A) ; répondre P(A) en oubliant la condition ; diviser par P(A).',
-          steps: [
-            'Écrire la probabilité cherchée avec sa condition en indice.',
-            'Calculer P(B) par les probabilités totales.',
-            'Diviser le chemin A puis B par P(B).',
-          ],
-        },
-      ],
-    },
-  ),
-  moteur.corrigeSurPlace(
-    {
-      screenId: 'B2-09-A3-09-ATELIER-REMONTER',
-      titre: 'Exercice 4 — D’où vient la voile défectueuse ?',
-      diffusion: 'seance',
-      brique: 'questionnaire',
-      dureeMinutes: 6,
-      concepts: ['probabilite-conditionnelle', 'probabilites-totales'],
-      notes: moteur.puces(
-        'Réflexion : écrire P_D(F) avec sa condition en indice, puis la formule, avant de calculer.',
-        'Pièges : répondre 0,09, lue sur la branche ; répondre 0,3, la part de Rochefort sans condition.',
-        'Papier : exercice 4 du livret.',
-      ),
-      proprietes: {
-        intitule: 'Exercice 4 — D’où vient la voile défectueuse ?',
-        consigne:
-          'Les ateliers de l’exercice 3 : 70 % des voiles cousues à La Rochelle (R), 30 % à Rochefort (F) ; 4 % de défectueuses (D) à La Rochelle, 9 % à Rochefort. Reprendre P(D) calculée à l’exercice 3.',
-        regime: 'focus',
-        ordre: 'fixe',
-        questions: [
           moteur.vote(
             'b2-09-a3-remonter',
             'probabilite-conditionnelle',
             true,
-            'Quelle écriture donne la probabilité qu’une voile défectueuse vienne de Rochefort ?',
-            'P_D(F) = P(F ∩ D) ÷ P(D)',
-            [['P_D(F) = P(F ∩ D) ÷ P(F)', INVERSEE]],
+            'Une voile est défectueuse. Quelle écriture donne la probabilité qu’elle vienne de Rochefort ?',
+            'P(F ∩ D) ÷ P(D)',
+            [
+              ['P(F ∩ D) ÷ P(F)', INVERSEE],
+              ['P(F) × P_F(D)', INTERSECTION],
+            ],
           ),
           moteur.numerique(
             'b2-09-a3-rochefort',
@@ -1064,15 +842,83 @@ const ACTE_3: moteur.Acte = [
             '0,49',
             DEFECTUEUSE_DE_ROCHEFORT.pieges,
           ),
+        ],
+      },
+    },
+    {
+      minutes: 2,
+      notes: [
+        'Faire remarquer que Rochefort, qui coud 30 % des voiles, fournit près de la moitié des défectueuses : c’est la question 2 de la mission.',
+      ],
+    },
+    [
+      [
+        'b2-09-a3-formule',
+        'R et F forment une partition : P(D) somme les deux chemins, chacun multiplié. Ajouter 0,04 et 0,09 oublie que les ateliers n’ont pas la même taille ; garder 0,7 × 0,04 oublie Rochefort.',
+      ],
+      [
+        'b2-09-a3-defaut',
+        'P(D) = 0,7 × 0,04 + 0,3 × 0,09 = 0,028 + 0,027 = 0,055.',
+      ],
+      [
+        'b2-09-a3-remonter',
+        'On sait que la voile est défectueuse : D est la condition, on divise par P(D). Diviser par P(F) redonne P_F(D), la branche de l’arbre.',
+      ],
+      [
+        'b2-09-a3-rochefort',
+        'P(F ∩ D) = 0,3 × 0,09 = 0,027, puis 0,027 ÷ 0,055 ≈ 0,49. 0,09 est la branche ; 0,027 est le chemin ; 0,3 oublie la condition.',
+      ],
+    ],
+  ),
+  moteur.corrigeSurPlace(
+    {
+      screenId: 'B2-09-A3-06-CAS-NEUF',
+      titre: 'Cas neuf : le paiement en trois fois',
+      diffusion: 'seance',
+      brique: 'questionnaire',
+      dureeMinutes: 7,
+      concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
+      notes: moteur.puces(
+        'Papier : cas neuf 2 du livret.',
+        'Transition : « Payer en trois fois change le risque de retard. Comment le prouver par le calcul ? »',
+      ),
+      proprietes: {
+        intitule: 'Cas neuf : le paiement en trois fois',
+        consigne:
+          '30 % des paiements se font en trois fois (T). 16 % d’entre eux arrivent en retard (R), contre 5 % des paiements en une fois.',
+        regime: 'focus',
+        ordre: 'fixe',
+        questions: [
           moteur.numerique(
-            'b2-09-a3-la-rochelle',
-            'probabilite-conditionnelle',
-            'Combien vaut P_D(R) ? Arrondir au centième.',
+            'b2-09-a3-neuf-retard',
+            'probabilites-totales',
+            'Combien vaut P(R), la probabilité qu’un paiement arrive en retard ? Arrondir au millième.',
             null,
-            DEFECTUEUSE_DE_LA_ROCHELLE.solution,
+            PAIEMENTS_EN_RETARD.solution,
+            moteur.TROIS_DECIMALES,
+            '0,083',
+            PAIEMENTS_EN_RETARD.pieges,
+          ),
+          moteur.vote(
+            'b2-09-a3-neuf-sens',
+            'probabilite-conditionnelle',
+            true,
+            'Hélène demande : « Parmi les paiements en retard, la part de ceux en trois fois. » Quelle probabilité cherche-t-elle ?',
+            'P_R(T)',
+            [
+              ['P_T(R)', INVERSEE],
+              ['P(T ∩ R)', INTERSECTION],
+            ],
+          ),
+          moteur.numerique(
+            'b2-09-a3-neuf-trois-fois',
+            'probabilite-conditionnelle',
+            'Combien vaut cette part ? Arrondir au centième.',
+            null,
+            RETARD_EN_TROIS_FOIS.solution,
             moteur.DEUX_DECIMALES,
-            '0,51',
-            DEFECTUEUSE_DE_LA_ROCHELLE.pieges,
+            '0,58',
+            RETARD_EN_TROIS_FOIS.pieges,
           ),
         ],
       },
@@ -1080,43 +926,30 @@ const ACTE_3: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'Faire remarquer que Rochefort, qui coud 30 % des voiles, fournit près de la moitié des défectueuses.',
+        'Faire remarquer que 30 % des paiements fournissent plus de la moitié des retards.',
       ],
     },
     [
       [
-        'b2-09-a3-remonter',
-        'On sait que la voile est défectueuse : D est la condition, on divise par P(D). Diviser par P(F) redonne P_F(D), la branche de l’arbre.',
+        'b2-09-a3-neuf-retard',
+        'P(R) = 0,3 × 0,16 + 0,7 × 0,05 = 0,048 + 0,035 = 0,083. Additionner 0,16 et 0,05 oublie la taille des deux groupes.',
       ],
       [
-        'b2-09-a3-rochefort',
-        'P(F ∩ D) = 0,3 × 0,09 = 0,027, divisé par P(D) de l’exercice 3 : environ 0,49. 0,09 est P_F(D), la branche ; 0,027 est le chemin, pas la part parmi les défectueuses ; 0,3 oublie la condition.',
+        'b2-09-a3-neuf-sens',
+        '« Parmi les paiements en retard » : la condition est R. P_T(R) est la branche de l’arbre, 0,16.',
       ],
       [
-        'b2-09-a3-la-rochelle',
-        'P(R ∩ D) = 0,7 × 0,04 = 0,028, divisé par P(D) : environ 0,51. Les deux réponses somment à 1 : une voile défectueuse vient de l’un des deux ateliers. 0,04 est la branche ; 0,7 oublie la condition.',
+        'b2-09-a3-neuf-trois-fois',
+        'P(T ∩ R) ÷ P(R) = 0,048 ÷ 0,083 ≈ 0,58. 0,3 oublie la condition.',
       ],
     ],
-  ),
-  moteur.pulsation(
-    {
-      screenId: 'B2-09-A3-10-JALON',
-      titre: 'Jalon 2 : probabilités totales',
-      concepts: ['probabilites-totales'],
-    },
-    {
-      id: 'b2-09-a3-jalon',
-      invite:
-        'Je sais calculer P(B) par les probabilités totales, puis remonter l’arbre pour obtenir P_B(A).',
-    },
-    'Si plus de 30 % « Perdu » : reprendre l’exemple guidé des paiements par carte après la pause.',
   ),
 ];
 
 const ACTE_4: moteur.Acte = [
   moteur.voteQuiOuvre(
     {
-      screenId: 'B2-09-A4-01-VOTE-INDEPENDANCE',
+      screenId: 'B2-09-A4-01-QUESTION',
       titre: 'Vote : indépendants ou incompatibles ?',
       dureeMinutes: 4,
       concepts: ['independance'],
@@ -1129,9 +962,12 @@ const ACTE_4: moteur.Acte = [
         'b2-09-a4-vote-incompatibles',
         'independance',
         false,
-        'Une voile ne peut pas être cousue à la fois à La Rochelle et à Rochefort. R et F sont-ils indépendants ?',
+        'Une voile ne peut pas être cousue à la fois à La Rochelle (R) et à Rochefort (F). R et F sont-ils indépendants ?',
         'Non',
-        [['Oui', INCOMPATIBILITE]],
+        [
+          ['Oui', INCOMPATIBILITE],
+          ['On ne peut pas le savoir', SANS_CALCUL],
+        ],
       ),
       moteur.vote(
         'b2-09-a4-vote-calcul',
@@ -1139,76 +975,16 @@ const ACTE_4: moteur.Acte = [
         false,
         'Pour affirmer que deux événements sont indépendants, que faut-il ?',
         'Un calcul qui compare deux probabilités',
-        [['Une intuition', SANS_CALCUL]],
+        [
+          ['Une intuition', SANS_CALCUL],
+          ['Deux événements qui n’arrivent jamais ensemble', INCOMPATIBILITE],
+        ],
       ),
     ],
   ),
-  moteur.ecranV2(
-    {
-      screenId: 'B2-09-A4-02-ARBRE-INDEPENDANT',
-      titre: 'Un arbre aux branches qui se répètent',
-      diffusion: 'catalogue',
-      dureeMinutes: 1,
-      concepts: ['independance'],
-      notes: moteur.puces(
-        'Faire remarquer que S porte la même probabilité sous L et sous L̄.',
-        'Faire dire ce que cela signifie : savoir L ne change rien à la chance de S.',
-      ),
-    },
-    'arbre',
-    {
-      title: 'La lettre et le sac',
-      subtitle: SOURCE_DES_EXEMPLES,
-      branches: LETTRE_ET_SAC,
-      reading:
-        'P_L(S) = P_L̄(S) = 0,5 : savoir que le client vient de la lettre ne change pas sa chance d’acheter un sac.',
-      description:
-        'Arbre pondéré à deux générations. L, le client vient de la lettre : 0,35 ; L̄ : 0,65. Sous L comme sous L̄ : S, il achète un sac, 0,5, et S̄, 0,5. Produits : 0,175 ; 0,175 ; 0,325 ; 0,325.',
-    },
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B2-09-A4-03-TABLEAU-INDEPENDANT',
-      titre: 'Un tableau aux lignes proportionnelles',
-      diffusion: 'catalogue',
-      dureeMinutes: 1,
-      concepts: ['independance'],
-      notes: moteur.puces(
-        'Faire calculer la part des sacs sur chaque ligne : la même sur toutes.',
-        'C’est le même exemple que l’arbre précédent, en effectifs.',
-      ),
-    },
-    'table',
-    {
-      title: 'La lettre et le sac, en effectifs',
-      subtitle: SOURCE_DES_EXEMPLES,
-      columns: [
-        { key: 'groupe', label: 'Clients' },
-        { key: 'avecSac', label: 'Avec un sac (S)' },
-        { key: 'sansSac', label: 'Sans sac (S̄)' },
-        { key: 'total', label: 'Total' },
-      ],
-      rows: [
-        {
-          groupe: 'Venus de la lettre (L)',
-          avecSac: '42',
-          sansSac: '42',
-          total: '84',
-        },
-        {
-          groupe: 'Venus autrement (L̄)',
-          avecSac: '78',
-          sansSac: '78',
-          total: '156',
-        },
-        { groupe: 'Total', avecSac: '120', sansSac: '120', total: '240' },
-      ],
-      note: 'Sur chaque ligne, la moitié des clients achète un sac : la part ne dépend pas de la ligne.',
-    },
-  ),
   pourComprendre(
     {
-      screenId: 'B2-09-A4-04-ENFANT-PIECE',
+      screenId: 'B2-09-A4-02-ENFANT-PIECE',
       titre: 'La pièce et la météo',
       concepts: ['independance'],
     },
@@ -1223,13 +999,35 @@ const ACTE_4: moteur.Acte = [
   ),
   moteur.ecranV2(
     {
-      screenId: 'B2-09-A4-05-COURS-INDEPENDANCE',
-      titre: 'Cours : justifier l’indépendance',
+      screenId: 'B2-09-A4-03-ARBRE-LETTRE',
+      titre: 'Un arbre aux branches qui se répètent',
       diffusion: 'catalogue',
-      dureeMinutes: 2,
+      dureeMinutes: 1,
       concepts: ['independance'],
       notes: moteur.puces(
-        'Faire écrire les deux justifications possibles, puis l’erreur à ne pas faire : indépendants n’est pas incompatibles.',
+        'Faire remarquer que S porte la même probabilité sous L et sous L̄.',
+      ),
+    },
+    'arbre',
+    {
+      title: 'La lettre et la satisfaction',
+      subtitle: SOURCE_DES_EXEMPLES,
+      branches: LETTRE_ET_AVIS,
+      reading:
+        'P_L(S) = P_L̄(S) = 0,65 : savoir que le client vient de la lettre ne change pas sa chance d’être satisfait.',
+      description:
+        'Arbre pondéré à deux générations. L, le client vient de la lettre : 0,28 ; L̄ : 0,72. Sous L : S, il est satisfait, 0,65, et S̄, 0,35. Sous L̄, les mêmes : S, 0,65, et S̄, 0,35. Produits : 0,182 ; 0,098 ; 0,468 ; 0,252.',
+    },
+  ),
+  moteur.ecranV2(
+    {
+      screenId: COURS_INDEPENDANCE,
+      titre: 'Cours : justifier l’indépendance',
+      diffusion: 'catalogue',
+      dureeMinutes: 3,
+      concepts: ['independance'],
+      notes: moteur.puces(
+        'Faire écrire les deux justifications possibles : une seule suffit.',
       ),
     },
     'lesson',
@@ -1238,41 +1036,22 @@ const ACTE_4: moteur.Acte = [
       blocks: [
         {
           kind: 'definition',
-          title: 'Événements indépendants',
-          text: 'A et B sont indépendants quand la probabilité de leur intersection est le produit de leurs probabilités. Si P(A) n’est pas nul, cela revient à P_A(B) = P(B) : savoir A ne change pas la chance de B.',
-          formula: 'P(A ∩ B) = P(A) × P(B)',
+          title: 'Indépendants',
+          text: 'Savoir A ne change pas la chance de B. On calcule deux nombres, on les compare, on conclut.',
+          formula: 'P(A ∩ B) = P(A) × P(B)\nou P_A(B) = P(B)',
         },
         {
           kind: 'property',
-          title: 'Indépendants ou incompatibles',
-          text: 'Deux événements incompatibles ne peuvent pas arriver ensemble : P(A ∩ B) = 0. S’ils ont chacun une probabilité non nulle, ils ne sont jamais indépendants : savoir A rend B impossible.',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : la lettre et le sac',
-          text: 'Le tableau des 240 clients.',
-          steps: [
-            'P(L) = 84 ÷ 240 = 0,35 et P(S) = 120 ÷ 240 = 0,5.',
-            'P(L) × P(S) = 0,35 × 0,5 = 0,175, et P(L ∩ S) = 42 ÷ 240 = 0,175.',
-            'Les deux nombres sont égaux : L et S sont indépendants.',
-          ],
-        },
-        {
-          kind: 'piege',
-          title: 'Justifier par le calcul',
-          text: 'Pièges : conclure sans calcul ; confondre indépendants et incompatibles ; comparer P_A(B) à P(A) au lieu de P(B).',
-          steps: [
-            'Écrire les deux nombres à comparer.',
-            'Les calculer.',
-            'Conclure par une phrase : égaux, indépendants ; différents, non indépendants.',
-          ],
+          title: 'Incompatibles',
+          text: 'Ils n’arrivent jamais ensemble. Si leurs probabilités ne sont pas nulles, ils ne sont pas indépendants : savoir A rend B impossible.',
+          formula: 'P(A ∩ B) = 0',
         },
       ],
     },
   ),
   moteur.corrigeEtapeParEtape(
     {
-      screenId: 'B2-09-A4-06-EXEMPLE-INDEPENDANCE',
+      screenId: 'B2-09-A4-05-EXEMPLE',
       titre: 'Exemple guidé : la lettre et les sacs',
       diffusion: 'seance',
       brique: 'fp-worked',
@@ -1284,27 +1063,27 @@ const ACTE_4: moteur.Acte = [
         exemple: {
           id: 'b2-09-a4-exemple-independance',
           enonce:
-            'Avec le tableau des 240 clients, justifier que L, « venu de la lettre », et S, « achète un sac », sont indépendants, de deux façons.',
+            'Un samedi, sur 240 clients, 84 viennent de la lettre (L), 120 achètent un sac (B) et 42 font les deux. L et B sont-ils indépendants ? Le justifier de deux façons.',
           etapes: [
             {
               id: 'probabilites',
-              intitule: 'Les probabilités de L et de S',
-              raisonnement: 'P(L) = 84 ÷ 240 = 0,35 ; P(S) = 120 ÷ 240 = 0,5.',
-              invite: 'Calculez P(L) et P(S).',
+              intitule: 'Les probabilités de L et de B',
+              raisonnement: 'P(L) = 84 ÷ 240 = 0,35 ; P(B) = 120 ÷ 240 = 0,5.',
+              invite: 'Que valent P(L) et P(B) ?',
             },
             {
               id: 'produit',
               intitule: 'Le produit et l’intersection',
               raisonnement:
-                'P(L) × P(S) = 0,175 ; P(L ∩ S) = 42 ÷ 240 = 0,175. Égaux : L et S sont indépendants.',
-              invite: 'Comparez P(L ∩ S) à P(L) × P(S).',
+                '0,35 × 0,5 = 0,175 et P(L ∩ B) = 42 ÷ 240 = 0,175. Égaux : L et B sont indépendants.',
+              invite: 'P(L ∩ B) est-elle égale à P(L) × P(B) ?',
             },
             {
               id: 'conditionnelle',
               intitule: 'Par la probabilité conditionnelle',
               raisonnement:
-                'P_L(S) = 42 ÷ 84 = 0,5 = P(S) : savoir L ne change pas la chance de S.',
-              invite: 'Comparez P_L(S) à P(S).',
+                'P_L(B) = 42 ÷ 84 = 0,5 : c’est P(B). Savoir L ne change pas la chance de B.',
+              invite: 'P_L(B) est-elle égale à P(B) ?',
             },
           ],
         },
@@ -1314,28 +1093,26 @@ const ACTE_4: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'S’arrêter sur l’étape 3 : on compare P_L(S) à P(S), pas à P(L).',
-        'Transition : « À vous : exercice 5. »',
+        'S’arrêter sur l’étape 3 : on compare P_L(B) à P(B), pas à P(L).',
       ],
     },
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-09-A4-07-ATELIER-INDEPENDANCE',
-      titre: 'Exercice 5 — Lettre, mobile et sac : indépendants ?',
+      screenId: 'B2-09-A4-06-EXERCICE',
+      titre: 'Exercice 4 — Lettre, mobile et sac',
       diffusion: 'seance',
       brique: 'questionnaire',
-      dureeMinutes: 6,
+      dureeMinutes: 7,
       concepts: ['independance', 'probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Réflexion : écrire les deux nombres à comparer avant de calculer.',
-        'Pièges : conclure sans calcul ; confondre indépendants et incompatibles ; répondre P(M ∩ B), lue dans l’énoncé ; diviser par P(B) au lieu de P(M).',
-        'Papier : exercice 5 du livret.',
+        'Faire écrire les deux nombres à comparer avant de calculer.',
+        'Papier : exercice 4 du livret.',
       ),
       proprietes: {
-        intitule: 'Exercice 5 — Lettre, mobile et sac : indépendants ?',
+        intitule: 'Exercice 4 — Lettre, mobile et sac',
         consigne:
-          'Sur la boutique : P(L) = 0,3 pour un client venu de la lettre, P(B) = 0,2 pour un client qui achète un sac, et P(L ∩ B) = 0,06. Par ailleurs, P(M) = 0,45 pour un client sur mobile, et P(M ∩ B) = 0,12.',
+          'Un autre mois, sur 500 clients : 150 viennent de la lettre (L), 100 achètent un sac (B), 30 font les deux. 225 sont sur mobile (M), dont 60 achètent un sac.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -1343,9 +1120,12 @@ const ACTE_4: moteur.Acte = [
             'b2-09-a4-lettre-sac',
             'independance',
             true,
-            'L et B sont-ils indépendants ?',
-            'Oui',
-            [['Non', INCOMPATIBILITE]],
+            'Que sont L et B ?',
+            'Indépendants',
+            [
+              ['Non indépendants', SANS_CALCUL],
+              ['Incompatibles', INCOMPATIBILITE],
+            ],
           ),
           moteur.numerique(
             'b2-09-a4-mobile',
@@ -1361,9 +1141,12 @@ const ACTE_4: moteur.Acte = [
             'b2-09-a4-mobile-sac',
             'independance',
             true,
-            'M et B sont-ils indépendants ?',
-            'Non',
-            [['Oui, sans calcul', SANS_CALCUL]],
+            'Que sont M et B ?',
+            'Non indépendants',
+            [
+              ['Indépendants', SANS_CALCUL],
+              ['Incompatibles', INCOMPATIBILITE],
+            ],
           ),
         ],
       },
@@ -1371,153 +1154,124 @@ const ACTE_4: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'Transition : « Une dernière situation reprend tout le cours : exercice 6. »',
+        'Revenir à la question 3 de la mission : P_T(R) vaut 0,16 et P(R) vaut 0,083. T et R ne sont pas indépendants : payer en trois fois va avec plus de retards.',
       ],
     },
     [
       [
         'b2-09-a4-lettre-sac',
-        'P(L) × P(B) = 0,3 × 0,2 = 0,06 = P(L ∩ B) : L et B sont indépendants. Pouvoir arriver ensemble ne s’oppose pas à l’indépendance : c’est l’incompatibilité qui l’empêche.',
+        'P(L) = 150 ÷ 500 = 0,3 et P(B) = 100 ÷ 500 = 0,2. 0,3 × 0,2 = 0,06 et P(L ∩ B) = 30 ÷ 500 = 0,06 : indépendants. 30 clients font les deux : L et B ne sont pas incompatibles.',
       ],
       [
         'b2-09-a4-mobile',
-        'P_M(B) = P(M ∩ B) ÷ P(M) = 0,12 ÷ 0,45 ≈ 0,27. 0,12 est P(M ∩ B), la part des clients à la fois sur mobile et acheteurs d’un sac, pas la part des sacs parmi les clients sur mobile ; 0,12 ÷ 0,2 = 0,6 est P_B(M).',
+        'P_M(B) = 60 ÷ 225 ≈ 0,27. 60 ÷ 500 = 0,12 est P(M ∩ B) ; 60 ÷ 100 = 0,6 est P_B(M).',
       ],
       [
         'b2-09-a4-mobile-sac',
-        'P_M(B) ≈ 0,27 et P(B) = 0,2 : les sacs se vendent plus souvent sur mobile. M et B ne sont pas indépendants ; seul le calcul le montre.',
+        'P_M(B) ≈ 0,27 et P(B) = 0,2 : les deux nombres diffèrent. Savoir que le client est sur mobile change la chance qu’il achète un sac.',
       ],
     ],
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-09-A4-08-ATELIER-SYNTHESE',
-      titre: 'Exercice 6 — Le paiement en trois fois',
+      screenId: 'B2-09-A4-07-CAS-NEUF',
+      titre: 'Cas neuf : le contrôle des coutures',
       diffusion: 'seance',
       brique: 'questionnaire',
-      dureeMinutes: 6,
-      concepts: [
-        'probabilites-totales',
-        'probabilite-conditionnelle',
-        'independance',
-      ],
-      notes: moteur.puces(
-        'Réflexion : dessiner l’arbre T, T̄ puis R, R̄ avant de calculer.',
-        'Pièges : additionner 0,16 et 0,05 ; répondre 0,16, lue sur la branche ; conclure sans comparer.',
-        'Papier : exercice 6 du livret.',
-      ),
+      dureeMinutes: 7,
+      concepts: ['independance', 'probabilite-conditionnelle'],
+      notes: moteur.puces('Papier : cas neuf 3 du livret.'),
       proprietes: {
-        intitule: 'Exercice 6 — Le paiement en trois fois',
+        intitule: 'Cas neuf : le contrôle des coutures',
         consigne:
-          '30 % des clients paient en trois fois (T). 16 % des paiements en trois fois arrivent en retard (R), contre 5 % des paiements en une fois.',
+          'Sur 2 000 coutures contrôlées, 160 sont à reprendre (E). 600 sont faites sur la machine neuve (N), dont 48 à reprendre. 800 sont en toile épaisse (K), dont 88 à reprendre.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
           moteur.numerique(
-            'b2-09-a4-retard',
-            'probabilites-totales',
-            'Combien vaut P(R), la probabilité qu’un paiement arrive en retard ? Arrondir au millième.',
-            null,
-            PAIEMENTS_EN_RETARD.solution,
-            moteur.TROIS_DECIMALES,
-            '0,083',
-            PAIEMENTS_EN_RETARD.pieges,
-          ),
-          moteur.numerique(
-            'b2-09-a4-trois-fois',
+            'b2-09-a4-neuf-epaisse',
             'probabilite-conditionnelle',
-            'Un paiement arrive en retard. Combien vaut P_R(T), la probabilité qu’il soit en trois fois ? Arrondir au centième.',
+            'Combien vaut P_K(E) ? Arrondir au centième.',
             null,
-            RETARD_EN_TROIS_FOIS.solution,
+            REPRISE_EN_TOILE_EPAISSE.solution,
             moteur.DEUX_DECIMALES,
-            '0,58',
-            RETARD_EN_TROIS_FOIS.pieges,
+            '0,11',
+            REPRISE_EN_TOILE_EPAISSE.pieges,
           ),
           moteur.vote(
-            'b2-09-a4-independance-retard',
+            'b2-09-a4-neuf-toile',
             'independance',
             true,
-            'T et R sont-ils indépendants ?',
-            'Non',
-            [['Oui', SANS_CALCUL]],
+            'Que sont K et E ?',
+            'Non indépendants',
+            [
+              ['Indépendants', SANS_CALCUL],
+              ['Incompatibles', INCOMPATIBILITE],
+            ],
+          ),
+          moteur.vote(
+            'b2-09-a4-neuf-machine',
+            'independance',
+            true,
+            'Que sont N et E ?',
+            'Indépendants',
+            [
+              ['Non indépendants', SANS_CALCUL],
+              ['Incompatibles', INCOMPATIBILITE],
+            ],
           ),
         ],
       },
     },
-    {
-      minutes: 2,
-      notes: [
-        'Faire remarquer que 30 % des clients fournissent plus de la moitié des retards.',
-        'Transition : jalon 3.',
-      ],
-    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
     [
       [
-        'b2-09-a4-retard',
-        'P(R) = 0,3 × 0,16 + 0,7 × 0,05 = 0,048 + 0,035 = 0,083. Sans pondération, 0,21 ; avec le seul chemin des paiements en trois fois, 0,048.',
+        'b2-09-a4-neuf-epaisse',
+        'P_K(E) = 88 ÷ 800 = 0,11. 88 ÷ 2 000 = 0,044 est P(K ∩ E) ; 88 ÷ 160 = 0,55 est P_E(K).',
       ],
       [
-        'b2-09-a4-trois-fois',
-        'P_R(T) = P(T ∩ R) ÷ P(R) = 0,048 ÷ 0,083 ≈ 0,58. 0,16 est P_T(R), la branche ; 0,3 oublie la condition.',
+        'b2-09-a4-neuf-toile',
+        'P_K(E) = 0,11 et P(E) = 160 ÷ 2 000 = 0,08 : la toile épaisse va avec plus de reprises. Non indépendants.',
       ],
       [
-        'b2-09-a4-independance-retard',
-        'P_T(R) = 0,16 et P(R) = 0,083 : le paiement en trois fois multiplie le risque de retard. T et R ne sont pas indépendants.',
+        'b2-09-a4-neuf-machine',
+        'P_N(E) = 48 ÷ 600 = 0,08 et P(E) = 0,08 : la machine neuve ne change pas la part des reprises. Indépendants.',
       ],
     ],
-  ),
-  moteur.pulsation(
-    {
-      screenId: 'B2-09-A4-09-JALON',
-      titre: 'Jalon 3 : l’indépendance',
-      concepts: ['independance'],
-    },
-    {
-      id: 'b2-09-a4-jalon',
-      invite:
-        'Je sais justifier par le calcul que deux événements sont, ou ne sont pas, indépendants.',
-    },
-    'Si plus de 30 % « Perdu » : reprendre l’exemple guidé de la lettre et des sacs.',
   ),
 ];
 
 const REMEDIATIONS: ContenuDeCours['remediations'] = {
-  [COMPLEMENT]: 'B2-09-A1-03-ENFANT-CONTRAIRE',
-  [REUNION]: 'B2-09-A1-06-ENFANT-REUNION',
-  [INTERSECTION]: 'B2-09-A2-05-COURS-ARBRE',
-  [BRANCHES_ADDITIONNEES]: 'B2-09-A2-05-COURS-ARBRE',
-  [CONDITION_IGNOREE]: 'B2-09-A2-09-ENFANT-LOUPE',
-  [MAUVAIS_TOTAL]: 'B2-09-A2-10-COURS-TABLEAU',
-  [SANS_PONDERATION]: 'B2-09-A3-03-COURS-TOTALES',
-  [INCOMPLETES]: 'B2-09-A3-03-COURS-TOTALES',
-  [INVERSEE]: 'B2-09-A3-08-COURS-REMONTER',
-  [INCOMPATIBILITE]: 'B2-09-A4-05-COURS-INDEPENDANCE',
-  [SANS_CALCUL]: 'B2-09-A4-05-COURS-INDEPENDANCE',
+  [COMPLEMENT]: RAPPEL_DU_LYCEE,
+  [REUNION]: RAPPEL_DU_LYCEE,
+  [INTERSECTION]: COURS_CONDITIONNELLE,
+  [BRANCHES_ADDITIONNEES]: COURS_CONDITIONNELLE,
+  [CONDITION_IGNOREE]: COURS_CONDITIONNELLE,
+  [MAUVAIS_TOTAL]: COURS_CONDITIONNELLE,
+  [INVERSEE]: COURS_CONDITIONNELLE,
+  [SANS_PONDERATION]: COURS_TOTALES,
+  [INCOMPLETES]: COURS_TOTALES,
+  [INCOMPATIBILITE]: COURS_INDEPENDANCE,
+  [SANS_CALCUL]: COURS_INDEPENDANCE,
 };
 
-const ILLUSTRATIONS_DU_B2_09 = [
-  ['M1', 'part-du-gateau.webp', 'La part du gâteau'],
-  ['M2', 'sac-de-billes.webp', 'Le sac de billes'],
-  ['M3', 'deux-cerceaux.webp', 'Les deux cerceaux'],
-  ['M4', 'cerceaux-reunis.webp', 'Les cerceaux réunis'],
-  ['M5', 'commode-a-tiroirs.webp', 'La commode à tiroirs'],
+const ILLUSTRATIONS = [
   ['M6', 'ruisseaux-qui-se-partagent.webp', 'Les ruisseaux qui se partagent'],
-  ['M7', 'loupe-sur-une-ligne.webp', 'La loupe sur une ligne'],
   ['M8', 'piece-et-meteo.webp', 'La pièce et la météo'],
 ] as const;
 
 export const COURS_B2_09 = moteur.coursB2(
   [ACTE_1, ACTE_2, ACTE_3, ACTE_4, ACTE_5],
   REMEDIATIONS,
-  moteur.mediasDesIllustrations(
+  moteur.mediasSansNombre(
     IMAGES_DU_B2_09,
-    ILLUSTRATIONS_DU_B2_09,
+    ILLUSTRATIONS,
     GRAVURE_DE_L_ACCROCHE,
   ),
   {
     slug: 'b2-09-probabilites-conditionnelles',
     titre: 'Probabilités conditionnelles',
-    gabarit: 'v3',
+    gabarit: 'v4',
     concepts: [...CONCEPTS_DU_COURS],
   },
 );

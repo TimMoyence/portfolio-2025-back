@@ -6,7 +6,6 @@ import * as lecture from '../../../../../../../test/helpers/formations/cours/lec
 import * as recit from '../../../../../../../test/helpers/formations/cours/recit-en-images';
 import { nombreSansArrondi } from '../../../../../../common/domain/nombres/ecriture-francaise';
 import { corrigerFeuille } from '../../../../domain/cours/correction/CorrectionProduction';
-import { projeterCatalogue } from '../../../../domain/cours/diffusion/Diffusion';
 import { ECHANTILLONS_D_UNE_COURBE } from '../../../../domain/cours/evaluation/TraceServi';
 import { evaluerExpression } from '../../../../domain/cours/formule/Formule';
 
@@ -222,13 +221,11 @@ describe('B2-08 — les graphiques tracent les exemples du cours, jamais un exer
 
   it('CONF-01 · ne sert dans aucun graphique un nombre égal, au centième, à une réponse ou à un piège d’exercice', () => {
     const corrige = fiche.corrigeDeFeuille(COURS, 'b2-08-a4-tableur-balayage');
-    const notees = recit.reponsesEtPiegesNotables(COURS, corrige.attendus);
-    const servis = projeterCatalogue(COURS).ecrans.filter((ecran) =>
-      ecran.id.includes('-GRAPHE-'),
-    );
 
-    expect(servis).toHaveLength(3);
-    expect(recit.nombresServisEgauxAuCentieme(servis, notees)).toEqual([]);
+    recit.attendreDesSchemasSansReponse(COURS, corrige.attendus, {
+      motif: /-GRAPHE-/u,
+      nombre: 3,
+    });
   });
 
   it('PLOT-01 · pose chaque position d’un curseur d’abscisse sur un jalon d’un axe long d’un multiple de 24', () => {

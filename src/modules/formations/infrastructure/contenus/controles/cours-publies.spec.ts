@@ -45,7 +45,9 @@ describe('B3R-2 · quatorze cours, tous de BTS', () => {
       ),
     ).toEqual(
       new Set(
-        COURS_DE_BTS.filter((code) => !['b1-05', 'b2-08'].includes(code)),
+        COURS_DE_BTS.filter(
+          (code) => !['b1-05', 'b2-08', 'b2-09'].includes(code),
+        ),
       ),
     );
   });

@@ -64,12 +64,7 @@ const moisDeLaPlusForteCroissance = (): number => {
 };
 
 describe('B208-1 · le cours se recalcule', () => {
-  it('tient en 28 écrans et 135 minutes, et passe tous les contrôles de publication', () => {
-    expect(COURS.gabarit).toBe('v4');
-    expect(COURS.ecrans.length).toBeLessThanOrEqual(28);
-    expect(COURS.dureeMinutes).toBeLessThanOrEqual(135);
-    expect(verifierStructure(COURS)).toEqual([]);
-  });
+  fiche.decrireUnCoursPubliable(COURS, { ecrans: 28, minutes: 135 });
 
   it('refuse 29 écrans, ou 136 minutes', () => {
     const [premier, ...suite] = COURS_B2_08.ecrans;

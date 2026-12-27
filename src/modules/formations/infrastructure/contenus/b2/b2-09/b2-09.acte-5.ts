@@ -34,14 +34,20 @@ export const ACTE_5: moteur.Acte = [
           'probabilite-d-un-evenement',
           'P(A) = 0,15. Comment obtenir P(Ā) ?',
           'En retirant P(A) de 1',
-          [['En reprenant P(A), au signe près', COMPLEMENT]],
+          [
+            ['En reprenant P(A), au signe près', COMPLEMENT],
+            ['En ajoutant 1 à P(A)', COMPLEMENT],
+          ],
         ),
         moteur.rappel(
           'b2-09-r-reunion',
           'probabilite-d-un-evenement',
           'Que vaut P(A ∪ B) ?',
           'P(A) + P(B) − P(A ∩ B)',
-          [['P(A) + P(B)', REUNION]],
+          [
+            ['P(A) + P(B)', REUNION],
+            ['P(A) + P(B) + P(A ∩ B)', REUNION],
+          ],
         ),
         moteur.rappel(
           'b2-09-r-chemin',
@@ -53,6 +59,7 @@ export const ACTE_5: moteur.Acte = [
               'On additionne les probabilités de ses branches',
               BRANCHES_ADDITIONNEES,
             ],
+            ['On garde la probabilité de la dernière branche', INTERSECTION],
           ],
         ),
         moteur.rappel(
@@ -60,49 +67,70 @@ export const ACTE_5: moteur.Acte = [
           'probabilite-d-un-evenement',
           'Un nœud porte deux branches ; l’une vaut 0,15. Que vaut l’autre ?',
           'Le complément à 1 de la première',
-          [['La probabilité d’une branche d’un autre nœud', COMPLEMENT]],
+          [
+            ['La probabilité d’une branche d’un autre nœud', COMPLEMENT],
+            ['La même probabilité que la première', COMPLEMENT],
+          ],
         ),
         moteur.rappel(
           'b2-09-r-conditionnelle',
           'probabilite-conditionnelle',
           'Sur la branche qui va de A vers B, quelle probabilité lit-on ?',
           'La probabilité de B sachant A, P_A(B)',
-          [['La probabilité de A et B à la fois, P(A ∩ B)', INTERSECTION]],
+          [
+            ['La probabilité de A et B à la fois, P(A ∩ B)', INTERSECTION],
+            ['La probabilité de A sachant B, P_B(A)', INVERSEE],
+          ],
         ),
         moteur.rappel(
           'b2-09-r-tableau',
           'probabilite-conditionnelle',
           'Dans un tableau croisé, par quoi divise-t-on pour obtenir P_A(B) ?',
           'Par l’effectif de la ligne A',
-          [['Par l’effectif total du tableau', MAUVAIS_TOTAL]],
+          [
+            ['Par l’effectif total du tableau', MAUVAIS_TOTAL],
+            ['Par l’effectif de la colonne B', INVERSEE],
+          ],
         ),
         moteur.rappel(
           'b2-09-r-sens',
           'probabilite-conditionnelle',
           '« Parmi les clients qui achètent, la part venue de la lettre. » Quelle probabilité est-ce ?',
           'P_achat(lettre)',
-          [['P_lettre(achat)', INVERSEE]],
+          [
+            ['P_lettre(achat)', INVERSEE],
+            ['P(lettre ∩ achat)', INTERSECTION],
+          ],
         ),
         moteur.rappel(
           'b2-09-r-partition',
           'probabilites-totales',
           'Combien de chemins somme-t-on pour obtenir P(B) sur un arbre à deux branches A et Ā ?',
           'Les deux chemins qui finissent par B',
-          [['Le seul chemin qui passe par A', INCOMPLETES]],
+          [
+            ['Le seul chemin qui passe par A', INCOMPLETES],
+            ['Le seul chemin qui passe par Ā', INCOMPLETES],
+          ],
         ),
         moteur.rappel(
           'b2-09-r-ponderation',
           'probabilites-totales',
           'P(B) par les probabilités totales sur la partition A, Ā ?',
           'P(A) × P_A(B) + P(Ā) × P_Ā(B)',
-          [['P_A(B) + P_Ā(B)', SANS_PONDERATION]],
+          [
+            ['P_A(B) + P_Ā(B)', SANS_PONDERATION],
+            ['P(A) × P_A(B)', INCOMPLETES],
+          ],
         ),
         moteur.rappel(
           'b2-09-r-remonter',
           'probabilite-conditionnelle',
           'Comment obtenir P_B(A) à partir de l’arbre de A puis B ?',
           'Le chemin A puis B, divisé par P(B)',
-          [['On lit P_A(B) sur la branche', INVERSEE]],
+          [
+            ['On lit P_A(B) sur la branche', INVERSEE],
+            ['Le chemin A puis B, sans diviser', INTERSECTION],
+          ],
         ),
         moteur.rappel(
           'b2-09-r-independance',
@@ -114,6 +142,7 @@ export const ACTE_5: moteur.Acte = [
               'En vérifiant que A et B ne peuvent pas arriver ensemble',
               INCOMPATIBILITE,
             ],
+            ['En vérifiant que P(A) égale P(B)', SANS_CALCUL],
           ],
         ),
         moteur.rappel(
@@ -121,7 +150,10 @@ export const ACTE_5: moteur.Acte = [
           'independance',
           'Sur un arbre, P_A(B) = P_Ā(B). Que peut-on dire de A et B ?',
           'Ils sont indépendants',
-          [['Rien, sans un tableau des effectifs', SANS_CALCUL]],
+          [
+            ['Rien, sans un tableau des effectifs', SANS_CALCUL],
+            ['Ils sont incompatibles', INCOMPATIBILITE],
+          ],
         ),
       ],
       obligatoires: ['b2-09-r-conditionnelle', 'b2-09-r-ponderation'],
@@ -152,7 +184,7 @@ export const ACTE_5: moteur.Acte = [
       {
         title: 'Tableau croisé',
         description: 'Comment lire P_A(B) ?',
-        back: 'Effectif de A ∩ B ÷ effectif de A : on divise par la ligne de la condition, pas par le total.',
+        back: 'Effectif de A ∩ B ÷ effectif de A : on divise par le total de la condition, ligne ou colonne, pas par le total général.',
       },
       {
         title: 'Sachant',

@@ -9,7 +9,7 @@ import { CONTENUS } from '../../index';
 
 describe.each([
   ['B2-08', COURS_B2_08, 28],
-  ['B2-09', COURS_B2_09, 40],
+  ['B2-09', COURS_B2_09, 28],
 ] as const)(
   'PUB-01 · le %s est publié et livré au front',
   (_code, contenu, ecrans) => {
