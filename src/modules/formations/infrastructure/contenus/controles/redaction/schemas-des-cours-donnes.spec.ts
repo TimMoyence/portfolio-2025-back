@@ -1,4 +1,15 @@
 import {
+  COURS_B1_01,
+  COURS_B1_02,
+  COURS_B1_03,
+  COURS_B1_04,
+  COURS_B2_02,
+  COURS_B2_03,
+  COURS_B2_04,
+  COURS_B2_05,
+  COURS_B2_06,
+} from '../../../../../../../test/factories/formations/cours/contenus-sources';
+import {
   proprietesV2,
   texteDeLEcran,
 } from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
@@ -18,15 +29,6 @@ import {
   parseVisualPresentation,
   type VisualPresentation,
 } from '../../../../domain/cours/structure/VisualPresentation';
-import { COURS_B1_01 } from '../../b1/b1-01/b1-01.cours';
-import { COURS_B1_02 } from '../../b1/b1-02/b1-02.cours';
-import { COURS_B1_03 } from '../../b1/b1-03/b1-03.cours';
-import { COURS_B1_04 } from '../../b1/b1-04/b1-04.cours';
-import { COURS_B2_02 } from '../../b2/b2-02.cours';
-import { COURS_B2_03 } from '../../b2/b2-03.cours';
-import { COURS_B2_04 } from '../../b2/b2-04.cours';
-import { COURS_B2_05 } from '../../b2/b2-05/b2-05.cours';
-import { COURS_B2_06 } from '../../b2/b2-06/b2-06.cours';
 
 const CLASSE = 'B1-01-A1-06-ILLUSTRATION-CLASSE';
 const SALLE = 'B1-01-A2-02-ILLUSTRATION-SALLE';
@@ -120,6 +122,19 @@ const colonne = (
   cle: string,
 ): (string | undefined)[] => props.rows.map((ligne) => ligne[cle]);
 
+const effectifsDuPremierCours = (screenId: string) => {
+  const { groups, total, reading } = dessin(
+    COURS_B1_01,
+    screenId,
+    'effectifs',
+  ).props;
+  return {
+    couples: groups.map(({ size, marked }) => [size, marked?.size]),
+    total,
+    reading,
+  };
+};
+
 describe('ERR-2 · chaque schéma se recalcule', () => {
   it.each(REMPLACEMENTS)(
     'ERR-2 · %s garde sa place, sans son image',
@@ -133,28 +148,18 @@ describe('ERR-2 · chaque schéma se recalcule', () => {
   );
 
   it('ERR-2 · B1-01 : 10 alternants sur 25', () => {
-    const { groups, total, reading } = dessin(
-      COURS_B1_01,
-      CLASSE,
-      'effectifs',
-    ).props;
+    const { couples, total, reading } = effectifsDuPremierCours(CLASSE);
 
-    expect(groups.map(({ size, marked }) => [size, marked?.size])).toEqual([
-      [25, 10],
-    ]);
+    expect(couples).toEqual([[25, 10]]);
     expect(total).toBe(25);
     expect(reading).toContain('40 %');
   });
 
   it('ERR-2 · B1-01 : 24 places gratuites parmi 60 jeunes, dans une salle de 200', () => {
-    const { groups, total, reading } = dessin(
-      COURS_B1_01,
-      SALLE,
-      'effectifs',
-    ).props;
+    const { couples, total, reading } = effectifsDuPremierCours(SALLE);
     const jeunes = 0.3 * 200;
 
-    expect(groups.map(({ size, marked }) => [size, marked?.size])).toEqual([
+    expect(couples).toEqual([
       [jeunes, 0.4 * jeunes],
       [200 - jeunes, undefined],
     ]);
@@ -163,13 +168,9 @@ describe('ERR-2 · chaque schéma se recalcule', () => {
   });
 
   it('ERR-2 · B1-01 : 34 reçus sur 50, soit 68 %', () => {
-    const { groups, total, reading } = dessin(
-      COURS_B1_01,
-      DEUX_CLASSES,
-      'effectifs',
-    ).props;
+    const { couples, total, reading } = effectifsDuPremierCours(DEUX_CLASSES);
 
-    expect(groups.map(({ size, marked }) => [size, marked?.size])).toEqual([
+    expect(couples).toEqual([
       [20, 0.5 * 20],
       [30, 0.8 * 30],
     ]);

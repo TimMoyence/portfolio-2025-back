@@ -1,6 +1,7 @@
 import { buildEcranDeBrique } from '../../../../../../../test/factories/formations/cours/ecrans-stockes.factory';
 import { buildNumeriqueStockee } from '../../../../../../../test/factories/formations/cours/questions-stockees.factory';
 import {
+  buildAtelierDUneQuestion,
   buildCoursConforme,
   fuitesDeConfidentialite,
   lireEcranStocke,
@@ -139,23 +140,13 @@ describe('ERR-1 · un dessin dit le nombre qu’il montre', () => {
     const [ouverture, , atelier, cloture] = base.ecrans;
     const DESSIN = 'B2-01-A1-02-AVANT';
     const questionDe = (solution: number) =>
-      lireEcranStocke(
-        buildEcranDeBrique('questionnaire', {
-          screenId: atelier.id,
-          titre: 'Atelier',
-          proprietes: {
-            regime: 'focus',
-            ordre: 'fixe',
-            intitule: 'Atelier',
-            questions: [
-              buildNumeriqueStockee({
-                unite: null,
-                solution,
-                tolerance: { type: 'absolue', valeur: 0 },
-                formePubliee: avecVirgule(solution),
-              }),
-            ],
-          },
+      buildAtelierDUneQuestion(
+        atelier.id,
+        buildNumeriqueStockee({
+          unite: null,
+          solution,
+          tolerance: { type: 'absolue', valeur: 0 },
+          formePubliee: avecVirgule(solution),
         }),
       );
 

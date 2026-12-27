@@ -1,0 +1,11 @@
+export { COURS_B1_01 } from '../../../../src/modules/formations/infrastructure/contenus/b1/b1-01/b1-01.cours';
+export { COURS_B1_02 } from '../../../../src/modules/formations/infrastructure/contenus/b1/b1-02/b1-02.cours';
+export { COURS_B1_03 } from '../../../../src/modules/formations/infrastructure/contenus/b1/b1-03/b1-03.cours';
+export { COURS_B1_04 } from '../../../../src/modules/formations/infrastructure/contenus/b1/b1-04/b1-04.cours';
+export { COURS_B2_01 } from '../../../../src/modules/formations/infrastructure/contenus/b2/b2-01/b2-01.cours';
+export { COURS_B2_02 } from '../../../../src/modules/formations/infrastructure/contenus/b2/b2-02.cours';
+export { COURS_B2_03 } from '../../../../src/modules/formations/infrastructure/contenus/b2/b2-03.cours';
+export { COURS_B2_04 } from '../../../../src/modules/formations/infrastructure/contenus/b2/b2-04.cours';
+export { COURS_B2_05 } from '../../../../src/modules/formations/infrastructure/contenus/b2/b2-05/b2-05.cours';
+export { COURS_B2_06 } from '../../../../src/modules/formations/infrastructure/contenus/b2/b2-06/b2-06.cours';
+export { COURS_B2_07 } from '../../../../src/modules/formations/infrastructure/contenus/b2/b2-07/b2-07.cours';

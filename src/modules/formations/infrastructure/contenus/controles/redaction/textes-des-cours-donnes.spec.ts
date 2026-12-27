@@ -1,3 +1,16 @@
+import {
+  COURS_B1_01,
+  COURS_B1_02,
+  COURS_B1_03,
+  COURS_B1_04,
+  COURS_B2_01,
+  COURS_B2_02,
+  COURS_B2_03,
+  COURS_B2_04,
+  COURS_B2_05,
+  COURS_B2_06,
+  COURS_B2_07,
+} from '../../../../../../../test/factories/formations/cours/contenus-sources';
 import { buildCoursDuContenu } from '../../../../../../../test/factories/formations/cours/contenus-de-cours.factory';
 import {
   proprietesV2,
@@ -19,18 +32,7 @@ import { cueillirDansArbre } from '../../../../domain/cours/confidentialite/Arbr
 import { questionsDe } from '../../../../domain/cours/structure/Cours';
 import type { ContenuDeCours } from '../../../../domain/cours/stockage/CoursStocke';
 import { tirer } from '../../../../domain/cours/tirage/Tirage';
-import { COURS_B1_01 } from '../../b1/b1-01/b1-01.cours';
-import { COURS_B1_02 } from '../../b1/b1-02/b1-02.cours';
-import { COURS_B1_03 } from '../../b1/b1-03/b1-03.cours';
-import { COURS_B1_04 } from '../../b1/b1-04/b1-04.cours';
 import { ESPERANCES_DE_VIE } from '../../b1/b1-04/b1-04.donnees';
-import { COURS_B2_01 } from '../../b2/b2-01/b2-01.cours';
-import { COURS_B2_02 } from '../../b2/b2-02.cours';
-import { COURS_B2_03 } from '../../b2/b2-03.cours';
-import { COURS_B2_04 } from '../../b2/b2-04.cours';
-import { COURS_B2_05 } from '../../b2/b2-05/b2-05.cours';
-import { COURS_B2_06 } from '../../b2/b2-06/b2-06.cours';
-import { COURS_B2_07 } from '../../b2/b2-07/b2-07.cours';
 
 const COURS_DONNES = [
   COURS_B1_01,
