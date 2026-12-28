@@ -49,7 +49,7 @@ const avecAtelierDe = (dureeMinutes: number): Cours =>
   ]);
 
 describe('verifierStructure', () => {
-  it('expose les vingt-trois regles de structure dans l ordre applique aux violations', () => {
+  it('expose les vingt-quatre regles de structure dans l ordre applique aux violations', () => {
     expect(REGLES_STRUCTURE).toEqual([
       'exposition-continue',
       'ratio-interaction',
@@ -75,6 +75,7 @@ describe('verifierStructure', () => {
       'gabarit-temps-exercice',
       'gabarit-mini-situation',
       'gabarit-notions',
+      'gabarit-epreuve',
     ]);
   });
 

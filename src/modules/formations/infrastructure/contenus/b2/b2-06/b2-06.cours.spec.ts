@@ -1,9 +1,9 @@
 import { buildCoursDuContenu } from '../../../../../../../test/factories/formations/cours/contenus-de-cours.factory';
+import { droiteDesMoindresCarres } from '../../../../../../../test/helpers/formations/cours/corrige/fonctions-de-cours';
 import * as fiche from '../../../../../../../test/helpers/formations/cours/fiche-de-cours';
 import * as feuille from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
 import { motsHorsProgramme } from '../../../../../../../test/helpers/formations/cours/lecture-de-cours';
 import { arrondi } from '../../../../../../common/domain/nombres/arrondi';
-import { somme } from '../../../../../../common/domain/nombres/statistiques';
 import type { CorrigeTableau } from '../../../../domain/cours/correction/Corrige';
 import {
   corrigerFeuille,
@@ -38,24 +38,6 @@ const ventesLuesCommeProduit = (mois: number): number =>
 const ventesAuTauxK = (mois: number): number =>
   VENTES_DE_JANVIER * (1 + K_DES_VENTES) ** mois;
 const premierEntier = (seuil: number): number => Math.ceil(seuil);
-
-interface Droite {
-  readonly pente: number;
-  readonly ordonnee: number;
-}
-
-function droiteDesMoindresCarres(
-  abscisses: readonly number[],
-  ordonnees: readonly number[],
-): Droite {
-  const n = abscisses.length;
-  const sx = somme(abscisses);
-  const sy = somme(ordonnees);
-  const sxy = somme(abscisses.map((x, i) => x * ordonnees[i]));
-  const sxx = somme(abscisses.map((x) => x * x));
-  const pente = (n * sxy - sx * sy) / (n * sxx - sx * sx);
-  return { pente, ordonnee: (sy - pente * sx) / n };
-}
 
 const logarithmes = (valeurs: readonly number[]): number[] =>
   valeurs.map((valeur) => Math.log(valeur));

@@ -8,7 +8,7 @@ import type {
   TirageDuCours,
 } from '../../contrats/tirage';
 import { ecranCorrigePar } from '../correction/Corrections';
-import { explicationsRevelees } from '../correction/CorrectionSurPlace';
+import { explicationsRevelees } from './EcranServi';
 import { questionsDe } from '../structure/Cours';
 import { corrigeDeLEcran, reflexionDe } from './DeroulePresentateur';
 import { ecranParId, ecranRevele, etayageAtteint } from './EcranServi';

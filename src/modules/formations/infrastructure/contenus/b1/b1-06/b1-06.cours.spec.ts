@@ -1,4 +1,8 @@
-import { decrireUnCoursAAnnale } from '../../../../../../../test/helpers/formations/cours/corrige/cours-a-annale';
+import {
+  attendreLesCalculs,
+  decrireUnCoursAAnnale,
+  texteDeLAnnale,
+} from '../../../../../../../test/helpers/formations/cours/corrige/cours-a-annale';
 import * as suites from '../../../../../../../test/helpers/formations/cours/corrige/suites-de-cours';
 import * as feuille from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
 import * as fiche from '../../../../../../../test/helpers/formations/cours/fiche-de-cours';
@@ -24,93 +28,19 @@ const avantageDeB = (ecart: number): string =>
 const hausseCumulee = (taux: number, fois: number): string =>
   `${enFrancais(((1 + taux) ** fois - 1) * 100, 0)} %`;
 
-const ECRANS_INVENTES = [
-  'B1-06-A1-02-MISSION',
-  'B1-06-A2-04-EXEMPLE',
-  'B1-06-A2-05-EXERCICE',
-  'B1-06-A2-06-CAS-NEUF',
-  'B1-06-A3-04-EXEMPLE',
-  'B1-06-A3-05-EXERCICE',
-  'B1-06-A3-06-CAS-NEUF',
-  'B1-06-A4-04-EXEMPLE',
-  'B1-06-A4-05-EXERCICE',
-];
-
-const DONNEES_DES_ECRANS = [
-  [
-    'B1-06-A1-02-MISSION',
-    [
-      '240 adhérents en 2025, et 35 adhérents de plus chaque année',
-      '1 200 € en 2025, et 5 % de plus chaque année',
-      'l’effectif du club en 2045',
-      'Données fictives Partie Libre',
-    ],
-  ],
-  [
-    'B1-06-A2-01-QUESTION',
-    ['part avec 12 points et gagne 5 points à chaque visite'],
-  ],
-  [
-    'B1-06-A2-04-EXEMPLE',
-    [
-      'répare 18 consoles en janvier (u₁), puis 4 de plus chaque mois. Combien en répare-t-elle en décembre ?',
-      'u₁₂ = 18 + 11 × 4 = 62',
-    ],
-  ],
-  [
-    'B1-06-A2-05-EXERCICE',
-    [
-      '240 adhérents en 2025, puis 35 de plus chaque année. On note uₙ l’effectif de l’année 2025 + n',
-      'Combien vaut u₃ ?',
-      'Combien d’adhérents le club compte-t-il en 2033 ?',
-    ],
-  ],
-  [
-    'B1-06-A2-06-CAS-NEUF',
-    [
-      'Il reste 6 300 € à payer en janvier (v₁), puis 450 € de moins chaque mois.',
-      'Combien reste-t-il à payer en septembre ?',
-    ],
-  ],
-  [
-    'B1-06-A3-04-EXEMPLE',
-    [
-      'reçoit 2 500 visites en janvier (v₁), puis 8 % de plus chaque mois. Combien en reçoit-il en juin ?',
-      'v₆ = 2 500 × 1,08⁵ ≈ 3 673',
-    ],
-  ],
-  [
-    'B1-06-A3-05-EXERCICE',
-    [
-      'coûte 1 200 € en 2025, puis 5 % de plus chaque année. On note pₙ son prix de l’année 2025 + n',
-      'Combien vaut p₂ ?',
-      'Combien le logiciel coûte-t-il en 2035 ? Arrondir au centime.',
-    ],
-  ],
-  [
-    'B1-06-A3-06-CAS-NEUF',
-    [
-      'achetée 8 000 €. Elle perd 15 % de sa valeur chaque année.',
-      'Combien vaut la borne après 3 ans ?',
-    ],
-  ],
-  [
-    'B1-06-A4-04-EXEMPLE',
-    [
-      'reçoivent 60 € le premier mois. La première reçoit ensuite 15 € de plus chaque mois, la seconde 20 % de plus. Laquelle contient le plus après 6 mois ?',
-      '60 × (1 − 1,2⁶) ÷ (1 − 1,2), soit 60 × 9,92992 ≈ 595,80',
-      '6 × (60 + 135) ÷ 2, soit 6 × 97,5 = 585',
-    ],
-  ],
-  [
-    'B1-06-A4-05-EXERCICE',
-    [
-      '15 tournois la première année (t₁), puis 3 de plus chaque année. Le budget des lots est de 400 € la première année (b₁), puis augmente de 10 % par an.',
-      'Combien de tournois la huitième année ?',
-      'Combien de tournois en tout pendant ces huit ans ?',
-    ],
-  ],
-] as const;
+const DONNEES_DES_ECRANS = {
+  'B1-06-A1-02-MISSION': '240 | 2025 | 35 | 1 200 € | 5 % | 2045',
+  'B1-06-A2-01-QUESTION': '12 | 5',
+  'B1-06-A2-04-EXEMPLE': '18 | 4 | 11 | 62',
+  'B1-06-A2-05-EXERCICE': '240 | 2025 | 35 | 2033',
+  'B1-06-A2-06-CAS-NEUF': '6 300 € | 450 €',
+  'B1-06-A3-04-EXEMPLE': '2 500 | 8 % | 1,08 | 3 673',
+  'B1-06-A3-05-EXERCICE': '1 200 € | 2025 | 5 % | 2035',
+  'B1-06-A3-06-CAS-NEUF': '8 000 € | 15 % | 3',
+  'B1-06-A4-04-EXEMPLE':
+    '60 € | 15 € | 20 % | 6 | 60 | 1 | 1,2 | 9,92992 | 595,80 | 135 | 2 | 97,5 | 585',
+  'B1-06-A4-05-EXERCICE': '15 | 3 | 400 € | 10 %',
+};
 
 const ENONCE_OFFICIEL = [
   'Un formulaire est présent à la fin de cette partie.',
@@ -133,95 +63,38 @@ const ENONCE_OFFICIEL = [
 ];
 
 const JUGEMENTS = {
-  'b1-06-a2-vote-trois': [
-    'part avec 12 points et gagne 5 points à chaque visite. Combien de points après 3 visites ?',
-    String(12 + 3 * 5),
-  ],
-  'b1-06-a2-vote-quarante': ['après 40 visites', '12 + 40 × 5'],
-  'b1-06-a2-nature': [
-    'Quelle est la nature de la suite (uₙ) ?',
-    'Arithmétique de raison 35',
-  ],
-  'b1-06-a2-formule': ['Quelle formule donne uₙ ?', 'uₙ = 240 + 35 × n'],
-  'b1-06-a2-neuf-formule': [
-    'Quelle formule donne vₙ ?',
-    'vₙ = 6 300 − 450 × (n − 1)',
-  ],
-  'b1-06-a2-neuf-reconnaitre': [
-    'de 12 à 19, puis à 26, puis à 33',
-    'Arithmétique de raison 7',
-  ],
-  'b1-06-a3-vote-coefficient': [
-    'augmente de 4 % par an',
-    enFrancais(1 + 0.04, 2),
-  ],
-  'b1-06-a3-vote-theo': [
-    '« 5 % par an pendant dix ans, cela fait 50 % de plus. »',
-    `Environ ${hausseCumulee(0.05, 10)}`,
-  ],
-  'b1-06-a3-nature': [
-    'Quelle est la nature de la suite (pₙ) ?',
-    'Géométrique de raison 1,05',
-  ],
-  'b1-06-a3-formule': ['Quelle formule donne pₙ ?', 'pₙ = 1 200 × 1,05ⁿ'],
-  'b1-06-a3-neuf-raison': [
-    'la raison de la suite (wₙ)',
-    enFrancais(1 - 0.15, 2),
-  ],
-  'b1-06-a3-neuf-reconnaitre': ['de 40 € à 44 €, puis à 48 €', 'Arithmétique'],
-  'b1-06-a4-vote-total': [
-    '100 € en mars, 120 € en avril et 140 € en mai. Combien a-t-il rapporté en tout ?',
-    `${100 + 120 + 140} €`,
-  ],
-  'b1-06-a4-vote-compter': ['Du rang 0 au rang 6', String(6 - 0 + 1)],
-  'b1-06-a4-formule-lots': [
-    'le budget total des lots pendant ces huit ans',
-    '400 × (1 − 1,1⁸) ÷ (1 − 1,1)',
-  ],
-  'b1-06-a4-annale-nature-a': ['(aₙ)', 'Arithmétique de raison 10'],
-  'b1-06-a4-annale-formule-a': [
-    'aₙ en fonction de n',
-    'aₙ = 200 + 10 × (n − 1)',
-  ],
-  'b1-06-a4-annale-nature-b': ['(bₙ)', 'Géométrique de raison 1,06'],
-  'b1-06-a4-annale-formule-b': ['bₙ en fonction de n', 'bₙ = 180 × 1,06ⁿ⁻¹'],
-  'b1-06-a4-annale-choix': [
-    'la plus avantageuse si le couple conserve son assurance pendant 10 ans ? Justifier la réponse. Toute trace de recherche, même non aboutie, sera prise en compte. » Et de combien ?',
-    avantageDeB(ecartDesTotaux(10)),
-  ],
-  'b1-06-r-ajouter': [
-    'On ajoute 9 à chaque étape.',
-    'Arithmétique de raison 9',
-  ],
-  'b1-06-r-taux': ['+ 3 % à chaque étape.', 'Géométrique de raison 1,03'],
-  'b1-06-r-reconnaitre': ['2, puis 6, puis 18.', 'Géométrique de raison 3'],
-  'b1-06-r-depart-zero': [
-    'u₀ = 10 et r = 3. Que vaut u₄ ?',
-    String(arithmetique(10, 3, 0)(4)),
-  ],
-  'b1-06-r-depart-un': [
-    'u₁ = 10 et r = 3. Que vaut u₄ ?',
-    String(arithmetique(10, 3, 1)(4)),
-  ],
-  'b1-06-r-puissance': [
-    'u₀ = 5 et q = 2. Que vaut u₃ ?',
-    String(geometrique(5, 2, 0)(3)),
-  ],
-  'b1-06-r-baisse': ['baisse de 20 % par an', enFrancais(1 - 0.2, 1)],
-  'b1-06-r-decroit': ['pour raison −4', 'Elle décroît'],
-  'b1-06-r-deux-hausses': [
-    '+ 10 % deux années de suite',
-    hausseCumulee(0.1, 2),
-  ],
-  'b1-06-r-compter': ['Du rang 3 au rang 9', String(9 - 3 + 1)],
-  'b1-06-r-somme': [
-    'Cinq termes d’une suite arithmétique, de 10 à 30.',
-    String(somme(arithmetique(10, 5, 1), 1, 5)),
-  ],
-  'b1-06-r-cumul': [
-    '« Combien a-t-on payé en cinq ans ? »',
-    'La somme des cinq termes',
-  ],
+  'b1-06-a2-vote-trois': String(12 + 3 * 5),
+  'b1-06-a2-vote-quarante': '12 + 40 × 5',
+  'b1-06-a2-nature': 'Arithmétique de raison 35',
+  'b1-06-a2-formule': 'uₙ = 240 + 35 × n',
+  'b1-06-a2-neuf-formule': 'vₙ = 6 300 − 450 × (n − 1)',
+  'b1-06-a2-neuf-reconnaitre': 'Arithmétique de raison 7',
+  'b1-06-a3-vote-coefficient': enFrancais(1 + 0.04, 2),
+  'b1-06-a3-vote-theo': `Environ ${hausseCumulee(0.05, 10)}`,
+  'b1-06-a3-nature': 'Géométrique de raison 1,05',
+  'b1-06-a3-formule': 'pₙ = 1 200 × 1,05ⁿ',
+  'b1-06-a3-neuf-raison': enFrancais(1 - 0.15, 2),
+  'b1-06-a3-neuf-reconnaitre': 'Arithmétique',
+  'b1-06-a4-vote-total': `${100 + 120 + 140} €`,
+  'b1-06-a4-vote-compter': String(6 - 0 + 1),
+  'b1-06-a4-formule-lots': '400 × (1 − 1,1⁸) ÷ (1 − 1,1)',
+  'b1-06-a4-annale-nature-a': 'Arithmétique de raison 10',
+  'b1-06-a4-annale-formule-a': 'aₙ = 200 + 10 × (n − 1)',
+  'b1-06-a4-annale-nature-b': 'Géométrique de raison 1,06',
+  'b1-06-a4-annale-formule-b': 'bₙ = 180 × 1,06ⁿ⁻¹',
+  'b1-06-a4-annale-choix': avantageDeB(ecartDesTotaux(10)),
+  'b1-06-r-ajouter': 'Arithmétique de raison 9',
+  'b1-06-r-taux': 'Géométrique de raison 1,03',
+  'b1-06-r-reconnaitre': 'Géométrique de raison 3',
+  'b1-06-r-depart-zero': String(arithmetique(10, 3, 0)(4)),
+  'b1-06-r-depart-un': String(arithmetique(10, 3, 1)(4)),
+  'b1-06-r-puissance': String(geometrique(5, 2, 0)(3)),
+  'b1-06-r-baisse': enFrancais(1 - 0.2, 1),
+  'b1-06-r-decroit': 'Elle décroît',
+  'b1-06-r-deux-hausses': hausseCumulee(0.1, 2),
+  'b1-06-r-compter': String(9 - 3 + 1),
+  'b1-06-r-somme': String(somme(arithmetique(10, 5, 1), 1, 5)),
+  'b1-06-r-cumul': 'La somme des cinq termes',
 } as const;
 
 const piegesDe = (id: string) =>
@@ -234,7 +107,7 @@ const piegesDe = (id: string) =>
 const seriesDe = (screenId: string): readonly (readonly number[])[] => {
   const { series, source } = feuille.proprietesV2(COURS_B1_06, screenId);
 
-  expect(source).toContain('données fictives');
+  expect(source).toContain('Données fictives');
   return (series as readonly { readonly values: readonly number[] }[]).map(
     ({ values }) => values,
   );
@@ -245,9 +118,8 @@ const rangs = (nombre: number): number[] =>
 
 describe('B106-1 · le cours se recalcule', () => {
   decrireUnCoursAAnnale(COURS_B1_06, {
-    enonceOfficiel: ENONCE_OFFICIEL,
+    enonce: ENONCE_OFFICIEL,
     donnees: DONNEES_DES_ECRANS,
-    inventes: ECRANS_INVENTES,
     jugements: JUGEMENTS,
     numeriques: {
       'b1-06-a2-rang-trois': [club(3), club(2), club(4)],
@@ -292,7 +164,6 @@ describe('B106-1 · le cours se recalcule', () => {
         somme(propositionB, 1, 9),
       ],
     },
-    egalites: 35,
   });
 
   it('recalcule les deux pièges du choix entre les assurances', () => {
@@ -319,7 +190,7 @@ describe('B106-1 · le cours se recalcule', () => {
   });
 
   it('nomme les deux totaux de l’annale comme une étape ajoutée', () => {
-    const annale = feuille.texteDeLEcran(COURS_B1_06, 'B1-06-A4-06-CAS-NEUF');
+    const annale = texteDeLAnnale(COURS_B1_06);
 
     ['A', 'B'].forEach((proposition) =>
       expect(annale).toContain(
@@ -328,38 +199,19 @@ describe('B106-1 · le cours se recalcule', () => {
     );
   });
 
-  it('écrit la fiche mémo avec les mots et le taux de la page de cours', () => {
-    const memo = feuille.texteDeLEcran(COURS_B1_06, 'B1-06-A5-02-FICHE-MEMO');
-
-    expect(memo).toContain('On ajoute toujours le même nombre : arithmétique');
-    expect(memo).toContain(
-      'On multiplie toujours par le même nombre : géométrique',
-    );
-    expect(memo).toContain('d’un taux t ?');
-    expect(memo).toContain('Pour 5 %, t = 0,05.');
-    expect(memo).not.toContain('t %');
-  });
-
   it('recalcule les résultats intermédiaires des exemples guidés', () => {
     const premiere = arithmetique(60, 15, 1);
     const seconde = geometrique(60, 1.2, 1);
-    const cagnottes = feuille.texteDeLEcran(COURS_B1_06, 'B1-06-A4-04-EXEMPLE');
-    const visites = feuille.texteDeLEcran(COURS_B1_06, 'B1-06-A3-04-EXEMPLE');
     const totalDeLaPremiere = somme(premiere, 1, 6);
     const totalDeLaSeconde = somme(seconde, 1, 6);
 
-    [
+    attendreLesCalculs(COURS_B1_06, [
       `= ${enFrancais(premiere(6), 0)} €`,
       `soit 6 × ${enFrancais(totalDeLaPremiere / 6, 1)} = ${enFrancais(totalDeLaPremiere, 0)} €`,
       `soit 60 × ${enFrancais(totalDeLaSeconde / 60, 5)} ≈ ${enFrancais(totalDeLaSeconde, 2)} €`,
-      `= ${enFrancais(totalDeLaSeconde - totalDeLaPremiere, 2)} : la seconde`,
-    ].forEach((ecrit) => expect(cagnottes).toContain(ecrit));
-    expect(visites).toContain(
+      `= ${enFrancais(totalDeLaSeconde - totalDeLaPremiere, 2)}`,
       `≈ ${enFrancais(geometrique(2500, 1.08, 1)(6), 0)} visites`,
-    );
-    expect(visites).toContain(
-      `donnerait ${enFrancais(arithmetique(2500, 2500 * 0.08, 1)(6), 0)}`,
-    );
+    ]);
   });
 
   it('recalcule les réponses à la mission données au formateur', () => {

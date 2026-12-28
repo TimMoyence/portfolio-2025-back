@@ -40,3 +40,7 @@ export const enFrancais = (valeur: number, decimales: number): string =>
     .toFixed(decimales)
     .replace('.', ',')
     .replace(/^(\d{1,3})(\d{3})(?!\d)/u, '$1 $2');
+
+export const euros = (valeur: number): string => enFrancais(valeur, 2);
+
+export const entiers = (valeur: number): string => enFrancais(valeur, 0);

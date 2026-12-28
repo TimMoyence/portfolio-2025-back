@@ -128,7 +128,7 @@ export class GetSessionResultsUseCase {
       resultats: {
         ...rapport,
         syntheseParMail: session.syntheseParMail,
-        effacementLe: effacementPrevu(session),
+        effacementLe: effacementPrevu(session, new Date()),
         bilan: bilanDuFormateur(
           resultats.questions,
           enoncesDe(cours, session.bareme.graineReference),

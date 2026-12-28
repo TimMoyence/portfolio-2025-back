@@ -14,6 +14,7 @@ import {
   ecranRevele,
   ecranServi,
   pilotageServi,
+  retenuJusquALaCorrection,
   sourceRevelee,
 } from '../../domain/cours/diffusion/EcranServi';
 import type { Cours } from '../../domain/contrats/cours';
@@ -49,6 +50,7 @@ export class LireSujetUseCase {
       ecrans: tirage.sujet.ecrans.map((ecran, index) => {
         if (
           !ecranServi(session, index, tirage.sujet.ecrans.length) ||
+          retenuJusquALaCorrection(session, cours, index) ||
           (ecran.ecranCorrige !== undefined &&
             !sourceRevelee(session, ecran.ecranCorrige))
         ) {

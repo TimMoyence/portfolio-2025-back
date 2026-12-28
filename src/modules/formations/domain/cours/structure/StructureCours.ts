@@ -26,6 +26,7 @@ import { slugOption } from '../stockage/QuestionStockee';
 import {
   controlerBudget,
   controlerCycle,
+  controlerEpreuve,
   controlerMiniSituation,
   controlerTempsDesExercices,
 } from './gabarit/StructureGabarit';
@@ -57,6 +58,7 @@ export const REGLES_STRUCTURE = [
   'gabarit-temps-exercice',
   'gabarit-mini-situation',
   'gabarit-notions',
+  'gabarit-epreuve',
 ] as const;
 
 type RegleStructure = (typeof REGLES_STRUCTURE)[number];
@@ -869,6 +871,7 @@ function auxGabarits(
 }
 
 const GABARITS_A_CYCLE: readonly Gabarit[] = ['v3', 'b3', 'v4'];
+const GABARITS_A_BUDGET: readonly Gabarit[] = [...GABARITS_A_CYCLE, 'epreuve'];
 
 const REGLES: readonly Regle[] = [
   { id: 'exposition-continue', controler: controlerExposition },
@@ -895,7 +898,7 @@ const REGLES: readonly Regle[] = [
   { id: 'options-neutres', controler: controlerOptions },
   {
     id: 'gabarit-budget',
-    controler: auxGabarits(GABARITS_A_CYCLE, controlerBudget),
+    controler: auxGabarits(GABARITS_A_BUDGET, controlerBudget),
   },
   {
     id: 'gabarit-cycle',
@@ -903,7 +906,7 @@ const REGLES: readonly Regle[] = [
   },
   {
     id: 'gabarit-temps-exercice',
-    controler: auxGabarits(GABARITS_A_CYCLE, controlerTempsDesExercices),
+    controler: auxGabarits(GABARITS_A_BUDGET, controlerTempsDesExercices),
   },
   {
     id: 'gabarit-mini-situation',
@@ -912,6 +915,10 @@ const REGLES: readonly Regle[] = [
   {
     id: 'gabarit-notions',
     controler: auxGabarits(['v4'], controlerEssayerComprendreRefaire),
+  },
+  {
+    id: 'gabarit-epreuve',
+    controler: auxGabarits(['epreuve'], controlerEpreuve),
   },
 ];
 

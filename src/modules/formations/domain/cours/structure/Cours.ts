@@ -269,7 +269,7 @@ export type Ecran = {
   };
 }[BriqueDExpositionHistorique];
 
-export const GABARITS = ['v3', 'b3', 'v4'] as const;
+export const GABARITS = ['v3', 'b3', 'v4', 'epreuve'] as const;
 export type Gabarit = (typeof GABARITS)[number];
 
 export interface Cours {

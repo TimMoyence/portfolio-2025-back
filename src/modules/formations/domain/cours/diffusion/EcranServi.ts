@@ -1,11 +1,19 @@
 import type { QuestionDeBareme } from '../../notation/Bareme';
 import type { Cours, Ecran } from '../../contrats/cours';
 import type { GradingResult } from '../../notation/GradingCore';
-import { phraseDeConfusion } from '../banque/confusions';
+import {
+  detailsLisibles,
+  phraseDeConfusion,
+  type DetailLisible,
+} from '../banque/confusions';
+import type { AnswerRecord } from '../../reponses/IAnswers.repository';
 import { correctionsDe, ecranCorrigePar } from '../correction/Corrections';
 import { REGLE_DE_NOTATION } from '../../notation/RegleDeNotation';
 import { estReservee, questionsDe } from '../structure/Cours';
-import type { PieceJointeReservee } from '../structure/Cours';
+import type {
+  ExplicationDeCorrection,
+  PieceJointeReservee,
+} from '../structure/Cours';
 import { ecranDeProduction } from '../evaluation/ProductionSoumise';
 import type { PilotageEcran, VotePhase } from '../../contrats/pilotage';
 import {
@@ -48,6 +56,26 @@ export function sourceRevelee(
   return ecranRevele(pilotageServi(seance, source));
 }
 
+export function explicationsRevelees(
+  ecran: Ecran,
+  pilotage: PilotageEcran | undefined,
+): readonly ExplicationDeCorrection[] {
+  const explications = ecran.correctionSurPlace?.explications ?? [];
+  return ecranRevele(pilotage)
+    ? explications
+    : explications.slice(0, pilotage?.explicationsDevoilees ?? 0);
+}
+
+export function questionCorrigee(
+  pilotage: Readonly<Record<string, PilotageEcran>>,
+  ecran: Ecran,
+  questionId: string,
+): boolean {
+  return explicationsRevelees(ecran, pilotage[ecran.id]).some(
+    (explication) => explication.reference === questionId,
+  );
+}
+
 export function phaseDuVote(pilotage: PilotageEcran | undefined): VotePhase {
   return pilotage?.phase ?? 'question-1';
 }
@@ -58,6 +86,11 @@ export interface VerdictServi {
   readonly libelleConfusion: string | null;
 }
 
+interface NotationServie extends VerdictServi {
+  readonly score: number | null;
+  readonly details: readonly DetailLisible[] | null;
+}
+
 const VERDICT_RETENU: VerdictServi = {
   correcte: null,
   misconception: null,
@@ -66,30 +99,76 @@ const VERDICT_RETENU: VerdictServi = {
 
 export function verdictRevele(
   seance: Pick<SeancePilotee, 'etat' | 'pilotageEcrans'>,
+  cours: Pick<Cours, 'gabarit' | 'ecrans'>,
   question: QuestionDeBareme | null,
 ): boolean {
-  if (
-    question === null ||
-    !('ouverture' in question) ||
-    question.ouverture === undefined
-  ) {
+  const situee = question !== null && 'ecranId' in question ? question : null;
+  if (cours.gabarit !== 'epreuve' && situee?.ouverture === undefined) {
     return true;
   }
-  return ecranRevele(pilotageServi(seance, question.ecranId));
+  if (situee === null) {
+    return seance.etat === 'terminee';
+  }
+  const ecran = ecranParId(cours, situee.ecranId);
+  return (
+    ecranRevele(pilotageServi(seance, situee.ecranId)) ||
+    (cours.gabarit === 'epreuve' &&
+      ecran !== undefined &&
+      questionCorrigee(seance.pilotageEcrans, ecran, situee.id))
+  );
+}
+
+export function retenuJusquALaCorrection(
+  seance: Pick<SeancePilotee, 'etat' | 'modeRythme' | 'pilotageEcrans'>,
+  cours: Pick<Cours, 'gabarit' | 'ecrans'>,
+  rang: number,
+): boolean {
+  if (cours.gabarit !== 'epreuve' || seance.modeRythme !== 'libre') {
+    return false;
+  }
+  const notes = cours.ecrans.filter((ecran) => questionsDe(ecran).length > 0);
+  const dernier = notes.at(-1);
+  return (
+    dernier !== undefined &&
+    rang > cours.ecrans.indexOf(dernier) &&
+    !notes.every(({ id }) => sourceRevelee(seance, id))
+  );
 }
 
 export function verdictServiDe(
   seance: Pick<SeancePilotee, 'etat' | 'pilotageEcrans'>,
+  cours: Pick<Cours, 'gabarit' | 'ecrans'>,
   question: QuestionDeBareme | null,
   verdict: GradingResult,
 ): VerdictServi {
-  if (!verdictRevele(seance, question)) {
+  if (!verdictRevele(seance, cours, question)) {
     return VERDICT_RETENU;
   }
   return {
     correcte: verdict.correcte,
     misconception: verdict.misconception,
     libelleConfusion: phraseDeConfusion(verdict.misconception),
+  };
+}
+
+export function notationServieDe(
+  seance: Pick<SeancePilotee, 'etat' | 'pilotageEcrans'>,
+  cours: Pick<Cours, 'gabarit' | 'ecrans'>,
+  question: QuestionDeBareme | null,
+  notation: Pick<
+    AnswerRecord,
+    'correcte' | 'misconception' | 'score' | 'details'
+  >,
+): NotationServie {
+  const verdict = verdictServiDe(seance, cours, question, notation);
+  const retenu = verdict.correcte === null;
+  return {
+    ...verdict,
+    score: retenu ? null : notation.score,
+    details:
+      retenu || notation.details === null
+        ? null
+        : detailsLisibles(notation.details),
   };
 }
 

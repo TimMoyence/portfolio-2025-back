@@ -39,7 +39,7 @@ const QUESTIONS_DU_RAPPEL: AuMoinsUnModifiable<moteur.VoteDuCours> = [
   moteur.rappel(
     'b1-05-r-compter-ou',
     'connecteur',
-    '15 fidèles, 9 abonnés, dont 5 à la fois. Combien sont fidèles ou abonnés ?',
+    '15 fidèles, 9 abonnés, dont 5 les deux. Combien sont fidèles ou abonnés ?',
     '19',
     [
       ['24', OU_COMPTE_DEUX_FOIS],
@@ -149,13 +149,13 @@ export const ACTE_5: moteur.Acte = [
     },
     'b1-05-a5-rappel',
     QUESTIONS_DU_RAPPEL,
-    'Correction de « Fausse » : « et » exige les deux.',
-    'Correction de « Vraie » : « ou » accepte les deux.',
-    'Correction de « 19 » : 15 + 9 − 5.',
-    'Correction de « Vraie » : seule « P vraie et Q fausse » la rend fausse.',
-    'Correction de « Pas forcément » : la réciproque n’est pas affirmée.',
-    'Correction de « 50 € et plus » : ≥ comprend la borne.',
-    'Correction de « Chaque élève a un tuteur » : c’est le même pour tous.',
+    '« Fausse » : « et » exige les deux.',
+    '« Vraie » : « ou » accepte les deux.',
+    '« 19 » : 15 + 9 − 5.',
+    '« Vraie » : seule « P vraie et Q fausse » la rend fausse.',
+    '« Pas forcément » : la réciproque n’est pas affirmée.',
+    '« 50 € et plus » : ≥ comprend la borne.',
+    '« Chaque élève a un tuteur » : c’est le même pour tous.',
   ),
   moteur.ficheMemo(
     {
@@ -167,42 +167,42 @@ export const ACTE_5: moteur.Acte = [
       {
         title: 'Et, ou, non',
         description: 'Deux conditions ?',
-        back: '« P et Q » : vraie si les deux le sont. « P ou Q » : vraie si au moins une l’est, les deux comprises. « non P » : le contraire.',
+        back: '« P et Q » : les deux vraies. « P ou Q » : au moins une vraie. « non P » : le contraire.',
       },
       {
         title: 'Compter « ou »',
         description: 'Combien vérifient P ou Q ?',
-        back: 'Ceux qui vérifient P, plus ceux qui vérifient Q, moins ceux qui vérifient les deux : sinon on les compte deux fois.',
+        back: 'Nombre de P + nombre de Q − nombre des deux.',
       },
       {
         title: 'Si P alors Q',
         description: 'Quand est-elle fausse ?',
-        back: 'Seulement si P est vraie et Q fausse. Si P est fausse, l’implication est vraie.',
+        back: 'Seulement si P est vraie et Q fausse.',
       },
       {
         title: 'Équivalence',
         description: 'P si et seulement si Q ?',
-        back: 'Vraie quand P et Q ont la même valeur. Une implication n’affirme pas sa réciproque.',
+        back: 'Quand P et Q ont la même valeur.',
       },
       {
         title: 'Lois de Morgan',
         description: 'Nier deux conditions ?',
-        back: 'non (P et Q) = non P ou non Q ; non (P ou Q) = non P et non Q. On nie chaque condition et on échange le connecteur.',
+        back: 'non (P et Q) = non P ou non Q\nnon (P ou Q) = non P et non Q',
       },
       {
         title: 'Nier une comparaison',
         description: 'La borne ?',
-        back: 'Le contraire de x ≥ a est x < a ; celui de x > a est x ≤ a. La borne change de camp.',
+        back: 'x ≥ a devient x < a ; x > a devient x ≤ a.',
       },
       {
         title: 'Pour tout, il existe',
         description: 'Le contraire ?',
-        back: 'Non (pour tout x, P(x)) : il existe x tel que non P(x). Non (il existe x, P(x)) : pour tout x, non P(x).',
+        back: '« Tous » : au moins un ne l’est pas. « Il existe » : aucun ne l’est.',
       },
       {
         title: 'L’ordre compte',
         description: 'Pour tout… il existe… ?',
-        back: '« Pour tout x, il existe y » laisse y dépendre de x ; « il existe y pour tout x » exige un y commun.',
+        back: '« Pour tout x, il existe y » : y change avec x. « Il existe y pour tout x » : le même y.',
       },
       {
         title: 'Au tableur',

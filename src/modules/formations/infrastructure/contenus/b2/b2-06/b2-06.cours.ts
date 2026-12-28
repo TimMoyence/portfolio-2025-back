@@ -31,16 +31,8 @@ import {
   TOUCHE_LOG,
 } from './b2-06.donnees';
 import * as moteur from '../../briques';
+import { GRAVURE_DE_NAPIER as GRAVURE_DE_L_ACCROCHE } from '../../gravures';
 import { auMillieme } from '../../../../../../common/domain/nombres/arrondi';
-
-const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
-  id: 'M9',
-  chemin: '/assets/cours/gravures/v1/napier-logarithmes-1614.jpg',
-  pageSource:
-    'https://commons.wikimedia.org/wiki/File:Mirifici_Logarithmorum_canonis_Descriptio.jpg',
-  auteur: 'John Napier, Mirifici logarithmorum canonis descriptio',
-  date: '1614',
-});
 
 const ABSCISSES_DE_LN = [
   0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.25, 1.5, 1.75, 2, 2.5, 3,

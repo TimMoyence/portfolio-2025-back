@@ -56,6 +56,7 @@ import {
 } from '../../../../../../test/factories/formations/votes-des-cours-servis.factory';
 import { decrireLeVerdictDesVotesServis } from '../../../../../../test/helpers/formations/seance/verdict-des-votes-servis';
 import type { SessionState } from '../../seance/etat/SessionState';
+import type { Gabarit } from '../structure/Cours';
 import { phraseEtudiante } from '../banque/confusions';
 
 const PILOTE: DiffusionDeSeance = {
@@ -540,6 +541,7 @@ describe('QA-12 · verdict servi d un vote des cours servis', () => {
     question: VoteDUnCoursServi['question'] | null,
     pilotage?: PilotageEcran,
     etat: SessionState = 'en_cours',
+    gabarit: Gabarit = 'v4',
   ) =>
     verdictServiDe(
       {
@@ -549,6 +551,7 @@ describe('QA-12 · verdict servi d un vote des cours servis', () => {
             ? {}
             : { [question.ecranId]: pilotage },
       },
+      { ...buildCoursDeTest(), gabarit },
       question,
       { correcte: false, misconception: CONFUSION },
     );
@@ -562,11 +565,28 @@ describe('QA-12 · verdict servi d un vote des cours servis', () => {
   });
 
   decrireLeVerdictDesVotesServis(
-    ({ question }, pilotage, etat) => servi(question, pilotage, etat),
+    ({ question, cours }, pilotage, etat) =>
+      servi(question, pilotage, etat, cours.gabarit),
     { retenu: RETENU, servi: SERVI },
   );
 
   it('sert le verdict d une question absente du barème, comme avant', () => {
     expect(servi(null)).toEqual(SERVI);
+  });
+
+  it('B112-1 · retient tout verdict d une épreuve jusqu à la révélation ou la fin', () => {
+    const { question } = VOTES_SIMPLES[0];
+    const enEpreuve = (
+      cible: typeof question | null,
+      pilotage?: PilotageEcran,
+      etat?: SessionState,
+    ) => servi(cible, pilotage, etat, 'epreuve');
+
+    expect(enEpreuve(question)).toEqual(RETENU);
+    expect(enEpreuve(question, { resultatsProjetes: true })).toEqual(RETENU);
+    expect(enEpreuve(question, { revele: true })).toEqual(SERVI);
+    expect(enEpreuve(question, undefined, 'terminee')).toEqual(SERVI);
+    expect(enEpreuve(null)).toEqual(RETENU);
+    expect(enEpreuve(null, undefined, 'terminee')).toEqual(SERVI);
   });
 });

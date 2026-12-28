@@ -80,9 +80,9 @@ export const PLAN_DU_TABLEAU_CROISE: moteur.PlanDeTableau = {
   id: 'b2-09-a2-tableau-croise',
   intitule: 'Le tableau croisé des 1 000 commandes',
   consignes: [
-    'Sur 1 000 commandes du mois, 300 sont venues de la lettre (L). 35 % des commandes venues de la lettre comportent un sac (B), contre 20 % des autres.',
-    'Pour chaque ligne, calculez le nombre de commandes avec un sac, puis sans sac.',
-    'Le total de chaque colonne se calcule tout seul : vérifiez que les totaux des deux colonnes saisies redonnent ensemble 1 000.',
+    'Sur 1 000 commandes, 300 sont venues de la lettre (L). 35 % d’entre elles comportent un sac (B), contre 20 % des autres.',
+    'Pour chaque ligne, calculez les commandes avec un sac, puis sans sac.',
+    'Vérifiez que les totaux des deux colonnes redonnent ensemble 1 000.',
   ],
   echeances: LIGNES_DU_TABLEAU.length,
   intituleDesLignes: 'Origine de la commande',

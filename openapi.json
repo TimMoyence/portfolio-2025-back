@@ -8577,7 +8577,8 @@
             "enum": [
               "en-attente",
               "envoyee",
-              "non-partie"
+              "non-partie",
+              null
             ],
             "nullable": true,
             "description": "Mail de synthese au formateur : la seance ne s efface qu une fois ce mail parti. Null tant que la seance est ouverte"
@@ -9852,7 +9853,7 @@
           },
           "correcte": {
             "type": "boolean",
-            "description": "Verdict de la reponse, null tant que l ecran d un vote a deux tours n est pas revele",
+            "description": "Verdict de la reponse, null tant que l ecran d un vote a deux tours ou d une epreuve n est pas revele",
             "example": false,
             "nullable": true
           },
@@ -10255,14 +10256,18 @@
           },
           "correcte": {
             "type": "boolean",
-            "example": false
+            "description": "Verdict de la reponse, null tant que l ecran d un vote a deux tours ou d une epreuve n est pas revele",
+            "example": false,
+            "nullable": true
           },
           "score": {
             "type": "number",
-            "description": "Part des attendus justes, de 0 a 1",
-            "example": 0.7647
+            "description": "Part des attendus justes, de 0 a 1, null tant que le verdict est retenu",
+            "example": 0.7647,
+            "nullable": true
           },
           "details": {
+            "nullable": true,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DetailVerdictResponseDto"
@@ -10736,7 +10741,7 @@
           },
           "correcte": {
             "type": "boolean",
-            "description": "Verdict de la reponse, null tant que l ecran d un vote a deux tours n est pas revele",
+            "description": "Verdict de la reponse, null tant que l ecran d un vote a deux tours ou d une epreuve n est pas revele",
             "example": false,
             "nullable": true
           },

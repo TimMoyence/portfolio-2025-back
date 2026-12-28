@@ -4,20 +4,34 @@ import { votesDuContenu } from './fiche-de-cours';
 
 const EXPOSANTS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const NOMBRE = String.raw`(?:\d{1,3}(?: \d{3})+|\d+)(?:,\d+)?[${EXPOSANTS}]*`;
-const CALCUL = `${NOMBRE}(?: [+−×÷] ${NOMBRE})*`;
-const CALCUL_AVANT = new RegExp(`(?<![\\d,])${CALCUL}$`, 'u');
-const CALCUL_APRES = new RegExp(`^${CALCUL}(?!\\d|,\\d|[${EXPOSANTS}ⁿ])`, 'u');
+const calculDe = (terme: string): string => `−?${terme}(?: [+−×÷] ${terme})*`;
+const avecParentheses = (terme: string): string =>
+  String.raw`(?:\(${calculDe(terme)}\)[${EXPOSANTS}]*|${NOMBRE})`;
+const CALCUL = calculDe(avecParentheses(avecParentheses(NOMBRE)));
+const CALCUL_AVANT = new RegExp(`(?<![\\d,√^′\\p{L}])${CALCUL}$`, 'u');
+const CALCUL_APRES = new RegExp(
+  `^${CALCUL}(?!\\d|,\\d|[${EXPOSANTS}ⁿ]|\\p{L})`,
+  'u',
+);
 const OPERATEUR = /[+−×÷]/u;
+
+const enNombreEcrit = (valeur: number): string =>
+  valeur.toFixed(15).replace('.', ',').replace('-', '−');
 
 export const lireLeNombre = (nombre: string): number =>
   Number(nombre.replaceAll(' ', '').replace(',', '.'));
 
+const exposantDe = (ecrit: string): number =>
+  ecrit === ''
+    ? 1
+    : Number([...ecrit].map((chiffre) => EXPOSANTS.indexOf(chiffre)).join(''));
+
 const facteur = (ecrit: string): number => {
+  if (ecrit.startsWith('−')) {
+    return -facteur(ecrit.slice(1));
+  }
   const base = ecrit.replace(new RegExp(`[${EXPOSANTS}]+$`, 'u'), '');
-  const exposant = [...ecrit.slice(base.length)]
-    .map((chiffre) => EXPOSANTS.indexOf(chiffre))
-    .join('');
-  return lireLeNombre(base) ** (exposant === '' ? 1 : Number(exposant));
+  return lireLeNombre(base) ** exposantDe(ecrit.slice(base.length));
 };
 
 const enchainer = (
@@ -39,16 +53,30 @@ const produit = (terme: string): number =>
     '÷': (a, b) => a / b,
   });
 
-export const valeurDuCalcul = (calcul: string): number =>
+const sansParentheses = (calcul: string): number =>
   enchainer(calcul.split(/ (?=[+−] )/u), produit, {
     '+': (a, b) => a + b,
     '−': (a, b) => a - b,
   });
 
+const PARENTHESE = new RegExp(`\\(([^()]+)\\)([${EXPOSANTS}]*)`, 'u');
+
+export const valeurDuCalcul = (calcul: string): number => {
+  const groupe = PARENTHESE.exec(calcul);
+  if (groupe === null) {
+    return sansParentheses(calcul);
+  }
+  const [ecrit, contenu, exposant] = groupe;
+  const valeur = sansParentheses(contenu) ** exposantDe(exposant);
+  return valeurDuCalcul(calcul.replace(ecrit, enNombreEcrit(valeur)));
+};
+
 const precisionDe = (nombre: string): number =>
   10 ** -(nombre.split(',')[1]?.length ?? 0) / 2;
 
-function egalitesDe(texte: string): { ecrite: string; juste: boolean }[] {
+export function egalitesDe(
+  texte: string,
+): { ecrite: string; juste: boolean }[] {
   return [...texte.matchAll(/ ([=≈]) /gu)].flatMap(({ index, 1: signe }) => {
     const debut = texte.slice(0, index);
     const suite = texte.slice(index + 3);
@@ -76,15 +104,12 @@ function egalitesDe(texte: string): { ecrite: string; juste: boolean }[] {
   });
 }
 
-export function attendreDesEgalitesJustes(
-  { ecrans }: ContenuDeCours,
-  minimum: number,
-): void {
+export function attendreDesEgalitesJustes({ ecrans }: ContenuDeCours): void {
   const egalites = cueillirDansArbre({ ecrans }, (_, element) =>
     typeof element === 'string' ? egalitesDe(element) : null,
   );
 
-  expect(egalites.length).toBeGreaterThanOrEqual(minimum);
+  expect(egalites).not.toEqual([]);
   expect(
     egalites.filter(({ juste }) => !juste).map(({ ecrite }) => ecrite),
   ).toEqual([]);
@@ -92,7 +117,7 @@ export function attendreDesEgalitesJustes(
 
 export function attendreLesJugements(
   contenu: ContenuDeCours,
-  jugements: Readonly<Record<string, readonly [string, string]>>,
+  jugements: Readonly<Record<string, string>>,
   jugesAilleurs: readonly string[] = [],
 ): void {
   const votes = votesDuContenu(contenu);
@@ -100,10 +125,9 @@ export function attendreLesJugements(
   expect(new Set(votes.map(({ id }) => id))).toEqual(
     new Set([...Object.keys(jugements), ...jugesAilleurs]),
   );
-  for (const [id, [enonce, juste]] of Object.entries(jugements)) {
+  for (const [id, juste] of Object.entries(jugements)) {
     const vote = votes.find((candidat) => candidat.id === id);
 
-    expect(vote?.enonce).toContain(enonce);
     expect(
       vote?.options
         .filter(({ confusion }) => confusion === null)

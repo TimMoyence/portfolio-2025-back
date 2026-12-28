@@ -216,7 +216,7 @@ describe('ESS-2 · un indice, puis le calcul', () => {
         calcul: null,
         lecon: null,
       });
-      expect(verdict.details[0]).toMatchObject({
+      expect(verdict.details?.[0]).toMatchObject({
         juste: false,
         libelleConfusion: PHRASE,
       });

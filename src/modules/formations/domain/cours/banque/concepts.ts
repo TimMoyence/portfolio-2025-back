@@ -116,6 +116,8 @@ const CONCEPTS_DU_B2_09 = [
   'independance',
 ] as const;
 
+const CONCEPTS_DU_B1_10 = ['fonction-affine', 'second-degre'] as const;
+
 export const CONCEPTS = [
   ...CONCEPTS_DU_B2_01,
   ...CONCEPTS_DU_B2_02,
@@ -130,6 +132,7 @@ export const CONCEPTS = [
   ...CONCEPTS_DU_B2_07,
   ...CONCEPTS_DU_B2_08,
   ...CONCEPTS_DU_B2_09,
+  ...CONCEPTS_DU_B1_10,
 ] as const;
 
 export type ConceptId = (typeof CONCEPTS)[number];
@@ -215,6 +218,8 @@ const LIBELLES_DES_CONCEPTS: Readonly<Record<ConceptId, string>> = {
   'probabilite-conditionnelle': 'Probabilité conditionnelle P_A(B)',
   'probabilites-totales': 'Probabilités totales',
   independance: 'Indépendance de deux événements',
+  'fonction-affine': 'Fonction affine',
+  'second-degre': 'Second degré et sommet',
 };
 
 export const libelleDeConcept = (id: string): string =>

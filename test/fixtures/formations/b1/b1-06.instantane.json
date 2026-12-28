@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "a44ddcd22ad442cca82c860778682fe4fe83579cdadf130e69e97d7ccf40ec9b",
+  "empreinte": "9b9c435518169f66fa22fb1518b7cf6fa9e5538f1bde218d432026a09cdb790c",
   "sujet": {
     "id": "b1-06-suites-arithmetiques-geometriques",
     "titre": "Suites arithmétiques et géométriques",
@@ -23,7 +23,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Suites arithmétiques et géométriques",
-                "subtitle": "On ajoute chaque année le même montant, ou le même pourcentage. Où arrive-t-on ? Et combien a-t-on payé en tout ?",
+                "subtitle": "Chaque année le même montant, ou le même pourcentage : où arrive-t-on ?",
                 "bgImage": "/assets/cours/gravures/v1/fibonacci-liber-abbaci.jpg",
                 "bgImageAlt": "Page manuscrite du Liber abbaci de Leonardo Fibonacci, avec une colonne de nombres dans la marge"
               }
@@ -58,7 +58,7 @@
             "questionsLibres": [
               {
                 "id": "b1-06-a1-mission:club",
-                "question": "Comment trouver l’effectif du club en 2045 sans écrire vingt lignes ?",
+                "question": "Comment trouver l’effectif de 2045 sans écrire vingt lignes ?",
                 "placeholder": "Je partirais de…"
               },
               {
@@ -68,7 +68,7 @@
               },
               {
                 "id": "b1-06-a1-mission:total",
-                "question": "Inès demande ce que le logiciel coûtera en tout sur dix ans. Que faut-il calculer ?",
+                "question": "Que calculer pour savoir ce que le logiciel coûtera en tout sur dix ans ?",
                 "placeholder": "Il faut…"
               }
             ],
@@ -99,7 +99,7 @@
         "donnees": {
           "question": {
             "id": "b1-06-a2-vote-trois",
-            "enonce": "Une carte de fidélité part avec 12 points et gagne 5 points à chaque visite. Combien de points après 3 visites ?",
+            "enonce": "Une carte part avec 12 points et gagne 5 points par visite. Combien après 3 visites ?",
             "options": [
               {
                 "id": "22-785f3ec7",
@@ -117,7 +117,7 @@
           },
           "questionJumelle": {
             "id": "b1-06-a2-vote-quarante",
-            "enonce": "Et après 40 visites, quel calcul va droit au résultat ?",
+            "enonce": "Et après 40 visites, quel calcul ?",
             "options": [
               {
                 "id": "12-plus-39-5-e001ea2e",
@@ -165,8 +165,8 @@
                 ],
                 "unit": "jetons",
                 "formula": "u₀ = 50 et r = 15",
-                "reading": "Les points sont alignés : d’un rang au suivant, on monte toujours de 15.",
-                "source": "Exemple de cours, données fictives.",
+                "reading": "Points alignés : on monte toujours de 15.",
+                "source": "Données fictives.",
                 "kind": "line",
                 "description": "Six points alignés, du rang 0 au rang 5 : 50, 65, 80, 95, 110 et 125 jetons."
               }
@@ -204,13 +204,13 @@
                   {
                     "kind": "definition",
                     "title": "Ajouter",
-                    "text": "uₙ est le terme de rang n. On ajoute toujours le même nombre r, la raison. Multiplier toujours par le même nombre, c’est une autre suite : géométrique.",
+                    "text": "uₙ est le terme de rang n. On ajoute toujours le même nombre r, la raison.",
                     "formula": "uₙ₊₁ = uₙ + r"
                   },
                   {
                     "kind": "property",
                     "title": "Terme de rang n",
-                    "text": "Du premier terme au rang n, on compte les étapes : on ajoute r à chacune.",
+                    "text": "On compte les étapes : on ajoute r à chacune.",
                     "formula": "uₙ = u₀ + n × r\nuₙ = u₁ + (n − 1) × r"
                   }
                 ]
@@ -239,30 +239,30 @@
         "donnees": {
           "exemple": {
             "id": "b1-06-a2-exemple-consoles",
-            "enonce": "La boutique du Mans répare 18 consoles en janvier (u₁), puis 4 de plus chaque mois. Combien en répare-t-elle en décembre ? Données fictives Partie Libre, créées pour ce cours.",
+            "enonce": "La boutique du Mans répare 18 consoles en janvier (u₁), puis 4 de plus chaque mois. Combien en décembre ? Données fictives Partie Libre, créées pour ce cours.",
             "etapes": [
               {
                 "id": "nature",
                 "intitule": "La nature",
-                "raisonnement": "On ajoute 4 chaque mois : la suite est arithmétique, de raison 4.",
+                "raisonnement": "On ajoute 4 chaque mois : arithmétique, de raison 4.",
                 "invite": "Que fait-on pour passer d’un mois au suivant ?"
               },
               {
                 "id": "etapes",
                 "intitule": "Les étapes",
-                "raisonnement": "Janvier est le rang 1, décembre le rang 12 : 12 − 1 = 11 étapes.",
+                "raisonnement": "Du rang 1 au rang 12 : 12 − 1 = 11 étapes.",
                 "invite": "Combien d’étapes de janvier à décembre ?"
               },
               {
                 "id": "formule",
                 "intitule": "La formule",
-                "raisonnement": "La suite part de u₁ : uₙ = 18 + (n − 1) × 4.",
+                "raisonnement": "uₙ = 18 + (n − 1) × 4.",
                 "invite": "Comment s’écrit uₙ ?"
               },
               {
                 "id": "terme",
                 "intitule": "Le terme",
-                "raisonnement": "u₁₂ = 18 + 11 × 4 = 62 consoles en décembre.",
+                "raisonnement": "u₁₂ = 18 + 11 × 4 = 62 consoles.",
                 "invite": "Que vaut u₁₂ ?"
               }
             ],
@@ -289,7 +289,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 1 — Les adhérents du club de Nantes",
-          "consigne": "Le club de Nantes compte 240 adhérents en 2025, puis 35 de plus chaque année. On note uₙ l’effectif de l’année 2025 + n : u₀ est l’effectif de 2025. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "240 adhérents en 2025, puis 35 de plus chaque année. uₙ est l’effectif de l’année 2025 + n. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -388,7 +388,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : l’avance d’Angers",
-          "consigne": "La boutique d’Angers rembourse une avance. Il reste 6 300 € à payer en janvier (v₁), puis 450 € de moins chaque mois. On note vₙ ce qu’il reste à payer le n-ième mois. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "Il reste 6 300 € à payer en janvier (v₁), puis 450 € de moins chaque mois. vₙ est ce qu’il reste le n-ième mois. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -437,7 +437,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-06-a2-neuf-reconnaitre",
-                  "enonce": "Les ventes de dés passent de 12 à 19, puis à 26, puis à 33. Quelle est la suite ?",
+                  "enonce": "Les ventes de dés : 12, puis 19, 26 et 33. Quelle est la suite ?",
                   "options": [
                     {
                       "id": "geometrique-de-raison-7-f171ac3b",
@@ -471,7 +471,7 @@
         "donnees": {
           "question": {
             "id": "b1-06-a3-vote-coefficient",
-            "enonce": "Un loyer augmente de 4 % par an. Par quel nombre le multiplie-t-on chaque année ?",
+            "enonce": "Un loyer augmente de 4 % par an. Par combien le multiplie-t-on ?",
             "options": [
               {
                 "id": "0-04-03f51030",
@@ -537,8 +537,8 @@
                 ],
                 "unit": "abonnés",
                 "formula": "u₀ = 160 et q = 1,5",
-                "reading": "Les points ne sont plus alignés : la courbe se redresse, chaque hausse dépasse la précédente.",
-                "source": "Exemple de cours, données fictives.",
+                "reading": "Points non alignés : chaque hausse dépasse la précédente.",
+                "source": "Données fictives.",
                 "kind": "line",
                 "description": "Cinq points sur une courbe qui se redresse, du rang 0 au rang 4 : 160, 240, 360, 540 et 810 abonnés."
               }
@@ -588,7 +588,7 @@
                   {
                     "kind": "property",
                     "title": "Hausse ou baisse",
-                    "text": "Un taux t répété donne une suite géométrique. Les taux ne s’additionnent pas. Une baisse retire : q < 1, ou r < 0 si la suite est arithmétique.",
+                    "text": "Les taux ne s’additionnent pas.",
                     "formula": "hausse de t : q = 1 + t\nbaisse de t : q = 1 − t"
                   }
                 ]
@@ -617,12 +617,12 @@
         "donnees": {
           "exemple": {
             "id": "b1-06-a3-exemple-visites",
-            "enonce": "Le site de Tours reçoit 2 500 visites en janvier (v₁), puis 8 % de plus chaque mois. Combien en reçoit-il en juin ? Données fictives Partie Libre, créées pour ce cours.",
+            "enonce": "Le site de Tours reçoit 2 500 visites en janvier (v₁), puis 8 % de plus chaque mois. Combien en juin ? Données fictives Partie Libre, créées pour ce cours.",
             "etapes": [
               {
                 "id": "raison",
                 "intitule": "La raison",
-                "raisonnement": "Ajouter 8 %, c’est multiplier par 1 + 0,08 = 1,08. La suite est géométrique, de raison 1,08.",
+                "raisonnement": "1 + 0,08 = 1,08 : géométrique, de raison 1,08.",
                 "invite": "Par quoi multiplie-t-on chaque mois ?"
               },
               {
@@ -634,13 +634,13 @@
               {
                 "id": "formule",
                 "intitule": "La formule",
-                "raisonnement": "La suite part de v₁ : vₙ = 2 500 × 1,08ⁿ⁻¹.",
+                "raisonnement": "vₙ = 2 500 × 1,08ⁿ⁻¹.",
                 "invite": "Comment s’écrit vₙ ?"
               },
               {
                 "id": "terme",
                 "intitule": "Le terme",
-                "raisonnement": "v₆ = 2 500 × 1,08⁵ ≈ 3 673 visites. Additionner cinq fois 8 % donnerait 3 500 : trop peu.",
+                "raisonnement": "v₆ = 2 500 × 1,08⁵ ≈ 3 673 visites.",
                 "invite": "Que vaut v₆ ?"
               }
             ],
@@ -667,7 +667,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 2 — Le logiciel de caisse",
-          "consigne": "Le logiciel de caisse coûte 1 200 € en 2025, puis 5 % de plus chaque année. On note pₙ son prix de l’année 2025 + n : p₀ est le prix de 2025. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "Le logiciel coûte 1 200 € en 2025, puis 5 % de plus chaque année. pₙ est son prix de l’année 2025 + n. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -766,7 +766,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : la borne d’arcade",
-          "consigne": "Une borne d’arcade est achetée 8 000 €. Elle perd 15 % de sa valeur chaque année. On note wₙ sa valeur après n années : w₀ est le prix d’achat. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "Une borne d’arcade achetée 8 000 € perd 15 % de sa valeur chaque année. wₙ est sa valeur après n années. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -849,7 +849,7 @@
         "donnees": {
           "question": {
             "id": "b1-06-a4-vote-total",
-            "enonce": "Un tournoi rapporte 100 € en mars, 120 € en avril et 140 € en mai. Combien a-t-il rapporté en tout ?",
+            "enonce": "Un tournoi rapporte 100 € en mars, 120 € en avril et 140 € en mai. Combien en tout ?",
             "options": [
               {
                 "id": "360-eur-807d2177",
@@ -919,8 +919,8 @@
                   }
                 ],
                 "unit": "€",
-                "reading": "Le quatrième versement est de 105 €. Le total des quatre versements est de 270 €.",
-                "source": "Exemple de cours, données fictives.",
+                "reading": "Quatrième versement : 105 €. Total des quatre : 270 €.",
+                "source": "Données fictives.",
                 "kind": "bars",
                 "description": "Deux séries de barres sur quatre mois. Versement du mois : 30, 55, 80 et 105 €. Total versé : 30, 85, 165 et 270 €."
               }
@@ -970,7 +970,7 @@
                   {
                     "kind": "method",
                     "title": "Terme ou total",
-                    "text": "« Le dixième mois » demande un terme. « En tout », « pendant dix mois » demandent une somme. Les deux bouts comptent.",
+                    "text": "« Le dixième mois » : un terme. « En tout » : une somme.",
                     "formula": "du rang p au rang n : n − p + 1 termes"
                   }
                 ]
@@ -999,30 +999,30 @@
         "donnees": {
           "exemple": {
             "id": "b1-06-a4-exemple-cagnottes",
-            "enonce": "Deux cagnottes reçoivent 60 € le premier mois. La première reçoit ensuite 15 € de plus chaque mois, la seconde 20 % de plus. Laquelle contient le plus après 6 mois ? Données fictives Partie Libre, créées pour ce cours.",
+            "enonce": "Deux cagnottes reçoivent 60 € le premier mois. Puis la première reçoit 15 € de plus chaque mois, la seconde 20 % de plus. Laquelle contient le plus après 6 mois ? Données fictives Partie Libre, créées pour ce cours.",
             "etapes": [
               {
                 "id": "dernier",
                 "intitule": "Le dernier versement de la première",
-                "raisonnement": "Suite arithmétique, 5 étapes : 60 + 5 × 15 = 135 €.",
+                "raisonnement": "60 + 5 × 15 = 135 €.",
                 "invite": "Combien reçoit la première cagnotte le sixième mois ?"
               },
               {
                 "id": "arithmetique",
                 "intitule": "Le total de la première",
-                "raisonnement": "6 termes, de 60 à 135 : 6 × (60 + 135) ÷ 2, soit 6 × 97,5 = 585 €.",
+                "raisonnement": "6 × (60 + 135) ÷ 2, soit 6 × 97,5 = 585 €.",
                 "invite": "Combien contient-elle après 6 mois ?"
               },
               {
                 "id": "geometrique",
                 "intitule": "Le total de la seconde",
-                "raisonnement": "Suite géométrique de raison 1,2, 6 termes : 60 × (1 − 1,2⁶) ÷ (1 − 1,2), soit 60 × 9,92992 ≈ 595,80 €.",
+                "raisonnement": "Raison 1,2 : 60 × (1 − 1,2⁶) ÷ (1 − 1,2), soit 60 × 9,92992 ≈ 595,80 €.",
                 "invite": "Combien contient la seconde après 6 mois ?"
               },
               {
                 "id": "conclure",
                 "intitule": "Comparer les totaux",
-                "raisonnement": "595,80 − 585 = 10,80 : la seconde cagnotte contient 10,80 € de plus.",
+                "raisonnement": "595,80 − 585 = 10,80 : la seconde, de 10,80 €.",
                 "invite": "Laquelle contient le plus ?"
               }
             ],
@@ -1053,7 +1053,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 3 — Les tournois sur huit ans",
-          "consigne": "Partie Libre organise 15 tournois la première année (t₁), puis 3 de plus chaque année. Le budget des lots est de 400 € la première année (b₁), puis augmente de 10 % par an. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "15 tournois la première année (t₁), puis 3 de plus chaque année. Budget des lots : 400 € la première année (b₁), puis 10 % de plus par an. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1079,7 +1079,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-06-a4-total-tournois",
-                  "enonce": "Combien de tournois en tout pendant ces huit ans ?",
+                  "enonce": "Combien de tournois en tout en huit ans ?",
                   "unite": "tournois",
                   "metadonnees": {
                     "concepts": ["somme-de-termes", "suite-arithmetique"],
@@ -1096,7 +1096,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-06-a4-formule-lots",
-                  "enonce": "Quel calcul donne le budget total des lots pendant ces huit ans ?",
+                  "enonce": "Quel calcul donne le budget total des lots en huit ans ?",
                   "options": [
                     {
                       "id": "400-1-moins-1-1-1-moins-1-1-b51f7387",
@@ -1119,7 +1119,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-06-a4-total-lots",
-                  "enonce": "Combien vaut le budget total des lots pendant ces huit ans ? Arrondir au centime.",
+                  "enonce": "Combien vaut ce budget total ? Arrondir au centime.",
                   "unite": "€",
                   "metadonnees": {
                     "concepts": ["somme-de-termes", "suite-arithmetique"],
@@ -1139,14 +1139,77 @@
         }
       },
       {
-        "id": "B1-06-A4-06-CAS-NEUF",
+        "id": "B1-06-A4-06-SUJET",
+        "type": "fp-story",
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-06-A4-06-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-06-A4-06-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "Annale : l’assurance de l’appartement, Métropole 2019",
+                "subtitle": "BTS Comptabilité et gestion, Métropole, 13 mai 2019, exercice 2, partie B : énoncé officiel. Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.",
+                "columns": [
+                  {
+                    "key": "c1",
+                    "label": "Le sujet"
+                  },
+                  {
+                    "key": "c2",
+                    "label": "Énoncé"
+                  }
+                ],
+                "rows": [
+                  {
+                    "c1": "Le contexte",
+                    "c2": "Un formulaire est présent à la fin de cette partie.\nAfin d’assurer son appartement, le couple compare deux propositions :"
+                  },
+                  {
+                    "c1": "Les propositions",
+                    "c2": "Proposition A : le montant de l’assurance est de 200 euros la première année puis augmente de 10 euros par an,\nProposition B : le montant de l’assurance est de 180 euros la première année puis augmente de 6 % par an."
+                  },
+                  {
+                    "c1": "Les notations",
+                    "c2": "On note aₙ le montant de l’assurance avec la proposition A et bₙ celui avec la proposition B la n-ième année. Ainsi a₁ = 200 et b₁ = 180."
+                  },
+                  {
+                    "c1": "Le formulaire",
+                    "c2": "Somme des termes d’une suite arithmétique : u₁ + u₂ + … + uₙ = n × (u₁ + uₙ)/2.\nSomme des termes d’une suite géométrique où q est la raison de la suite et q ≠ 1 : u₁ + u₂ + … + uₙ = u₁ × (1 − qⁿ)/(1 − q)."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "somme-de-termes",
+                "suite-arithmetique",
+                "suite-geometrique"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-06-A4-07-CAS-NEUF",
         "type": "questionnaire",
-        "titre": "Annale : l’assurance de l’appartement, Métropole 2019",
-        "duree": 15,
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition A",
+        "duree": 4,
         "interactif": true,
         "donnees": {
-          "intitule": "Annale : l’assurance de l’appartement, Métropole 2019",
-          "consigne": "BTS Comptabilité et gestion, Métropole, 13 mai 2019, exercice 2, partie B : énoncé officiel. Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nUn formulaire est présent à la fin de cette partie.\nAfin d’assurer son appartement, le couple compare deux propositions :\nProposition A : le montant de l’assurance est de 200 euros la première année puis augmente de 10 euros par an,\nProposition B : le montant de l’assurance est de 180 euros la première année puis augmente de 6 % par an.\nOn note aₙ le montant de l’assurance avec la proposition A et bₙ celui avec la proposition B la n-ième année. Ainsi a₁ = 200 et b₁ = 180.\nFormulaire. Somme des termes d’une suite arithmétique : u₁ + u₂ + … + uₙ = n × (u₁ + uₙ)/2.\nSomme des termes d’une suite géométrique où q est la raison de la suite et q ≠ 1 : u₁ + u₂ + … + uₙ = u₁ × (1 − qⁿ)/(1 − q).",
+          "intitule": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition A",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1164,7 +1227,7 @@
                       "suite-geometrique"
                     ],
                     "misconceptionsCiblees": [],
-                    "dureeMinutes": 15,
+                    "dureeMinutes": 4,
                     "modalite": "solo",
                     "regime": "focus"
                   }
@@ -1216,7 +1279,26 @@
                   ]
                 }
               }
-            },
+            }
+          ]
+        },
+        "renvoi": "B1-06-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-06-A4-08-PARTIE-2",
+        "type": "questionnaire",
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition B",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition B",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
             {
               "brique": "fp-numeric",
               "donnees": {
@@ -1231,7 +1313,7 @@
                       "suite-geometrique"
                     ],
                     "misconceptionsCiblees": [],
-                    "dureeMinutes": 15,
+                    "dureeMinutes": 4,
                     "modalite": "solo",
                     "regime": "focus"
                   }
@@ -1287,7 +1369,26 @@
                   ]
                 }
               }
-            },
+            }
+          ]
+        },
+        "renvoi": "B1-06-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-06-A4-09-PARTIE-3",
+        "type": "questionnaire",
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — les totaux et le choix",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : l’assurance de l’appartement, Métropole 2019 — les totaux et le choix",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
             {
               "brique": "fp-numeric",
               "donnees": {
@@ -1302,7 +1403,7 @@
                       "suite-geometrique"
                     ],
                     "misconceptionsCiblees": [],
-                    "dureeMinutes": 15,
+                    "dureeMinutes": 6,
                     "modalite": "solo",
                     "regime": "focus"
                   }
@@ -1323,7 +1424,7 @@
                       "suite-geometrique"
                     ],
                     "misconceptionsCiblees": [],
-                    "dureeMinutes": 15,
+                    "dureeMinutes": 6,
                     "modalite": "solo",
                     "regime": "focus"
                   }
@@ -1355,6 +1456,7 @@
             }
           ]
         },
+        "renvoi": "B1-06-A4-06-SUJET",
         "partie": {
           "rang": 4,
           "total": 5
@@ -1403,52 +1505,51 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : suites arithmétiques et géométriques",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Quelle suite ?",
                     "description": "Ajoute-t-on ou multiplie-t-on ?",
-                    "back": "On ajoute toujours le même nombre : arithmétique, raison r. On multiplie toujours par le même nombre : géométrique, raison q. Tester sur deux passages."
+                    "back": "uₙ₊₁ = uₙ + r : arithmétique.\nuₙ₊₁ = uₙ × q : géométrique."
                   },
                   {
                     "title": "Un taux",
                     "description": "Quelle raison pour une hausse ou une baisse d’un taux t ?",
-                    "back": "Hausse : q = 1 + t. Baisse : q = 1 − t. Pour 5 %, t = 0,05."
+                    "back": "hausse de t : q = 1 + t\nbaisse de t : q = 1 − t\nPour 5 %, t = 0,05."
                   },
                   {
                     "title": "Terme, arithmétique",
                     "description": "Comment aller droit au rang n ?",
-                    "back": "uₙ = u₀ + n × r, ou uₙ = u₁ + (n − 1) × r. Le multiplicateur de r est le nombre d’étapes."
+                    "back": "uₙ = u₀ + n × r\nuₙ = u₁ + (n − 1) × r"
                   },
                   {
                     "title": "Terme, géométrique",
                     "description": "Comment aller droit au rang n ?",
-                    "back": "uₙ = u₀ × qⁿ, ou uₙ = u₁ × qⁿ⁻¹. L’exposant est le nombre d’étapes."
+                    "back": "uₙ = u₀ × qⁿ\nuₙ = u₁ × qⁿ⁻¹"
                   },
                   {
                     "title": "Sens",
                     "description": "La suite monte-t-elle ?",
-                    "back": "Arithmétique : r positif monte, r négatif descend. Géométrique, premier terme positif : q > 1 monte, q entre 0 et 1 descend."
+                    "back": "r > 0 : elle monte. r < 0 : elle descend.\nSi u₀ > 0, q > 1 : elle monte. 0 < q < 1 : elle descend."
                   },
                   {
                     "title": "Combien de termes ?",
                     "description": "Du rang p au rang n ?",
-                    "back": "n − p + 1 : les deux bouts comptent."
+                    "back": "n − p + 1 termes"
                   },
                   {
                     "title": "Somme, arithmétique",
                     "description": "Quel total sur n termes ?",
-                    "back": "n × (premier + dernier) ÷ 2."
+                    "back": "u₁ + u₂ + … + uₙ = n × (u₁ + uₙ) ÷ 2"
                   },
                   {
                     "title": "Somme, géométrique",
                     "description": "Quel total sur n termes ?",
-                    "back": "Premier terme × (1 − qⁿ) ÷ (1 − q), avec q différent de 1."
+                    "back": "u₁ + u₂ + … + uₙ = u₁ × (1 − qⁿ) ÷ (1 − q), si q ≠ 1"
                   },
                   {
                     "title": "Terme ou total ?",
                     "description": "Que demande la question ?",
-                    "back": "« La dixième année » : un terme. « Pendant dix ans », « en tout » : une somme."
+                    "back": "« La dixième année » : un terme. « En tout » : une somme."
                   }
                 ],
                 "imprimable": true
@@ -1496,7 +1597,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Suites arithmétiques et géométriques",
-                "subtitle": "On ajoute chaque année le même montant, ou le même pourcentage. Où arrive-t-on ? Et combien a-t-on payé en tout ?",
+                "subtitle": "Chaque année le même montant, ou le même pourcentage : où arrive-t-on ?",
                 "bgImage": "/assets/cours/gravures/v1/fibonacci-liber-abbaci.jpg",
                 "bgImageAlt": "Page manuscrite du Liber abbaci de Leonardo Fibonacci, avec une colonne de nombres dans la marge"
               }
@@ -1514,7 +1615,7 @@
           "rang": 1,
           "total": 5
         },
-        "notes": "• Écrire au tableau l’adresse et le code de séance.\n• Annoncer le chemin de chaque notion : on essaie, on comprend, on refait sur un cas neuf.\n• Annoncer les deux pauses de 15 minutes, après l’acte 2 et après l’acte 3.\n• Raconter : au XIIIᵉ siècle, Fibonacci compte des couples de lapins mois après mois. Chaque nombre se calcule à partir des précédents : c’est l’idée d’une suite.",
+        "notes": "• Écrire au tableau l’adresse et le code de séance.\n• Deux pauses de 15 minutes : après les actes 2 et 3.\n• Raconter : au XIIIᵉ siècle, Fibonacci compte des lapins mois après mois. Chaque nombre se calcule à partir des précédents.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -1538,7 +1639,7 @@
             "questionsLibres": [
               {
                 "id": "b1-06-a1-mission:club",
-                "question": "Comment trouver l’effectif du club en 2045 sans écrire vingt lignes ?",
+                "question": "Comment trouver l’effectif de 2045 sans écrire vingt lignes ?",
                 "placeholder": "Je partirais de…"
               },
               {
@@ -1548,7 +1649,7 @@
               },
               {
                 "id": "b1-06-a1-mission:total",
-                "question": "Inès demande ce que le logiciel coûtera en tout sur dix ans. Que faut-il calculer ?",
+                "question": "Que calculer pour savoir ce que le logiciel coûtera en tout sur dix ans ?",
                 "placeholder": "Il faut…"
               }
             ],
@@ -1569,7 +1670,7 @@
           "rang": 1,
           "total": 5
         },
-        "notes": "• Lecture à voix haute (1 min), 4 min d’écriture individuelle, 1 min de mise en commun au pupitre.\n• Faire souligner « 35 adhérents de plus » et « 5 % de plus » : l’un s’ajoute, l’autre se multiplie.\n• Question 2 : ne pas trancher, c’est la deuxième notion.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• 1 min de lecture, 4 min d’écriture, 1 min de mise en commun.\n• Faire souligner « 35 adhérents de plus » et « 5 % de plus ».\n• Question 2 : ne pas trancher.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -1586,7 +1687,7 @@
         "donnees": {
           "question": {
             "id": "b1-06-a2-vote-trois",
-            "enonce": "Une carte de fidélité part avec 12 points et gagne 5 points à chaque visite. Combien de points après 3 visites ?",
+            "enonce": "Une carte part avec 12 points et gagne 5 points par visite. Combien après 3 visites ?",
             "options": [
               {
                 "id": "22-785f3ec7",
@@ -1604,7 +1705,7 @@
           },
           "questionJumelle": {
             "id": "b1-06-a2-vote-quarante",
-            "enonce": "Et après 40 visites, quel calcul va droit au résultat ?",
+            "enonce": "Et après 40 visites, quel calcul ?",
             "options": [
               {
                 "id": "12-plus-39-5-e001ea2e",
@@ -1625,7 +1726,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Correction de « 27 » : 12, puis 17, 22 et 27.\n• Correction de « 12 + 40 × 5 » : quarante visites, quarante fois 5 points.",
+        "notes": "• « 27 » : 12, puis 17, 22 et 27.\n• « 12 + 40 × 5 » : quarante fois 5 points.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -1659,7 +1760,7 @@
         "questions": [
           {
             "id": "b1-06-a2-vote-trois",
-            "enonce": "Une carte de fidélité part avec 12 points et gagne 5 points à chaque visite. Combien de points après 3 visites ?",
+            "enonce": "Une carte part avec 12 points et gagne 5 points par visite. Combien après 3 visites ?",
             "options": [
               {
                 "id": "22-785f3ec7",
@@ -1677,7 +1778,7 @@
           },
           {
             "id": "b1-06-a2-vote-quarante",
-            "enonce": "Et après 40 visites, quel calcul va droit au résultat ?",
+            "enonce": "Et après 40 visites, quel calcul ?",
             "options": [
               {
                 "id": "12-plus-39-5-e001ea2e",
@@ -1723,8 +1824,8 @@
                 ],
                 "unit": "jetons",
                 "formula": "u₀ = 50 et r = 15",
-                "reading": "Les points sont alignés : d’un rang au suivant, on monte toujours de 15.",
-                "source": "Exemple de cours, données fictives.",
+                "reading": "Points alignés : on monte toujours de 15.",
+                "source": "Données fictives.",
                 "kind": "line",
                 "description": "Six points alignés, du rang 0 au rang 5 : 50, 65, 80, 95, 110 et 125 jetons."
               }
@@ -1742,7 +1843,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Question : « Combien de marches entre le rang 0 et le rang 5 ? » Cinq, et non six.",
+        "notes": "• Question : « Combien de marches du rang 0 au rang 5 ? » Cinq, et non six.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -1769,13 +1870,13 @@
                   {
                     "kind": "definition",
                     "title": "Ajouter",
-                    "text": "uₙ est le terme de rang n. On ajoute toujours le même nombre r, la raison. Multiplier toujours par le même nombre, c’est une autre suite : géométrique.",
+                    "text": "uₙ est le terme de rang n. On ajoute toujours le même nombre r, la raison.",
                     "formula": "uₙ₊₁ = uₙ + r"
                   },
                   {
                     "kind": "property",
                     "title": "Terme de rang n",
-                    "text": "Du premier terme au rang n, on compte les étapes : on ajoute r à chacune.",
+                    "text": "On compte les étapes : on ajoute r à chacune.",
                     "formula": "uₙ = u₀ + n × r\nuₙ = u₁ + (n − 1) × r"
                   }
                 ]
@@ -1794,7 +1895,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Faire lire uₙ à voix haute : « u indice n », le terme de rang n.\n• Faire montrer les étapes sur le graphique : de u₁ à u₅, il y en a quatre.",
+        "notes": "• Faire lire uₙ : « u indice n », le terme de rang n.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -1811,30 +1912,30 @@
         "donnees": {
           "exemple": {
             "id": "b1-06-a2-exemple-consoles",
-            "enonce": "La boutique du Mans répare 18 consoles en janvier (u₁), puis 4 de plus chaque mois. Combien en répare-t-elle en décembre ? Données fictives Partie Libre, créées pour ce cours.",
+            "enonce": "La boutique du Mans répare 18 consoles en janvier (u₁), puis 4 de plus chaque mois. Combien en décembre ? Données fictives Partie Libre, créées pour ce cours.",
             "etapes": [
               {
                 "id": "nature",
                 "intitule": "La nature",
-                "raisonnement": "On ajoute 4 chaque mois : la suite est arithmétique, de raison 4.",
+                "raisonnement": "On ajoute 4 chaque mois : arithmétique, de raison 4.",
                 "invite": "Que fait-on pour passer d’un mois au suivant ?"
               },
               {
                 "id": "etapes",
                 "intitule": "Les étapes",
-                "raisonnement": "Janvier est le rang 1, décembre le rang 12 : 12 − 1 = 11 étapes.",
+                "raisonnement": "Du rang 1 au rang 12 : 12 − 1 = 11 étapes.",
                 "invite": "Combien d’étapes de janvier à décembre ?"
               },
               {
                 "id": "formule",
                 "intitule": "La formule",
-                "raisonnement": "La suite part de u₁ : uₙ = 18 + (n − 1) × 4.",
+                "raisonnement": "uₙ = 18 + (n − 1) × 4.",
                 "invite": "Comment s’écrit uₙ ?"
               },
               {
                 "id": "terme",
                 "intitule": "Le terme",
-                "raisonnement": "u₁₂ = 18 + 11 × 4 = 62 consoles en décembre.",
+                "raisonnement": "u₁₂ = 18 + 11 × 4 = 62 consoles.",
                 "invite": "Que vaut u₁₂ ?"
               }
             ],
@@ -1852,7 +1953,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• S’arrêter sur l’étape 2 : faire compter sur les doigts de janvier à mars, deux étapes.",
+        "notes": "• S’arrêter sur l’étape 2 : de janvier à mars, deux étapes.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -1868,7 +1969,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 1 — Les adhérents du club de Nantes",
-          "consigne": "Le club de Nantes compte 240 adhérents en 2025, puis 35 de plus chaque année. On note uₙ l’effectif de l’année 2025 + n : u₀ est l’effectif de 2025. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "240 adhérents en 2025, puis 35 de plus chaque année. uₙ est l’effectif de l’année 2025 + n. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1958,7 +2059,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Faire écrire la correspondance entre l’année et le rang avant de calculer.\n• Papier : exercice 1 du livret.\n• Revenir à la question 1 de la mission : en 2045, le rang est 20, donc 240 + 20 × 35 = 940 adhérents.",
+        "notes": "• Faire écrire l’année et son rang avant de calculer.\n• Papier : exercice 1 du livret.\n• Revenir à la mission : en 2045, 240 + 20 × 35 = 940 adhérents.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2064,19 +2165,19 @@
         "explications": [
           {
             "reference": "b1-06-a2-nature",
-            "texte": "Chaque année, on ajoute 35 : la suite est arithmétique, de raison 35."
+            "texte": "On ajoute 35 chaque année."
           },
           {
             "reference": "b1-06-a2-rang-trois",
-            "texte": "Trois étapes depuis u₀ : 240 + 3 × 35 = 345."
+            "texte": "240 + 3 × 35 = 345."
           },
           {
             "reference": "b1-06-a2-formule",
-            "texte": "La suite part de u₀ : au rang n, on a ajouté 35 exactement n fois. Avec n − 1, le rang 0 donnerait 205 adhérents."
+            "texte": "On part de u₀ : au rang n, on a ajouté 35 n fois."
           },
           {
             "reference": "b1-06-a2-annee",
-            "texte": "2033 − 2025 = 8 : le rang est 8. 240 + 8 × 35 = 520."
+            "texte": "2033 − 2025 = 8, puis 240 + 8 × 35 = 520."
           }
         ]
       },
@@ -2088,7 +2189,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : l’avance d’Angers",
-          "consigne": "La boutique d’Angers rembourse une avance. Il reste 6 300 € à payer en janvier (v₁), puis 450 € de moins chaque mois. On note vₙ ce qu’il reste à payer le n-ième mois. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "Il reste 6 300 € à payer en janvier (v₁), puis 450 € de moins chaque mois. vₙ est ce qu’il reste le n-ième mois. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -2137,7 +2238,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-06-a2-neuf-reconnaitre",
-                  "enonce": "Les ventes de dés passent de 12 à 19, puis à 26, puis à 33. Quelle est la suite ?",
+                  "enonce": "Les ventes de dés : 12, puis 19, 26 et 33. Quelle est la suite ?",
                   "options": [
                     {
                       "id": "geometrique-de-raison-7-f171ac3b",
@@ -2161,7 +2262,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Papier : cas neuf 1 du livret.\n• Transition : « Et si on ajoute un pourcentage au lieu d’un montant ? »",
+        "notes": "• Papier : cas neuf 1 du livret.\n• Transition : « Et si on ajoute un pourcentage ? »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2229,7 +2330,7 @@
           },
           {
             "id": "b1-06-a2-neuf-reconnaitre",
-            "enonce": "Les ventes de dés passent de 12 à 19, puis à 26, puis à 33. Quelle est la suite ?",
+            "enonce": "Les ventes de dés : 12, puis 19, 26 et 33. Quelle est la suite ?",
             "options": [
               {
                 "id": "geometrique-de-raison-7-f171ac3b",
@@ -2251,15 +2352,15 @@
         "explications": [
           {
             "reference": "b1-06-a2-neuf-formule",
-            "texte": "La suite part de v₁ : au n-ième mois, on a retiré 450 € n − 1 fois. La raison est −450."
+            "texte": "On part de v₁ : au n-ième mois, on a retiré 450 € n − 1 fois."
           },
           {
             "reference": "b1-06-a2-neuf-septembre",
-            "texte": "Septembre est le neuvième mois, donc huit étapes : 6 300 − 8 × 450 = 2 700."
+            "texte": "Septembre, huit étapes : 6 300 − 8 × 450 = 2 700."
           },
           {
             "reference": "b1-06-a2-neuf-reconnaitre",
-            "texte": "19 − 12 = 7, 26 − 19 = 7 et 33 − 26 = 7 : la différence est toujours la même."
+            "texte": "19 − 12 = 7, 26 − 19 = 7, 33 − 26 = 7 : même différence."
           }
         ]
       },
@@ -2272,7 +2373,7 @@
         "donnees": {
           "question": {
             "id": "b1-06-a3-vote-coefficient",
-            "enonce": "Un loyer augmente de 4 % par an. Par quel nombre le multiplie-t-on chaque année ?",
+            "enonce": "Un loyer augmente de 4 % par an. Par combien le multiplie-t-on ?",
             "options": [
               {
                 "id": "0-04-03f51030",
@@ -2311,7 +2412,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• Correction de « 1,04 » : 100 % et 4 % de plus.\n• Correction de « Environ 63 % » : chaque hausse porte sur un prix déjà monté. À la calculatrice, 1,05¹⁰ ≈ 1,63.",
+        "notes": "• « 1,04 » : 100 % et 4 % de plus.\n• « Environ 63 % » : chaque hausse porte sur un prix déjà monté.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2345,7 +2446,7 @@
         "questions": [
           {
             "id": "b1-06-a3-vote-coefficient",
-            "enonce": "Un loyer augmente de 4 % par an. Par quel nombre le multiplie-t-on chaque année ?",
+            "enonce": "Un loyer augmente de 4 % par an. Par combien le multiplie-t-on ?",
             "options": [
               {
                 "id": "0-04-03f51030",
@@ -2409,8 +2510,8 @@
                 ],
                 "unit": "abonnés",
                 "formula": "u₀ = 160 et q = 1,5",
-                "reading": "Les points ne sont plus alignés : la courbe se redresse, chaque hausse dépasse la précédente.",
-                "source": "Exemple de cours, données fictives.",
+                "reading": "Points non alignés : chaque hausse dépasse la précédente.",
+                "source": "Données fictives.",
                 "kind": "line",
                 "description": "Cinq points sur une courbe qui se redresse, du rang 0 au rang 4 : 160, 240, 360, 540 et 810 abonnés."
               }
@@ -2428,7 +2529,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• Question : « De combien monte-t-on à chaque étape ? » De 80, puis 120, 180 et 270 : jamais le même nombre.",
+        "notes": "• Question : « De combien monte-t-on ? » De 80, puis 120, 180 et 270 : jamais le même nombre.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2467,7 +2568,7 @@
                   {
                     "kind": "property",
                     "title": "Hausse ou baisse",
-                    "text": "Un taux t répété donne une suite géométrique. Les taux ne s’additionnent pas. Une baisse retire : q < 1, ou r < 0 si la suite est arithmétique.",
+                    "text": "Les taux ne s’additionnent pas.",
                     "formula": "hausse de t : q = 1 + t\nbaisse de t : q = 1 − t"
                   }
                 ]
@@ -2486,7 +2587,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• Faire comparer avec la première notion : même compte des étapes, une puissance au lieu d’un produit.",
+        "notes": "• Même compte des étapes, une puissance au lieu d’un produit.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2503,12 +2604,12 @@
         "donnees": {
           "exemple": {
             "id": "b1-06-a3-exemple-visites",
-            "enonce": "Le site de Tours reçoit 2 500 visites en janvier (v₁), puis 8 % de plus chaque mois. Combien en reçoit-il en juin ? Données fictives Partie Libre, créées pour ce cours.",
+            "enonce": "Le site de Tours reçoit 2 500 visites en janvier (v₁), puis 8 % de plus chaque mois. Combien en juin ? Données fictives Partie Libre, créées pour ce cours.",
             "etapes": [
               {
                 "id": "raison",
                 "intitule": "La raison",
-                "raisonnement": "Ajouter 8 %, c’est multiplier par 1 + 0,08 = 1,08. La suite est géométrique, de raison 1,08.",
+                "raisonnement": "1 + 0,08 = 1,08 : géométrique, de raison 1,08.",
                 "invite": "Par quoi multiplie-t-on chaque mois ?"
               },
               {
@@ -2520,13 +2621,13 @@
               {
                 "id": "formule",
                 "intitule": "La formule",
-                "raisonnement": "La suite part de v₁ : vₙ = 2 500 × 1,08ⁿ⁻¹.",
+                "raisonnement": "vₙ = 2 500 × 1,08ⁿ⁻¹.",
                 "invite": "Comment s’écrit vₙ ?"
               },
               {
                 "id": "terme",
                 "intitule": "Le terme",
-                "raisonnement": "v₆ = 2 500 × 1,08⁵ ≈ 3 673 visites. Additionner cinq fois 8 % donnerait 3 500 : trop peu.",
+                "raisonnement": "v₆ = 2 500 × 1,08⁵ ≈ 3 673 visites.",
                 "invite": "Que vaut v₆ ?"
               }
             ],
@@ -2544,7 +2645,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• S’arrêter sur l’étape 4 : faire taper la puissance à la calculatrice, avec ses touches.",
+        "notes": "• S’arrêter sur l’étape 4 : faire taper la puissance à la calculatrice.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -2560,7 +2661,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 2 — Le logiciel de caisse",
-          "consigne": "Le logiciel de caisse coûte 1 200 € en 2025, puis 5 % de plus chaque année. On note pₙ son prix de l’année 2025 + n : p₀ est le prix de 2025. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "Le logiciel coûte 1 200 € en 2025, puis 5 % de plus chaque année. pₙ est son prix de l’année 2025 + n. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -2650,7 +2751,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• Calculatrice permise. Faire garder toutes les décimales jusqu’à la fin.\n• Papier : exercice 2 du livret.\n• Revenir à la phrase de Théo : 1,05¹⁰ ≈ 1,63, soit environ 63 % de plus en dix ans, et non 50 %.",
+        "notes": "• Garder toutes les décimales jusqu’à la fin.\n• Papier : exercice 2 du livret.\n• Revenir à la phrase de Théo : 1,05¹⁰ ≈ 1,63, soit environ 63 % de plus.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2768,19 +2869,19 @@
         "explications": [
           {
             "reference": "b1-06-a3-nature",
-            "texte": "Ajouter 5 %, c’est multiplier par 1 + 0,05 = 1,05. 0,05 est le taux, pas la raison."
+            "texte": "1 + 0,05 = 1,05. 0,05 est le taux, pas la raison."
           },
           {
             "reference": "b1-06-a3-rang-deux",
-            "texte": "1 200 × 1,05² = 1 323. Ajouter deux fois 5 % de 1 200 donne 1 320 : la seconde hausse porte sur 1 260."
+            "texte": "1 200 × 1,05² = 1 323."
           },
           {
             "reference": "b1-06-a3-formule",
-            "texte": "La suite part de p₀ : au rang n, on a multiplié n fois par 1,05."
+            "texte": "On part de p₀ : au rang n, on a multiplié n fois par 1,05."
           },
           {
             "reference": "b1-06-a3-dix-ans",
-            "texte": "2035 − 2025 = 10 : le rang est 10. 1 200 × 1,05¹⁰ ≈ 1 954,67."
+            "texte": "2035 − 2025 = 10, puis 1 200 × 1,05¹⁰ ≈ 1 954,67."
           }
         ]
       },
@@ -2792,7 +2893,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : la borne d’arcade",
-          "consigne": "Une borne d’arcade est achetée 8 000 €. Elle perd 15 % de sa valeur chaque année. On note wₙ sa valeur après n années : w₀ est le prix d’achat. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "Une borne d’arcade achetée 8 000 € perd 15 % de sa valeur chaque année. wₙ est sa valeur après n années. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -2865,7 +2966,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• Papier : cas neuf 2 du livret.\n• Transition : « On connaît le prix de chaque année. Combien paie-t-on en tout ? »",
+        "notes": "• Papier : cas neuf 2 du livret.\n• Transition : « Combien paie-t-on en tout ? »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2959,15 +3060,15 @@
         "explications": [
           {
             "reference": "b1-06-a3-neuf-raison",
-            "texte": "Perdre 15 %, c’est garder 85 % : 1 − 0,15 = 0,85. Multiplier par 1,15 ferait monter la valeur."
+            "texte": "Perdre 15 %, c’est garder 85 % : 1 − 0,15 = 0,85."
           },
           {
             "reference": "b1-06-a3-neuf-trois-ans",
-            "texte": "8 000 × 0,85³ = 4 913. Retirer trois fois 15 % de 8 000 donne 4 400 : la baisse porte chaque année sur ce qui reste."
+            "texte": "8 000 × 0,85³ = 4 913. La baisse porte chaque année sur ce qui reste."
           },
           {
             "reference": "b1-06-a3-neuf-reconnaitre",
-            "texte": "44 − 40 = 4 et 48 − 44 = 4 : la différence est la même. Les quotients changent : 44 ÷ 40 = 1,1 et 48 ÷ 44 ≈ 1,09."
+            "texte": "44 − 40 = 4 et 48 − 44 = 4 : même différence."
           }
         ]
       },
@@ -2980,7 +3081,7 @@
         "donnees": {
           "question": {
             "id": "b1-06-a4-vote-total",
-            "enonce": "Un tournoi rapporte 100 € en mars, 120 € en avril et 140 € en mai. Combien a-t-il rapporté en tout ?",
+            "enonce": "Un tournoi rapporte 100 € en mars, 120 € en avril et 140 € en mai. Combien en tout ?",
             "options": [
               {
                 "id": "360-eur-807d2177",
@@ -3019,7 +3120,7 @@
           "rang": 4,
           "total": 5
         },
-        "notes": "• Correction de « 360 € » : on additionne les trois mois.\n• Correction de « 7 » : faire compter 0, 1, 2, 3, 4, 5, 6.",
+        "notes": "• « 360 € » : on additionne les trois mois.\n• « 7 » : 0, 1, 2, 3, 4, 5, 6.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3053,7 +3154,7 @@
         "questions": [
           {
             "id": "b1-06-a4-vote-total",
-            "enonce": "Un tournoi rapporte 100 € en mars, 120 € en avril et 140 € en mai. Combien a-t-il rapporté en tout ?",
+            "enonce": "Un tournoi rapporte 100 € en mars, 120 € en avril et 140 € en mai. Combien en tout ?",
             "options": [
               {
                 "id": "360-eur-807d2177",
@@ -3121,8 +3222,8 @@
                   }
                 ],
                 "unit": "€",
-                "reading": "Le quatrième versement est de 105 €. Le total des quatre versements est de 270 €.",
-                "source": "Exemple de cours, données fictives.",
+                "reading": "Quatrième versement : 105 €. Total des quatre : 270 €.",
+                "source": "Données fictives.",
                 "kind": "bars",
                 "description": "Deux séries de barres sur quatre mois. Versement du mois : 30, 55, 80 et 105 €. Total versé : 30, 85, 165 et 270 €."
               }
@@ -3179,7 +3280,7 @@
                   {
                     "kind": "method",
                     "title": "Terme ou total",
-                    "text": "« Le dixième mois » demande un terme. « En tout », « pendant dix mois » demandent une somme. Les deux bouts comptent.",
+                    "text": "« Le dixième mois » : un terme. « En tout » : une somme.",
                     "formula": "du rang p au rang n : n − p + 1 termes"
                   }
                 ]
@@ -3198,7 +3299,7 @@
           "rang": 4,
           "total": 5
         },
-        "notes": "• Dire que le sujet d’examen redonne les deux formules : il faut savoir choisir la bonne et compter les termes.",
+        "notes": "• Le sujet d’examen redonne les deux formules : savoir choisir et compter les termes.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3215,30 +3316,30 @@
         "donnees": {
           "exemple": {
             "id": "b1-06-a4-exemple-cagnottes",
-            "enonce": "Deux cagnottes reçoivent 60 € le premier mois. La première reçoit ensuite 15 € de plus chaque mois, la seconde 20 % de plus. Laquelle contient le plus après 6 mois ? Données fictives Partie Libre, créées pour ce cours.",
+            "enonce": "Deux cagnottes reçoivent 60 € le premier mois. Puis la première reçoit 15 € de plus chaque mois, la seconde 20 % de plus. Laquelle contient le plus après 6 mois ? Données fictives Partie Libre, créées pour ce cours.",
             "etapes": [
               {
                 "id": "dernier",
                 "intitule": "Le dernier versement de la première",
-                "raisonnement": "Suite arithmétique, 5 étapes : 60 + 5 × 15 = 135 €.",
+                "raisonnement": "60 + 5 × 15 = 135 €.",
                 "invite": "Combien reçoit la première cagnotte le sixième mois ?"
               },
               {
                 "id": "arithmetique",
                 "intitule": "Le total de la première",
-                "raisonnement": "6 termes, de 60 à 135 : 6 × (60 + 135) ÷ 2, soit 6 × 97,5 = 585 €.",
+                "raisonnement": "6 × (60 + 135) ÷ 2, soit 6 × 97,5 = 585 €.",
                 "invite": "Combien contient-elle après 6 mois ?"
               },
               {
                 "id": "geometrique",
                 "intitule": "Le total de la seconde",
-                "raisonnement": "Suite géométrique de raison 1,2, 6 termes : 60 × (1 − 1,2⁶) ÷ (1 − 1,2), soit 60 × 9,92992 ≈ 595,80 €.",
+                "raisonnement": "Raison 1,2 : 60 × (1 − 1,2⁶) ÷ (1 − 1,2), soit 60 × 9,92992 ≈ 595,80 €.",
                 "invite": "Combien contient la seconde après 6 mois ?"
               },
               {
                 "id": "conclure",
                 "intitule": "Comparer les totaux",
-                "raisonnement": "595,80 − 585 = 10,80 : la seconde cagnotte contient 10,80 € de plus.",
+                "raisonnement": "595,80 − 585 = 10,80 : la seconde, de 10,80 €.",
                 "invite": "Laquelle contient le plus ?"
               }
             ],
@@ -3260,7 +3361,7 @@
           "rang": 4,
           "total": 5
         },
-        "notes": "• S’arrêter sur l’étape 3 : à la calculatrice, taper les deux parenthèses.",
+        "notes": "• S’arrêter sur l’étape 3 : taper les deux parenthèses.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -3276,7 +3377,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 3 — Les tournois sur huit ans",
-          "consigne": "Partie Libre organise 15 tournois la première année (t₁), puis 3 de plus chaque année. Le budget des lots est de 400 € la première année (b₁), puis augmente de 10 % par an. Données fictives Partie Libre, créées pour ce cours.",
+          "consigne": "15 tournois la première année (t₁), puis 3 de plus chaque année. Budget des lots : 400 € la première année (b₁), puis 10 % de plus par an. Données fictives Partie Libre, créées pour ce cours.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -3302,7 +3403,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-06-a4-total-tournois",
-                  "enonce": "Combien de tournois en tout pendant ces huit ans ?",
+                  "enonce": "Combien de tournois en tout en huit ans ?",
                   "unite": "tournois",
                   "metadonnees": {
                     "concepts": ["somme-de-termes", "suite-arithmetique"],
@@ -3319,7 +3420,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-06-a4-formule-lots",
-                  "enonce": "Quel calcul donne le budget total des lots pendant ces huit ans ?",
+                  "enonce": "Quel calcul donne le budget total des lots en huit ans ?",
                   "options": [
                     {
                       "id": "400-1-moins-1-1-1-moins-1-1-b51f7387",
@@ -3342,7 +3443,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-06-a4-total-lots",
-                  "enonce": "Combien vaut le budget total des lots pendant ces huit ans ? Arrondir au centime.",
+                  "enonce": "Combien vaut ce budget total ? Arrondir au centime.",
                   "unite": "€",
                   "metadonnees": {
                     "concepts": ["somme-de-termes", "suite-arithmetique"],
@@ -3360,7 +3461,7 @@
           "rang": 4,
           "total": 5
         },
-        "notes": "• Faire souligner dans chaque question « la huitième année » ou « en tout ».\n• Papier : exercice 3 du livret.\n• Revenir à la question 3 de la mission : dix prix du logiciel, de 2025 à 2034. 1 200 × (1 − 1,05¹⁰) ÷ (1 − 1,05) ≈ 15 093,47 €.",
+        "notes": "• Faire souligner « la huitième année » ou « en tout ».\n• Papier : exercice 3 du livret.\n• Revenir à la mission : 1 200 × (1 − 1,05¹⁰) ÷ (1 − 1,05) ≈ 15 093,47 €.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3429,12 +3530,12 @@
           },
           {
             "id": "b1-06-a4-total-tournois",
-            "enonce": "Combien de tournois en tout pendant ces huit ans ?",
+            "enonce": "Combien de tournois en tout en huit ans ?",
             "options": null
           },
           {
             "id": "b1-06-a4-formule-lots",
-            "enonce": "Quel calcul donne le budget total des lots pendant ces huit ans ?",
+            "enonce": "Quel calcul donne le budget total des lots en huit ans ?",
             "options": [
               {
                 "id": "400-1-moins-1-1-1-moins-1-1-b51f7387",
@@ -3452,7 +3553,7 @@
           },
           {
             "id": "b1-06-a4-total-lots",
-            "enonce": "Combien vaut le budget total des lots pendant ces huit ans ? Arrondir au centime.",
+            "enonce": "Combien vaut ce budget total ? Arrondir au centime.",
             "options": null
           }
         ],
@@ -3461,15 +3562,15 @@
         "explications": [
           {
             "reference": "b1-06-a4-huitieme",
-            "texte": "De la première à la huitième année, sept étapes : 15 + 7 × 3 = 36."
+            "texte": "Sept étapes : 15 + 7 × 3 = 36."
           },
           {
             "reference": "b1-06-a4-total-tournois",
-            "texte": "8 termes, de 15 à 36 : 8 × (15 + 36) ÷ 2, soit 8 × 25,5 = 204."
+            "texte": "8 × (15 + 36) ÷ 2, soit 8 × 25,5 = 204."
           },
           {
             "reference": "b1-06-a4-formule-lots",
-            "texte": "Raison 1,1 et 8 termes : l’exposant de la somme est le nombre de termes. 400 × 1,1⁷ est le budget de la seule huitième année."
+            "texte": "Raison 1,1, 8 termes. 400 × 1,1⁷ est le budget de la seule huitième année."
           },
           {
             "reference": "b1-06-a4-total-lots",
@@ -3478,14 +3579,84 @@
         ]
       },
       {
-        "id": "B1-06-A4-06-CAS-NEUF",
+        "id": "B1-06-A4-06-SUJET",
+        "type": "fp-story",
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-06-A4-06-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-06-A4-06-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "Annale : l’assurance de l’appartement, Métropole 2019",
+                "subtitle": "BTS Comptabilité et gestion, Métropole, 13 mai 2019, exercice 2, partie B : énoncé officiel. Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.",
+                "columns": [
+                  {
+                    "key": "c1",
+                    "label": "Le sujet"
+                  },
+                  {
+                    "key": "c2",
+                    "label": "Énoncé"
+                  }
+                ],
+                "rows": [
+                  {
+                    "c1": "Le contexte",
+                    "c2": "Un formulaire est présent à la fin de cette partie.\nAfin d’assurer son appartement, le couple compare deux propositions :"
+                  },
+                  {
+                    "c1": "Les propositions",
+                    "c2": "Proposition A : le montant de l’assurance est de 200 euros la première année puis augmente de 10 euros par an,\nProposition B : le montant de l’assurance est de 180 euros la première année puis augmente de 6 % par an."
+                  },
+                  {
+                    "c1": "Les notations",
+                    "c2": "On note aₙ le montant de l’assurance avec la proposition A et bₙ celui avec la proposition B la n-ième année. Ainsi a₁ = 200 et b₁ = 180."
+                  },
+                  {
+                    "c1": "Le formulaire",
+                    "c2": "Somme des termes d’une suite arithmétique : u₁ + u₂ + … + uₙ = n × (u₁ + uₙ)/2.\nSomme des termes d’une suite géométrique où q est la raison de la suite et q ≠ 1 : u₁ + u₂ + … + uₙ = u₁ × (1 − qⁿ)/(1 − q)."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "somme-de-termes",
+                "suite-arithmetique",
+                "suite-geometrique"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Conditions d’examen : seul, en silence, calculatrice permise.\n• Faire écrire les calculs sur la copie avant de répondre.\n• Les deux totaux sont ajoutés : dans le sujet, l’étudiant doit y penser seul.\n• Papier : annale du livret.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-06-A4-07-CAS-NEUF",
         "type": "questionnaire",
-        "titre": "Annale : l’assurance de l’appartement, Métropole 2019",
-        "duree": 15,
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition A",
+        "duree": 4,
         "interactif": true,
         "donnees": {
-          "intitule": "Annale : l’assurance de l’appartement, Métropole 2019",
-          "consigne": "BTS Comptabilité et gestion, Métropole, 13 mai 2019, exercice 2, partie B : énoncé officiel. Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nUn formulaire est présent à la fin de cette partie.\nAfin d’assurer son appartement, le couple compare deux propositions :\nProposition A : le montant de l’assurance est de 200 euros la première année puis augmente de 10 euros par an,\nProposition B : le montant de l’assurance est de 180 euros la première année puis augmente de 6 % par an.\nOn note aₙ le montant de l’assurance avec la proposition A et bₙ celui avec la proposition B la n-ième année. Ainsi a₁ = 200 et b₁ = 180.\nFormulaire. Somme des termes d’une suite arithmétique : u₁ + u₂ + … + uₙ = n × (u₁ + uₙ)/2.\nSomme des termes d’une suite géométrique où q est la raison de la suite et q ≠ 1 : u₁ + u₂ + … + uₙ = u₁ × (1 − qⁿ)/(1 − q).",
+          "intitule": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition A",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -3503,7 +3674,7 @@
                       "suite-geometrique"
                     ],
                     "misconceptionsCiblees": [],
-                    "dureeMinutes": 15,
+                    "dureeMinutes": 4,
                     "modalite": "solo",
                     "regime": "focus"
                   }
@@ -3555,7 +3726,127 @@
                   ]
                 }
               }
-            },
+            }
+          ]
+        },
+        "renvoi": "B1-06-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-06-a4-annale-a3",
+            "bonneReponse": "220",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-06-a4-annale-nature-a",
+            "bonneReponse": "Arithmétique de raison 10",
+            "optionId": "arithmetique-de-raison-10-2d482032",
+            "confusions": [
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-06-a4-annale-formule-a",
+            "bonneReponse": "aₙ = 200 + 10 × (n − 1)",
+            "optionId": "a-200-plus-10-n-moins-1-503bf9b6",
+            "confusions": [
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              },
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-06-a4-annale-a3",
+            "enonce": "1. « Étude de la proposition A. » a. « Calculer a₂ puis a₃. » Saisir a₃.",
+            "options": null
+          },
+          {
+            "id": "b1-06-a4-annale-nature-a",
+            "enonce": "1. b. « Donner la nature de la suite (aₙ) en précisant sa raison. »",
+            "options": [
+              {
+                "id": "arithmetique-de-raison-10-2d482032",
+                "libelle": "Arithmétique de raison 10"
+              },
+              {
+                "id": "geometrique-de-raison-10-262eeac1",
+                "libelle": "Géométrique de raison 10"
+              },
+              {
+                "id": "geometrique-de-raison-1-1-29caf2a4",
+                "libelle": "Géométrique de raison 1,1"
+              }
+            ]
+          },
+          {
+            "id": "b1-06-a4-annale-formule-a",
+            "enonce": "1. c. « Donner, pour tout entier naturel n non nul, aₙ en fonction de n. »",
+            "options": [
+              {
+                "id": "a-200-plus-10-n-b9e5e5f9",
+                "libelle": "aₙ = 200 + 10 × n"
+              },
+              {
+                "id": "a-200-10-576076fc",
+                "libelle": "aₙ = 200 × 10ⁿ⁻¹"
+              },
+              {
+                "id": "a-200-plus-10-n-moins-1-503bf9b6",
+                "libelle": "aₙ = 200 + 10 × (n − 1)"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-06-a4-annale-a3",
+            "texte": "200 + 10 = 210, puis 210 + 10 = 220."
+          },
+          {
+            "reference": "b1-06-a4-annale-nature-a",
+            "texte": "On ajoute 10 € chaque année."
+          },
+          {
+            "reference": "b1-06-a4-annale-formule-a",
+            "texte": "On part de a₁ : n − 1 étapes jusqu’au rang n."
+          }
+        ]
+      },
+      {
+        "id": "B1-06-A4-08-PARTIE-2",
+        "type": "questionnaire",
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition B",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition B",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
             {
               "brique": "fp-numeric",
               "donnees": {
@@ -3570,7 +3861,7 @@
                       "suite-geometrique"
                     ],
                     "misconceptionsCiblees": [],
-                    "dureeMinutes": 15,
+                    "dureeMinutes": 4,
                     "modalite": "solo",
                     "regime": "focus"
                   }
@@ -3626,119 +3917,18 @@
                   ]
                 }
               }
-            },
-            {
-              "brique": "fp-numeric",
-              "donnees": {
-                "question": {
-                  "id": "b1-06-a4-annale-total-a",
-                  "enonce": "Étape ajoutée par le cours : combien coûte en tout la proposition A pendant 10 ans ?",
-                  "unite": "€",
-                  "metadonnees": {
-                    "concepts": [
-                      "somme-de-termes",
-                      "suite-arithmetique",
-                      "suite-geometrique"
-                    ],
-                    "misconceptionsCiblees": [],
-                    "dureeMinutes": 15,
-                    "modalite": "solo",
-                    "regime": "focus"
-                  }
-                }
-              }
-            },
-            {
-              "brique": "fp-numeric",
-              "donnees": {
-                "question": {
-                  "id": "b1-06-a4-annale-total-b",
-                  "enonce": "Étape ajoutée par le cours : combien coûte en tout la proposition B pendant 10 ans ? Arrondir au centime.",
-                  "unite": "€",
-                  "metadonnees": {
-                    "concepts": [
-                      "somme-de-termes",
-                      "suite-arithmetique",
-                      "suite-geometrique"
-                    ],
-                    "misconceptionsCiblees": [],
-                    "dureeMinutes": 15,
-                    "modalite": "solo",
-                    "regime": "focus"
-                  }
-                }
-              }
-            },
-            {
-              "brique": "fp-vote",
-              "donnees": {
-                "question": {
-                  "id": "b1-06-a4-annale-choix",
-                  "enonce": "3. « Quelle proposition est la plus avantageuse si le couple conserve son assurance pendant 10 ans ? Justifier la réponse. Toute trace de recherche, même non aboutie, sera prise en compte. » Et de combien ?",
-                  "options": [
-                    {
-                      "id": "la-proposition-b-de-77-46-eur-17bc0c75",
-                      "libelle": "La proposition B, de 77,46 €"
-                    },
-                    {
-                      "id": "la-proposition-b-de-91-56-eur-8af11c20",
-                      "libelle": "La proposition B, de 91,56 €"
-                    },
-                    {
-                      "id": "la-proposition-a-de-14-11-eur-b8047f03",
-                      "libelle": "La proposition A, de 14,11 €"
-                    }
-                  ]
-                }
-              }
             }
           ]
         },
+        "renvoi": "B1-06-A4-06-SUJET",
         "partie": {
           "rang": 4,
           "total": 5
         },
-        "notes": "• Conditions d’examen : seul, en silence, calculatrice permise.\n• Le sujet demande de justifier : faire écrire les calculs sur la copie, la réponse à l’écran ensuite.\n• Les deux totaux sont une étape ajoutée : dans le sujet, l’étudiant doit y penser seul.\n• Papier : annale du livret.\n• S’arrêter sur le choix : la dixième année, B coûte plus cher que A ; sur dix ans, B reste moins chère.\n• Faire lire la phrase attendue : on compare deux totaux, on conclut par une phrase.",
+        "notes": "",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
-          {
-            "questionId": "b1-06-a4-annale-a3",
-            "bonneReponse": "220",
-            "optionId": null,
-            "confusions": [
-              {
-                "id": "rang-decale",
-                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
-              }
-            ]
-          },
-          {
-            "questionId": "b1-06-a4-annale-nature-a",
-            "bonneReponse": "Arithmétique de raison 10",
-            "optionId": "arithmetique-de-raison-10-2d482032",
-            "confusions": [
-              {
-                "id": "nature-de-suite-confondue",
-                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
-              }
-            ]
-          },
-          {
-            "questionId": "b1-06-a4-annale-formule-a",
-            "bonneReponse": "aₙ = 200 + 10 × (n − 1)",
-            "optionId": "a-200-plus-10-n-moins-1-503bf9b6",
-            "confusions": [
-              {
-                "id": "rang-decale",
-                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
-              },
-              {
-                "id": "nature-de-suite-confondue",
-                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
-              }
-            ]
-          },
           {
             "questionId": "b1-06-a4-annale-b3",
             "bonneReponse": "202,25",
@@ -3787,7 +3977,159 @@
                 "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
               }
             ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-06-a4-annale-b3",
+            "enonce": "2. « Étude de la proposition B. » a. « Calculer b₂ puis b₃. » Saisir b₃, arrondi au centime.",
+            "options": null
           },
+          {
+            "id": "b1-06-a4-annale-nature-b",
+            "enonce": "2. b. « Donner la nature de la suite (bₙ) en précisant sa raison. »",
+            "options": [
+              {
+                "id": "geometrique-de-raison-0-06-8a1f6216",
+                "libelle": "Géométrique de raison 0,06"
+              },
+              {
+                "id": "arithmetique-de-raison-6-8417fae6",
+                "libelle": "Arithmétique de raison 6"
+              },
+              {
+                "id": "geometrique-de-raison-1-06-ce40ff61",
+                "libelle": "Géométrique de raison 1,06"
+              }
+            ]
+          },
+          {
+            "id": "b1-06-a4-annale-formule-b",
+            "enonce": "2. c. « Donner, pour tout entier naturel n non nul, bₙ en fonction de n. »",
+            "options": [
+              {
+                "id": "b-180-plus-6-n-moins-1-a2ce7475",
+                "libelle": "bₙ = 180 + 6 × (n − 1)"
+              },
+              {
+                "id": "b-180-0-06-8cbc54e4",
+                "libelle": "bₙ = 180 × 0,06ⁿ⁻¹"
+              },
+              {
+                "id": "b-180-1-06-1bdb1d0b",
+                "libelle": "bₙ = 180 × 1,06ⁿ⁻¹"
+              },
+              {
+                "id": "b-180-1-06-ccec23b2",
+                "libelle": "bₙ = 180 × 1,06ⁿ"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-06-a4-annale-b3",
+            "texte": "180 × 1,06 = 190,80, puis 190,80 × 1,06 ≈ 202,25."
+          },
+          {
+            "reference": "b1-06-a4-annale-nature-b",
+            "texte": "1 + 0,06 = 1,06."
+          },
+          {
+            "reference": "b1-06-a4-annale-formule-b",
+            "texte": "On part de b₁ : on a multiplié n − 1 fois par 1,06."
+          }
+        ]
+      },
+      {
+        "id": "B1-06-A4-09-PARTIE-3",
+        "type": "questionnaire",
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — les totaux et le choix",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : l’assurance de l’appartement, Métropole 2019 — les totaux et le choix",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-06-a4-annale-total-a",
+                  "enonce": "Étape ajoutée par le cours : combien coûte en tout la proposition A pendant 10 ans ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "somme-de-termes",
+                      "suite-arithmetique",
+                      "suite-geometrique"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 6,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-06-a4-annale-total-b",
+                  "enonce": "Étape ajoutée par le cours : combien coûte en tout la proposition B pendant 10 ans ? Arrondir au centime.",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "somme-de-termes",
+                      "suite-arithmetique",
+                      "suite-geometrique"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 6,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-06-a4-annale-choix",
+                  "enonce": "3. « Quelle proposition est la plus avantageuse si le couple conserve son assurance pendant 10 ans ? Justifier la réponse. Toute trace de recherche, même non aboutie, sera prise en compte. » Et de combien ?",
+                  "options": [
+                    {
+                      "id": "la-proposition-b-de-77-46-eur-17bc0c75",
+                      "libelle": "La proposition B, de 77,46 €"
+                    },
+                    {
+                      "id": "la-proposition-b-de-91-56-eur-8af11c20",
+                      "libelle": "La proposition B, de 91,56 €"
+                    },
+                    {
+                      "id": "la-proposition-a-de-14-11-eur-b8047f03",
+                      "libelle": "La proposition A, de 14,11 €"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-06-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur le choix : la dixième année, B coûte plus cher ; sur dix ans, B reste moins chère.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
           {
             "questionId": "b1-06-a4-annale-total-a",
             "bonneReponse": "2 450",
@@ -3836,92 +4178,6 @@
         ],
         "questions": [
           {
-            "id": "b1-06-a4-annale-a3",
-            "enonce": "1. « Étude de la proposition A. » a. « Calculer a₂ puis a₃. » Saisir a₃.",
-            "options": null
-          },
-          {
-            "id": "b1-06-a4-annale-nature-a",
-            "enonce": "1. b. « Donner la nature de la suite (aₙ) en précisant sa raison. »",
-            "options": [
-              {
-                "id": "arithmetique-de-raison-10-2d482032",
-                "libelle": "Arithmétique de raison 10"
-              },
-              {
-                "id": "geometrique-de-raison-10-262eeac1",
-                "libelle": "Géométrique de raison 10"
-              },
-              {
-                "id": "geometrique-de-raison-1-1-29caf2a4",
-                "libelle": "Géométrique de raison 1,1"
-              }
-            ]
-          },
-          {
-            "id": "b1-06-a4-annale-formule-a",
-            "enonce": "1. c. « Donner, pour tout entier naturel n non nul, aₙ en fonction de n. »",
-            "options": [
-              {
-                "id": "a-200-plus-10-n-b9e5e5f9",
-                "libelle": "aₙ = 200 + 10 × n"
-              },
-              {
-                "id": "a-200-10-576076fc",
-                "libelle": "aₙ = 200 × 10ⁿ⁻¹"
-              },
-              {
-                "id": "a-200-plus-10-n-moins-1-503bf9b6",
-                "libelle": "aₙ = 200 + 10 × (n − 1)"
-              }
-            ]
-          },
-          {
-            "id": "b1-06-a4-annale-b3",
-            "enonce": "2. « Étude de la proposition B. » a. « Calculer b₂ puis b₃. » Saisir b₃, arrondi au centime.",
-            "options": null
-          },
-          {
-            "id": "b1-06-a4-annale-nature-b",
-            "enonce": "2. b. « Donner la nature de la suite (bₙ) en précisant sa raison. »",
-            "options": [
-              {
-                "id": "geometrique-de-raison-0-06-8a1f6216",
-                "libelle": "Géométrique de raison 0,06"
-              },
-              {
-                "id": "arithmetique-de-raison-6-8417fae6",
-                "libelle": "Arithmétique de raison 6"
-              },
-              {
-                "id": "geometrique-de-raison-1-06-ce40ff61",
-                "libelle": "Géométrique de raison 1,06"
-              }
-            ]
-          },
-          {
-            "id": "b1-06-a4-annale-formule-b",
-            "enonce": "2. c. « Donner, pour tout entier naturel n non nul, bₙ en fonction de n. »",
-            "options": [
-              {
-                "id": "b-180-plus-6-n-moins-1-a2ce7475",
-                "libelle": "bₙ = 180 + 6 × (n − 1)"
-              },
-              {
-                "id": "b-180-0-06-8cbc54e4",
-                "libelle": "bₙ = 180 × 0,06ⁿ⁻¹"
-              },
-              {
-                "id": "b-180-1-06-1bdb1d0b",
-                "libelle": "bₙ = 180 × 1,06ⁿ⁻¹"
-              },
-              {
-                "id": "b-180-1-06-ccec23b2",
-                "libelle": "bₙ = 180 × 1,06ⁿ"
-              }
-            ]
-          },
-          {
             "id": "b1-06-a4-annale-total-a",
             "enonce": "Étape ajoutée par le cours : combien coûte en tout la proposition A pendant 10 ans ?",
             "options": null
@@ -3954,40 +4210,16 @@
         "reflexion": null,
         "explications": [
           {
-            "reference": "b1-06-a4-annale-a3",
-            "texte": "a₂ = 200 + 10 = 210, puis a₃ = 210 + 10 = 220."
-          },
-          {
-            "reference": "b1-06-a4-annale-nature-a",
-            "texte": "On ajoute 10 € chaque année : arithmétique, de raison 10."
-          },
-          {
-            "reference": "b1-06-a4-annale-formule-a",
-            "texte": "La suite part de a₁ : n − 1 étapes jusqu’au rang n."
-          },
-          {
-            "reference": "b1-06-a4-annale-b3",
-            "texte": "b₂ = 180 × 1,06 = 190,80, puis b₃ = 190,80 × 1,06 ≈ 202,25."
-          },
-          {
-            "reference": "b1-06-a4-annale-nature-b",
-            "texte": "Augmenter de 6 %, c’est multiplier par 1 + 0,06 = 1,06."
-          },
-          {
-            "reference": "b1-06-a4-annale-formule-b",
-            "texte": "La suite part de b₁ : on a multiplié n − 1 fois par 1,06."
-          },
-          {
             "reference": "b1-06-a4-annale-total-a",
-            "texte": "a₁₀ = 200 + 10 × 9 = 290. Dix termes, de 200 à 290 : 10 × (200 + 290) ÷ 2, soit 10 × 245 = 2 450."
+            "texte": "a₁₀ = 200 + 10 × 9 = 290, puis 10 × (200 + 290) ÷ 2, soit 10 × 245 = 2 450."
           },
           {
             "reference": "b1-06-a4-annale-total-b",
-            "texte": "Dix termes, raison 1,06 : 180 × (1 − 1,06¹⁰) ÷ (1 − 1,06), soit 180 × 13,180795 ≈ 2 372,54."
+            "texte": "180 × (1 − 1,06¹⁰) ÷ (1 − 1,06), soit 180 × 13,180795 ≈ 2 372,54."
           },
           {
             "reference": "b1-06-a4-annale-choix",
-            "texte": "2 450 − 2 372,54 = 77,46 : la proposition B coûte 77,46 € de moins sur dix ans. 14,11 € est l’écart de la seule dixième année ; 91,56 € est l’écart sur neuf ans."
+            "texte": "2 450 − 2 372,54 = 77,46. 14,11 € est l’écart de la seule dixième année ; 91,56 € est l’écart sur neuf ans."
           }
         ]
       },
@@ -4018,7 +4250,7 @@
           "rang": 5,
           "total": 5
         },
-        "notes": "• Correction de « 22 », puis de « 19 » : faire compter les étapes, quatre depuis u₀, trois depuis u₁.\n• Correction de « 40 » : 5 × 2 × 2 × 2.\n• Correction de « 21 % » : la seconde hausse porte sur une valeur déjà montée.\n• Correction de « 100 » : cinq termes, moyenne 20.",
+        "notes": "• « 22 », puis « 19 » : quatre étapes depuis u₀, trois depuis u₁.\n• « 40 » : 5 × 2 × 2 × 2.\n• « 21 % » : la seconde hausse porte sur une valeur déjà montée.\n• « 100 » : cinq termes, moyenne 20.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -4415,52 +4647,51 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : suites arithmétiques et géométriques",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Quelle suite ?",
                     "description": "Ajoute-t-on ou multiplie-t-on ?",
-                    "back": "On ajoute toujours le même nombre : arithmétique, raison r. On multiplie toujours par le même nombre : géométrique, raison q. Tester sur deux passages."
+                    "back": "uₙ₊₁ = uₙ + r : arithmétique.\nuₙ₊₁ = uₙ × q : géométrique."
                   },
                   {
                     "title": "Un taux",
                     "description": "Quelle raison pour une hausse ou une baisse d’un taux t ?",
-                    "back": "Hausse : q = 1 + t. Baisse : q = 1 − t. Pour 5 %, t = 0,05."
+                    "back": "hausse de t : q = 1 + t\nbaisse de t : q = 1 − t\nPour 5 %, t = 0,05."
                   },
                   {
                     "title": "Terme, arithmétique",
                     "description": "Comment aller droit au rang n ?",
-                    "back": "uₙ = u₀ + n × r, ou uₙ = u₁ + (n − 1) × r. Le multiplicateur de r est le nombre d’étapes."
+                    "back": "uₙ = u₀ + n × r\nuₙ = u₁ + (n − 1) × r"
                   },
                   {
                     "title": "Terme, géométrique",
                     "description": "Comment aller droit au rang n ?",
-                    "back": "uₙ = u₀ × qⁿ, ou uₙ = u₁ × qⁿ⁻¹. L’exposant est le nombre d’étapes."
+                    "back": "uₙ = u₀ × qⁿ\nuₙ = u₁ × qⁿ⁻¹"
                   },
                   {
                     "title": "Sens",
                     "description": "La suite monte-t-elle ?",
-                    "back": "Arithmétique : r positif monte, r négatif descend. Géométrique, premier terme positif : q > 1 monte, q entre 0 et 1 descend."
+                    "back": "r > 0 : elle monte. r < 0 : elle descend.\nSi u₀ > 0, q > 1 : elle monte. 0 < q < 1 : elle descend."
                   },
                   {
                     "title": "Combien de termes ?",
                     "description": "Du rang p au rang n ?",
-                    "back": "n − p + 1 : les deux bouts comptent."
+                    "back": "n − p + 1 termes"
                   },
                   {
                     "title": "Somme, arithmétique",
                     "description": "Quel total sur n termes ?",
-                    "back": "n × (premier + dernier) ÷ 2."
+                    "back": "u₁ + u₂ + … + uₙ = n × (u₁ + uₙ) ÷ 2"
                   },
                   {
                     "title": "Somme, géométrique",
                     "description": "Quel total sur n termes ?",
-                    "back": "Premier terme × (1 − qⁿ) ÷ (1 − q), avec q différent de 1."
+                    "back": "u₁ + u₂ + … + uₙ = u₁ × (1 − qⁿ) ÷ (1 − q), si q ≠ 1"
                   },
                   {
                     "title": "Terme ou total ?",
                     "description": "Que demande la question ?",
-                    "back": "« La dixième année » : un terme. « Pendant dix ans », « en tout » : une somme."
+                    "back": "« La dixième année » : un terme. « En tout » : une somme."
                   }
                 ],
                 "imprimable": true
@@ -4515,7 +4746,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Suites arithmétiques et géométriques",
-                "subtitle": "On ajoute chaque année le même montant, ou le même pourcentage. Où arrive-t-on ? Et combien a-t-on payé en tout ?",
+                "subtitle": "Chaque année le même montant, ou le même pourcentage : où arrive-t-on ?",
                 "bgImage": "/assets/cours/gravures/v1/fibonacci-liber-abbaci.jpg",
                 "bgImageAlt": "Page manuscrite du Liber abbaci de Leonardo Fibonacci, avec une colonne de nombres dans la marge"
               }
@@ -4584,8 +4815,8 @@
                 ],
                 "unit": "jetons",
                 "formula": "u₀ = 50 et r = 15",
-                "reading": "Les points sont alignés : d’un rang au suivant, on monte toujours de 15.",
-                "source": "Exemple de cours, données fictives.",
+                "reading": "Points alignés : on monte toujours de 15.",
+                "source": "Données fictives.",
                 "kind": "line",
                 "description": "Six points alignés, du rang 0 au rang 5 : 50, 65, 80, 95, 110 et 125 jetons."
               }
@@ -4623,13 +4854,13 @@
                   {
                     "kind": "definition",
                     "title": "Ajouter",
-                    "text": "uₙ est le terme de rang n. On ajoute toujours le même nombre r, la raison. Multiplier toujours par le même nombre, c’est une autre suite : géométrique.",
+                    "text": "uₙ est le terme de rang n. On ajoute toujours le même nombre r, la raison.",
                     "formula": "uₙ₊₁ = uₙ + r"
                   },
                   {
                     "kind": "property",
                     "title": "Terme de rang n",
-                    "text": "Du premier terme au rang n, on compte les étapes : on ajoute r à chacune.",
+                    "text": "On compte les étapes : on ajoute r à chacune.",
                     "formula": "uₙ = u₀ + n × r\nuₙ = u₁ + (n − 1) × r"
                   }
                 ]
@@ -4723,8 +4954,8 @@
                 ],
                 "unit": "abonnés",
                 "formula": "u₀ = 160 et q = 1,5",
-                "reading": "Les points ne sont plus alignés : la courbe se redresse, chaque hausse dépasse la précédente.",
-                "source": "Exemple de cours, données fictives.",
+                "reading": "Points non alignés : chaque hausse dépasse la précédente.",
+                "source": "Données fictives.",
                 "kind": "line",
                 "description": "Cinq points sur une courbe qui se redresse, du rang 0 au rang 4 : 160, 240, 360, 540 et 810 abonnés."
               }
@@ -4774,7 +5005,7 @@
                   {
                     "kind": "property",
                     "title": "Hausse ou baisse",
-                    "text": "Un taux t répété donne une suite géométrique. Les taux ne s’additionnent pas. Une baisse retire : q < 1, ou r < 0 si la suite est arithmétique.",
+                    "text": "Les taux ne s’additionnent pas.",
                     "formula": "hausse de t : q = 1 + t\nbaisse de t : q = 1 − t"
                   }
                 ]
@@ -4872,8 +5103,8 @@
                   }
                 ],
                 "unit": "€",
-                "reading": "Le quatrième versement est de 105 €. Le total des quatre versements est de 270 €.",
-                "source": "Exemple de cours, données fictives.",
+                "reading": "Quatrième versement : 105 €. Total des quatre : 270 €.",
+                "source": "Données fictives.",
                 "kind": "bars",
                 "description": "Deux séries de barres sur quatre mois. Versement du mois : 30, 55, 80 et 105 €. Total versé : 30, 85, 165 et 270 €."
               }
@@ -4923,7 +5154,7 @@
                   {
                     "kind": "method",
                     "title": "Terme ou total",
-                    "text": "« Le dixième mois » demande un terme. « En tout », « pendant dix mois » demandent une somme. Les deux bouts comptent.",
+                    "text": "« Le dixième mois » : un terme. « En tout » : une somme.",
                     "formula": "du rang p au rang n : n − p + 1 termes"
                   }
                 ]
@@ -4968,10 +5199,46 @@
         }
       },
       {
-        "id": "B1-06-A4-06-CAS-NEUF",
+        "id": "B1-06-A4-06-SUJET",
         "type": "ecran-verrouille",
-        "titre": "Annale : l’assurance de l’appartement, Métropole 2019",
-        "duree": 15,
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-06-A4-07-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition A",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-06-A4-08-PARTIE-2",
+        "type": "ecran-verrouille",
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — proposition B",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-06-A4-09-PARTIE-3",
+        "type": "ecran-verrouille",
+        "titre": "Annale : l’assurance de l’appartement, Métropole 2019 — les totaux et le choix",
+        "duree": 6,
         "interactif": false,
         "donnees": {},
         "partie": {
@@ -5006,52 +5273,51 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : suites arithmétiques et géométriques",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Quelle suite ?",
                     "description": "Ajoute-t-on ou multiplie-t-on ?",
-                    "back": "On ajoute toujours le même nombre : arithmétique, raison r. On multiplie toujours par le même nombre : géométrique, raison q. Tester sur deux passages."
+                    "back": "uₙ₊₁ = uₙ + r : arithmétique.\nuₙ₊₁ = uₙ × q : géométrique."
                   },
                   {
                     "title": "Un taux",
                     "description": "Quelle raison pour une hausse ou une baisse d’un taux t ?",
-                    "back": "Hausse : q = 1 + t. Baisse : q = 1 − t. Pour 5 %, t = 0,05."
+                    "back": "hausse de t : q = 1 + t\nbaisse de t : q = 1 − t\nPour 5 %, t = 0,05."
                   },
                   {
                     "title": "Terme, arithmétique",
                     "description": "Comment aller droit au rang n ?",
-                    "back": "uₙ = u₀ + n × r, ou uₙ = u₁ + (n − 1) × r. Le multiplicateur de r est le nombre d’étapes."
+                    "back": "uₙ = u₀ + n × r\nuₙ = u₁ + (n − 1) × r"
                   },
                   {
                     "title": "Terme, géométrique",
                     "description": "Comment aller droit au rang n ?",
-                    "back": "uₙ = u₀ × qⁿ, ou uₙ = u₁ × qⁿ⁻¹. L’exposant est le nombre d’étapes."
+                    "back": "uₙ = u₀ × qⁿ\nuₙ = u₁ × qⁿ⁻¹"
                   },
                   {
                     "title": "Sens",
                     "description": "La suite monte-t-elle ?",
-                    "back": "Arithmétique : r positif monte, r négatif descend. Géométrique, premier terme positif : q > 1 monte, q entre 0 et 1 descend."
+                    "back": "r > 0 : elle monte. r < 0 : elle descend.\nSi u₀ > 0, q > 1 : elle monte. 0 < q < 1 : elle descend."
                   },
                   {
                     "title": "Combien de termes ?",
                     "description": "Du rang p au rang n ?",
-                    "back": "n − p + 1 : les deux bouts comptent."
+                    "back": "n − p + 1 termes"
                   },
                   {
                     "title": "Somme, arithmétique",
                     "description": "Quel total sur n termes ?",
-                    "back": "n × (premier + dernier) ÷ 2."
+                    "back": "u₁ + u₂ + … + uₙ = n × (u₁ + uₙ) ÷ 2"
                   },
                   {
                     "title": "Somme, géométrique",
                     "description": "Quel total sur n termes ?",
-                    "back": "Premier terme × (1 − qⁿ) ÷ (1 − q), avec q différent de 1."
+                    "back": "u₁ + u₂ + … + uₙ = u₁ × (1 − qⁿ) ÷ (1 − q), si q ≠ 1"
                   },
                   {
                     "title": "Terme ou total ?",
                     "description": "Que demande la question ?",
-                    "back": "« La dixième année » : un terme. « Pendant dix ans », « en tout » : une somme."
+                    "back": "« La dixième année » : un terme. « En tout » : une somme."
                   }
                 ],
                 "imprimable": true

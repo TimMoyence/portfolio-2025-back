@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "472b90230e891acf40f79a39fda4f54a50491680392b020256a40cd5e4a47aec",
+  "empreinte": "3b1097c2cbabf0ad252c26f83264e8a7a58f961d9472a5fcda72a824dd050221",
   "sujet": {
     "id": "b2-04-suites",
     "titre": "Suites : modéliser une évolution régulière",
@@ -2242,7 +2242,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : modéliser une évolution régulière",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Suite arithmétique",
@@ -6324,7 +6323,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : modéliser une évolution régulière",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Suite arithmétique",
@@ -7481,7 +7479,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : modéliser une évolution régulière",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Suite arithmétique",

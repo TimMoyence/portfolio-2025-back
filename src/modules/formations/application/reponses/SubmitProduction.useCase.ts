@@ -1,10 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { ValeurProduction } from '../../domain/contrats/resultats';
-import {
-  detailsLisibles,
-  phraseDeConfusion,
-} from '../../domain/cours/banque/confusions';
 import type { DetailLisible } from '../../domain/cours/banque/confusions';
+import { questionDuBareme } from '../../domain/notation/Bareme';
 import {
   confusionDominante,
   corrigerProduction,
@@ -16,7 +13,10 @@ import {
   correctionServieAuPoste,
   type CorrectionDuPoste,
 } from '../../domain/cours/correction/RetourEtudiant';
-import { absenteDuCours } from '../../domain/cours/diffusion/EcranServi';
+import {
+  absenteDuCours,
+  notationServieDe,
+} from '../../domain/cours/diffusion/EcranServi';
 import {
   AnswerAlreadySubmittedError,
   ReprisesEpuiseesError,
@@ -33,9 +33,9 @@ export interface SubmitProductionCommand {
 }
 
 export interface SubmitProductionResult extends CorrectionDuPoste {
-  correcte: boolean;
-  score: number;
-  details: DetailLisible[];
+  correcte: boolean | null;
+  score: number | null;
+  details: readonly DetailLisible[] | null;
   libelleConfusion: string | null;
 }
 
@@ -83,11 +83,17 @@ export class SubmitProductionUseCase extends EnregistrementDeReponse {
       : this.enregistrerPremiereReponse(reponse, participant.studentKey));
     this.participation.signalerActivite(command.sessionId);
 
+    const { correcte, score, details, libelleConfusion } = notationServieDe(
+      session,
+      cours,
+      questionDuBareme(session.bareme, command.questionId, cours),
+      { ...verdict, misconception: confusion },
+    );
     return {
-      correcte: verdict.correcte,
-      score: verdict.score,
-      details: detailsLisibles(verdict.details),
-      libelleConfusion: phraseDeConfusion(confusion),
+      correcte,
+      score,
+      details,
+      libelleConfusion,
       ...correctionServieAuPoste(session, cours, {
         ...reponse,
         secondEssai: null,

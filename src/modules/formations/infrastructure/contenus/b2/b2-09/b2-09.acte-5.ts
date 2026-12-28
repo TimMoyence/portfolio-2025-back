@@ -20,11 +20,11 @@ export const ACTE_5: moteur.Acte = [
       concepts: [...CONCEPTS_DU_COURS],
     },
     [
-      'Tous reçoivent les deux questions obligatoires (lire P_A(B), pondérer les probabilités totales), en plus de leurs points faibles.',
-      'Correction de « P(A) + P(B) − P(A ∩ B) » : la part commune est comptée deux fois, on la retire une fois.',
-      'Correction de « P(A) × P_A(B) + P(Ā) × P_Ā(B) » : chaque chemin est multiplié par la probabilité de sa première branche.',
-      'Correction de « P_achat(lettre) » : la condition est l’achat.',
-      'Correction de « Ils sont indépendants » : B ne dépend pas de A.',
+      'Tous reçoivent les deux questions obligatoires : lire P_A(B), pondérer les probabilités totales.',
+      '« P(A) + P(B) − P(A ∩ B) » : la part commune est comptée deux fois, on la retire une fois.',
+      '« P(A) × P_A(B) + P(Ā) × P_Ā(B) » : un produit par chemin.',
+      '« P_achat(lettre) » : la condition est l’achat.',
+      '« Ils sont indépendants » : B ne dépend pas de A.',
     ],
     'b2-09-a5-rappel',
     {
@@ -95,7 +95,7 @@ export const ACTE_5: moteur.Acte = [
         moteur.rappel(
           'b2-09-r-sens',
           'probabilite-conditionnelle',
-          '« Parmi les clients qui achètent, la part venue de la lettre. » Quelle probabilité est-ce ?',
+          '« Parmi les clients qui achètent, la part venue de la lettre. » Quelle probabilité ?',
           'P_achat(lettre)',
           [
             ['P_lettre(achat)', INVERSEE],
@@ -169,42 +169,42 @@ export const ACTE_5: moteur.Acte = [
       {
         title: 'Contraire et réunion',
         description: 'Que valent P(Ā) et P(A ∪ B) ?',
-        back: 'P(Ā) = 1 − P(A). P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : la part commune ne se compte qu’une fois.',
+        back: 'P(Ā) = 1 − P(A)\nP(A ∪ B) = P(A) + P(B) − P(A ∩ B)',
       },
       {
         title: 'Arbre pondéré',
         description: 'Que porte une branche ?',
-        back: 'La première génération porte P(A) ; la seconde porte P_A(B). Les branches d’un même nœud somment à 1.',
+        back: 'D’abord P(A), puis P_A(B). Les branches d’un même nœud somment à 1.',
       },
       {
         title: 'Un chemin',
         description: 'Que vaut P(A ∩ B) ?',
-        back: 'P(A) × P_A(B) : on multiplie le long du chemin. On n’additionne jamais le long d’un chemin.',
+        back: 'P(A) × P_A(B) : on multiplie le long du chemin.',
       },
       {
         title: 'Tableau croisé',
         description: 'Comment lire P_A(B) ?',
-        back: 'Effectif de A ∩ B ÷ effectif de A : on divise par le total de la condition, ligne ou colonne, pas par le total général.',
+        back: 'Effectif de A ∩ B ÷ effectif de A, pas le total général.',
       },
       {
         title: 'Sachant',
         description: 'Laquelle est la condition ?',
-        back: 'Dans P_A(B), A est la condition : « parmi les A, la part des B ». P_A(B) et P_B(A) sont deux nombres différents.',
+        back: 'A est la condition : « parmi les A, la part des B ». P_A(B) n’est pas P_B(A).',
       },
       {
         title: 'Probabilités totales',
         description: 'Comment obtenir P(B) ?',
-        back: 'Sur une partition A, Ā : P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B). On somme tous les chemins qui mènent à B.',
+        back: 'P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B) : tous les chemins qui mènent à B.',
       },
       {
         title: 'Remonter l’arbre',
         description: 'Comment obtenir P_B(A) ?',
-        back: 'P_B(A) = P(A ∩ B) ÷ P(B) : le chemin, divisé par la probabilité totale de B.',
+        back: 'P_B(A) = P(A ∩ B) ÷ P(B)',
       },
       {
         title: 'Indépendance',
         description: 'Comment la justifier ?',
-        back: 'A et B sont indépendants si P(A ∩ B) = P(A) × P(B), ou si P_A(B) = P(B). Indépendants n’est pas incompatibles.',
+        back: 'P(A ∩ B) = P(A) × P(B), ou P_A(B) = P(B). Indépendants n’est pas incompatibles.',
       },
     ],
   ),

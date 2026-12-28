@@ -97,11 +97,10 @@ export const FEUILLE_DU_BAIL = {
     cellules: CELLULES_DU_BAIL,
     verrouillees: Object.keys(CELLULES_DU_BAIL),
     consignes: [
-      `Le loyer de la boutique d’Angers est de 9 000 € la première année, puis augmente de 4 % par an. ${DONNEES_FICTIVES}`,
-      `En B3, calculez le loyer de l’année 2 à partir de B2 et du taux (F1). Recopiez jusqu’en B${DERNIERE_LIGNE} : ${gesteDeRecopie(['B3'], DERNIERE_LIGNE)}.`,
-      'En C2, reprenez avec une formule le loyer de l’année 1 : c’est le premier cumul.',
-      `En C3, calculez le total payé en deux ans, à partir du cumul de l’année 1. Recopiez jusqu’en C${DERNIERE_LIGNE} : ${gesteDeRecopie(['C3'], DERNIERE_LIGNE)}.`,
-      'Le taux ne s’écrit pas dans la formule : utilisez F1.',
+      `Loyer : 9 000 € la première année, puis 4 % de plus par an. ${DONNEES_FICTIVES}`,
+      `En B3, le loyer de l’année 2, avec le taux en F1. Recopiez jusqu’en B${DERNIERE_LIGNE} : ${gesteDeRecopie(['B3'], DERNIERE_LIGNE)}.`,
+      'En C2, le premier cumul, par une formule.',
+      `En C3, le total payé en deux ans. Recopiez jusqu’en C${DERNIERE_LIGNE} : ${gesteDeRecopie(['C3'], DERNIERE_LIGNE)}.`,
     ],
   },
 };

@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "2d8c4a3b54be65beea525f85c5b2abfeacfe354730ab35b8fcd968f8ea5a810a",
+  "empreinte": "9fbb3c2c5794e2425814395b83267ea0bdda2134626ba31d302e9930e3abbdbf",
   "sujet": {
     "id": "b1-01-proportions-pourcentages",
     "titre": "Proportions et pourcentages",
@@ -1742,7 +1742,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : proportions et pourcentages",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Proportion",
@@ -4752,7 +4751,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : proportions et pourcentages",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Proportion",
@@ -5753,7 +5751,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : proportions et pourcentages",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Proportion",

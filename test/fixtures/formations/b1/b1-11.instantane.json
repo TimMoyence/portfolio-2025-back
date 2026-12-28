@@ -1,0 +1,5328 @@
+{
+  "graine": 0,
+  "empreinte": "79402b42b773f9c750278d359548da4532a18a3ea2a43b6ecdb62bbc1eaf67c2",
+  "sujet": {
+    "id": "b1-11-suivre-une-croissance",
+    "titre": "Suivre une croissance",
+    "niveau": "B1",
+    "duree": 117,
+    "concepts": [
+      "fonction-derivee",
+      "variations-d-une-fonction",
+      "fonction-exponentielle",
+      "logarithme-neperien",
+      "resolution-par-logarithme",
+      "ajustement-exponentiel",
+      "correlation"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-11-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Suivre une croissance",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Suivre une croissance",
+                "subtitle": "Combien dans dix mois ? Et quand passera-t-on la barre ?",
+                "bgImage": "/assets/cours/gravures/v1/napier-logarithmes-1614.jpg",
+                "bgImageAlt": "Page de titre du livre de John Napier sur les logarithmes, 1614"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle", "logarithme-neperien"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A1-02-MISSION",
+        "type": "fp-pro",
+        "titre": "Votre mission : le jeu en ligne décolle",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B1-11-A1-02-MISSION",
+            "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
+            "situation": "Inès Marchal, la gérante, suit les inscrits de son nouveau jeu en ligne.\n400 inscrits au lancement. Le modèle : N(x) = 400e^(0,08x), où x est le nombre de mois.\nThéo : « 8 % de plus par mois, donc 80 % en dix mois : 720 inscrits. »\nDonnées fictives Partie Libre, créées pour ce cours.",
+            "geste": null,
+            "consequence": null,
+            "questionsLibres": [
+              {
+                "id": "b1-11-a1-mission:theo",
+                "question": "Théo a-t-il raison ? Qu’est-ce qui vous gêne ?",
+                "placeholder": "Théo a…, car…"
+              },
+              {
+                "id": "b1-11-a1-mission:seuil",
+                "question": "Quand y aura-t-il 1 000 inscrits ? Comment chercher ?",
+                "placeholder": "On pourrait…"
+              },
+              {
+                "id": "b1-11-a1-mission:sens",
+                "question": "Sans la courbe, comment savoir si une quantité monte ou descend ?",
+                "placeholder": "On regarde…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": [
+                "fonction-exponentielle",
+                "variations-d-une-fonction"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : la pente d’une courbe",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-11-a2-vote-droite",
+            "enonce": "f(x) = 5x + 20. Quand x augmente de 1, que fait f(x) ?",
+            "options": [
+              {
+                "id": "elle-monte-de-20-0139ab03",
+                "libelle": "Elle monte de 20"
+              },
+              {
+                "id": "elle-monte-de-25-84d177c1",
+                "libelle": "Elle monte de 25"
+              },
+              {
+                "id": "elle-monte-de-5-43ca3ab4",
+                "libelle": "Elle monte de 5"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-11-a2-vote-sommet",
+            "enonce": "Une courbe monte, puis descend. Quelle est sa pente tout en haut ?",
+            "options": [
+              {
+                "id": "elle-est-la-plus-grande-dc28177f",
+                "libelle": "Elle est la plus grande"
+              },
+              {
+                "id": "elle-est-negative-b9b90326",
+                "libelle": "Elle est négative"
+              },
+              {
+                "id": "elle-est-nulle-097a117a",
+                "libelle": "Elle est nulle"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-02-COURBE-PENTE",
+        "type": "fp-story",
+        "titre": "La pente change le long de la courbe",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A2-02-COURBE-PENTE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A2-02-COURBE-PENTE",
+              "renderer": "courbe",
+              "props": {
+                "title": "La pente change le long de la courbe",
+                "figure": {
+                  "formula": "f(x) = −x² + 8x",
+                  "xLabel": "x",
+                  "yLabel": "f(x)",
+                  "xRange": [0, 8],
+                  "yRange": [0, 18],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.4,
+                      "y": 3.04
+                    },
+                    {
+                      "x": 0.8,
+                      "y": 5.76
+                    },
+                    {
+                      "x": 1.2,
+                      "y": 8.16
+                    },
+                    {
+                      "x": 1.6,
+                      "y": 10.24
+                    },
+                    {
+                      "x": 2,
+                      "y": 12
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 13.44
+                    },
+                    {
+                      "x": 2.8,
+                      "y": 14.56
+                    },
+                    {
+                      "x": 3.2,
+                      "y": 15.36
+                    },
+                    {
+                      "x": 3.6,
+                      "y": 15.84
+                    },
+                    {
+                      "x": 4,
+                      "y": 16
+                    },
+                    {
+                      "x": 4.4,
+                      "y": 15.84
+                    },
+                    {
+                      "x": 4.8,
+                      "y": 15.36
+                    },
+                    {
+                      "x": 5.2,
+                      "y": 14.56
+                    },
+                    {
+                      "x": 5.6,
+                      "y": 13.44
+                    },
+                    {
+                      "x": 6,
+                      "y": 12
+                    },
+                    {
+                      "x": 6.4,
+                      "y": 10.24
+                    },
+                    {
+                      "x": 6.8,
+                      "y": 8.16
+                    },
+                    {
+                      "x": 7.2,
+                      "y": 5.76
+                    },
+                    {
+                      "x": 7.6,
+                      "y": 3.04
+                    },
+                    {
+                      "x": 8,
+                      "y": 0
+                    }
+                  ],
+                  "description": "Courbe de f(x) = −x² + 8x : elle part de 0, monte jusqu’à 16 en x = 4, puis redescend à 0 en x = 8."
+                },
+                "steps": [
+                  {
+                    "title": "La courbe monte",
+                    "text": "En x = 1, la règle monte de 6 quand x avance de 1 : pente positive.",
+                    "tangent": {
+                      "x": 1,
+                      "y": 7,
+                      "slope": 6,
+                      "label": "pente 6"
+                    }
+                  },
+                  {
+                    "title": "Tout en haut",
+                    "text": "En x = 4, la règle est à plat : pente 0.",
+                    "tangent": {
+                      "x": 4,
+                      "y": 16,
+                      "slope": 0,
+                      "label": "pente 0"
+                    }
+                  },
+                  {
+                    "title": "La courbe descend",
+                    "text": "En x = 7, la règle descend de 6 : pente −6.",
+                    "tangent": {
+                      "x": 7,
+                      "y": 7,
+                      "slope": -6,
+                      "label": "pente −6"
+                    }
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-derivee", "variations-d-une-fonction"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la dérivée",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A2-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A2-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La dérivée",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "La pente, par le calcul",
+                    "text": "f′(x) est la pente de la courbe en x.",
+                    "formula": "(ax² + bx + c)′ = 2ax + b"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Monter ou descendre",
+                    "text": "f′ positive : f monte. f′ négative : f descend."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Trouver un sommet",
+                    "text": "On résout f′(x) = 0, et f′ change de signe."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-derivee", "variations-d-une-fonction"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : le salon de Tours",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-11-a2-exemple-tours",
+            "enonce": "Visiteurs présents au salon : V(x) = −3x² + 30x + 40, x en heures depuis l’ouverture, de 0 à 8. Quand y a-t-il le plus de monde ? Combien ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "derivee",
+                "intitule": "Dériver",
+                "raisonnement": "−3x² donne −6x, 30x donne 30, 40 disparaît : V′(x) = −6x + 30.",
+                "invite": "Que devient chaque terme ?"
+              },
+              {
+                "id": "zero",
+                "intitule": "Trouver où la pente est nulle",
+                "raisonnement": "−6x + 30 = 0, donc x = 30 ÷ 6 = 5.",
+                "invite": "Pour quel x a-t-on V′(x) = 0 ?"
+              },
+              {
+                "id": "signe",
+                "intitule": "Regarder le signe",
+                "raisonnement": "V′(4) = 6 : V monte. V′(6) = −6 : V descend. C’est un maximum.",
+                "invite": "Que fait V avant et après ?"
+              },
+              {
+                "id": "valeur",
+                "intitule": "Calculer la valeur",
+                "raisonnement": "−3 × 5² + 30 × 5 + 40 = 115 visiteurs.",
+                "invite": "Que vaut V à ce moment ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["fonction-derivee", "variations-d-une-fonction"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 1 — Les joueurs de l’après-midi",
+        "duree": 10,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 1 — Les joueurs de l’après-midi",
+          "consigne": "Joueurs connectés : J(x) = −4x² + 52x + 70, x en heures depuis midi, de 0 à 10. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-derivee",
+                  "enonce": "Quelle est la dérivée de J ?",
+                  "options": [
+                    {
+                      "id": "moins-8x-plus-52-c9e77735",
+                      "libelle": "−8x + 52"
+                    },
+                    {
+                      "id": "moins-8x-plus-122-7e14d786",
+                      "libelle": "−8x + 122"
+                    },
+                    {
+                      "id": "moins-4x-plus-52-7ca390a1",
+                      "libelle": "−4x + 52"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-heure",
+                  "enonce": "Au bout de combien d’heures y a-t-il le plus de joueurs ?",
+                  "unite": "heures",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-derivee",
+                      "variations-d-une-fonction"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-joueurs",
+                  "enonce": "Combien de joueurs sont alors connectés ?",
+                  "unite": "joueurs",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-derivee",
+                      "variations-d-une-fonction"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : le coût d’une carte",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : le coût d’une carte",
+          "consigne": "Coût d’une carte, en centimes, pour x centaines de cartes : C(x) = 0,2x² − 9,6x + 180, pour x de 5 à 30. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-neuf-pente",
+                  "enonce": "Calculer C′(10).",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-derivee",
+                      "variations-d-une-fonction"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-neuf-sens",
+                  "enonce": "Que fait le coût d’une carte autour de x = 10 ?",
+                  "options": [
+                    {
+                      "id": "il-baisse-cb733501",
+                      "libelle": "Il baisse"
+                    },
+                    {
+                      "id": "il-est-au-plus-bas-3927f7d6",
+                      "libelle": "Il est au plus bas"
+                    },
+                    {
+                      "id": "il-augmente-04d28a23",
+                      "libelle": "Il augmente"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-neuf-minimum",
+                  "enonce": "Combien de centaines de cartes donnent le coût le plus bas ?",
+                  "unite": "centaines",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-derivee",
+                      "variations-d-une-fonction"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : doubler, encore et encore",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-11-a3-vote-double",
+            "enonce": "100 abonnés, et leur nombre double chaque mois. Combien après 3 mois ?",
+            "options": [
+              {
+                "id": "800-abonnes-19eaae08",
+                "libelle": "800 abonnés"
+              },
+              {
+                "id": "400-abonnes-0e72a0d0",
+                "libelle": "400 abonnés"
+              },
+              {
+                "id": "600-abonnes-b37db3c4",
+                "libelle": "600 abonnés"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-11-a3-vote-baisse",
+            "enonce": "f(x) = 100e^(−0,2x). Essayer x = 1, puis x = 2. Que fait f(x) ?",
+            "options": [
+              {
+                "id": "elle-augmente-791f787f",
+                "libelle": "Elle augmente"
+              },
+              {
+                "id": "elle-devient-vite-negative-4d396d57",
+                "libelle": "Elle devient vite négative"
+              },
+              {
+                "id": "elle-baisse-sans-devenir-negative-07d3b7f7",
+                "libelle": "Elle baisse sans devenir négative"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-02-GRAPHE-EXPONENTIELLE",
+        "type": "fp-story",
+        "titre": "De plus en plus vite",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A3-02-GRAPHE-EXPONENTIELLE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A3-02-GRAPHE-EXPONENTIELLE",
+              "renderer": "chart",
+              "props": {
+                "title": "De plus en plus vite",
+                "caption": "f(x) = 10e^(0,5x), de x = 0 à x = 5",
+                "labels": [
+                  "x = 0",
+                  "x = 1",
+                  "x = 2",
+                  "x = 3",
+                  "x = 4",
+                  "x = 5"
+                ],
+                "series": [
+                  {
+                    "label": "f(x)",
+                    "values": [10, 16.49, 27.18, 44.82, 73.89, 121.82],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "On part de 10, puis on multiplie par environ 1,65 à chaque pas.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Six points qui montent de plus en plus vite, de x = 0 à x = 5 : 10 ; 16,49 ; 27,18 ; 44,82 ; 73,89 et 121,82."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la fonction exponentielle",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A3-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A3-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La fonction exponentielle",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Deux nombres, a et k",
+                    "text": "a : la valeur pour x = 0. Quand x augmente de 1, on multiplie par e^k : le taux d’évolution est e^k − 1.",
+                    "formula": "f(x) = ae^(kx)"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Calculer",
+                    "text": "k × x, puis l’exponentielle, puis × a."
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Son sens",
+                    "text": "Avec a > 0. k positif : f monte. k négatif : f descend, sans atteindre 0.",
+                    "formula": "(ae^(kx))′ = ake^(kx)"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle", "fonction-derivee"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : la lettre du Mans",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-11-a3-exemple-mans",
+            "enonce": "Abonnés à la lettre : A(x) = 500e^(0,06x), x en mois. Combien après 10 mois ? Quel est le taux mensuel ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "exposant",
+                "intitule": "L’exposant d’abord",
+                "raisonnement": "0,06 × 10 = 0,6.",
+                "invite": "Que vaut k × x ?"
+              },
+              {
+                "id": "valeur",
+                "intitule": "L’exponentielle, puis a",
+                "raisonnement": "e^0,6 ≈ 1,8221, puis 500 × 1,8221 = 911,05 : environ 911 abonnés.",
+                "invite": "Quelle touche utiliser ?"
+              },
+              {
+                "id": "taux",
+                "intitule": "Le taux d’évolution",
+                "raisonnement": "e^0,06 ≈ 1,0618, donc + 6,18 % par mois.",
+                "invite": "Par combien multiplie-t-on chaque mois ?"
+              },
+              {
+                "id": "derivee",
+                "intitule": "La dérivée",
+                "raisonnement": "500 × 0,06 = 30, donc A′(x) = 30e^(0,06x), positive : A monte.",
+                "invite": "Que devient 0,06 quand on dérive ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle", "fonction-derivee"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 2 — Les inscrits du jeu en ligne",
+        "duree": 11,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 2 — Les inscrits du jeu en ligne",
+          "consigne": "Inscrits : N(x) = 400e^(0,08x), x en mois depuis le lancement. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-dix-mois",
+                  "enonce": "Combien d’inscrits après 10 mois ? Arrondir à l’unité.",
+                  "unite": "inscrits",
+                  "metadonnees": {
+                    "concepts": ["fonction-exponentielle", "fonction-derivee"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 11,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-taux",
+                  "enonce": "De quel pourcentage augmentent-ils chaque mois ? Arrondir au centième.",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["fonction-exponentielle", "fonction-derivee"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 11,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-derivee",
+                  "enonce": "Quelle est la dérivée de N ?",
+                  "options": [
+                    {
+                      "id": "400e-0-08x-747045b0",
+                      "libelle": "400e^(0,08x)"
+                    },
+                    {
+                      "id": "32e-0-08x-d33481f9",
+                      "libelle": "32e^(0,08x)"
+                    },
+                    {
+                      "id": "5-000e-0-08x-2fc678c3",
+                      "libelle": "5 000e^(0,08x)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : la machine perd de la valeur",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : la machine perd de la valeur",
+          "consigne": "Une machine vaut V(x) = 12 000e^(−0,25x) euros, x années après l’achat. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-neuf-valeur",
+                  "enonce": "Combien vaut-elle après 3 ans ? Arrondir à l’euro.",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["fonction-exponentielle", "fonction-derivee"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-neuf-perte",
+                  "enonce": "Quel pourcentage de sa valeur perd-elle chaque année ? Nombre positif, arrondi au centième.",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["fonction-exponentielle", "fonction-derivee"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-neuf-derivee",
+                  "enonce": "Quelle est la dérivée de V ?",
+                  "options": [
+                    {
+                      "id": "moins-3-000e-moins-0-25x-9be8cf2e",
+                      "libelle": "−3 000e^(−0,25x)"
+                    },
+                    {
+                      "id": "12-000e-moins-0-25x-df53a0d0",
+                      "libelle": "12 000e^(−0,25x)"
+                    },
+                    {
+                      "id": "3-000e-moins-0-25x-0c16e5b3",
+                      "libelle": "3 000e^(−0,25x)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : une nouvelle touche",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-11-a4-vote-inverse",
+            "enonce": "e² ≈ 7,39. Que donne la touche ln pour 7,39 ?",
+            "options": [
+              {
+                "id": "environ-2-80c3d784",
+                "libelle": "Environ 2"
+              },
+              {
+                "id": "environ-0-87-c5c4edbb",
+                "libelle": "Environ 0,87"
+              },
+              {
+                "id": "environ-2-72-72c5c0db",
+                "libelle": "Environ 2,72"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-11-a4-vote-inconnue",
+            "enonce": "On cherche x tel que eˣ = 50. Que calculer ?",
+            "options": [
+              {
+                "id": "x-log-50-dbbcaa8c",
+                "libelle": "x = log 50"
+              },
+              {
+                "id": "x-ln-50-c015e48a",
+                "libelle": "x = ln 50"
+              },
+              {
+                "id": "x-50-e-0a292bee",
+                "libelle": "x = 50 ÷ e"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-02-GRAPHE-LOGARITHME",
+        "type": "fp-story",
+        "titre": "Le logarithme redresse la courbe",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A4-02-GRAPHE-LOGARITHME",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A4-02-GRAPHE-LOGARITHME",
+              "renderer": "chart",
+              "props": {
+                "title": "Le logarithme redresse la courbe",
+                "caption": "y double à chaque pas : 10, 20, 40, 80 et 160. On trace ln y.",
+                "labels": ["x = 0", "x = 1", "x = 2", "x = 3", "x = 4"],
+                "series": [
+                  {
+                    "label": "ln y",
+                    "values": [2.3, 3, 3.69, 4.38, 5.08],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "y double à chaque pas, ln y monte toujours d’environ 0,69 : les points sont alignés.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Cinq points alignés qui montent, pour y = 10, 20, 40, 80 et 160. ln y vaut 2,30 ; 3 ; 3,69 ; 4,38 et 5,08."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["logarithme-neperien", "ajustement-exponentiel"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : le logarithme",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A4-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A4-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Le logarithme",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "La touche ln",
+                    "text": "ln y est le nombre x tel que eˣ = y."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Trouver x dans l’exposant",
+                    "text": "On isole l’exponentielle, puis on applique ln. Pour « au moins », on arrondit au-dessus.",
+                    "formula": "ae^(kx) = s ; e^(kx) = s ÷ a ; x = ln(s ÷ a) ÷ k"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Changer de variable",
+                    "text": "On ajuste z, puis on revient à y. x est le rang. r proche de 1 ou −1 : points bien alignés.",
+                    "formula": "z = ln y ; z = ax + b ; y = e^z"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "logarithme-neperien",
+                "resolution-par-logarithme",
+                "ajustement-exponentiel"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : le club de Rennes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-11-a4-exemple-rennes",
+            "enonce": "Un club a P(x) = 300e^(0,05x) membres, x en mois. Au bout de combien de mois entiers en a-t-il au moins 600 ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "isoler",
+                "intitule": "Isoler l’exponentielle",
+                "raisonnement": "600 ÷ 300 = 2, donc e^(0,05x) ≥ 2.",
+                "invite": "Par quel nombre diviser ?"
+              },
+              {
+                "id": "logarithme",
+                "intitule": "Appliquer ln",
+                "raisonnement": "0,05x ≥ ln 2, soit environ 0,6931.",
+                "invite": "Comment faire descendre x de l’exposant ?"
+              },
+              {
+                "id": "diviser",
+                "intitule": "Diviser par k",
+                "raisonnement": "0,6931 ÷ 0,05 = 13,862 : x doit dépasser 13,86 environ.",
+                "invite": "Que reste-t-il à faire ?"
+              },
+              {
+                "id": "conclure",
+                "intitule": "Conclure",
+                "raisonnement": "13 mois : environ 575 membres. 14 mois : 604. Il faut 14 mois.",
+                "invite": "Quel est le premier mois entier qui convient ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["resolution-par-logarithme"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 3 — Le cap d’Angers et de Laval",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 3 — Le cap d’Angers et de Laval",
+          "consigne": "Angers : A(x) = 250e^(0,03x) joueurs, x en mois. Laval : z = ln y, y étant le nombre de joueurs, et z = 0,2x + 4,6. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-angers-x",
+                  "enonce": "Angers : résoudre A(x) = 1 000. Arrondir x au dixième.",
+                  "unite": "mois",
+                  "metadonnees": {
+                    "concepts": [
+                      "resolution-par-logarithme",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-angers-mois",
+                  "enonce": "Angers : au bout de combien de mois entiers a-t-on au moins 1 000 joueurs ?",
+                  "unite": "mois",
+                  "metadonnees": {
+                    "concepts": [
+                      "resolution-par-logarithme",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-laval",
+                  "enonce": "Laval : combien de joueurs pour x = 10 ? Arrondir à l’unité.",
+                  "unite": "joueurs",
+                  "metadonnees": {
+                    "concepts": [
+                      "resolution-par-logarithme",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-06-SUJET",
+        "type": "fp-story",
+        "titre": "Annale : les naissances du parc, Polynésie 2023 — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A4-06-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A4-06-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "Annale : les naissances du parc, Polynésie 2023",
+                "subtitle": "BTS Comptabilité et gestion, Polynésie, 15 mai 2023, exercice 2, partie B : énoncé officiel. Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours. Les deux tableaux du sujet sont réunis en un seul. Le nombre de naissances dans le parc animalier depuis 2017 est donné dans le tableau ci-dessous :",
+                "note": "Le coefficient de corrélation linéaire de cette série statistique (xᵢ ; yᵢ), arrondi à 0,001 près, est de 0,958. On effectue le changement de variable zᵢ = ln y.",
+                "columns": [
+                  {
+                    "key": "c1",
+                    "label": "Année"
+                  },
+                  {
+                    "key": "c2",
+                    "label": "2017"
+                  },
+                  {
+                    "key": "c3",
+                    "label": "2018"
+                  },
+                  {
+                    "key": "c4",
+                    "label": "2019"
+                  },
+                  {
+                    "key": "c5",
+                    "label": "2020"
+                  },
+                  {
+                    "key": "c6",
+                    "label": "2021"
+                  }
+                ],
+                "rows": [
+                  {
+                    "c1": "Rang de l’année, xᵢ",
+                    "c2": "0",
+                    "c3": "1",
+                    "c4": "2",
+                    "c5": "3",
+                    "c6": "4"
+                  },
+                  {
+                    "c1": "Nombre de naissances, yᵢ",
+                    "c2": "530",
+                    "c3": "645",
+                    "c4": "905",
+                    "c5": "1 100",
+                    "c6": "1 695"
+                  },
+                  {
+                    "c1": "zᵢ = ln yᵢ",
+                    "c2": "6,273",
+                    "c3": "…",
+                    "c4": "6,808",
+                    "c5": "7,003",
+                    "c6": "…"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "logarithme-neperien",
+                "correlation",
+                "ajustement-exponentiel"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-07-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Annale : les naissances du parc, Polynésie 2023 — le changement de variable",
+        "duree": 7,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : les naissances du parc, Polynésie 2023 — le changement de variable",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-z-2018",
+                  "enonce": "1. « Calculer les valeurs de zᵢ, qui permettent de compléter le tableau ci-dessus pour les années 2018 et 2021. Arrondir les résultats à 0,001 près. » Saisir la valeur de 2018.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-z-2021",
+                  "enonce": "Même question 1. : saisir la valeur de 2021.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-correlation",
+                  "enonce": "2. a. « Déterminer le coefficient de corrélation linéaire, arrondi à 0,001 près, de la série statistique (xᵢ ; zᵢ). »",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-serie",
+                  "enonce": "2. b. « Comparer les coefficients de corrélation linéaire des séries (xᵢ ; yᵢ) et (xᵢ ; zᵢ) et préciser pour quelle série un ajustement affine est-il le plus pertinent. »",
+                  "options": [
+                    {
+                      "id": "les-deux-series-autant-3ef0a4b6",
+                      "libelle": "Les deux séries autant"
+                    },
+                    {
+                      "id": "la-serie-x-y-6b702f99",
+                      "libelle": "La série (xᵢ ; yᵢ)"
+                    },
+                    {
+                      "id": "la-serie-x-z-142591d1",
+                      "libelle": "La série (xᵢ ; zᵢ)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-11-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-08-PARTIE-2",
+        "type": "questionnaire",
+        "titre": "Annale : les naissances du parc, Polynésie 2023 — la droite et la prévision",
+        "duree": 7,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : les naissances du parc, Polynésie 2023 — la droite et la prévision",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-a",
+                  "enonce": "3. « Déterminer l’équation de la droite de régression de z en x, par la méthode des moindres carrés, sous la forme z = ax + b, où les coefficients a et b seront arrondis à 0,001 près. » Saisir a.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-b",
+                  "enonce": "Même question 3. : saisir b.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-rang",
+                  "enonce": "Question ajoutée par le cours, pour préparer la 4. : quelle valeur de x correspond à l’année 2023 ?",
+                  "options": [
+                    {
+                      "id": "x-5-b203e586",
+                      "libelle": "x = 5"
+                    },
+                    {
+                      "id": "x-2023-d8490411",
+                      "libelle": "x = 2023"
+                    },
+                    {
+                      "id": "x-6-72d777bf",
+                      "libelle": "x = 6"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-naissances",
+                  "enonce": "4. « On décide d’approcher ce nuage de points par la droite d’équation : z = 0,29x + 6,23. Calculer le nombre de naissances envisageables en 2023 selon ce modèle d’évolution. » Arrondir à l’unité.",
+                  "unite": "naissances",
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-11-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A5-01-RAPPEL",
+        "type": "fp-spaced",
+        "titre": "Rappel : de mémoire, sans vos notes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "rappel": {
+            "id": "b1-11-a5-rappel",
+            "intitule": "Rappel : de mémoire, sans vos notes",
+            "metadonnees": {
+              "concepts": [
+                "fonction-derivee",
+                "variations-d-une-fonction",
+                "fonction-exponentielle",
+                "logarithme-neperien",
+                "resolution-par-logarithme",
+                "ajustement-exponentiel",
+                "correlation"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A5-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : suivre une croissance",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A5-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A5-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : suivre une croissance",
+                "items": [
+                  {
+                    "title": "La dérivée",
+                    "description": "Que dit f′(x) ? Comment la calculer ?",
+                    "back": "f′(x) est la pente de la courbe en x. (ax² + bx + c)′ = 2ax + b."
+                  },
+                  {
+                    "title": "Monter ou descendre",
+                    "description": "Quel signe regarder ?",
+                    "back": "f′ positive : f monte. f′ négative : f descend."
+                  },
+                  {
+                    "title": "Le sommet",
+                    "description": "Comment le trouver ?",
+                    "back": "On résout f′(x) = 0, et f′ change de signe."
+                  },
+                  {
+                    "title": "L’exponentielle",
+                    "description": "Que veulent dire a et k ?",
+                    "back": "f(x) = ae^(kx). a : la valeur pour x = 0. Quand x augmente de 1, on multiplie par e^k."
+                  },
+                  {
+                    "title": "Son sens",
+                    "description": "Monte-t-elle ou descend-elle ?",
+                    "back": "Avec a > 0. k positif : f monte. k négatif : f descend, sans atteindre 0. (ae^(kx))′ = ake^(kx)."
+                  },
+                  {
+                    "title": "Le logarithme",
+                    "description": "À quoi sert la touche ln ?",
+                    "back": "ln y est le nombre x tel que eˣ = y."
+                  },
+                  {
+                    "title": "Trouver x",
+                    "description": "Comment résoudre ae^(kx) = s ?",
+                    "back": "ae^(kx) = s ; e^(kx) = s ÷ a ; x = ln(s ÷ a) ÷ k"
+                  },
+                  {
+                    "title": "Changer de variable",
+                    "description": "Les points ne sont pas alignés. Que faire ?",
+                    "back": "z = ln y ; z = ax + b ; y = e^z"
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "fonction-derivee",
+                "variations-d-une-fonction",
+                "fonction-exponentielle",
+                "logarithme-neperien",
+                "resolution-par-logarithme",
+                "ajustement-exponentiel",
+                "correlation"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      }
+    ]
+  },
+  "deroule": {
+    "id": "b1-11-suivre-une-croissance",
+    "titre": "Suivre une croissance",
+    "niveau": "B1",
+    "duree": 117,
+    "concepts": [
+      "fonction-derivee",
+      "variations-d-une-fonction",
+      "fonction-exponentielle",
+      "logarithme-neperien",
+      "resolution-par-logarithme",
+      "ajustement-exponentiel",
+      "correlation"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-11-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Suivre une croissance",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Suivre une croissance",
+                "subtitle": "Combien dans dix mois ? Et quand passera-t-on la barre ?",
+                "bgImage": "/assets/cours/gravures/v1/napier-logarithmes-1614.jpg",
+                "bgImageAlt": "Page de titre du livre de John Napier sur les logarithmes, 1614"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle", "logarithme-neperien"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
+        "notes": "• Écrire au tableau l’adresse et le code de séance.\n• Deux pauses de 15 minutes : après les actes 2 et 3.\n• Raconter : en 1614, John Napier publie les premières tables de logarithmes. Elles épargnent des jours de calcul aux astronomes.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A1-02-MISSION",
+        "type": "fp-pro",
+        "titre": "Votre mission : le jeu en ligne décolle",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B1-11-A1-02-MISSION",
+            "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
+            "situation": "Inès Marchal, la gérante, suit les inscrits de son nouveau jeu en ligne.\n400 inscrits au lancement. Le modèle : N(x) = 400e^(0,08x), où x est le nombre de mois.\nThéo : « 8 % de plus par mois, donc 80 % en dix mois : 720 inscrits. »\nDonnées fictives Partie Libre, créées pour ce cours.",
+            "geste": null,
+            "consequence": null,
+            "questionsLibres": [
+              {
+                "id": "b1-11-a1-mission:theo",
+                "question": "Théo a-t-il raison ? Qu’est-ce qui vous gêne ?",
+                "placeholder": "Théo a…, car…"
+              },
+              {
+                "id": "b1-11-a1-mission:seuil",
+                "question": "Quand y aura-t-il 1 000 inscrits ? Comment chercher ?",
+                "placeholder": "On pourrait…"
+              },
+              {
+                "id": "b1-11-a1-mission:sens",
+                "question": "Sans la courbe, comment savoir si une quantité monte ou descend ?",
+                "placeholder": "On regarde…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": [
+                "fonction-exponentielle",
+                "variations-d-une-fonction"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
+        "notes": "• 1 min de lecture, 4 min d’écriture, 1 min de mise en commun.\n• Question 1 : ne pas trancher.\n• Papier : trois lignes d’écriture dans le livret.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A2-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : la pente d’une courbe",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-11-a2-vote-droite",
+            "enonce": "f(x) = 5x + 20. Quand x augmente de 1, que fait f(x) ?",
+            "options": [
+              {
+                "id": "elle-monte-de-20-0139ab03",
+                "libelle": "Elle monte de 20"
+              },
+              {
+                "id": "elle-monte-de-25-84d177c1",
+                "libelle": "Elle monte de 25"
+              },
+              {
+                "id": "elle-monte-de-5-43ca3ab4",
+                "libelle": "Elle monte de 5"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-11-a2-vote-sommet",
+            "enonce": "Une courbe monte, puis descend. Quelle est sa pente tout en haut ?",
+            "options": [
+              {
+                "id": "elle-est-la-plus-grande-dc28177f",
+                "libelle": "Elle est la plus grande"
+              },
+              {
+                "id": "elle-est-negative-b9b90326",
+                "libelle": "Elle est négative"
+              },
+              {
+                "id": "elle-est-nulle-097a117a",
+                "libelle": "Elle est nulle"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• « Elle monte de 5 » : le nombre devant x, le même partout.\n• « Elle est nulle » : une règle posée sur le sommet est à plat.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a2-vote-droite",
+            "bonneReponse": "Elle monte de 5",
+            "optionId": "elle-monte-de-5-43ca3ab4",
+            "confusions": [
+              {
+                "id": "valeur-et-pente-confondues",
+                "libelle": "Confondre f(a), la valeur de la fonction en a, et f′(a), la pente de sa courbe en a : on calcule l’une quand on demande l’autre."
+              },
+              {
+                "id": "constante-non-annulee",
+                "libelle": "Garder le nombre seul en dérivant : la dérivée d’une constante vaut 0, sa courbe est plate."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a2-vote-sommet",
+            "bonneReponse": "Elle est nulle",
+            "optionId": "elle-est-nulle-097a117a",
+            "confusions": [
+              {
+                "id": "valeur-et-pente-confondues",
+                "libelle": "Confondre f(a), la valeur de la fonction en a, et f′(a), la pente de sa courbe en a : on calcule l’une quand on demande l’autre."
+              },
+              {
+                "id": "signe-de-f-pour-variations",
+                "libelle": "Lire le sens de variation de f dans le signe de f au lieu du signe de f′ : une fonction positive peut décroître."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a2-vote-droite",
+            "enonce": "f(x) = 5x + 20. Quand x augmente de 1, que fait f(x) ?",
+            "options": [
+              {
+                "id": "elle-monte-de-20-0139ab03",
+                "libelle": "Elle monte de 20"
+              },
+              {
+                "id": "elle-monte-de-25-84d177c1",
+                "libelle": "Elle monte de 25"
+              },
+              {
+                "id": "elle-monte-de-5-43ca3ab4",
+                "libelle": "Elle monte de 5"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-a2-vote-sommet",
+            "enonce": "Une courbe monte, puis descend. Quelle est sa pente tout en haut ?",
+            "options": [
+              {
+                "id": "elle-est-la-plus-grande-dc28177f",
+                "libelle": "Elle est la plus grande"
+              },
+              {
+                "id": "elle-est-negative-b9b90326",
+                "libelle": "Elle est négative"
+              },
+              {
+                "id": "elle-est-nulle-097a117a",
+                "libelle": "Elle est nulle"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A2-02-COURBE-PENTE",
+        "type": "fp-story",
+        "titre": "La pente change le long de la courbe",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A2-02-COURBE-PENTE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A2-02-COURBE-PENTE",
+              "renderer": "courbe",
+              "props": {
+                "title": "La pente change le long de la courbe",
+                "figure": {
+                  "formula": "f(x) = −x² + 8x",
+                  "xLabel": "x",
+                  "yLabel": "f(x)",
+                  "xRange": [0, 8],
+                  "yRange": [0, 18],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.4,
+                      "y": 3.04
+                    },
+                    {
+                      "x": 0.8,
+                      "y": 5.76
+                    },
+                    {
+                      "x": 1.2,
+                      "y": 8.16
+                    },
+                    {
+                      "x": 1.6,
+                      "y": 10.24
+                    },
+                    {
+                      "x": 2,
+                      "y": 12
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 13.44
+                    },
+                    {
+                      "x": 2.8,
+                      "y": 14.56
+                    },
+                    {
+                      "x": 3.2,
+                      "y": 15.36
+                    },
+                    {
+                      "x": 3.6,
+                      "y": 15.84
+                    },
+                    {
+                      "x": 4,
+                      "y": 16
+                    },
+                    {
+                      "x": 4.4,
+                      "y": 15.84
+                    },
+                    {
+                      "x": 4.8,
+                      "y": 15.36
+                    },
+                    {
+                      "x": 5.2,
+                      "y": 14.56
+                    },
+                    {
+                      "x": 5.6,
+                      "y": 13.44
+                    },
+                    {
+                      "x": 6,
+                      "y": 12
+                    },
+                    {
+                      "x": 6.4,
+                      "y": 10.24
+                    },
+                    {
+                      "x": 6.8,
+                      "y": 8.16
+                    },
+                    {
+                      "x": 7.2,
+                      "y": 5.76
+                    },
+                    {
+                      "x": 7.6,
+                      "y": 3.04
+                    },
+                    {
+                      "x": 8,
+                      "y": 0
+                    }
+                  ],
+                  "description": "Courbe de f(x) = −x² + 8x : elle part de 0, monte jusqu’à 16 en x = 4, puis redescend à 0 en x = 8."
+                },
+                "steps": [
+                  {
+                    "title": "La courbe monte",
+                    "text": "En x = 1, la règle monte de 6 quand x avance de 1 : pente positive.",
+                    "tangent": {
+                      "x": 1,
+                      "y": 7,
+                      "slope": 6,
+                      "label": "pente 6"
+                    }
+                  },
+                  {
+                    "title": "Tout en haut",
+                    "text": "En x = 4, la règle est à plat : pente 0.",
+                    "tangent": {
+                      "x": 4,
+                      "y": 16,
+                      "slope": 0,
+                      "label": "pente 0"
+                    }
+                  },
+                  {
+                    "title": "La courbe descend",
+                    "text": "En x = 7, la règle descend de 6 : pente −6.",
+                    "tangent": {
+                      "x": 7,
+                      "y": 7,
+                      "slope": -6,
+                      "label": "pente −6"
+                    }
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-derivee", "variations-d-une-fonction"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• Question : « En x = 1 et en x = 7, qu’est-ce qui change ? » Même hauteur, 7. La pente change de signe.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A2-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la dérivée",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A2-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A2-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La dérivée",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "La pente, par le calcul",
+                    "text": "f′(x) est la pente de la courbe en x.",
+                    "formula": "(ax² + bx + c)′ = 2ax + b"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Monter ou descendre",
+                    "text": "f′ positive : f monte. f′ négative : f descend."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Trouver un sommet",
+                    "text": "On résout f′(x) = 0, et f′ change de signe."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-derivee", "variations-d-une-fonction"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• 2ax + b = 0 donne x = −b ÷ (2a) : la formule du cours précédent.\n• Pourquoi c disparaît : il soulève la courbe sans changer sa pente.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A2-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : le salon de Tours",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-11-a2-exemple-tours",
+            "enonce": "Visiteurs présents au salon : V(x) = −3x² + 30x + 40, x en heures depuis l’ouverture, de 0 à 8. Quand y a-t-il le plus de monde ? Combien ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "derivee",
+                "intitule": "Dériver",
+                "raisonnement": "−3x² donne −6x, 30x donne 30, 40 disparaît : V′(x) = −6x + 30.",
+                "invite": "Que devient chaque terme ?"
+              },
+              {
+                "id": "zero",
+                "intitule": "Trouver où la pente est nulle",
+                "raisonnement": "−6x + 30 = 0, donc x = 30 ÷ 6 = 5.",
+                "invite": "Pour quel x a-t-on V′(x) = 0 ?"
+              },
+              {
+                "id": "signe",
+                "intitule": "Regarder le signe",
+                "raisonnement": "V′(4) = 6 : V monte. V′(6) = −6 : V descend. C’est un maximum.",
+                "invite": "Que fait V avant et après ?"
+              },
+              {
+                "id": "valeur",
+                "intitule": "Calculer la valeur",
+                "raisonnement": "−3 × 5² + 30 × 5 + 40 = 115 visiteurs.",
+                "invite": "Que vaut V à ce moment ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["fonction-derivee", "variations-d-une-fonction"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur l’étape 4 : on remplace x dans V, pas dans V′.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A2-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 1 — Les joueurs de l’après-midi",
+        "duree": 10,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 1 — Les joueurs de l’après-midi",
+          "consigne": "Joueurs connectés : J(x) = −4x² + 52x + 70, x en heures depuis midi, de 0 à 10. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-derivee",
+                  "enonce": "Quelle est la dérivée de J ?",
+                  "options": [
+                    {
+                      "id": "moins-8x-plus-52-c9e77735",
+                      "libelle": "−8x + 52"
+                    },
+                    {
+                      "id": "moins-8x-plus-122-7e14d786",
+                      "libelle": "−8x + 122"
+                    },
+                    {
+                      "id": "moins-4x-plus-52-7ca390a1",
+                      "libelle": "−4x + 52"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-heure",
+                  "enonce": "Au bout de combien d’heures y a-t-il le plus de joueurs ?",
+                  "unite": "heures",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-derivee",
+                      "variations-d-une-fonction"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-joueurs",
+                  "enonce": "Combien de joueurs sont alors connectés ?",
+                  "unite": "joueurs",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-derivee",
+                      "variations-d-une-fonction"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• Faire écrire la dérivée terme par terme.\n• Papier : exercice 1 du livret.\n• Revenir à la question 3 de la mission : le signe de la dérivée répond.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a2-derivee",
+            "bonneReponse": "−8x + 52",
+            "optionId": "moins-8x-plus-52-c9e77735",
+            "confusions": [
+              {
+                "id": "exposant-non-descendu",
+                "libelle": "Dériver k × xⁿ sans faire descendre l’exposant devant : (3x²)′ écrit 3x ou 3x² au lieu de 6x, (x³)′ écrit x² au lieu de 3x²."
+              },
+              {
+                "id": "constante-non-annulee",
+                "libelle": "Garder le nombre seul en dérivant : la dérivée d’une constante vaut 0, sa courbe est plate."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a2-heure",
+            "bonneReponse": "6,5",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "exposant-non-descendu",
+                "libelle": "Dériver k × xⁿ sans faire descendre l’exposant devant : (3x²)′ écrit 3x ou 3x² au lieu de 6x, (x³)′ écrit x² au lieu de 3x²."
+              },
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a2-joueurs",
+            "bonneReponse": "239",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              },
+              {
+                "id": "valeur-et-pente-confondues",
+                "libelle": "Confondre f(a), la valeur de la fonction en a, et f′(a), la pente de sa courbe en a : on calcule l’une quand on demande l’autre."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a2-derivee",
+            "enonce": "Quelle est la dérivée de J ?",
+            "options": [
+              {
+                "id": "moins-8x-plus-52-c9e77735",
+                "libelle": "−8x + 52"
+              },
+              {
+                "id": "moins-8x-plus-122-7e14d786",
+                "libelle": "−8x + 122"
+              },
+              {
+                "id": "moins-4x-plus-52-7ca390a1",
+                "libelle": "−4x + 52"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-a2-heure",
+            "enonce": "Au bout de combien d’heures y a-t-il le plus de joueurs ?",
+            "options": null
+          },
+          {
+            "id": "b1-11-a2-joueurs",
+            "enonce": "Combien de joueurs sont alors connectés ?",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-11-a2-derivee",
+            "texte": "−4x² donne −8x, 52x donne 52, et 70 disparaît."
+          },
+          {
+            "reference": "b1-11-a2-heure",
+            "texte": "−8x + 52 = 0, donc x = 52 ÷ 8 = 6,5."
+          },
+          {
+            "reference": "b1-11-a2-joueurs",
+            "texte": "−4 × 6,5² + 52 × 6,5 + 70 = 239."
+          }
+        ]
+      },
+      {
+        "id": "B1-11-A2-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : le coût d’une carte",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : le coût d’une carte",
+          "consigne": "Coût d’une carte, en centimes, pour x centaines de cartes : C(x) = 0,2x² − 9,6x + 180, pour x de 5 à 30. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-neuf-pente",
+                  "enonce": "Calculer C′(10).",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-derivee",
+                      "variations-d-une-fonction"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-neuf-sens",
+                  "enonce": "Que fait le coût d’une carte autour de x = 10 ?",
+                  "options": [
+                    {
+                      "id": "il-baisse-cb733501",
+                      "libelle": "Il baisse"
+                    },
+                    {
+                      "id": "il-est-au-plus-bas-3927f7d6",
+                      "libelle": "Il est au plus bas"
+                    },
+                    {
+                      "id": "il-augmente-04d28a23",
+                      "libelle": "Il augmente"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a2-neuf-minimum",
+                  "enonce": "Combien de centaines de cartes donnent le coût le plus bas ?",
+                  "unite": "centaines",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-derivee",
+                      "variations-d-une-fonction"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• Ici on cherche un minimum.\n• Papier : cas neuf 1 du livret.\n• Transition : « Quelle fonction monte de plus en plus vite ? »",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a2-neuf-pente",
+            "bonneReponse": "−5,6",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "valeur-et-pente-confondues",
+                "libelle": "Confondre f(a), la valeur de la fonction en a, et f′(a), la pente de sa courbe en a : on calcule l’une quand on demande l’autre."
+              },
+              {
+                "id": "exposant-non-descendu",
+                "libelle": "Dériver k × xⁿ sans faire descendre l’exposant devant : (3x²)′ écrit 3x ou 3x² au lieu de 6x, (x³)′ écrit x² au lieu de 3x²."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a2-neuf-sens",
+            "bonneReponse": "Il baisse",
+            "optionId": "il-baisse-cb733501",
+            "confusions": [
+              {
+                "id": "signe-de-f-pour-variations",
+                "libelle": "Lire le sens de variation de f dans le signe de f au lieu du signe de f′ : une fonction positive peut décroître."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a2-neuf-minimum",
+            "bonneReponse": "24",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "exposant-non-descendu",
+                "libelle": "Dériver k × xⁿ sans faire descendre l’exposant devant : (3x²)′ écrit 3x ou 3x² au lieu de 6x, (x³)′ écrit x² au lieu de 3x²."
+              },
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a2-neuf-pente",
+            "enonce": "Calculer C′(10).",
+            "options": null
+          },
+          {
+            "id": "b1-11-a2-neuf-sens",
+            "enonce": "Que fait le coût d’une carte autour de x = 10 ?",
+            "options": [
+              {
+                "id": "il-baisse-cb733501",
+                "libelle": "Il baisse"
+              },
+              {
+                "id": "il-est-au-plus-bas-3927f7d6",
+                "libelle": "Il est au plus bas"
+              },
+              {
+                "id": "il-augmente-04d28a23",
+                "libelle": "Il augmente"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-a2-neuf-minimum",
+            "enonce": "Combien de centaines de cartes donnent le coût le plus bas ?",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-11-a2-neuf-pente",
+            "texte": "C′(x) = 0,4x − 9,6. Puis 0,4 × 10 − 9,6 = −5,6."
+          },
+          {
+            "reference": "b1-11-a2-neuf-sens",
+            "texte": "C′(10) est négative : le coût descend."
+          },
+          {
+            "reference": "b1-11-a2-neuf-minimum",
+            "texte": "0,4x − 9,6 = 0, donc x = 9,6 ÷ 0,4 = 24."
+          }
+        ]
+      },
+      {
+        "id": "B1-11-A3-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : doubler, encore et encore",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-11-a3-vote-double",
+            "enonce": "100 abonnés, et leur nombre double chaque mois. Combien après 3 mois ?",
+            "options": [
+              {
+                "id": "800-abonnes-19eaae08",
+                "libelle": "800 abonnés"
+              },
+              {
+                "id": "400-abonnes-0e72a0d0",
+                "libelle": "400 abonnés"
+              },
+              {
+                "id": "600-abonnes-b37db3c4",
+                "libelle": "600 abonnés"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-11-a3-vote-baisse",
+            "enonce": "f(x) = 100e^(−0,2x). Essayer x = 1, puis x = 2. Que fait f(x) ?",
+            "options": [
+              {
+                "id": "elle-augmente-791f787f",
+                "libelle": "Elle augmente"
+              },
+              {
+                "id": "elle-devient-vite-negative-4d396d57",
+                "libelle": "Elle devient vite négative"
+              },
+              {
+                "id": "elle-baisse-sans-devenir-negative-07d3b7f7",
+                "libelle": "Elle baisse sans devenir négative"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• « 800 abonnés » : 100, puis 200, puis 400, puis 800.\n• « Elle baisse sans devenir négative » : faire calculer f(10) et f(50).",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a3-vote-double",
+            "bonneReponse": "800 abonnés",
+            "optionId": "800-abonnes-19eaae08",
+            "confusions": [
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a3-vote-baisse",
+            "bonneReponse": "Elle baisse sans devenir négative",
+            "optionId": "elle-baisse-sans-devenir-negative-07d3b7f7",
+            "confusions": [
+              {
+                "id": "signe-de-k-ignore",
+                "libelle": "Ignorer le signe de k dans un modèle a e^(kx) : le croire toujours croissant, ou oublier le moins de k dans un calcul, alors qu’il décroît quand k est négatif, en restant positif."
+              },
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a3-vote-double",
+            "enonce": "100 abonnés, et leur nombre double chaque mois. Combien après 3 mois ?",
+            "options": [
+              {
+                "id": "800-abonnes-19eaae08",
+                "libelle": "800 abonnés"
+              },
+              {
+                "id": "400-abonnes-0e72a0d0",
+                "libelle": "400 abonnés"
+              },
+              {
+                "id": "600-abonnes-b37db3c4",
+                "libelle": "600 abonnés"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-a3-vote-baisse",
+            "enonce": "f(x) = 100e^(−0,2x). Essayer x = 1, puis x = 2. Que fait f(x) ?",
+            "options": [
+              {
+                "id": "elle-augmente-791f787f",
+                "libelle": "Elle augmente"
+              },
+              {
+                "id": "elle-devient-vite-negative-4d396d57",
+                "libelle": "Elle devient vite négative"
+              },
+              {
+                "id": "elle-baisse-sans-devenir-negative-07d3b7f7",
+                "libelle": "Elle baisse sans devenir négative"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A3-02-GRAPHE-EXPONENTIELLE",
+        "type": "fp-story",
+        "titre": "De plus en plus vite",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A3-02-GRAPHE-EXPONENTIELLE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A3-02-GRAPHE-EXPONENTIELLE",
+              "renderer": "chart",
+              "props": {
+                "title": "De plus en plus vite",
+                "caption": "f(x) = 10e^(0,5x), de x = 0 à x = 5",
+                "labels": [
+                  "x = 0",
+                  "x = 1",
+                  "x = 2",
+                  "x = 3",
+                  "x = 4",
+                  "x = 5"
+                ],
+                "series": [
+                  {
+                    "label": "f(x)",
+                    "values": [10, 16.49, 27.18, 44.82, 73.89, 121.82],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "On part de 10, puis on multiplie par environ 1,65 à chaque pas.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Six points qui montent de plus en plus vite, de x = 0 à x = 5 : 10 ; 16,49 ; 27,18 ; 44,82 ; 73,89 et 121,82."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Question : « D’où vient 1,65 ? » e^0,5 ≈ 1,65.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A3-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la fonction exponentielle",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A3-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A3-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La fonction exponentielle",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Deux nombres, a et k",
+                    "text": "a : la valeur pour x = 0. Quand x augmente de 1, on multiplie par e^k : le taux d’évolution est e^k − 1.",
+                    "formula": "f(x) = ae^(kx)"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Calculer",
+                    "text": "k × x, puis l’exponentielle, puis × a."
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Son sens",
+                    "text": "Avec a > 0. k positif : f monte. k négatif : f descend, sans atteindre 0.",
+                    "formula": "(ae^(kx))′ = ake^(kx)"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle", "fonction-derivee"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Faire trouver la touche eˣ, puis vérifier que e¹ ≈ 2,718.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A3-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : la lettre du Mans",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-11-a3-exemple-mans",
+            "enonce": "Abonnés à la lettre : A(x) = 500e^(0,06x), x en mois. Combien après 10 mois ? Quel est le taux mensuel ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "exposant",
+                "intitule": "L’exposant d’abord",
+                "raisonnement": "0,06 × 10 = 0,6.",
+                "invite": "Que vaut k × x ?"
+              },
+              {
+                "id": "valeur",
+                "intitule": "L’exponentielle, puis a",
+                "raisonnement": "e^0,6 ≈ 1,8221, puis 500 × 1,8221 = 911,05 : environ 911 abonnés.",
+                "invite": "Quelle touche utiliser ?"
+              },
+              {
+                "id": "taux",
+                "intitule": "Le taux d’évolution",
+                "raisonnement": "e^0,06 ≈ 1,0618, donc + 6,18 % par mois.",
+                "invite": "Par combien multiplie-t-on chaque mois ?"
+              },
+              {
+                "id": "derivee",
+                "intitule": "La dérivée",
+                "raisonnement": "500 × 0,06 = 30, donc A′(x) = 30e^(0,06x), positive : A monte.",
+                "invite": "Que devient 0,06 quand on dérive ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle", "fonction-derivee"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur l’étape 3 : le taux est 6,18 %, et non 6 %.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A3-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 2 — Les inscrits du jeu en ligne",
+        "duree": 11,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 2 — Les inscrits du jeu en ligne",
+          "consigne": "Inscrits : N(x) = 400e^(0,08x), x en mois depuis le lancement. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-dix-mois",
+                  "enonce": "Combien d’inscrits après 10 mois ? Arrondir à l’unité.",
+                  "unite": "inscrits",
+                  "metadonnees": {
+                    "concepts": ["fonction-exponentielle", "fonction-derivee"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 11,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-taux",
+                  "enonce": "De quel pourcentage augmentent-ils chaque mois ? Arrondir au centième.",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["fonction-exponentielle", "fonction-derivee"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 11,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-derivee",
+                  "enonce": "Quelle est la dérivée de N ?",
+                  "options": [
+                    {
+                      "id": "400e-0-08x-747045b0",
+                      "libelle": "400e^(0,08x)"
+                    },
+                    {
+                      "id": "32e-0-08x-d33481f9",
+                      "libelle": "32e^(0,08x)"
+                    },
+                    {
+                      "id": "5-000e-0-08x-2fc678c3",
+                      "libelle": "5 000e^(0,08x)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Faire taper l’exposant entre parenthèses sur la calculatrice.\n• Papier : exercice 2 du livret.\n• Revenir à la mission : Théo additionne les pourcentages. Chaque hausse porte sur un nombre plus grand.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a3-dix-mois",
+            "bonneReponse": "890",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "exponentielle-lue-comme-produit",
+                "libelle": "Calculer e^(kx) comme e × k × x : k × x est un exposant, il se calcule avant d’appliquer l’exponentielle."
+              },
+              {
+                "id": "k-confondu-avec-taux",
+                "libelle": "Confondre k et le taux d’évolution par unité, en prenant k pour le taux ou le taux pour k : le coefficient est e^k, le taux e^k − 1 et k = ln(1 + taux)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a3-taux",
+            "bonneReponse": "8,33",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "k-confondu-avec-taux",
+                "libelle": "Confondre k et le taux d’évolution par unité, en prenant k pour le taux ou le taux pour k : le coefficient est e^k, le taux e^k − 1 et k = ln(1 + taux)."
+              },
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a3-derivee",
+            "bonneReponse": "32e^(0,08x)",
+            "optionId": "32e-0-08x-d33481f9",
+            "confusions": [
+              {
+                "id": "derivee-de-l-exponentielle-sans-k",
+                "libelle": "Dériver e^(kx) sans multiplier par k, ou comme une puissance de x : (e^(kx))′ = k e^(kx) et (a e^(kx))′ = a k e^(kx)."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a3-dix-mois",
+            "enonce": "Combien d’inscrits après 10 mois ? Arrondir à l’unité.",
+            "options": null
+          },
+          {
+            "id": "b1-11-a3-taux",
+            "enonce": "De quel pourcentage augmentent-ils chaque mois ? Arrondir au centième.",
+            "options": null
+          },
+          {
+            "id": "b1-11-a3-derivee",
+            "enonce": "Quelle est la dérivée de N ?",
+            "options": [
+              {
+                "id": "400e-0-08x-747045b0",
+                "libelle": "400e^(0,08x)"
+              },
+              {
+                "id": "32e-0-08x-d33481f9",
+                "libelle": "32e^(0,08x)"
+              },
+              {
+                "id": "5-000e-0-08x-2fc678c3",
+                "libelle": "5 000e^(0,08x)"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-11-a3-dix-mois",
+            "texte": "0,08 × 10 = 0,8, puis e^0,8 ≈ 2,2255 et 400 × 2,2255 = 890,2."
+          },
+          {
+            "reference": "b1-11-a3-taux",
+            "texte": "e^0,08 ≈ 1,0833, soit + 8,33 % par mois."
+          },
+          {
+            "reference": "b1-11-a3-derivee",
+            "texte": "400 × 0,08 = 32. L’exponentielle ne change pas."
+          }
+        ]
+      },
+      {
+        "id": "B1-11-A3-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : la machine perd de la valeur",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : la machine perd de la valeur",
+          "consigne": "Une machine vaut V(x) = 12 000e^(−0,25x) euros, x années après l’achat. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-neuf-valeur",
+                  "enonce": "Combien vaut-elle après 3 ans ? Arrondir à l’euro.",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["fonction-exponentielle", "fonction-derivee"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-neuf-perte",
+                  "enonce": "Quel pourcentage de sa valeur perd-elle chaque année ? Nombre positif, arrondi au centième.",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["fonction-exponentielle", "fonction-derivee"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a3-neuf-derivee",
+                  "enonce": "Quelle est la dérivée de V ?",
+                  "options": [
+                    {
+                      "id": "moins-3-000e-moins-0-25x-9be8cf2e",
+                      "libelle": "−3 000e^(−0,25x)"
+                    },
+                    {
+                      "id": "12-000e-moins-0-25x-df53a0d0",
+                      "libelle": "12 000e^(−0,25x)"
+                    },
+                    {
+                      "id": "3-000e-moins-0-25x-0c16e5b3",
+                      "libelle": "3 000e^(−0,25x)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Ici k est négatif : la quantité baisse.\n• Papier : cas neuf 2 du livret.\n• Transition : « Et quand y aura-t-il 1 000 inscrits ? »",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a3-neuf-valeur",
+            "bonneReponse": "5 668",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "signe-de-k-ignore",
+                "libelle": "Ignorer le signe de k dans un modèle a e^(kx) : le croire toujours croissant, ou oublier le moins de k dans un calcul, alors qu’il décroît quand k est négatif, en restant positif."
+              },
+              {
+                "id": "exponentielle-lue-comme-produit",
+                "libelle": "Calculer e^(kx) comme e × k × x : k × x est un exposant, il se calcule avant d’appliquer l’exponentielle."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a3-neuf-perte",
+            "bonneReponse": "22,12",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "k-confondu-avec-taux",
+                "libelle": "Confondre k et le taux d’évolution par unité, en prenant k pour le taux ou le taux pour k : le coefficient est e^k, le taux e^k − 1 et k = ln(1 + taux)."
+              },
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a3-neuf-derivee",
+            "bonneReponse": "−3 000e^(−0,25x)",
+            "optionId": "moins-3-000e-moins-0-25x-9be8cf2e",
+            "confusions": [
+              {
+                "id": "derivee-de-l-exponentielle-sans-k",
+                "libelle": "Dériver e^(kx) sans multiplier par k, ou comme une puissance de x : (e^(kx))′ = k e^(kx) et (a e^(kx))′ = a k e^(kx)."
+              },
+              {
+                "id": "signe-de-k-ignore",
+                "libelle": "Ignorer le signe de k dans un modèle a e^(kx) : le croire toujours croissant, ou oublier le moins de k dans un calcul, alors qu’il décroît quand k est négatif, en restant positif."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a3-neuf-valeur",
+            "enonce": "Combien vaut-elle après 3 ans ? Arrondir à l’euro.",
+            "options": null
+          },
+          {
+            "id": "b1-11-a3-neuf-perte",
+            "enonce": "Quel pourcentage de sa valeur perd-elle chaque année ? Nombre positif, arrondi au centième.",
+            "options": null
+          },
+          {
+            "id": "b1-11-a3-neuf-derivee",
+            "enonce": "Quelle est la dérivée de V ?",
+            "options": [
+              {
+                "id": "moins-3-000e-moins-0-25x-9be8cf2e",
+                "libelle": "−3 000e^(−0,25x)"
+              },
+              {
+                "id": "12-000e-moins-0-25x-df53a0d0",
+                "libelle": "12 000e^(−0,25x)"
+              },
+              {
+                "id": "3-000e-moins-0-25x-0c16e5b3",
+                "libelle": "3 000e^(−0,25x)"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-11-a3-neuf-valeur",
+            "texte": "−0,25 × 3 = −0,75, puis e^(−0,75) ≈ 0,47237 et 12 000 × 0,47237 = 5 668,44."
+          },
+          {
+            "reference": "b1-11-a3-neuf-perte",
+            "texte": "e^(−0,25) ≈ 0,7788, puis 100 − 77,88 = 22,12."
+          },
+          {
+            "reference": "b1-11-a3-neuf-derivee",
+            "texte": "12 000 × (−0,25) = −3 000."
+          }
+        ]
+      },
+      {
+        "id": "B1-11-A4-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : une nouvelle touche",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-11-a4-vote-inverse",
+            "enonce": "e² ≈ 7,39. Que donne la touche ln pour 7,39 ?",
+            "options": [
+              {
+                "id": "environ-2-80c3d784",
+                "libelle": "Environ 2"
+              },
+              {
+                "id": "environ-0-87-c5c4edbb",
+                "libelle": "Environ 0,87"
+              },
+              {
+                "id": "environ-2-72-72c5c0db",
+                "libelle": "Environ 2,72"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-11-a4-vote-inconnue",
+            "enonce": "On cherche x tel que eˣ = 50. Que calculer ?",
+            "options": [
+              {
+                "id": "x-log-50-dbbcaa8c",
+                "libelle": "x = log 50"
+              },
+              {
+                "id": "x-ln-50-c015e48a",
+                "libelle": "x = ln 50"
+              },
+              {
+                "id": "x-50-e-0a292bee",
+                "libelle": "x = 50 ÷ e"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• « Environ 2 » : ln fait le chemin inverse de eˣ.\n• « x = ln 50 » : vérifier en tapant e^(ln 50).",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a4-vote-inverse",
+            "bonneReponse": "Environ 2",
+            "optionId": "environ-2-80c3d784",
+            "confusions": [
+              {
+                "id": "log-decimal-au-lieu-de-ln",
+                "libelle": "Utiliser la touche log, le logarithme décimal, au lieu de ln, le logarithme népérien."
+              },
+              {
+                "id": "seuil-par-division",
+                "libelle": "Diviser la valeur visée par q ou par k au lieu d’appliquer ln : qⁿ ≥ s se résout par n × ln q ≥ ln s."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a4-vote-inconnue",
+            "bonneReponse": "x = ln 50",
+            "optionId": "x-ln-50-c015e48a",
+            "confusions": [
+              {
+                "id": "seuil-par-division",
+                "libelle": "Diviser la valeur visée par q ou par k au lieu d’appliquer ln : qⁿ ≥ s se résout par n × ln q ≥ ln s."
+              },
+              {
+                "id": "log-decimal-au-lieu-de-ln",
+                "libelle": "Utiliser la touche log, le logarithme décimal, au lieu de ln, le logarithme népérien."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a4-vote-inverse",
+            "enonce": "e² ≈ 7,39. Que donne la touche ln pour 7,39 ?",
+            "options": [
+              {
+                "id": "environ-2-80c3d784",
+                "libelle": "Environ 2"
+              },
+              {
+                "id": "environ-0-87-c5c4edbb",
+                "libelle": "Environ 0,87"
+              },
+              {
+                "id": "environ-2-72-72c5c0db",
+                "libelle": "Environ 2,72"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-a4-vote-inconnue",
+            "enonce": "On cherche x tel que eˣ = 50. Que calculer ?",
+            "options": [
+              {
+                "id": "x-log-50-dbbcaa8c",
+                "libelle": "x = log 50"
+              },
+              {
+                "id": "x-ln-50-c015e48a",
+                "libelle": "x = ln 50"
+              },
+              {
+                "id": "x-50-e-0a292bee",
+                "libelle": "x = 50 ÷ e"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A4-02-GRAPHE-LOGARITHME",
+        "type": "fp-story",
+        "titre": "Le logarithme redresse la courbe",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A4-02-GRAPHE-LOGARITHME",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A4-02-GRAPHE-LOGARITHME",
+              "renderer": "chart",
+              "props": {
+                "title": "Le logarithme redresse la courbe",
+                "caption": "y double à chaque pas : 10, 20, 40, 80 et 160. On trace ln y.",
+                "labels": ["x = 0", "x = 1", "x = 2", "x = 3", "x = 4"],
+                "series": [
+                  {
+                    "label": "ln y",
+                    "values": [2.3, 3, 3.69, 4.38, 5.08],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "y double à chaque pas, ln y monte toujours d’environ 0,69 : les points sont alignés.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Cinq points alignés qui montent, pour y = 10, 20, 40, 80 et 160. ln y vaut 2,30 ; 3 ; 3,69 ; 4,38 et 5,08."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["logarithme-neperien", "ajustement-exponentiel"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Question : « Pourquoi 0,69 ? » C’est ln 2.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A4-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : le logarithme",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A4-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A4-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Le logarithme",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "La touche ln",
+                    "text": "ln y est le nombre x tel que eˣ = y."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Trouver x dans l’exposant",
+                    "text": "On isole l’exponentielle, puis on applique ln. Pour « au moins », on arrondit au-dessus.",
+                    "formula": "ae^(kx) = s ; e^(kx) = s ÷ a ; x = ln(s ÷ a) ÷ k"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Changer de variable",
+                    "text": "On ajuste z, puis on revient à y. x est le rang. r proche de 1 ou −1 : points bien alignés.",
+                    "formula": "z = ln y ; z = ax + b ; y = e^z"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "logarithme-neperien",
+                "resolution-par-logarithme",
+                "ajustement-exponentiel"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• ln n’existe que pour un nombre positif.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A4-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : le club de Rennes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-11-a4-exemple-rennes",
+            "enonce": "Un club a P(x) = 300e^(0,05x) membres, x en mois. Au bout de combien de mois entiers en a-t-il au moins 600 ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "isoler",
+                "intitule": "Isoler l’exponentielle",
+                "raisonnement": "600 ÷ 300 = 2, donc e^(0,05x) ≥ 2.",
+                "invite": "Par quel nombre diviser ?"
+              },
+              {
+                "id": "logarithme",
+                "intitule": "Appliquer ln",
+                "raisonnement": "0,05x ≥ ln 2, soit environ 0,6931.",
+                "invite": "Comment faire descendre x de l’exposant ?"
+              },
+              {
+                "id": "diviser",
+                "intitule": "Diviser par k",
+                "raisonnement": "0,6931 ÷ 0,05 = 13,862 : x doit dépasser 13,86 environ.",
+                "invite": "Que reste-t-il à faire ?"
+              },
+              {
+                "id": "conclure",
+                "intitule": "Conclure",
+                "raisonnement": "13 mois : environ 575 membres. 14 mois : 604. Il faut 14 mois.",
+                "invite": "Quel est le premier mois entier qui convient ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["resolution-par-logarithme"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur l’étape 2 : « 0,05x ≥ 2 » oublie ln.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A4-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 3 — Le cap d’Angers et de Laval",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 3 — Le cap d’Angers et de Laval",
+          "consigne": "Angers : A(x) = 250e^(0,03x) joueurs, x en mois. Laval : z = ln y, y étant le nombre de joueurs, et z = 0,2x + 4,6. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-angers-x",
+                  "enonce": "Angers : résoudre A(x) = 1 000. Arrondir x au dixième.",
+                  "unite": "mois",
+                  "metadonnees": {
+                    "concepts": [
+                      "resolution-par-logarithme",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-angers-mois",
+                  "enonce": "Angers : au bout de combien de mois entiers a-t-on au moins 1 000 joueurs ?",
+                  "unite": "mois",
+                  "metadonnees": {
+                    "concepts": [
+                      "resolution-par-logarithme",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-laval",
+                  "enonce": "Laval : combien de joueurs pour x = 10 ? Arrondir à l’unité.",
+                  "unite": "joueurs",
+                  "metadonnees": {
+                    "concepts": [
+                      "resolution-par-logarithme",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Exiger la ligne « e^(kx) = … » avant la touche ln.\n• Papier : exercice 3 du livret.\n• Revenir à la mission : ln(2,5) ÷ 0,08 ≈ 11,5, donc 1 000 inscrits au bout de 12 mois.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a4-angers-x",
+            "bonneReponse": "46,2",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-par-division",
+                "libelle": "Diviser la valeur visée par q ou par k au lieu d’appliquer ln : qⁿ ≥ s se résout par n × ln q ≥ ln s."
+              },
+              {
+                "id": "log-decimal-au-lieu-de-ln",
+                "libelle": "Utiliser la touche log, le logarithme décimal, au lieu de ln, le logarithme népérien."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a4-angers-mois",
+            "bonneReponse": "47",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "seuil-par-division",
+                "libelle": "Diviser la valeur visée par q ou par k au lieu d’appliquer ln : qⁿ ≥ s se résout par n × ln q ≥ ln s."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a4-laval",
+            "bonneReponse": "735",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "ordonnee-non-exponentiee",
+                "libelle": "Prendre l’ordonnée à l’origine b de z = ax + b pour le coefficient du modèle : ce coefficient vaut e^b."
+              },
+              {
+                "id": "exponentielle-lue-comme-produit",
+                "libelle": "Calculer e^(kx) comme e × k × x : k × x est un exposant, il se calcule avant d’appliquer l’exponentielle."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a4-angers-x",
+            "enonce": "Angers : résoudre A(x) = 1 000. Arrondir x au dixième.",
+            "options": null
+          },
+          {
+            "id": "b1-11-a4-angers-mois",
+            "enonce": "Angers : au bout de combien de mois entiers a-t-on au moins 1 000 joueurs ?",
+            "options": null
+          },
+          {
+            "id": "b1-11-a4-laval",
+            "enonce": "Laval : combien de joueurs pour x = 10 ? Arrondir à l’unité.",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-11-a4-angers-x",
+            "texte": "1 000 ÷ 250 = 4, donc 0,03x = ln 4 ≈ 1,3863. Puis 1,3863 ÷ 0,03 = 46,21."
+          },
+          {
+            "reference": "b1-11-a4-angers-mois",
+            "texte": "46 mois ne suffisent pas, 47 suffisent."
+          },
+          {
+            "reference": "b1-11-a4-laval",
+            "texte": "0,2 × 10 + 4,6 = 6,6, puis y = e^6,6 ≈ 735,1."
+          }
+        ]
+      },
+      {
+        "id": "B1-11-A4-06-SUJET",
+        "type": "fp-story",
+        "titre": "Annale : les naissances du parc, Polynésie 2023 — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A4-06-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A4-06-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "Annale : les naissances du parc, Polynésie 2023",
+                "subtitle": "BTS Comptabilité et gestion, Polynésie, 15 mai 2023, exercice 2, partie B : énoncé officiel. Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours. Les deux tableaux du sujet sont réunis en un seul. Le nombre de naissances dans le parc animalier depuis 2017 est donné dans le tableau ci-dessous :",
+                "note": "Le coefficient de corrélation linéaire de cette série statistique (xᵢ ; yᵢ), arrondi à 0,001 près, est de 0,958. On effectue le changement de variable zᵢ = ln y.",
+                "columns": [
+                  {
+                    "key": "c1",
+                    "label": "Année"
+                  },
+                  {
+                    "key": "c2",
+                    "label": "2017"
+                  },
+                  {
+                    "key": "c3",
+                    "label": "2018"
+                  },
+                  {
+                    "key": "c4",
+                    "label": "2019"
+                  },
+                  {
+                    "key": "c5",
+                    "label": "2020"
+                  },
+                  {
+                    "key": "c6",
+                    "label": "2021"
+                  }
+                ],
+                "rows": [
+                  {
+                    "c1": "Rang de l’année, xᵢ",
+                    "c2": "0",
+                    "c3": "1",
+                    "c4": "2",
+                    "c5": "3",
+                    "c6": "4"
+                  },
+                  {
+                    "c1": "Nombre de naissances, yᵢ",
+                    "c2": "530",
+                    "c3": "645",
+                    "c4": "905",
+                    "c5": "1 100",
+                    "c6": "1 695"
+                  },
+                  {
+                    "c1": "zᵢ = ln yᵢ",
+                    "c2": "6,273",
+                    "c3": "…",
+                    "c4": "6,808",
+                    "c5": "7,003",
+                    "c6": "…"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "logarithme-neperien",
+                "correlation",
+                "ajustement-exponentiel"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Conditions d’examen : seul, en silence, calculatrice permise.\n• Questions 2 et 3 : menu statistique, rangs en x, z en y.\n• Des naissances se comptent : on arrondit à l’unité.\n• Papier : l’annale, avec le tableau à compléter.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A4-07-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Annale : les naissances du parc, Polynésie 2023 — le changement de variable",
+        "duree": 7,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : les naissances du parc, Polynésie 2023 — le changement de variable",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-z-2018",
+                  "enonce": "1. « Calculer les valeurs de zᵢ, qui permettent de compléter le tableau ci-dessus pour les années 2018 et 2021. Arrondir les résultats à 0,001 près. » Saisir la valeur de 2018.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-z-2021",
+                  "enonce": "Même question 1. : saisir la valeur de 2021.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-correlation",
+                  "enonce": "2. a. « Déterminer le coefficient de corrélation linéaire, arrondi à 0,001 près, de la série statistique (xᵢ ; zᵢ). »",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-serie",
+                  "enonce": "2. b. « Comparer les coefficients de corrélation linéaire des séries (xᵢ ; yᵢ) et (xᵢ ; zᵢ) et préciser pour quelle série un ajustement affine est-il le plus pertinent. »",
+                  "options": [
+                    {
+                      "id": "les-deux-series-autant-3ef0a4b6",
+                      "libelle": "Les deux séries autant"
+                    },
+                    {
+                      "id": "la-serie-x-y-6b702f99",
+                      "libelle": "La série (xᵢ ; yᵢ)"
+                    },
+                    {
+                      "id": "la-serie-x-z-142591d1",
+                      "libelle": "La série (xᵢ ; zᵢ)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-11-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a4-annale-z-2018",
+            "bonneReponse": "6,469",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "log-decimal-au-lieu-de-ln",
+                "libelle": "Utiliser la touche log, le logarithme décimal, au lieu de ln, le logarithme népérien."
+              },
+              {
+                "id": "seuil-par-division",
+                "libelle": "Diviser la valeur visée par q ou par k au lieu d’appliquer ln : qⁿ ≥ s se résout par n × ln q ≥ ln s."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a4-annale-z-2021",
+            "bonneReponse": "7,435",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "log-decimal-au-lieu-de-ln",
+                "libelle": "Utiliser la touche log, le logarithme décimal, au lieu de ln, le logarithme népérien."
+              },
+              {
+                "id": "seuil-par-division",
+                "libelle": "Diviser la valeur visée par q ou par k au lieu d’appliquer ln : qⁿ ≥ s se résout par n × ln q ≥ ln s."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a4-annale-correlation",
+            "bonneReponse": "0,991",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "correlation-lue-comme-pente",
+                "libelle": "Lire le coefficient de corrélation comme la pente de la droite d’ajustement."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a4-annale-serie",
+            "bonneReponse": "La série (xᵢ ; zᵢ)",
+            "optionId": "la-serie-x-z-142591d1",
+            "confusions": [
+              {
+                "id": "correlation-lue-comme-pente",
+                "libelle": "Lire le coefficient de corrélation comme la pente de la droite d’ajustement."
+              },
+              {
+                "id": "correlation-jugee-au-signe",
+                "libelle": "Juger la qualité d’un ajustement au signe du coefficient de corrélation au lieu de sa proximité avec 1 ou −1."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a4-annale-z-2018",
+            "enonce": "1. « Calculer les valeurs de zᵢ, qui permettent de compléter le tableau ci-dessus pour les années 2018 et 2021. Arrondir les résultats à 0,001 près. » Saisir la valeur de 2018.",
+            "options": null
+          },
+          {
+            "id": "b1-11-a4-annale-z-2021",
+            "enonce": "Même question 1. : saisir la valeur de 2021.",
+            "options": null
+          },
+          {
+            "id": "b1-11-a4-annale-correlation",
+            "enonce": "2. a. « Déterminer le coefficient de corrélation linéaire, arrondi à 0,001 près, de la série statistique (xᵢ ; zᵢ). »",
+            "options": null
+          },
+          {
+            "id": "b1-11-a4-annale-serie",
+            "enonce": "2. b. « Comparer les coefficients de corrélation linéaire des séries (xᵢ ; yᵢ) et (xᵢ ; zᵢ) et préciser pour quelle série un ajustement affine est-il le plus pertinent. »",
+            "options": [
+              {
+                "id": "les-deux-series-autant-3ef0a4b6",
+                "libelle": "Les deux séries autant"
+              },
+              {
+                "id": "la-serie-x-y-6b702f99",
+                "libelle": "La série (xᵢ ; yᵢ)"
+              },
+              {
+                "id": "la-serie-x-z-142591d1",
+                "libelle": "La série (xᵢ ; zᵢ)"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-11-a4-annale-z-2018",
+            "texte": "ln 645 ≈ 6,469, avec la touche ln."
+          },
+          {
+            "reference": "b1-11-a4-annale-z-2021",
+            "texte": "ln 1 695 ≈ 7,435."
+          },
+          {
+            "reference": "b1-11-a4-annale-correlation",
+            "texte": "r ≈ 0,991, avec les rangs en x et les z en y."
+          },
+          {
+            "reference": "b1-11-a4-annale-serie",
+            "texte": "0,991 est plus proche de 1 que 0,958 : points mieux alignés."
+          }
+        ]
+      },
+      {
+        "id": "B1-11-A4-08-PARTIE-2",
+        "type": "questionnaire",
+        "titre": "Annale : les naissances du parc, Polynésie 2023 — la droite et la prévision",
+        "duree": 7,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : les naissances du parc, Polynésie 2023 — la droite et la prévision",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-a",
+                  "enonce": "3. « Déterminer l’équation de la droite de régression de z en x, par la méthode des moindres carrés, sous la forme z = ax + b, où les coefficients a et b seront arrondis à 0,001 près. » Saisir a.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-b",
+                  "enonce": "Même question 3. : saisir b.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-rang",
+                  "enonce": "Question ajoutée par le cours, pour préparer la 4. : quelle valeur de x correspond à l’année 2023 ?",
+                  "options": [
+                    {
+                      "id": "x-5-b203e586",
+                      "libelle": "x = 5"
+                    },
+                    {
+                      "id": "x-2023-d8490411",
+                      "libelle": "x = 2023"
+                    },
+                    {
+                      "id": "x-6-72d777bf",
+                      "libelle": "x = 6"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-11-a4-annale-naissances",
+                  "enonce": "4. « On décide d’approcher ce nuage de points par la droite d’équation : z = 0,29x + 6,23. Calculer le nombre de naissances envisageables en 2023 selon ce modèle d’évolution. » Arrondir à l’unité.",
+                  "unite": "naissances",
+                  "metadonnees": {
+                    "concepts": [
+                      "logarithme-neperien",
+                      "correlation",
+                      "ajustement-exponentiel"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-11-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Revenir à l’écran « le changement de variable », question 2. b. : 0,991 est plus proche de 1 que 0,958.\n• Demander si la prévision est sûre : 2023 est deux ans après la dernière donnée.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-a4-annale-a",
+            "bonneReponse": "0,286",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a4-annale-b",
+            "bonneReponse": "6,226",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a4-annale-rang",
+            "bonneReponse": "x = 6",
+            "optionId": "x-6-72d777bf",
+            "confusions": [
+              {
+                "id": "rang-pris-pour-annee",
+                "libelle": "Remplacer x par l’année, ou par l’écart à l’année de départ, au lieu de son rang dans l’équation de la droite."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-a4-annale-naissances",
+            "bonneReponse": "2 893",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "ordonnee-non-exponentiee",
+                "libelle": "Prendre l’ordonnée à l’origine b de z = ax + b pour le coefficient du modèle : ce coefficient vaut e^b."
+              },
+              {
+                "id": "rang-pris-pour-annee",
+                "libelle": "Remplacer x par l’année, ou par l’écart à l’année de départ, au lieu de son rang dans l’équation de la droite."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-a4-annale-a",
+            "enonce": "3. « Déterminer l’équation de la droite de régression de z en x, par la méthode des moindres carrés, sous la forme z = ax + b, où les coefficients a et b seront arrondis à 0,001 près. » Saisir a.",
+            "options": null
+          },
+          {
+            "id": "b1-11-a4-annale-b",
+            "enonce": "Même question 3. : saisir b.",
+            "options": null
+          },
+          {
+            "id": "b1-11-a4-annale-rang",
+            "enonce": "Question ajoutée par le cours, pour préparer la 4. : quelle valeur de x correspond à l’année 2023 ?",
+            "options": [
+              {
+                "id": "x-5-b203e586",
+                "libelle": "x = 5"
+              },
+              {
+                "id": "x-2023-d8490411",
+                "libelle": "x = 2023"
+              },
+              {
+                "id": "x-6-72d777bf",
+                "libelle": "x = 6"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-a4-annale-naissances",
+            "enonce": "4. « On décide d’approcher ce nuage de points par la droite d’équation : z = 0,29x + 6,23. Calculer le nombre de naissances envisageables en 2023 selon ce modèle d’évolution. » Arrondir à l’unité.",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-11-a4-annale-a",
+            "texte": "a ≈ 0,2858, soit 0,286."
+          },
+          {
+            "reference": "b1-11-a4-annale-b",
+            "texte": "La calculatrice donne b ≈ 6,226."
+          },
+          {
+            "reference": "b1-11-a4-annale-rang",
+            "texte": "2017 a le rang 0 : 2023 − 2017 = 6."
+          },
+          {
+            "reference": "b1-11-a4-annale-naissances",
+            "texte": "0,29 × 6 + 6,23 = 7,97, puis y = e^7,97 ≈ 2 892,9, soit 2 893 naissances."
+          }
+        ]
+      },
+      {
+        "id": "B1-11-A5-01-RAPPEL",
+        "type": "fp-spaced",
+        "titre": "Rappel : de mémoire, sans vos notes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "rappel": {
+            "id": "b1-11-a5-rappel",
+            "intitule": "Rappel : de mémoire, sans vos notes",
+            "metadonnees": {
+              "concepts": [
+                "fonction-derivee",
+                "variations-d-une-fonction",
+                "fonction-exponentielle",
+                "logarithme-neperien",
+                "resolution-par-logarithme",
+                "ajustement-exponentiel",
+                "correlation"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        },
+        "notes": "• « 12x + 5 » : 6x² donne 12x, 5x donne 5, et 9 disparaît.\n• « En x = 8,5 » : −4x + 34 = 0, donc x = 34 ÷ 4.\n• « 6e^(0,2x) » : 30 × 0,2 = 6.\n• « 0,1x = ln 8 » : 400 ÷ 50 = 8, puis ln.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-11-r-derivee",
+            "bonneReponse": "12x + 5",
+            "optionId": "12x-plus-5-d35a329c",
+            "confusions": [
+              {
+                "id": "exposant-non-descendu",
+                "libelle": "Dériver k × xⁿ sans faire descendre l’exposant devant : (3x²)′ écrit 3x ou 3x² au lieu de 6x, (x³)′ écrit x² au lieu de 3x²."
+              },
+              {
+                "id": "constante-non-annulee",
+                "libelle": "Garder le nombre seul en dérivant : la dérivée d’une constante vaut 0, sa courbe est plate."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-sens",
+            "bonneReponse": "Elle descend",
+            "optionId": "elle-descend-bcfb7bbf",
+            "confusions": [
+              {
+                "id": "signe-de-f-pour-variations",
+                "libelle": "Lire le sens de variation de f dans le signe de f au lieu du signe de f′ : une fonction positive peut décroître."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-sommet",
+            "bonneReponse": "En x = 8,5",
+            "optionId": "en-x-8-5-358059e9",
+            "confusions": [
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-pente",
+            "bonneReponse": "−7",
+            "optionId": "moins-7-c807f136",
+            "confusions": [
+              {
+                "id": "valeur-et-pente-confondues",
+                "libelle": "Confondre f(a), la valeur de la fonction en a, et f′(a), la pente de sa courbe en a : on calcule l’une quand on demande l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-depart",
+            "bonneReponse": "230",
+            "optionId": "230-a0eaec5a",
+            "confusions": [
+              {
+                "id": "exponentielle-lue-comme-produit",
+                "libelle": "Calculer e^(kx) comme e × k × x : k × x est un exposant, il se calcule avant d’appliquer l’exponentielle."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-signe-de-k",
+            "bonneReponse": "Elle baisse sans atteindre 0",
+            "optionId": "elle-baisse-sans-atteindre-0-74c860b1",
+            "confusions": [
+              {
+                "id": "signe-de-k-ignore",
+                "libelle": "Ignorer le signe de k dans un modèle a e^(kx) : le croire toujours croissant, ou oublier le moins de k dans un calcul, alors qu’il décroît quand k est négatif, en restant positif."
+              },
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-taux",
+            "bonneReponse": "Environ 5,13 %",
+            "optionId": "environ-5-13-pct-91781502",
+            "confusions": [
+              {
+                "id": "k-confondu-avec-taux",
+                "libelle": "Confondre k et le taux d’évolution par unité, en prenant k pour le taux ou le taux pour k : le coefficient est e^k, le taux e^k − 1 et k = ln(1 + taux)."
+              },
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-derivee-exp",
+            "bonneReponse": "6e^(0,2x)",
+            "optionId": "6e-0-2x-0fa497dd",
+            "confusions": [
+              {
+                "id": "derivee-de-l-exponentielle-sans-k",
+                "libelle": "Dériver e^(kx) sans multiplier par k, ou comme une puissance de x : (e^(kx))′ = k e^(kx) et (a e^(kx))′ = a k e^(kx)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-ln",
+            "bonneReponse": "ln 12",
+            "optionId": "ln-12-603195e9",
+            "confusions": [
+              {
+                "id": "seuil-par-division",
+                "libelle": "Diviser la valeur visée par q ou par k au lieu d’appliquer ln : qⁿ ≥ s se résout par n × ln q ≥ ln s."
+              },
+              {
+                "id": "log-decimal-au-lieu-de-ln",
+                "libelle": "Utiliser la touche log, le logarithme décimal, au lieu de ln, le logarithme népérien."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-isoler",
+            "bonneReponse": "0,1x = ln 8",
+            "optionId": "0-1x-ln-8-be6e9eeb",
+            "confusions": [
+              {
+                "id": "seuil-par-division",
+                "libelle": "Diviser la valeur visée par q ou par k au lieu d’appliquer ln : qⁿ ≥ s se résout par n × ln q ≥ ln s."
+              },
+              {
+                "id": "log-decimal-au-lieu-de-ln",
+                "libelle": "Utiliser la touche log, le logarithme décimal, au lieu de ln, le logarithme népérien."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-seuil",
+            "bonneReponse": "8 mois",
+            "optionId": "8-mois-805d1625",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-11-r-retour",
+            "bonneReponse": "e^3,4",
+            "optionId": "e-3-4-15bc7324",
+            "confusions": [
+              {
+                "id": "ordonnee-non-exponentiee",
+                "libelle": "Prendre l’ordonnée à l’origine b de z = ax + b pour le coefficient du modèle : ce coefficient vaut e^b."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-11-r-derivee",
+            "enonce": "Quelle est la dérivée de f(x) = 6x² + 5x + 9 ?",
+            "options": [
+              {
+                "id": "12x-plus-5-d35a329c",
+                "libelle": "12x + 5"
+              },
+              {
+                "id": "6x-plus-5-3aa99d21",
+                "libelle": "6x + 5"
+              },
+              {
+                "id": "12x-plus-14-a7508217",
+                "libelle": "12x + 14"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-sens",
+            "enonce": "f′(x) est négative quand x va de 2 à 9. Que fait f ?",
+            "options": [
+              {
+                "id": "elle-est-negative-b9b90326",
+                "libelle": "Elle est négative"
+              },
+              {
+                "id": "elle-descend-bcfb7bbf",
+                "libelle": "Elle descend"
+              },
+              {
+                "id": "elle-monte-c97824cd",
+                "libelle": "Elle monte"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-sommet",
+            "enonce": "f est une colline et f′(x) = −4x + 34. Où est son sommet ?",
+            "options": [
+              {
+                "id": "en-x-8-5-358059e9",
+                "libelle": "En x = 8,5"
+              },
+              {
+                "id": "en-x-0-06708c13",
+                "libelle": "En x = 0"
+              },
+              {
+                "id": "en-x-34-9019f614",
+                "libelle": "En x = 34"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-pente",
+            "enonce": "f(3) = 20 et f′(3) = −7. Quelle est la pente en x = 3 ?",
+            "options": [
+              {
+                "id": "moins-7-c807f136",
+                "libelle": "−7"
+              },
+              {
+                "id": "20-f5ca38f7",
+                "libelle": "20"
+              },
+              {
+                "id": "3-4e074085",
+                "libelle": "3"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-depart",
+            "enonce": "f(x) = 230e^(0,1x). Que vaut f(0) ?",
+            "options": [
+              {
+                "id": "230-a0eaec5a",
+                "libelle": "230"
+              },
+              {
+                "id": "0-5feceb66",
+                "libelle": "0"
+              },
+              {
+                "id": "23-535fa30d",
+                "libelle": "23"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-signe-de-k",
+            "enonce": "g(x) = 70e^(−0,3x). Quand x augmente, que fait g(x) ?",
+            "options": [
+              {
+                "id": "elle-finit-par-etre-negative-feaa8744",
+                "libelle": "Elle finit par être négative"
+              },
+              {
+                "id": "elle-baisse-sans-atteindre-0-74c860b1",
+                "libelle": "Elle baisse sans atteindre 0"
+              },
+              {
+                "id": "elle-augmente-791f787f",
+                "libelle": "Elle augmente"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-taux",
+            "enonce": "Chaque année, on multiplie par e^0,05, soit environ 1,0513. Quel est le taux annuel ?",
+            "options": [
+              {
+                "id": "environ-5-13-pct-91781502",
+                "libelle": "Environ 5,13 %"
+              },
+              {
+                "id": "5-pct-cdb0a2d2",
+                "libelle": "5 %"
+              },
+              {
+                "id": "environ-105-13-pct-71105340",
+                "libelle": "Environ 105,13 %"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-derivee-exp",
+            "enonce": "Quelle est la dérivée de 30e^(0,2x) ?",
+            "options": [
+              {
+                "id": "6e-0-2x-0fa497dd",
+                "libelle": "6e^(0,2x)"
+              },
+              {
+                "id": "30e-0-2x-4fbff0c7",
+                "libelle": "30e^(0,2x)"
+              },
+              {
+                "id": "150e-0-2x-e8bd9f3f",
+                "libelle": "150e^(0,2x)"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-ln",
+            "enonce": "eˣ = 12. Que vaut x ?",
+            "options": [
+              {
+                "id": "12-e-33c0c833",
+                "libelle": "12 ÷ e"
+              },
+              {
+                "id": "log-12-5f880e81",
+                "libelle": "log 12"
+              },
+              {
+                "id": "ln-12-603195e9",
+                "libelle": "ln 12"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-isoler",
+            "enonce": "50e^(0,1x) = 400. Quelle égalité est juste ?",
+            "options": [
+              {
+                "id": "0-1x-ln-8-be6e9eeb",
+                "libelle": "0,1x = ln 8"
+              },
+              {
+                "id": "0-1x-8-ba3d8182",
+                "libelle": "0,1x = 8"
+              },
+              {
+                "id": "0-1x-log-8-5612fcba",
+                "libelle": "0,1x = log 8"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-seuil",
+            "enonce": "x ≥ 7,2 mois. Au bout de combien de mois entiers le seuil est-il atteint ?",
+            "options": [
+              {
+                "id": "7-2-mois-3c020ae5",
+                "libelle": "7,2 mois"
+              },
+              {
+                "id": "8-mois-805d1625",
+                "libelle": "8 mois"
+              },
+              {
+                "id": "7-mois-310de556",
+                "libelle": "7 mois"
+              }
+            ]
+          },
+          {
+            "id": "b1-11-r-retour",
+            "enonce": "z = ln y. On trouve z = 3,4. Que vaut y ?",
+            "options": [
+              {
+                "id": "ln-3-4-5847ad5a",
+                "libelle": "ln 3,4"
+              },
+              {
+                "id": "3-4-5cc3ec01",
+                "libelle": "3,4"
+              },
+              {
+                "id": "e-3-4-15bc7324",
+                "libelle": "e^3,4"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-11-A5-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : suivre une croissance",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A5-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A5-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : suivre une croissance",
+                "items": [
+                  {
+                    "title": "La dérivée",
+                    "description": "Que dit f′(x) ? Comment la calculer ?",
+                    "back": "f′(x) est la pente de la courbe en x. (ax² + bx + c)′ = 2ax + b."
+                  },
+                  {
+                    "title": "Monter ou descendre",
+                    "description": "Quel signe regarder ?",
+                    "back": "f′ positive : f monte. f′ négative : f descend."
+                  },
+                  {
+                    "title": "Le sommet",
+                    "description": "Comment le trouver ?",
+                    "back": "On résout f′(x) = 0, et f′ change de signe."
+                  },
+                  {
+                    "title": "L’exponentielle",
+                    "description": "Que veulent dire a et k ?",
+                    "back": "f(x) = ae^(kx). a : la valeur pour x = 0. Quand x augmente de 1, on multiplie par e^k."
+                  },
+                  {
+                    "title": "Son sens",
+                    "description": "Monte-t-elle ou descend-elle ?",
+                    "back": "Avec a > 0. k positif : f monte. k négatif : f descend, sans atteindre 0. (ae^(kx))′ = ake^(kx)."
+                  },
+                  {
+                    "title": "Le logarithme",
+                    "description": "À quoi sert la touche ln ?",
+                    "back": "ln y est le nombre x tel que eˣ = y."
+                  },
+                  {
+                    "title": "Trouver x",
+                    "description": "Comment résoudre ae^(kx) = s ?",
+                    "back": "ae^(kx) = s ; e^(kx) = s ÷ a ; x = ln(s ÷ a) ÷ k"
+                  },
+                  {
+                    "title": "Changer de variable",
+                    "description": "Les points ne sont pas alignés. Que faire ?",
+                    "back": "z = ln y ; z = ax + b ; y = e^z"
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "fonction-derivee",
+                "variations-d-une-fonction",
+                "fonction-exponentielle",
+                "logarithme-neperien",
+                "resolution-par-logarithme",
+                "ajustement-exponentiel",
+                "correlation"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        },
+        "notes": "",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      }
+    ]
+  },
+  "catalogue": {
+    "id": "b1-11-suivre-une-croissance",
+    "titre": "Suivre une croissance",
+    "niveau": "B1",
+    "duree": 117,
+    "concepts": [
+      "fonction-derivee",
+      "variations-d-une-fonction",
+      "fonction-exponentielle",
+      "logarithme-neperien",
+      "resolution-par-logarithme",
+      "ajustement-exponentiel",
+      "correlation"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-11-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Suivre une croissance",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Suivre une croissance",
+                "subtitle": "Combien dans dix mois ? Et quand passera-t-on la barre ?",
+                "bgImage": "/assets/cours/gravures/v1/napier-logarithmes-1614.jpg",
+                "bgImageAlt": "Page de titre du livre de John Napier sur les logarithmes, 1614"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle", "logarithme-neperien"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A1-02-MISSION",
+        "type": "ecran-verrouille",
+        "titre": "Votre mission : le jeu en ligne décolle",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-01-QUESTION",
+        "type": "ecran-verrouille",
+        "titre": "Vote : la pente d’une courbe",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-02-COURBE-PENTE",
+        "type": "fp-story",
+        "titre": "La pente change le long de la courbe",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A2-02-COURBE-PENTE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A2-02-COURBE-PENTE",
+              "renderer": "courbe",
+              "props": {
+                "title": "La pente change le long de la courbe",
+                "figure": {
+                  "formula": "f(x) = −x² + 8x",
+                  "xLabel": "x",
+                  "yLabel": "f(x)",
+                  "xRange": [0, 8],
+                  "yRange": [0, 18],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.4,
+                      "y": 3.04
+                    },
+                    {
+                      "x": 0.8,
+                      "y": 5.76
+                    },
+                    {
+                      "x": 1.2,
+                      "y": 8.16
+                    },
+                    {
+                      "x": 1.6,
+                      "y": 10.24
+                    },
+                    {
+                      "x": 2,
+                      "y": 12
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 13.44
+                    },
+                    {
+                      "x": 2.8,
+                      "y": 14.56
+                    },
+                    {
+                      "x": 3.2,
+                      "y": 15.36
+                    },
+                    {
+                      "x": 3.6,
+                      "y": 15.84
+                    },
+                    {
+                      "x": 4,
+                      "y": 16
+                    },
+                    {
+                      "x": 4.4,
+                      "y": 15.84
+                    },
+                    {
+                      "x": 4.8,
+                      "y": 15.36
+                    },
+                    {
+                      "x": 5.2,
+                      "y": 14.56
+                    },
+                    {
+                      "x": 5.6,
+                      "y": 13.44
+                    },
+                    {
+                      "x": 6,
+                      "y": 12
+                    },
+                    {
+                      "x": 6.4,
+                      "y": 10.24
+                    },
+                    {
+                      "x": 6.8,
+                      "y": 8.16
+                    },
+                    {
+                      "x": 7.2,
+                      "y": 5.76
+                    },
+                    {
+                      "x": 7.6,
+                      "y": 3.04
+                    },
+                    {
+                      "x": 8,
+                      "y": 0
+                    }
+                  ],
+                  "description": "Courbe de f(x) = −x² + 8x : elle part de 0, monte jusqu’à 16 en x = 4, puis redescend à 0 en x = 8."
+                },
+                "steps": [
+                  {
+                    "title": "La courbe monte",
+                    "text": "En x = 1, la règle monte de 6 quand x avance de 1 : pente positive.",
+                    "tangent": {
+                      "x": 1,
+                      "y": 7,
+                      "slope": 6,
+                      "label": "pente 6"
+                    }
+                  },
+                  {
+                    "title": "Tout en haut",
+                    "text": "En x = 4, la règle est à plat : pente 0.",
+                    "tangent": {
+                      "x": 4,
+                      "y": 16,
+                      "slope": 0,
+                      "label": "pente 0"
+                    }
+                  },
+                  {
+                    "title": "La courbe descend",
+                    "text": "En x = 7, la règle descend de 6 : pente −6.",
+                    "tangent": {
+                      "x": 7,
+                      "y": 7,
+                      "slope": -6,
+                      "label": "pente −6"
+                    }
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-derivee", "variations-d-une-fonction"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la dérivée",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A2-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A2-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La dérivée",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "La pente, par le calcul",
+                    "text": "f′(x) est la pente de la courbe en x.",
+                    "formula": "(ax² + bx + c)′ = 2ax + b"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Monter ou descendre",
+                    "text": "f′ positive : f monte. f′ négative : f descend."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Trouver un sommet",
+                    "text": "On résout f′(x) = 0, et f′ change de signe."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-derivee", "variations-d-une-fonction"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-04-EXEMPLE",
+        "type": "ecran-verrouille",
+        "titre": "Exemple guidé : le salon de Tours",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-05-EXERCICE",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 1 — Les joueurs de l’après-midi",
+        "duree": 10,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A2-06-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "Cas neuf : le coût d’une carte",
+        "duree": 8,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-01-QUESTION",
+        "type": "ecran-verrouille",
+        "titre": "Vote : doubler, encore et encore",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-02-GRAPHE-EXPONENTIELLE",
+        "type": "fp-story",
+        "titre": "De plus en plus vite",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A3-02-GRAPHE-EXPONENTIELLE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A3-02-GRAPHE-EXPONENTIELLE",
+              "renderer": "chart",
+              "props": {
+                "title": "De plus en plus vite",
+                "caption": "f(x) = 10e^(0,5x), de x = 0 à x = 5",
+                "labels": [
+                  "x = 0",
+                  "x = 1",
+                  "x = 2",
+                  "x = 3",
+                  "x = 4",
+                  "x = 5"
+                ],
+                "series": [
+                  {
+                    "label": "f(x)",
+                    "values": [10, 16.49, 27.18, 44.82, 73.89, 121.82],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "On part de 10, puis on multiplie par environ 1,65 à chaque pas.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Six points qui montent de plus en plus vite, de x = 0 à x = 5 : 10 ; 16,49 ; 27,18 ; 44,82 ; 73,89 et 121,82."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la fonction exponentielle",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A3-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A3-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La fonction exponentielle",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Deux nombres, a et k",
+                    "text": "a : la valeur pour x = 0. Quand x augmente de 1, on multiplie par e^k : le taux d’évolution est e^k − 1.",
+                    "formula": "f(x) = ae^(kx)"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Calculer",
+                    "text": "k × x, puis l’exponentielle, puis × a."
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Son sens",
+                    "text": "Avec a > 0. k positif : f monte. k négatif : f descend, sans atteindre 0.",
+                    "formula": "(ae^(kx))′ = ake^(kx)"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-exponentielle", "fonction-derivee"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-04-EXEMPLE",
+        "type": "ecran-verrouille",
+        "titre": "Exemple guidé : la lettre du Mans",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-05-EXERCICE",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 2 — Les inscrits du jeu en ligne",
+        "duree": 11,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A3-06-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "Cas neuf : la machine perd de la valeur",
+        "duree": 8,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-01-QUESTION",
+        "type": "ecran-verrouille",
+        "titre": "Vote : une nouvelle touche",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-02-GRAPHE-LOGARITHME",
+        "type": "fp-story",
+        "titre": "Le logarithme redresse la courbe",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A4-02-GRAPHE-LOGARITHME",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A4-02-GRAPHE-LOGARITHME",
+              "renderer": "chart",
+              "props": {
+                "title": "Le logarithme redresse la courbe",
+                "caption": "y double à chaque pas : 10, 20, 40, 80 et 160. On trace ln y.",
+                "labels": ["x = 0", "x = 1", "x = 2", "x = 3", "x = 4"],
+                "series": [
+                  {
+                    "label": "ln y",
+                    "values": [2.3, 3, 3.69, 4.38, 5.08],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "y double à chaque pas, ln y monte toujours d’environ 0,69 : les points sont alignés.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Cinq points alignés qui montent, pour y = 10, 20, 40, 80 et 160. ln y vaut 2,30 ; 3 ; 3,69 ; 4,38 et 5,08."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["logarithme-neperien", "ajustement-exponentiel"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : le logarithme",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A4-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A4-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Le logarithme",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "La touche ln",
+                    "text": "ln y est le nombre x tel que eˣ = y."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Trouver x dans l’exposant",
+                    "text": "On isole l’exponentielle, puis on applique ln. Pour « au moins », on arrondit au-dessus.",
+                    "formula": "ae^(kx) = s ; e^(kx) = s ÷ a ; x = ln(s ÷ a) ÷ k"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Changer de variable",
+                    "text": "On ajuste z, puis on revient à y. x est le rang. r proche de 1 ou −1 : points bien alignés.",
+                    "formula": "z = ln y ; z = ax + b ; y = e^z"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "logarithme-neperien",
+                "resolution-par-logarithme",
+                "ajustement-exponentiel"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-04-EXEMPLE",
+        "type": "ecran-verrouille",
+        "titre": "Exemple guidé : le club de Rennes",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-05-EXERCICE",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 3 — Le cap d’Angers et de Laval",
+        "duree": 8,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-06-SUJET",
+        "type": "ecran-verrouille",
+        "titre": "Annale : les naissances du parc, Polynésie 2023 — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-07-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "Annale : les naissances du parc, Polynésie 2023 — le changement de variable",
+        "duree": 7,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A4-08-PARTIE-2",
+        "type": "ecran-verrouille",
+        "titre": "Annale : les naissances du parc, Polynésie 2023 — la droite et la prévision",
+        "duree": 7,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A5-01-RAPPEL",
+        "type": "ecran-verrouille",
+        "titre": "Rappel : de mémoire, sans vos notes",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-11-A5-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : suivre une croissance",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-11-A5-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-11-A5-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : suivre une croissance",
+                "items": [
+                  {
+                    "title": "La dérivée",
+                    "description": "Que dit f′(x) ? Comment la calculer ?",
+                    "back": "f′(x) est la pente de la courbe en x. (ax² + bx + c)′ = 2ax + b."
+                  },
+                  {
+                    "title": "Monter ou descendre",
+                    "description": "Quel signe regarder ?",
+                    "back": "f′ positive : f monte. f′ négative : f descend."
+                  },
+                  {
+                    "title": "Le sommet",
+                    "description": "Comment le trouver ?",
+                    "back": "On résout f′(x) = 0, et f′ change de signe."
+                  },
+                  {
+                    "title": "L’exponentielle",
+                    "description": "Que veulent dire a et k ?",
+                    "back": "f(x) = ae^(kx). a : la valeur pour x = 0. Quand x augmente de 1, on multiplie par e^k."
+                  },
+                  {
+                    "title": "Son sens",
+                    "description": "Monte-t-elle ou descend-elle ?",
+                    "back": "Avec a > 0. k positif : f monte. k négatif : f descend, sans atteindre 0. (ae^(kx))′ = ake^(kx)."
+                  },
+                  {
+                    "title": "Le logarithme",
+                    "description": "À quoi sert la touche ln ?",
+                    "back": "ln y est le nombre x tel que eˣ = y."
+                  },
+                  {
+                    "title": "Trouver x",
+                    "description": "Comment résoudre ae^(kx) = s ?",
+                    "back": "ae^(kx) = s ; e^(kx) = s ÷ a ; x = ln(s ÷ a) ÷ k"
+                  },
+                  {
+                    "title": "Changer de variable",
+                    "description": "Les points ne sont pas alignés. Que faire ?",
+                    "back": "z = ln y ; z = ax + b ; y = e^z"
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "fonction-derivee",
+                "variations-d-une-fonction",
+                "fonction-exponentielle",
+                "logarithme-neperien",
+                "resolution-par-logarithme",
+                "ajustement-exponentiel",
+                "correlation"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      }
+    ]
+  }
+}

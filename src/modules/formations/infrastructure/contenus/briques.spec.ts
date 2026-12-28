@@ -1,9 +1,11 @@
 import {
   corrigeSurPlace,
   enPiege,
+  figureDeLaColline,
   pourComprendreDans,
   puces,
   pulsation,
+  vote,
 } from './briques';
 
 describe('enPiege', () => {
@@ -14,11 +16,42 @@ describe('enPiege', () => {
     });
   });
 
+  it('porte l’indice propre à ce piège quand il est écrit', () => {
+    expect(enPiege([12.5, 'base-inversee', 'Relisez la base.'])).toStrictEqual({
+      valeur: 12.5,
+      confusion: 'base-inversee',
+      indice: 'Relisez la base.',
+    });
+  });
+
   it('garde une valeur nulle ou négative telle quelle', () => {
     expect(enPiege([-0.5, 'base-inversee'])).toStrictEqual({
       valeur: -0.5,
       confusion: 'base-inversee',
     });
+  });
+});
+
+describe('vote', () => {
+  it('porte l’indice sur la seule option qui en a un', () => {
+    const { options } = vote(
+      'q',
+      'proportion',
+      false,
+      'Quelle part ?',
+      '20 %',
+      [
+        ['40 %', 'base-inversee', 'Relisez la base.'],
+        ['500 %', 'base-inversee'],
+      ],
+    );
+
+    expect(options.map(({ indice }) => indice)).toEqual([
+      undefined,
+      'Relisez la base.',
+      undefined,
+    ]);
+    expect(options[2]).not.toHaveProperty('indice');
   });
 });
 
@@ -129,5 +162,26 @@ describe('puces', () => {
   it('rend une note vide quand aucune ligne n’apporte rien', () => {
     expect(puces()).toBe('');
     expect(puces('', '')).toBe('');
+  });
+});
+
+describe('figureDeLaColline', () => {
+  it('trace f(x) = −x² + 10x de 0 à 10, un point tous les 0,4', () => {
+    const { formula, xRange, yRange, points } = figureDeLaColline(
+      10,
+      30,
+      'une colline',
+    );
+
+    expect(formula).toBe('f(x) = −x² + 10x');
+    expect([xRange, yRange]).toEqual([
+      [0, 10],
+      [0, 30],
+    ]);
+    expect(points).toHaveLength(26);
+    expect(points[0]).toEqual({ x: 0, y: 0 });
+    expect(points[1]).toEqual({ x: 0.4, y: 3.84 });
+    expect(points[13]).toEqual({ x: 5.2, y: 24.96 });
+    expect(points.at(-1)).toEqual({ x: 10, y: 0 });
   });
 });

@@ -206,12 +206,12 @@ const PHRASES_DES_QUESTIONS = [
   ['b1-05-a2-equivalence', 'A : la règle du contrôle.'],
   [
     'b1-05-a2-equivalence',
-    'B : « la livraison est offerte si et seulement si le client est abonné »',
+    'B : « livraison offerte si et seulement si abonné »',
   ],
-  ['b1-05-a2-equivalence', 'Ana n’est pas abonnée et sa livraison est offerte'],
-  ['b1-05-a3-contraire-livraison', 'contraire de « panier ≥ 60 € ou abonné »'],
+  ['b1-05-a2-equivalence', 'Ana n’est pas abonnée, sa livraison est offerte'],
+  ['b1-05-a3-contraire-livraison', 'clients paient leur livraison'],
   ['b1-05-a3-contraire-remise', 'contraire de « fidèle et panier ≥ 50 € »'],
-  ['b1-05-a3-predicat', 'p > 30. Quelle est sa négation'],
+  ['b1-05-a3-predicat', 'dépasse 30 € ». Quelle est sa négation'],
   ['b1-05-a3-non-et-tableur', '=NON(ET(D2="oui";E2>=3))'],
   ['b1-05-a4-negation-tous', '« tous les abonnés sont fidèles »'],
   [
@@ -220,12 +220,9 @@ const PHRASES_DES_QUESTIONS = [
   ],
   [
     'b1-05-a4-ordre',
-    'A : « pour chacun de ces clients, il existe une colonne, Fidèle ou Abonné, où il a “oui” »',
+    'A : « pour chaque client, il existe une colonne où il a “oui” »',
   ],
-  [
-    'b1-05-a4-ordre',
-    'B : « il existe une colonne, Fidèle ou Abonné, où tous ces clients ont “oui” »',
-  ],
+  ['b1-05-a4-ordre', 'B : « il existe une colonne où tous ont “oui” »'],
   ['b1-05-a4-ordre', 'panier d’au moins 60 €'],
   ['b1-05-a4-neuf-ordre', 'A : « à chaque soirée, il y a un animateur »'],
   [
@@ -246,16 +243,16 @@ const REGLES_DES_ECRANS = [
       'Livraison offerte si le panier atteint 60 € ou si le client est abonné au club.',
       '« Si un client est abonné au club, alors sa livraison est offerte. »',
       'Quel client contredit la règle du contrôle ?',
-      'Chloé est fidèle, panier de 50 €. Hugo est fidèle, panier de 49 €. Bilal n’est pas fidèle, panier de 85 €.',
-      'Farid est abonné, panier de 64 €. Paul n’est pas abonné, panier de 60 €. Emma n’est pas abonnée, panier de 45 €.',
+      'Chloé : fidèle, panier de 50 €. Hugo : fidèle, 49 €. Bilal : non fidèle, 85 €.',
+      'Farid : abonné, panier de 64 €. Paul : non abonné, 60 €. Emma : non abonnée, 45 €.',
     ],
   ],
   [
     'B1-05-A2-07-CAS-NEUF',
     [
-      'il faut avoir 16 ans ou plus et présenter un billet',
-      'Sofia a 16 ans et un billet. Karim a 17 ans et pas de billet. Jules a 15 ans et un billet.',
-      '12 joueurs sont membres du club, 9 sont mineurs, 4 sont les deux. Combien sont membres ou mineurs ?',
+      '16 ans ou plus, et un billet',
+      'Sofia : 16 ans, un billet. Karim : 17 ans, pas de billet. Jules : 15 ans, un billet.',
+      '12 joueurs sont membres, 9 sont mineurs, 4 sont les deux. Combien sont membres ou mineurs ?',
     ],
   ],
   [
@@ -483,7 +480,7 @@ describe('B105-1 · le cours se recalcule', () => {
     'B1-05-A3-03-KARTING',
     'B1-05-A4-02-VITRINE',
   ])('signale fictives les données du schéma %s', (screenId) => {
-    expect(texteDeLEcran(COURS_B1_05, screenId)).toContain('données fictives');
+    expect(texteDeLEcran(COURS_B1_05, screenId)).toContain('Données fictives');
   });
 
   it('recalcule chaque comptage et ses pièges depuis les fichiers montrés à l’écran', () => {

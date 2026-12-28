@@ -17,6 +17,7 @@ import {
 import {
   correctionProjetee,
   ecranParId,
+  questionCorrigee,
   rangDeLaQuestion,
   verdictRevele,
   type SeancePilotee,
@@ -25,7 +26,6 @@ import { SOUMISSIONS_MAX_PAR_PRODUCTION } from '../evaluation/ProductionSoumise'
 import { questionsDe } from '../structure/Cours';
 import { tirerEnDetail } from '../tirage/Tirage';
 import { bonneReponseDe } from './BonneReponse';
-import { questionCorrigee } from './CorrectionSurPlace';
 
 export interface CorrectionDuPoste {
   readonly calcul: string | null;
@@ -167,6 +167,7 @@ export function etatDeLaReponse(
   if (
     !verdictRevele(
       seance,
+      cours,
       questionDuBareme(seance.bareme, recue.questionId, cours),
     )
   ) {
@@ -181,14 +182,25 @@ export function etatDeLaReponse(
     : 'corrigee';
 }
 
-function indiceDe(
-  seance: SeanceNotee,
+function questionARelancer(
+  seance: Pick<SeanceNotee, 'bareme'>,
   cours: Cours,
-  recue: ReponseRecue,
-): string | null {
-  const { valeur, questionId, seed, misconception } = recue;
+  questionId: string,
+): QuestionDeBareme | null {
   const question = questionDuBareme(seance.bareme, questionId, cours);
-  if (question?.type !== 'vote' && question?.type !== 'numeric') {
+  return question?.type === 'vote' || question?.type === 'numeric'
+    ? question
+    : null;
+}
+
+function relanceDuPiege(
+  seance: Pick<SeanceNotee, 'bareme'>,
+  cours: Cours,
+  recue: Pick<ReponseRecue, 'valeur' | 'questionId' | 'seed'>,
+): string | null {
+  const { valeur, questionId, seed } = recue;
+  const question = questionARelancer(seance, cours, questionId);
+  if (question === null) {
     return null;
   }
   const pieges = solutionFor(seance.bareme, seed, questionId)?.pieges ?? [];
@@ -198,8 +210,38 @@ function indiceDe(
         matchesSolution(valeur, piege.valeur, question.tolerance),
       );
   const indices = new Map(Object.entries(tirerEnDetail(cours, seed).indices));
+  return indices.get(questionId)?.[rang] ?? null;
+}
+
+export function avecLaRelanceDuPiege<
+  V extends { readonly libelleConfusion: string | null },
+>(
+  seance: Pick<SeanceNotee, 'bareme'>,
+  cours: Cours,
+  recue: Pick<ReponseRecue, 'valeur' | 'questionId' | 'seed'>,
+  verdict: V,
+): V {
+  return verdict.libelleConfusion === null
+    ? verdict
+    : {
+        ...verdict,
+        libelleConfusion:
+          relanceDuPiege(seance, cours, recue) ?? verdict.libelleConfusion,
+      };
+}
+
+function indiceDe(
+  seance: SeanceNotee,
+  cours: Cours,
+  recue: ReponseRecue,
+): string | null {
+  const { questionId, misconception } = recue;
+  const question = questionARelancer(seance, cours, questionId);
+  if (question === null) {
+    return null;
+  }
   return (
-    indices.get(questionId)?.[rang] ??
+    relanceDuPiege(seance, cours, recue) ??
     (misconception === null ? null : phraseEtudiante(misconception)) ??
     PHRASE_COMMUNE
   );

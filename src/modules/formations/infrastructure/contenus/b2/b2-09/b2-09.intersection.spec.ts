@@ -6,7 +6,7 @@ const ECRAN = 'B2-09-A4-06-EXERCICE';
 
 const intersectionDeLEnonce = (): number => {
   const [, tous, sacsSurMobile] =
-    /sur (\d+) clients : .*? sur mobile \(M\), dont (\d+) achètent un sac/u.exec(
+    /Sur (\d+) clients : .*? sur mobile \(M\), dont (\d+) achètent un sac/u.exec(
       feuille.texteDeLEcran(COURS_B2_09, ECRAN),
     ) ?? [];
   return Number(sacsSurMobile) / Number(tous);

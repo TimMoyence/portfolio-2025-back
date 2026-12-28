@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "fafe515ef3a492dc131e6297bfe1f49d9f1a65995e3704c28a7398af695841a4",
+  "empreinte": "ef1c62e9b7b578b5a28852153020b6abc7e71b7e2fb3ea9d7c04357c87d17d7a",
   "sujet": {
     "id": "b1-03-tcd-serie-une-variable",
     "titre": "Traiter un fichier : TCD et série à une variable",
@@ -1947,7 +1947,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : TCD et série à une variable",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Tableau croisé dynamique",
@@ -5114,7 +5113,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : TCD et série à une variable",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Tableau croisé dynamique",
@@ -6147,7 +6145,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : TCD et série à une variable",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Tableau croisé dynamique",

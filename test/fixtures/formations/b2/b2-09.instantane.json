@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "46c9bec4896dd55d7bb3624ecf85cfa7723a278065c5419f69d0b7761a2e6f70",
+  "empreinte": "b1dd65203e3bd020cf33521d2f0bbe4f4145b88002eacca5362dd5a62baa54cb",
   "sujet": {
     "id": "b2-09-probabilites-conditionnelles",
     "titre": "Probabilités conditionnelles",
@@ -28,7 +28,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Probabilités conditionnelles : arbres, tableaux, indépendance",
-                "subtitle": "Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ? Le mode de paiement change-t-il le risque de retard ?",
+                "subtitle": "Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ?",
                 "bgImage": "/assets/cours/gravures/v1/bernoulli-ars-conjectandi-1713.jpg",
                 "bgImageAlt": "Page de titre de l’Ars Conjectandi de Jacques Bernoulli, publié à Bâle en 1713, l’un des premiers livres consacrés au calcul des probabilités"
               }
@@ -62,7 +62,7 @@
               "renderer": "table",
               "props": {
                 "title": "Le dossier des clients de l’atelier",
-                "subtitle": "Ce que sait Hélène Garnier avant de lire ses clients par groupes.",
+                "subtitle": "Les clients de l’atelier, par groupes.",
                 "note": "Données fictives Atelier Rivage, créées pour ce cours.",
                 "columns": [
                   {
@@ -77,15 +77,15 @@
                 "rows": [
                   {
                     "rubrique": "La boutique en ligne",
-                    "contenu": "Les sacs et les accessoires de l’atelier se vendent en ligne. Une partie des clients arrive par la lettre d’information, les autres par la recherche."
+                    "contenu": "Une partie des clients en ligne arrive par la lettre d’information, les autres par la recherche."
                   },
                   {
                     "rubrique": "Les deux ateliers",
-                    "contenu": "Les voiles sont cousues à La Rochelle et à Rochefort. Chaque atelier a sa propre part de voiles défectueuses."
+                    "contenu": "Les voiles sont cousues à La Rochelle et à Rochefort. Chaque atelier a sa part de défectueuses."
                   },
                   {
                     "rubrique": "Les paiements",
-                    "contenu": "Les clients paient en une fois ou en trois fois, sur mobile ou sur ordinateur. Quelques paiements arrivent en retard."
+                    "contenu": "Les clients paient en une ou trois fois. Quelques paiements arrivent en retard."
                   }
                 ]
               }
@@ -117,9 +117,9 @@
           "cas": {
             "id": "B2-09-A1-03-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Je voudrais mieux connaître nos clients : ceux de la lettre achètent-ils plus que les autres ? Quand une voile revient défectueuse, de quel atelier vient-elle le plus souvent ? Et le paiement en trois fois augmente-t-il les retards ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, la part des acheteurs parmi les clients de la lettre n’est pas la part des clients de la lettre parmi les acheteurs. »",
-            "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
-            "consequence": "Confondre les groupes fait viser le mauvais atelier ou la mauvaise lettre d’information.",
+            "situation": "Hélène Garnier : « Les clients de la lettre achètent-ils plus que les autres ? De quel atelier viennent les voiles défectueuses ? Le paiement en trois fois augmente-t-il les retards ? »",
+            "geste": "Sans calculatrice, répondez aux trois questions.",
+            "consequence": "Confondre les groupes fait viser le mauvais atelier.",
             "questionsLibres": [
               {
                 "id": "b2-09-a1-mission:lettre",
@@ -128,7 +128,7 @@
               },
               {
                 "id": "b2-09-a1-mission:atelier",
-                "question": "Un atelier qui coud peu de voiles peut-il fournir beaucoup des défectueuses ?",
+                "question": "Un atelier qui coud peu de voiles peut-il fournir beaucoup de défectueuses ?",
                 "placeholder": "Oui ou non, parce que…"
               },
               {
@@ -160,7 +160,7 @@
         "donnees": {
           "question": {
             "id": "b2-09-a1-vote-contraire",
-            "enonce": "Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?",
+            "enonce": "La probabilité de tirer une bille rouge vaut 0,15. Que vaut celle de ne pas en tirer une ?",
             "options": [
               {
                 "id": "0-15-18be01a4",
@@ -225,7 +225,7 @@
                   {
                     "kind": "property",
                     "title": "A et B, A ou B",
-                    "text": "A ∩ B : les deux arrivent. A ∪ B : au moins un arrive ; la partie commune ne se compte qu’une fois.",
+                    "text": "A ∩ B : les deux arrivent. A ∪ B : au moins un arrive.",
                     "formula": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
                   }
                 ]
@@ -254,7 +254,7 @@
         "donnees": {
           "question": {
             "id": "b2-09-a2-vote-groupe",
-            "enonce": "Sur 800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?",
+            "enonce": "800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?",
             "options": [
               {
                 "id": "0-25-d5646641",
@@ -312,7 +312,7 @@
                 "image": "/assets/cours/b2-09/v1/ruisseaux-qui-se-partagent.webp",
                 "imageAlt": "Une source en haut d’une colline. Son eau se partage en deux ruisseaux, l’un large, l’autre étroit ; chaque ruisseau se partage à nouveau en deux. En bas, quatre petits bassins recueillent l’eau, plus ou moins remplis.",
                 "paragraphs": [
-                  "En maths, on écrit : Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1."
+                  "En maths, on écrit : P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin. Les branches d’un même nœud somment à 1."
                 ]
               }
             },
@@ -345,7 +345,7 @@
               "renderer": "arbre",
               "props": {
                 "title": "Le paiement sur la boutique",
-                "subtitle": "Exemple de cours, données fictives.",
+                "subtitle": "Données fictives.",
                 "branches": [
                   {
                     "evenement": "M",
@@ -380,7 +380,7 @@
                     ]
                   }
                 ],
-                "reading": "M : le client paie sur mobile ; C : il paie par carte. Le chemin M puis C porte 0,35 × 0,8 = 0,28.",
+                "reading": "M : le client paie sur mobile ; C : par carte. Le chemin M puis C porte 0,35 × 0,8 = 0,28.",
                 "description": "Arbre pondéré à deux générations. De la racine partent M, 0,35, et M̄, 0,65. Sous M : C, 0,8, et C̄, 0,2. Sous M̄ : C, 0,65, et C̄, 0,35. Au bout des chemins, les produits : 0,28 ; 0,07 ; 0,4225 ; 0,2275."
               }
             },
@@ -417,7 +417,7 @@
                   {
                     "kind": "definition",
                     "title": "Sachant A",
-                    "text": "P_A(B) est la part des B parmi les A. A est la condition : P_A(B) n’est pas P_B(A).",
+                    "text": "La part des B parmi les A. A est la condition : P_A(B) n’est pas P_B(A).",
                     "formula": "P_A(B) = P(A ∩ B) ÷ P(A)\nP_A(B) = effectif de A ∩ B ÷ effectif de A"
                   },
                   {
@@ -452,7 +452,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-09-a2-exemple-envois",
-            "enonce": "45 % des colis partent en point relais (R). 90 % d’entre eux arrivent à l’heure (H) ; parmi les autres, 70 %. Construire l’arbre, puis calculer P(R ∩ H).",
+            "enonce": "45 % des colis partent en point relais (R). 90 % d’entre eux arrivent à l’heure (H) ; parmi les autres, 70 %. Calculer P(R ∩ H).",
             "etapes": [
               {
                 "id": "premiere-generation",
@@ -463,19 +463,19 @@
               {
                 "id": "seconde-generation",
                 "intitule": "La seconde génération",
-                "raisonnement": "« 90 % d’entre eux » est une part parmi les R : P_R(H) = 0,9 et P_R(H̄) = 0,1. Sous R̄ : 0,7 et 0,3.",
+                "raisonnement": "« 90 % d’entre eux » : P_R(H) = 0,9 et P_R(H̄) = 0,1. Sous R̄ : 0,7 et 0,3.",
                 "invite": "Quelles sont les quatre branches suivantes ?"
               },
               {
                 "id": "chemin",
                 "intitule": "Le chemin R puis H",
-                "raisonnement": "P(R ∩ H) = 0,45 × 0,9 = 0,405. 0,9 est P_R(H), sur la branche, pas P(R ∩ H).",
+                "raisonnement": "P(R ∩ H) = 0,45 × 0,9 = 0,405.",
                 "invite": "Que vaut P(R ∩ H) ?"
               },
               {
                 "id": "effectifs",
                 "intitule": "Le même calcul en effectifs",
-                "raisonnement": "Sur 2 000 colis : 900 en point relais, dont 810 à l’heure. P_R(H) = 810 ÷ 900 = 0,9 : on divise par la ligne R, pas par 2 000.",
+                "raisonnement": "P_R(H) = 810 ÷ 900 = 0,9 : on divise par la ligne R, pas par 2 000.",
                 "invite": "Sur 2 000 colis, 900 sont en point relais, dont 810 à l’heure. Comment retrouver P_R(H) ?"
               }
             ],
@@ -502,7 +502,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 1 — L’arbre des clients de la lettre",
-          "consigne": "40 % des clients de la boutique sont venus par la lettre d’information (L). Parmi eux, 55 % achètent (A) ; parmi les autres clients, 20 % achètent.",
+          "consigne": "40 % des clients sont venus par la lettre (L). Parmi eux, 55 % achètent (A) ; parmi les autres, 20 %.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -602,7 +602,7 @@
       {
         "id": "B2-09-A2-07-TABLEAU-CROISE",
         "type": "fp-table-build",
-        "titre": "Exercice 2 — Le tableau croisé des 1 000 commandes",
+        "titre": "Exercice 2 — Le tableau croisé",
         "duree": 9,
         "interactif": true,
         "donnees": {
@@ -610,9 +610,9 @@
             "id": "b2-09-a2-tableau-croise",
             "intitule": "Le tableau croisé des 1 000 commandes",
             "consignes": [
-              "Sur 1 000 commandes du mois, 300 sont venues de la lettre (L). 35 % des commandes venues de la lettre comportent un sac (B), contre 20 % des autres.",
-              "Pour chaque ligne, calculez le nombre de commandes avec un sac, puis sans sac.",
-              "Le total de chaque colonne se calcule tout seul : vérifiez que les totaux des deux colonnes saisies redonnent ensemble 1 000."
+              "Sur 1 000 commandes, 300 sont venues de la lettre (L). 35 % d’entre elles comportent un sac (B), contre 20 % des autres.",
+              "Pour chaque ligne, calculez les commandes avec un sac, puis sans sac.",
+              "Vérifiez que les totaux des deux colonnes redonnent ensemble 1 000."
             ],
             "echeances": 2,
             "intituleDesLignes": "Origine de la commande",
@@ -722,7 +722,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : les devis du salon nautique",
-          "consigne": "500 visiteurs du salon nautique : 200 ont déjà un bateau (B), dont 62 demandent un devis (D). Parmi les 300 autres, 99 demandent un devis.",
+          "consigne": "500 visiteurs d’un salon : 200 ont un bateau (B), dont 62 demandent un devis (D). Parmi les 300 autres, 99 demandent un devis.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -799,7 +799,7 @@
         "donnees": {
           "question": {
             "id": "b2-09-a3-vote-chemins",
-            "enonce": "Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Sur cet arbre, combien de chemins finissent par C ?",
+            "enonce": "Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Combien de chemins finissent par C ?",
             "options": [
               {
                 "id": "deux-32fa6861",
@@ -817,7 +817,7 @@
           },
           "questionJumelle": {
             "id": "b2-09-a3-vote-condition",
-            "enonce": "D : la voile est défectueuse ; F : elle vient de Rochefort. Une voile revient défectueuse. Quelle probabilité dit si elle vient de Rochefort ?",
+            "enonce": "D : la voile est défectueuse ; F : elle vient de Rochefort. Une voile est défectueuse. Quelle probabilité dit si elle vient de Rochefort ?",
             "options": [
               {
                 "id": "p-d-f-8713bcdd",
@@ -854,7 +854,7 @@
               "renderer": "arbre",
               "props": {
                 "title": "Les clients qui reviennent",
-                "subtitle": "Exemple de cours, données fictives.",
+                "subtitle": "Données fictives.",
                 "branches": [
                   {
                     "evenement": "R",
@@ -929,13 +929,13 @@
                   {
                     "kind": "property",
                     "title": "Les probabilités totales",
-                    "text": "A et Ā forment une partition : tout cas est dans l’un, et un seul. P(B) additionne tous les chemins qui finissent par B, chacun multiplié.",
+                    "text": "A et Ā forment une partition : tout cas est dans l’un, et un seul. On additionne tous les chemins qui finissent par B.",
                     "formula": "P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B)"
                   },
                   {
                     "kind": "property",
                     "title": "Remonter l’arbre",
-                    "text": "On sait que B est arrivé : on divise le chemin A puis B par P(B).",
+                    "text": "B est arrivé : on divise le chemin A puis B par P(B).",
                     "formula": "P_B(A) = P(A ∩ B) ÷ P(B)"
                   }
                 ]
@@ -967,12 +967,12 @@
         "donnees": {
           "exemple": {
             "id": "b2-09-a3-exemple-rouleaux",
-            "enonce": "75 % des rouleaux de toile viennent du fournisseur habituel (H), les autres d’un nouveau. 4 % des rouleaux habituels sont refusés (X), contre 14 % des nouveaux. Calculer P(X), puis P_X(H).",
+            "enonce": "75 % des rouleaux viennent du fournisseur habituel (H), les autres d’un nouveau. 4 % des rouleaux habituels sont refusés (X), contre 14 % des nouveaux. Calculer P(X), puis P_X(H).",
             "etapes": [
               {
                 "id": "partition",
                 "intitule": "La partition",
-                "raisonnement": "Un rouleau vient du fournisseur habituel ou non : H et H̄ forment une partition. P(H̄) = 1 − 0,75 = 0,25.",
+                "raisonnement": "H et H̄ forment une partition : P(H̄) = 1 − 0,75 = 0,25.",
                 "invite": "Quelle est la partition ?"
               },
               {
@@ -984,13 +984,13 @@
               {
                 "id": "somme",
                 "intitule": "La somme",
-                "raisonnement": "P(X) = 0,03 + 0,035 = 0,065. Ajouter 0,04 et 0,14 oublierait que les deux groupes n’ont pas la même taille.",
+                "raisonnement": "P(X) = 0,03 + 0,035 = 0,065.",
                 "invite": "Que vaut P(X) ?"
               },
               {
                 "id": "remonter",
                 "intitule": "Remonter l’arbre",
-                "raisonnement": "P_X(H) = 0,03 ÷ 0,065 ≈ 0,46. La branche, 0,04, est P_H(X) : l’autre sens.",
+                "raisonnement": "P_X(H) = 0,03 ÷ 0,065 ≈ 0,46.",
                 "invite": "Un rouleau est refusé. Quelle est la probabilité qu’il soit du fournisseur habituel ?"
               }
             ],
@@ -1020,7 +1020,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 3 — Les voiles défectueuses",
-          "consigne": "70 % des voiles sont cousues à La Rochelle (R), les autres à Rochefort (F). 4 % des voiles de La Rochelle sont défectueuses (D), contre 9 % de celles de Rochefort.",
+          "consigne": "70 % des voiles viennent de La Rochelle (R), les autres de Rochefort (F). 4 % des voiles de La Rochelle sont défectueuses (D), contre 9 % de celles de Rochefort.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1072,7 +1072,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-09-a3-remonter",
-                  "enonce": "Une voile est défectueuse. Quelle écriture donne la probabilité qu’elle vienne de Rochefort ?",
+                  "enonce": "Une voile est défectueuse. Quelle est la probabilité qu’elle vienne de Rochefort ?",
                   "options": [
                     {
                       "id": "p-f-p-f-d-7b1c263b",
@@ -1125,7 +1125,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : le paiement en trois fois",
-          "consigne": "30 % des paiements se font en trois fois (T). 16 % d’entre eux arrivent en retard (R), contre 5 % des paiements en une fois.",
+          "consigne": "30 % des paiements se font en trois fois (T). 16 % d’entre eux arrivent en retard (R), contre 5 % des autres.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1134,7 +1134,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-09-a3-neuf-retard",
-                  "enonce": "Combien vaut P(R), la probabilité qu’un paiement arrive en retard ? Arrondir au millième.",
+                  "enonce": "Combien vaut P(R) ? Arrondir au millième.",
                   "unite": null,
                   "metadonnees": {
                     "concepts": [
@@ -1154,7 +1154,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-09-a3-neuf-sens",
-                  "enonce": "Hélène demande : « Parmi les paiements en retard, la part de ceux en trois fois. » Quelle probabilité cherche-t-elle ?",
+                  "enonce": "« Parmi les paiements en retard, la part de ceux en trois fois. » Quelle probabilité ?",
                   "options": [
                     {
                       "id": "p-t-r-a71e2b32",
@@ -1208,7 +1208,7 @@
         "donnees": {
           "question": {
             "id": "b2-09-a4-vote-incompatibles",
-            "enonce": "Une voile ne peut pas être cousue à la fois à La Rochelle (R) et à Rochefort (F). R et F sont-ils indépendants ?",
+            "enonce": "Une voile est cousue à La Rochelle (R) ou à Rochefort (F), jamais aux deux. R et F sont-ils indépendants ?",
             "options": [
               {
                 "id": "non-7f62496b",
@@ -1299,7 +1299,7 @@
               "renderer": "arbre",
               "props": {
                 "title": "La lettre et la satisfaction",
-                "subtitle": "Exemple de cours, données fictives.",
+                "subtitle": "Données fictives.",
                 "branches": [
                   {
                     "evenement": "L",
@@ -1334,7 +1334,7 @@
                     ]
                   }
                 ],
-                "reading": "P_L(S) = P_L̄(S) = 0,65 : savoir que le client vient de la lettre ne change pas sa chance d’être satisfait.",
+                "reading": "P_L(S) = P_L̄(S) = 0,65 : venir de la lettre ne change pas la chance d’être satisfait.",
                 "description": "Arbre pondéré à deux générations. L, le client vient de la lettre : 0,28 ; L̄ : 0,72. Sous L : S, il est satisfait, 0,65, et S̄, 0,35. Sous L̄, les mêmes : S, 0,65, et S̄, 0,35. Produits : 0,182 ; 0,098 ; 0,468 ; 0,252."
               }
             },
@@ -1371,13 +1371,13 @@
                   {
                     "kind": "definition",
                     "title": "Indépendants",
-                    "text": "Savoir A ne change pas la chance de B. On calcule deux nombres, on les compare, on conclut.",
+                    "text": "Savoir A ne change pas la chance de B. On calcule deux nombres, on compare.",
                     "formula": "P(A ∩ B) = P(A) × P(B)\nou P_A(B) = P(B)"
                   },
                   {
                     "kind": "property",
                     "title": "Incompatibles",
-                    "text": "Ils n’arrivent jamais ensemble. Si leurs probabilités ne sont pas nulles, ils ne sont pas indépendants : savoir A rend B impossible.",
+                    "text": "Ils n’arrivent jamais ensemble. Si leurs probabilités ne sont pas nulles, ils ne sont pas indépendants.",
                     "formula": "P(A ∩ B) = 0"
                   }
                 ]
@@ -1406,7 +1406,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-09-a4-exemple-independance",
-            "enonce": "Un samedi, sur 240 clients, 84 viennent de la lettre (L), 120 achètent un sac (B) et 42 font les deux. L et B sont-ils indépendants ? Le justifier de deux façons.",
+            "enonce": "Sur 240 clients, 84 viennent de la lettre (L), 120 achètent un sac (B) et 42 font les deux. L et B sont-ils indépendants ? Le justifier de deux façons.",
             "etapes": [
               {
                 "id": "probabilites",
@@ -1417,13 +1417,13 @@
               {
                 "id": "produit",
                 "intitule": "Le produit et l’intersection",
-                "raisonnement": "0,35 × 0,5 = 0,175 et P(L ∩ B) = 42 ÷ 240 = 0,175. Égaux : L et B sont indépendants.",
+                "raisonnement": "0,35 × 0,5 = 0,175 et P(L ∩ B) = 42 ÷ 240 = 0,175 : indépendants.",
                 "invite": "P(L ∩ B) est-elle égale à P(L) × P(B) ?"
               },
               {
                 "id": "conditionnelle",
                 "intitule": "Par la probabilité conditionnelle",
-                "raisonnement": "P_L(B) = 42 ÷ 84 = 0,5 : c’est P(B). Savoir L ne change pas la chance de B.",
+                "raisonnement": "P_L(B) = 42 ÷ 84 = 0,5 : c’est P(B).",
                 "invite": "P_L(B) est-elle égale à P(B) ?"
               }
             ],
@@ -1450,7 +1450,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 4 — Lettre, mobile et sac",
-          "consigne": "Un autre mois, sur 500 clients : 150 viennent de la lettre (L), 100 achètent un sac (B), 30 font les deux. 225 sont sur mobile (M), dont 60 achètent un sac.",
+          "consigne": "Sur 500 clients : 150 viennent de la lettre (L), 100 achètent un sac (B), 30 font les deux. 225 sont sur mobile (M), dont 60 achètent un sac.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1532,7 +1532,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : le contrôle des coutures",
-          "consigne": "Sur 2 000 coutures contrôlées, 160 sont à reprendre (E). 600 sont faites sur la machine neuve (N), dont 48 à reprendre. 800 sont en toile épaisse (K), dont 88 à reprendre.",
+          "consigne": "Sur 2 000 coutures, 160 sont à reprendre (E). 600 viennent de la machine neuve (N), dont 48 à reprendre. 800 sont en toile épaisse (K), dont 88 à reprendre.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1650,47 +1650,46 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : probabilités conditionnelles",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Contraire et réunion",
                     "description": "Que valent P(Ā) et P(A ∪ B) ?",
-                    "back": "P(Ā) = 1 − P(A). P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : la part commune ne se compte qu’une fois."
+                    "back": "P(Ā) = 1 − P(A)\nP(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
                   },
                   {
                     "title": "Arbre pondéré",
                     "description": "Que porte une branche ?",
-                    "back": "La première génération porte P(A) ; la seconde porte P_A(B). Les branches d’un même nœud somment à 1."
+                    "back": "D’abord P(A), puis P_A(B). Les branches d’un même nœud somment à 1."
                   },
                   {
                     "title": "Un chemin",
                     "description": "Que vaut P(A ∩ B) ?",
-                    "back": "P(A) × P_A(B) : on multiplie le long du chemin. On n’additionne jamais le long d’un chemin."
+                    "back": "P(A) × P_A(B) : on multiplie le long du chemin."
                   },
                   {
                     "title": "Tableau croisé",
                     "description": "Comment lire P_A(B) ?",
-                    "back": "Effectif de A ∩ B ÷ effectif de A : on divise par le total de la condition, ligne ou colonne, pas par le total général."
+                    "back": "Effectif de A ∩ B ÷ effectif de A, pas le total général."
                   },
                   {
                     "title": "Sachant",
                     "description": "Laquelle est la condition ?",
-                    "back": "Dans P_A(B), A est la condition : « parmi les A, la part des B ». P_A(B) et P_B(A) sont deux nombres différents."
+                    "back": "A est la condition : « parmi les A, la part des B ». P_A(B) n’est pas P_B(A)."
                   },
                   {
                     "title": "Probabilités totales",
                     "description": "Comment obtenir P(B) ?",
-                    "back": "Sur une partition A, Ā : P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B). On somme tous les chemins qui mènent à B."
+                    "back": "P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B) : tous les chemins qui mènent à B."
                   },
                   {
                     "title": "Remonter l’arbre",
                     "description": "Comment obtenir P_B(A) ?",
-                    "back": "P_B(A) = P(A ∩ B) ÷ P(B) : le chemin, divisé par la probabilité totale de B."
+                    "back": "P_B(A) = P(A ∩ B) ÷ P(B)"
                   },
                   {
                     "title": "Indépendance",
                     "description": "Comment la justifier ?",
-                    "back": "A et B sont indépendants si P(A ∩ B) = P(A) × P(B), ou si P_A(B) = P(B). Indépendants n’est pas incompatibles."
+                    "back": "P(A ∩ B) = P(A) × P(B), ou P_A(B) = P(B). Indépendants n’est pas incompatibles."
                   }
                 ],
                 "imprimable": true
@@ -1744,7 +1743,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Probabilités conditionnelles : arbres, tableaux, indépendance",
-                "subtitle": "Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ? Le mode de paiement change-t-il le risque de retard ?",
+                "subtitle": "Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ?",
                 "bgImage": "/assets/cours/gravures/v1/bernoulli-ars-conjectandi-1713.jpg",
                 "bgImageAlt": "Page de titre de l’Ars Conjectandi de Jacques Bernoulli, publié à Bâle en 1713, l’un des premiers livres consacrés au calcul des probabilités"
               }
@@ -1762,7 +1761,7 @@
           "rang": 1,
           "total": 5
         },
-        "notes": "• Annoncer le chemin de chaque notion : on essaie, on comprend, on refait sur un cas neuf.\n• Annoncer les deux pauses de 15 minutes, après l’acte 2 et après l’acte 3.",
+        "notes": "• Deux pauses de 15 minutes : après les actes 2 et 3.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -1785,7 +1784,7 @@
               "renderer": "table",
               "props": {
                 "title": "Le dossier des clients de l’atelier",
-                "subtitle": "Ce que sait Hélène Garnier avant de lire ses clients par groupes.",
+                "subtitle": "Les clients de l’atelier, par groupes.",
                 "note": "Données fictives Atelier Rivage, créées pour ce cours.",
                 "columns": [
                   {
@@ -1800,15 +1799,15 @@
                 "rows": [
                   {
                     "rubrique": "La boutique en ligne",
-                    "contenu": "Les sacs et les accessoires de l’atelier se vendent en ligne. Une partie des clients arrive par la lettre d’information, les autres par la recherche."
+                    "contenu": "Une partie des clients en ligne arrive par la lettre d’information, les autres par la recherche."
                   },
                   {
                     "rubrique": "Les deux ateliers",
-                    "contenu": "Les voiles sont cousues à La Rochelle et à Rochefort. Chaque atelier a sa propre part de voiles défectueuses."
+                    "contenu": "Les voiles sont cousues à La Rochelle et à Rochefort. Chaque atelier a sa part de défectueuses."
                   },
                   {
                     "rubrique": "Les paiements",
-                    "contenu": "Les clients paient en une fois ou en trois fois, sur mobile ou sur ordinateur. Quelques paiements arrivent en retard."
+                    "contenu": "Les clients paient en une ou trois fois. Quelques paiements arrivent en retard."
                   }
                 ]
               }
@@ -1847,9 +1846,9 @@
           "cas": {
             "id": "B2-09-A1-03-MISSION",
             "metier": "Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)",
-            "situation": "Lundi, 9 h. Hélène Garnier écrit : « Je voudrais mieux connaître nos clients : ceux de la lettre achètent-ils plus que les autres ? Quand une voile revient défectueuse, de quel atelier vient-elle le plus souvent ? Et le paiement en trois fois augmente-t-il les retards ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, la part des acheteurs parmi les clients de la lettre n’est pas la part des clients de la lettre parmi les acheteurs. »",
-            "geste": "Sans calculatrice, répondez aux trois questions à partir du dossier.",
-            "consequence": "Confondre les groupes fait viser le mauvais atelier ou la mauvaise lettre d’information.",
+            "situation": "Hélène Garnier : « Les clients de la lettre achètent-ils plus que les autres ? De quel atelier viennent les voiles défectueuses ? Le paiement en trois fois augmente-t-il les retards ? »",
+            "geste": "Sans calculatrice, répondez aux trois questions.",
+            "consequence": "Confondre les groupes fait viser le mauvais atelier.",
             "questionsLibres": [
               {
                 "id": "b2-09-a1-mission:lettre",
@@ -1858,7 +1857,7 @@
               },
               {
                 "id": "b2-09-a1-mission:atelier",
-                "question": "Un atelier qui coud peu de voiles peut-il fournir beaucoup des défectueuses ?",
+                "question": "Un atelier qui coud peu de voiles peut-il fournir beaucoup de défectueuses ?",
                 "placeholder": "Oui ou non, parce que…"
               },
               {
@@ -1880,7 +1879,7 @@
           "rang": 1,
           "total": 5
         },
-        "notes": "• Lecture à voix haute du courriel (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Question 1 : faire dire que « parmi les clients de la lettre » restreint le groupe qu’on regarde.\n• Question 3 : laisser ouvert ; c’est l’acte 4.\n• Papier : trois lignes d’écriture dans le livret.",
+        "notes": "• 1 min de lecture, 3 min d’écriture, 1 min de mise en commun.\n• Question 1 : « parmi les clients de la lettre » restreint le groupe.\n• Question 3 : laisser ouvert ; c’est l’acte 4.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -1897,7 +1896,7 @@
         "donnees": {
           "question": {
             "id": "b2-09-a1-vote-contraire",
-            "enonce": "Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?",
+            "enonce": "La probabilité de tirer une bille rouge vaut 0,15. Que vaut celle de ne pas en tirer une ?",
             "options": [
               {
                 "id": "0-15-18be01a4",
@@ -1936,7 +1935,7 @@
           "rang": 1,
           "total": 5
         },
-        "notes": "• Avant la révélation, faire dire ce que vaut la probabilité de l’univers : 1.\n• Correction de « 0,85 » : 1 − 0,15.\n• Correction de « 0,75 » : 0,5 + 0,4 − 0,15.",
+        "notes": "• Rappeler que la probabilité de l’univers vaut 1.\n• Correction de « 0,85 » : 1 − 0,15.\n• « 0,75 » : 0,5 + 0,4 − 0,15.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -1966,7 +1965,7 @@
         "questions": [
           {
             "id": "b2-09-a1-vote-contraire",
-            "enonce": "Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?",
+            "enonce": "La probabilité de tirer une bille rouge vaut 0,15. Que vaut celle de ne pas en tirer une ?",
             "options": [
               {
                 "id": "0-15-18be01a4",
@@ -2029,7 +2028,7 @@
                   {
                     "kind": "property",
                     "title": "A et B, A ou B",
-                    "text": "A ∩ B : les deux arrivent. A ∪ B : au moins un arrive ; la partie commune ne se compte qu’une fois.",
+                    "text": "A ∩ B : les deux arrivent. A ∪ B : au moins un arrive.",
                     "formula": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
                   }
                 ]
@@ -2065,7 +2064,7 @@
         "donnees": {
           "question": {
             "id": "b2-09-a2-vote-groupe",
-            "enonce": "Sur 800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?",
+            "enonce": "800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?",
             "options": [
               {
                 "id": "0-25-d5646641",
@@ -2104,7 +2103,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Correction de « 0,25 » : 40 ÷ 160.\n• Correction de « Par le nombre d’acheteurs » : la condition est l’achat.",
+        "notes": "• Correction de « 0,25 » : 40 ÷ 160.\n• « Par le nombre d’acheteurs » : la condition est l’achat.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2142,7 +2141,7 @@
         "questions": [
           {
             "id": "b2-09-a2-vote-groupe",
-            "enonce": "Sur 800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?",
+            "enonce": "800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?",
             "options": [
               {
                 "id": "0-25-d5646641",
@@ -2198,7 +2197,7 @@
                 "image": "/assets/cours/b2-09/v1/ruisseaux-qui-se-partagent.webp",
                 "imageAlt": "Une source en haut d’une colline. Son eau se partage en deux ruisseaux, l’un large, l’autre étroit ; chaque ruisseau se partage à nouveau en deux. En bas, quatre petits bassins recueillent l’eau, plus ou moins remplis.",
                 "paragraphs": [
-                  "En maths, on écrit : Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1."
+                  "En maths, on écrit : P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin. Les branches d’un même nœud somment à 1."
                 ]
               }
             },
@@ -2215,7 +2214,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Question : « Toute l’eau de la source arrive-t-elle dans les bassins ? » Oui : les quatre produits somment à 1.",
+        "notes": "• Question : « Toute l’eau arrive-t-elle dans les bassins ? » Oui : les quatre produits somment à 1.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2238,7 +2237,7 @@
               "renderer": "arbre",
               "props": {
                 "title": "Le paiement sur la boutique",
-                "subtitle": "Exemple de cours, données fictives.",
+                "subtitle": "Données fictives.",
                 "branches": [
                   {
                     "evenement": "M",
@@ -2273,7 +2272,7 @@
                     ]
                   }
                 ],
-                "reading": "M : le client paie sur mobile ; C : il paie par carte. Le chemin M puis C porte 0,35 × 0,8 = 0,28.",
+                "reading": "M : le client paie sur mobile ; C : par carte. Le chemin M puis C porte 0,35 × 0,8 = 0,28.",
                 "description": "Arbre pondéré à deux générations. De la racine partent M, 0,35, et M̄, 0,65. Sous M : C, 0,8, et C̄, 0,2. Sous M̄ : C, 0,65, et C̄, 0,35. Au bout des chemins, les produits : 0,28 ; 0,07 ; 0,4225 ; 0,2275."
               }
             },
@@ -2290,7 +2289,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Lire l’arbre de gauche à droite : la première génération, puis la seconde, puis les produits.\n• Faire vérifier que chaque nœud somme à 1, et que les quatre produits aussi.",
+        "notes": "• Lire l’arbre de gauche à droite.\n• Faire vérifier que chaque nœud somme à 1, et les quatre produits aussi.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2317,7 +2316,7 @@
                   {
                     "kind": "definition",
                     "title": "Sachant A",
-                    "text": "P_A(B) est la part des B parmi les A. A est la condition : P_A(B) n’est pas P_B(A).",
+                    "text": "La part des B parmi les A. A est la condition : P_A(B) n’est pas P_B(A).",
                     "formula": "P_A(B) = P(A ∩ B) ÷ P(A)\nP_A(B) = effectif de A ∩ B ÷ effectif de A"
                   },
                   {
@@ -2342,7 +2341,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Faire lire P_A(B) à voix haute : « probabilité de B sachant A ».\n• Faire souligner la condition dans la phrase : « parmi… », « sachant… ».",
+        "notes": "• Lire P_A(B) à voix haute : « probabilité de B sachant A ».\n• Faire souligner la condition : « parmi… », « sachant… ».",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2359,7 +2358,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-09-a2-exemple-envois",
-            "enonce": "45 % des colis partent en point relais (R). 90 % d’entre eux arrivent à l’heure (H) ; parmi les autres, 70 %. Construire l’arbre, puis calculer P(R ∩ H).",
+            "enonce": "45 % des colis partent en point relais (R). 90 % d’entre eux arrivent à l’heure (H) ; parmi les autres, 70 %. Calculer P(R ∩ H).",
             "etapes": [
               {
                 "id": "premiere-generation",
@@ -2370,19 +2369,19 @@
               {
                 "id": "seconde-generation",
                 "intitule": "La seconde génération",
-                "raisonnement": "« 90 % d’entre eux » est une part parmi les R : P_R(H) = 0,9 et P_R(H̄) = 0,1. Sous R̄ : 0,7 et 0,3.",
+                "raisonnement": "« 90 % d’entre eux » : P_R(H) = 0,9 et P_R(H̄) = 0,1. Sous R̄ : 0,7 et 0,3.",
                 "invite": "Quelles sont les quatre branches suivantes ?"
               },
               {
                 "id": "chemin",
                 "intitule": "Le chemin R puis H",
-                "raisonnement": "P(R ∩ H) = 0,45 × 0,9 = 0,405. 0,9 est P_R(H), sur la branche, pas P(R ∩ H).",
+                "raisonnement": "P(R ∩ H) = 0,45 × 0,9 = 0,405.",
                 "invite": "Que vaut P(R ∩ H) ?"
               },
               {
                 "id": "effectifs",
                 "intitule": "Le même calcul en effectifs",
-                "raisonnement": "Sur 2 000 colis : 900 en point relais, dont 810 à l’heure. P_R(H) = 810 ÷ 900 = 0,9 : on divise par la ligne R, pas par 2 000.",
+                "raisonnement": "P_R(H) = 810 ÷ 900 = 0,9 : on divise par la ligne R, pas par 2 000.",
                 "invite": "Sur 2 000 colis, 900 sont en point relais, dont 810 à l’heure. Comment retrouver P_R(H) ?"
               }
             ],
@@ -2416,7 +2415,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 1 — L’arbre des clients de la lettre",
-          "consigne": "40 % des clients de la boutique sont venus par la lettre d’information (L). Parmi eux, 55 % achètent (A) ; parmi les autres clients, 20 % achètent.",
+          "consigne": "40 % des clients sont venus par la lettre (L). Parmi eux, 55 % achètent (A) ; parmi les autres, 20 %.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -2512,7 +2511,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Faire dessiner l’arbre sur papier, chaque nœud complété à 1, avant toute question.\n• Papier : exercice 1 du livret.",
+        "notes": "• Faire dessiner l’arbre avant toute question.\n• Papier : exercice 1 du livret.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -2626,26 +2625,26 @@
         "explications": [
           {
             "reference": "b2-09-a2-lecture",
-            "texte": "« Parmi eux, 55 % » est une part parmi les clients de la lettre : 0,55 est P_L(A), sur la branche de L vers A."
+            "texte": "« Parmi eux, 55 % » : 0,55 est P_L(A), sur la branche de L vers A."
           },
           {
             "reference": "b2-09-a2-intersection",
-            "texte": "P(L ∩ A) = P(L) × P_L(A) = 0,4 × 0,55 = 0,22. Additionner les deux branches ne suit pas un chemin ; répondre 0,55 confond P_L(A) et P(L ∩ A)."
+            "texte": "P(L ∩ A) = P(L) × P_L(A) = 0,4 × 0,55 = 0,22."
           },
           {
             "reference": "b2-09-a2-complement",
-            "texte": "Le nœud L̄ porte A, 0,2, et Ā : P_L̄(Ā) = 1 − 0,2 = 0,8. 0,45 complète le nœud L, pas celui-ci."
+            "texte": "Sous L̄ : P_L̄(Ā) = 1 − 0,2 = 0,8."
           },
           {
             "reference": "b2-09-a2-chemin",
-            "texte": "P(L̄) = 1 − 0,4 = 0,6, puis P(L̄ ∩ Ā) = 0,6 × 0,8 = 0,48. Additionner donne 1,4, plus que 1."
+            "texte": "P(L̄) = 1 − 0,4 = 0,6, puis P(L̄ ∩ Ā) = 0,6 × 0,8 = 0,48."
           }
         ]
       },
       {
         "id": "B2-09-A2-07-TABLEAU-CROISE",
         "type": "fp-table-build",
-        "titre": "Exercice 2 — Le tableau croisé des 1 000 commandes",
+        "titre": "Exercice 2 — Le tableau croisé",
         "duree": 9,
         "interactif": true,
         "donnees": {
@@ -2653,9 +2652,9 @@
             "id": "b2-09-a2-tableau-croise",
             "intitule": "Le tableau croisé des 1 000 commandes",
             "consignes": [
-              "Sur 1 000 commandes du mois, 300 sont venues de la lettre (L). 35 % des commandes venues de la lettre comportent un sac (B), contre 20 % des autres.",
-              "Pour chaque ligne, calculez le nombre de commandes avec un sac, puis sans sac.",
-              "Le total de chaque colonne se calcule tout seul : vérifiez que les totaux des deux colonnes saisies redonnent ensemble 1 000."
+              "Sur 1 000 commandes, 300 sont venues de la lettre (L). 35 % d’entre elles comportent un sac (B), contre 20 % des autres.",
+              "Pour chaque ligne, calculez les commandes avec un sac, puis sans sac.",
+              "Vérifiez que les totaux des deux colonnes redonnent ensemble 1 000."
             ],
             "echeances": 2,
             "intituleDesLignes": "Origine de la commande",
@@ -2756,7 +2755,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Faire écrire sur papier quelle ligne porte 35 %, et laquelle 20 %.\n• Papier : tableau du livret, rempli à la main.\n• Projeter le tableau juste ; faire vérifier que les totaux des deux colonnes saisies redonnent 1 000.",
+        "notes": "• Faire dire quelle ligne porte 35 %, et laquelle 20 %.\n• Papier : tableau du livret, rempli à la main.\n• Vérifier que les totaux des deux colonnes redonnent 1 000.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [],
@@ -2854,7 +2853,7 @@
         "explications": [
           {
             "reference": "b2-09-a2-tableau-croise",
-            "texte": "Venues de la lettre (L) : 300 × 0,35 = 105 avec un sac, 300 − 105 = 195 sans sac ; Autres commandes (L̄) : 700 × 0,2 = 140 avec un sac, 700 − 140 = 560 sans sac. Les parts se prennent sur la ligne : 35 % des 1 000 commandes mélange les deux groupes."
+            "texte": "Venues de la lettre (L) : 300 × 0,35 = 105 avec un sac, 300 − 105 = 195 sans sac ; Autres commandes (L̄) : 700 × 0,2 = 140 avec un sac, 700 − 140 = 560 sans sac. Chaque part se prend sur sa ligne."
           }
         ]
       },
@@ -2866,7 +2865,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : les devis du salon nautique",
-          "consigne": "500 visiteurs du salon nautique : 200 ont déjà un bateau (B), dont 62 demandent un devis (D). Parmi les 300 autres, 99 demandent un devis.",
+          "consigne": "500 visiteurs d’un salon : 200 ont un bateau (B), dont 62 demandent un devis (D). Parmi les 300 autres, 99 demandent un devis.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -2933,7 +2932,7 @@
           "rang": 2,
           "total": 5
         },
-        "notes": "• Faire dresser le tableau croisé avant de diviser : combien de devis en tout ?\n• Papier : cas neuf 1 du livret.\n• Transition : « On sait descendre l’arbre. Comment obtenir P(B) toute seule, puis remonter ? »",
+        "notes": "• Faire dresser le tableau croisé : combien de devis en tout ?\n• Papier : cas neuf 1 du livret.\n• Transition : « Comment obtenir P(B) toute seule, puis remonter ? »",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3018,15 +3017,15 @@
         "explications": [
           {
             "reference": "b2-09-a2-neuf-ligne",
-            "texte": "Sachant B, on ne garde que les 200 propriétaires : 62 ÷ 200 = 0,31. Diviser par 500 donne P(B ∩ D)."
+            "texte": "62 ÷ 200 = 0,31 : sachant B, on divise par les 200 propriétaires."
           },
           {
             "reference": "b2-09-a2-neuf-colonne",
-            "texte": "Sachant D, on ne garde que les devis : 62 + 99 = 161, puis 62 ÷ 161 ≈ 0,39. La condition a changé, le diviseur aussi."
+            "texte": "62 + 99 = 161 devis, puis 62 ÷ 161 ≈ 0,39."
           },
           {
             "reference": "b2-09-a2-neuf-lecture",
-            "texte": "300 est l’effectif des visiteurs sans bateau : c’est la part des devis parmi eux, P_B̄(D)."
+            "texte": "300 est l’effectif sans bateau : c’est P_B̄(D)."
           }
         ]
       },
@@ -3039,7 +3038,7 @@
         "donnees": {
           "question": {
             "id": "b2-09-a3-vote-chemins",
-            "enonce": "Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Sur cet arbre, combien de chemins finissent par C ?",
+            "enonce": "Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Combien de chemins finissent par C ?",
             "options": [
               {
                 "id": "deux-32fa6861",
@@ -3057,7 +3056,7 @@
           },
           "questionJumelle": {
             "id": "b2-09-a3-vote-condition",
-            "enonce": "D : la voile est défectueuse ; F : elle vient de Rochefort. Une voile revient défectueuse. Quelle probabilité dit si elle vient de Rochefort ?",
+            "enonce": "D : la voile est défectueuse ; F : elle vient de Rochefort. Une voile est défectueuse. Quelle probabilité dit si elle vient de Rochefort ?",
             "options": [
               {
                 "id": "p-d-f-8713bcdd",
@@ -3078,7 +3077,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• Correction de « Deux » : l’un passe par M, l’autre par M̄.\n• Correction de « P_D(F) » : on sait déjà que la voile est défectueuse.",
+        "notes": "• « Deux » : l’un passe par M, l’autre par M̄.\n• « P_D(F) » : on sait déjà que la voile est défectueuse.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3112,7 +3111,7 @@
         "questions": [
           {
             "id": "b2-09-a3-vote-chemins",
-            "enonce": "Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Sur cet arbre, combien de chemins finissent par C ?",
+            "enonce": "Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Combien de chemins finissent par C ?",
             "options": [
               {
                 "id": "deux-32fa6861",
@@ -3130,7 +3129,7 @@
           },
           {
             "id": "b2-09-a3-vote-condition",
-            "enonce": "D : la voile est défectueuse ; F : elle vient de Rochefort. Une voile revient défectueuse. Quelle probabilité dit si elle vient de Rochefort ?",
+            "enonce": "D : la voile est défectueuse ; F : elle vient de Rochefort. Une voile est défectueuse. Quelle probabilité dit si elle vient de Rochefort ?",
             "options": [
               {
                 "id": "p-d-f-8713bcdd",
@@ -3165,7 +3164,7 @@
               "renderer": "arbre",
               "props": {
                 "title": "Les clients qui reviennent",
-                "subtitle": "Exemple de cours, données fictives.",
+                "subtitle": "Données fictives.",
                 "branches": [
                   {
                     "evenement": "R",
@@ -3220,7 +3219,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• Faire repasser au doigt les deux chemins qui finissent par V.\n• Faire dire que P_V(R) ne se lit sur aucune branche : il se calcule.",
+        "notes": "• Faire repasser au doigt les deux chemins qui finissent par V.\n• P_V(R) ne se lit sur aucune branche : il se calcule.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3247,13 +3246,13 @@
                   {
                     "kind": "property",
                     "title": "Les probabilités totales",
-                    "text": "A et Ā forment une partition : tout cas est dans l’un, et un seul. P(B) additionne tous les chemins qui finissent par B, chacun multiplié.",
+                    "text": "A et Ā forment une partition : tout cas est dans l’un, et un seul. On additionne tous les chemins qui finissent par B.",
                     "formula": "P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B)"
                   },
                   {
                     "kind": "property",
                     "title": "Remonter l’arbre",
-                    "text": "On sait que B est arrivé : on divise le chemin A puis B par P(B).",
+                    "text": "B est arrivé : on divise le chemin A puis B par P(B).",
                     "formula": "P_B(A) = P(A ∩ B) ÷ P(B)"
                   }
                 ]
@@ -3292,12 +3291,12 @@
         "donnees": {
           "exemple": {
             "id": "b2-09-a3-exemple-rouleaux",
-            "enonce": "75 % des rouleaux de toile viennent du fournisseur habituel (H), les autres d’un nouveau. 4 % des rouleaux habituels sont refusés (X), contre 14 % des nouveaux. Calculer P(X), puis P_X(H).",
+            "enonce": "75 % des rouleaux viennent du fournisseur habituel (H), les autres d’un nouveau. 4 % des rouleaux habituels sont refusés (X), contre 14 % des nouveaux. Calculer P(X), puis P_X(H).",
             "etapes": [
               {
                 "id": "partition",
                 "intitule": "La partition",
-                "raisonnement": "Un rouleau vient du fournisseur habituel ou non : H et H̄ forment une partition. P(H̄) = 1 − 0,75 = 0,25.",
+                "raisonnement": "H et H̄ forment une partition : P(H̄) = 1 − 0,75 = 0,25.",
                 "invite": "Quelle est la partition ?"
               },
               {
@@ -3309,13 +3308,13 @@
               {
                 "id": "somme",
                 "intitule": "La somme",
-                "raisonnement": "P(X) = 0,03 + 0,035 = 0,065. Ajouter 0,04 et 0,14 oublierait que les deux groupes n’ont pas la même taille.",
+                "raisonnement": "P(X) = 0,03 + 0,035 = 0,065.",
                 "invite": "Que vaut P(X) ?"
               },
               {
                 "id": "remonter",
                 "intitule": "Remonter l’arbre",
-                "raisonnement": "P_X(H) = 0,03 ÷ 0,065 ≈ 0,46. La branche, 0,04, est P_H(X) : l’autre sens.",
+                "raisonnement": "P_X(H) = 0,03 ÷ 0,065 ≈ 0,46.",
                 "invite": "Un rouleau est refusé. Quelle est la probabilité qu’il soit du fournisseur habituel ?"
               }
             ],
@@ -3336,7 +3335,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• S’arrêter sur l’étape 4 : 0,46 est plus petit que 0,75 ; savoir X a changé la probabilité de H.",
+        "notes": "• S’arrêter sur l’étape 4 : savoir X fait passer la probabilité de H de 0,75 à 0,46.",
         "diffusion": "seance",
         "seuil": null,
         "corriges": [],
@@ -3352,7 +3351,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 3 — Les voiles défectueuses",
-          "consigne": "70 % des voiles sont cousues à La Rochelle (R), les autres à Rochefort (F). 4 % des voiles de La Rochelle sont défectueuses (D), contre 9 % de celles de Rochefort.",
+          "consigne": "70 % des voiles viennent de La Rochelle (R), les autres de Rochefort (F). 4 % des voiles de La Rochelle sont défectueuses (D), contre 9 % de celles de Rochefort.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -3404,7 +3403,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-09-a3-remonter",
-                  "enonce": "Une voile est défectueuse. Quelle écriture donne la probabilité qu’elle vienne de Rochefort ?",
+                  "enonce": "Une voile est défectueuse. Quelle est la probabilité qu’elle vienne de Rochefort ?",
                   "options": [
                     {
                       "id": "p-f-p-f-d-7b1c263b",
@@ -3448,7 +3447,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• Faire dessiner l’arbre des ateliers, puis repérer les chemins qui finissent par D.\n• Papier : exercice 3 du livret.\n• Faire remarquer que Rochefort, qui coud 30 % des voiles, fournit près de la moitié des défectueuses : c’est la question 2 de la mission.",
+        "notes": "• Faire dessiner l’arbre, puis repérer les chemins qui finissent par D.\n• Papier : exercice 3 du livret.\n• Revenir à la question 2 de la mission : Rochefort coud 30 % des voiles et fournit près de la moitié des défectueuses.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3543,7 +3542,7 @@
           },
           {
             "id": "b2-09-a3-remonter",
-            "enonce": "Une voile est défectueuse. Quelle écriture donne la probabilité qu’elle vienne de Rochefort ?",
+            "enonce": "Une voile est défectueuse. Quelle est la probabilité qu’elle vienne de Rochefort ?",
             "options": [
               {
                 "id": "p-f-p-f-d-7b1c263b",
@@ -3570,7 +3569,7 @@
         "explications": [
           {
             "reference": "b2-09-a3-formule",
-            "texte": "R et F forment une partition : P(D) somme les deux chemins, chacun multiplié. Ajouter 0,04 et 0,09 oublie que les ateliers n’ont pas la même taille ; garder 0,7 × 0,04 oublie Rochefort."
+            "texte": "R et F forment une partition : P(D) somme les deux chemins."
           },
           {
             "reference": "b2-09-a3-defaut",
@@ -3578,11 +3577,11 @@
           },
           {
             "reference": "b2-09-a3-remonter",
-            "texte": "On sait que la voile est défectueuse : D est la condition, on divise par P(D). Diviser par P(F) redonne P_F(D), la branche de l’arbre."
+            "texte": "D est la condition : on divise par P(D)."
           },
           {
             "reference": "b2-09-a3-rochefort",
-            "texte": "P(F ∩ D) = 0,3 × 0,09 = 0,027, puis 0,027 ÷ 0,055 ≈ 0,49. 0,09 est la branche ; 0,027 est le chemin ; 0,3 oublie la condition."
+            "texte": "P(F ∩ D) = 0,3 × 0,09 = 0,027, puis 0,027 ÷ 0,055 ≈ 0,49."
           }
         ]
       },
@@ -3594,7 +3593,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : le paiement en trois fois",
-          "consigne": "30 % des paiements se font en trois fois (T). 16 % d’entre eux arrivent en retard (R), contre 5 % des paiements en une fois.",
+          "consigne": "30 % des paiements se font en trois fois (T). 16 % d’entre eux arrivent en retard (R), contre 5 % des autres.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -3603,7 +3602,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-09-a3-neuf-retard",
-                  "enonce": "Combien vaut P(R), la probabilité qu’un paiement arrive en retard ? Arrondir au millième.",
+                  "enonce": "Combien vaut P(R) ? Arrondir au millième.",
                   "unite": null,
                   "metadonnees": {
                     "concepts": [
@@ -3623,7 +3622,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-09-a3-neuf-sens",
-                  "enonce": "Hélène demande : « Parmi les paiements en retard, la part de ceux en trois fois. » Quelle probabilité cherche-t-elle ?",
+                  "enonce": "« Parmi les paiements en retard, la part de ceux en trois fois. » Quelle probabilité ?",
                   "options": [
                     {
                       "id": "p-t-r-a71e2b32",
@@ -3667,7 +3666,7 @@
           "rang": 3,
           "total": 5
         },
-        "notes": "• Papier : cas neuf 2 du livret.\n• Transition : « Payer en trois fois change le risque de retard. Comment le prouver par le calcul ? »\n• Faire remarquer que 30 % des paiements fournissent plus de la moitié des retards.",
+        "notes": "• Papier : cas neuf 2 du livret.\n• Transition : « Payer en trois fois change-t-il le risque de retard ? »\n• 30 % des paiements fournissent plus de la moitié des retards.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3720,12 +3719,12 @@
         "questions": [
           {
             "id": "b2-09-a3-neuf-retard",
-            "enonce": "Combien vaut P(R), la probabilité qu’un paiement arrive en retard ? Arrondir au millième.",
+            "enonce": "Combien vaut P(R) ? Arrondir au millième.",
             "options": null
           },
           {
             "id": "b2-09-a3-neuf-sens",
-            "enonce": "Hélène demande : « Parmi les paiements en retard, la part de ceux en trois fois. » Quelle probabilité cherche-t-elle ?",
+            "enonce": "« Parmi les paiements en retard, la part de ceux en trois fois. » Quelle probabilité ?",
             "options": [
               {
                 "id": "p-t-r-a71e2b32",
@@ -3752,15 +3751,15 @@
         "explications": [
           {
             "reference": "b2-09-a3-neuf-retard",
-            "texte": "P(R) = 0,3 × 0,16 + 0,7 × 0,05 = 0,048 + 0,035 = 0,083. Additionner 0,16 et 0,05 oublie la taille des deux groupes."
+            "texte": "P(R) = 0,3 × 0,16 + 0,7 × 0,05 = 0,048 + 0,035 = 0,083."
           },
           {
             "reference": "b2-09-a3-neuf-sens",
-            "texte": "« Parmi les paiements en retard » : la condition est R. P_T(R) est la branche de l’arbre, 0,16."
+            "texte": "« Parmi les paiements en retard » : la condition est R."
           },
           {
             "reference": "b2-09-a3-neuf-trois-fois",
-            "texte": "P(T ∩ R) ÷ P(R) = 0,048 ÷ 0,083 ≈ 0,58. 0,3 oublie la condition."
+            "texte": "P(T ∩ R) ÷ P(R) = 0,048 ÷ 0,083 ≈ 0,58."
           }
         ]
       },
@@ -3773,7 +3772,7 @@
         "donnees": {
           "question": {
             "id": "b2-09-a4-vote-incompatibles",
-            "enonce": "Une voile ne peut pas être cousue à la fois à La Rochelle (R) et à Rochefort (F). R et F sont-ils indépendants ?",
+            "enonce": "Une voile est cousue à La Rochelle (R) ou à Rochefort (F), jamais aux deux. R et F sont-ils indépendants ?",
             "options": [
               {
                 "id": "non-7f62496b",
@@ -3812,7 +3811,7 @@
           "rang": 4,
           "total": 5
         },
-        "notes": "• Correction de « Non » : savoir R rend F impossible.",
+        "notes": "• « Non » : savoir R rend F impossible.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -3850,7 +3849,7 @@
         "questions": [
           {
             "id": "b2-09-a4-vote-incompatibles",
-            "enonce": "Une voile ne peut pas être cousue à la fois à La Rochelle (R) et à Rochefort (F). R et F sont-ils indépendants ?",
+            "enonce": "Une voile est cousue à La Rochelle (R) ou à Rochefort (F), jamais aux deux. R et F sont-ils indépendants ?",
             "options": [
               {
                 "id": "non-7f62496b",
@@ -3923,7 +3922,7 @@
           "rang": 4,
           "total": 5
         },
-        "notes": "• Question : « Une pièce peut-elle tomber à la fois sur pile et sur face ? » Non : pile et face sont incompatibles, et pas indépendants.",
+        "notes": "• Question : « Une pièce peut-elle tomber à la fois sur pile et sur face ? » Non : incompatibles, et pas indépendants.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -3946,7 +3945,7 @@
               "renderer": "arbre",
               "props": {
                 "title": "La lettre et la satisfaction",
-                "subtitle": "Exemple de cours, données fictives.",
+                "subtitle": "Données fictives.",
                 "branches": [
                   {
                     "evenement": "L",
@@ -3981,7 +3980,7 @@
                     ]
                   }
                 ],
-                "reading": "P_L(S) = P_L̄(S) = 0,65 : savoir que le client vient de la lettre ne change pas sa chance d’être satisfait.",
+                "reading": "P_L(S) = P_L̄(S) = 0,65 : venir de la lettre ne change pas la chance d’être satisfait.",
                 "description": "Arbre pondéré à deux générations. L, le client vient de la lettre : 0,28 ; L̄ : 0,72. Sous L : S, il est satisfait, 0,65, et S̄, 0,35. Sous L̄, les mêmes : S, 0,65, et S̄, 0,35. Produits : 0,182 ; 0,098 ; 0,468 ; 0,252."
               }
             },
@@ -3998,7 +3997,7 @@
           "rang": 4,
           "total": 5
         },
-        "notes": "• Faire remarquer que S porte la même probabilité sous L et sous L̄.",
+        "notes": "• S porte la même probabilité sous L et sous L̄.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4025,13 +4024,13 @@
                   {
                     "kind": "definition",
                     "title": "Indépendants",
-                    "text": "Savoir A ne change pas la chance de B. On calcule deux nombres, on les compare, on conclut.",
+                    "text": "Savoir A ne change pas la chance de B. On calcule deux nombres, on compare.",
                     "formula": "P(A ∩ B) = P(A) × P(B)\nou P_A(B) = P(B)"
                   },
                   {
                     "kind": "property",
                     "title": "Incompatibles",
-                    "text": "Ils n’arrivent jamais ensemble. Si leurs probabilités ne sont pas nulles, ils ne sont pas indépendants : savoir A rend B impossible.",
+                    "text": "Ils n’arrivent jamais ensemble. Si leurs probabilités ne sont pas nulles, ils ne sont pas indépendants.",
                     "formula": "P(A ∩ B) = 0"
                   }
                 ]
@@ -4050,7 +4049,7 @@
           "rang": 4,
           "total": 5
         },
-        "notes": "• Faire écrire les deux justifications possibles : une seule suffit.",
+        "notes": "• Une seule des deux justifications suffit.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -4067,7 +4066,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-09-a4-exemple-independance",
-            "enonce": "Un samedi, sur 240 clients, 84 viennent de la lettre (L), 120 achètent un sac (B) et 42 font les deux. L et B sont-ils indépendants ? Le justifier de deux façons.",
+            "enonce": "Sur 240 clients, 84 viennent de la lettre (L), 120 achètent un sac (B) et 42 font les deux. L et B sont-ils indépendants ? Le justifier de deux façons.",
             "etapes": [
               {
                 "id": "probabilites",
@@ -4078,13 +4077,13 @@
               {
                 "id": "produit",
                 "intitule": "Le produit et l’intersection",
-                "raisonnement": "0,35 × 0,5 = 0,175 et P(L ∩ B) = 42 ÷ 240 = 0,175. Égaux : L et B sont indépendants.",
+                "raisonnement": "0,35 × 0,5 = 0,175 et P(L ∩ B) = 42 ÷ 240 = 0,175 : indépendants.",
                 "invite": "P(L ∩ B) est-elle égale à P(L) × P(B) ?"
               },
               {
                 "id": "conditionnelle",
                 "intitule": "Par la probabilité conditionnelle",
-                "raisonnement": "P_L(B) = 42 ÷ 84 = 0,5 : c’est P(B). Savoir L ne change pas la chance de B.",
+                "raisonnement": "P_L(B) = 42 ÷ 84 = 0,5 : c’est P(B).",
                 "invite": "P_L(B) est-elle égale à P(B) ?"
               }
             ],
@@ -4118,7 +4117,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 4 — Lettre, mobile et sac",
-          "consigne": "Un autre mois, sur 500 clients : 150 viennent de la lettre (L), 100 achètent un sac (B), 30 font les deux. 225 sont sur mobile (M), dont 60 achètent un sac.",
+          "consigne": "Sur 500 clients : 150 viennent de la lettre (L), 100 achètent un sac (B), 30 font les deux. 225 sont sur mobile (M), dont 60 achètent un sac.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -4191,7 +4190,7 @@
           "rang": 4,
           "total": 5
         },
-        "notes": "• Faire écrire les deux nombres à comparer avant de calculer.\n• Papier : exercice 4 du livret.\n• Revenir à la question 3 de la mission : P_T(R) vaut 0,16 et P(R) vaut 0,083. T et R ne sont pas indépendants : payer en trois fois va avec plus de retards.",
+        "notes": "• Faire écrire les deux nombres à comparer.\n• Papier : exercice 4 du livret.\n• Revenir à la question 3 de la mission : P_T(R) vaut 0,16 et P(R) vaut 0,083. T et R ne sont pas indépendants.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -4289,15 +4288,15 @@
         "explications": [
           {
             "reference": "b2-09-a4-lettre-sac",
-            "texte": "P(L) = 150 ÷ 500 = 0,3 et P(B) = 100 ÷ 500 = 0,2. 0,3 × 0,2 = 0,06 et P(L ∩ B) = 30 ÷ 500 = 0,06 : indépendants. 30 clients font les deux : L et B ne sont pas incompatibles."
+            "texte": "P(L) = 150 ÷ 500 = 0,3 et P(B) = 100 ÷ 500 = 0,2. 0,3 × 0,2 = 0,06 et P(L ∩ B) = 30 ÷ 500 = 0,06 : indépendants."
           },
           {
             "reference": "b2-09-a4-mobile",
-            "texte": "P_M(B) = 60 ÷ 225 ≈ 0,27. 60 ÷ 500 = 0,12 est P(M ∩ B) ; 60 ÷ 100 = 0,6 est P_B(M)."
+            "texte": "P_M(B) = 60 ÷ 225 ≈ 0,27."
           },
           {
             "reference": "b2-09-a4-mobile-sac",
-            "texte": "P_M(B) ≈ 0,27 et P(B) = 0,2 : les deux nombres diffèrent. Savoir que le client est sur mobile change la chance qu’il achète un sac."
+            "texte": "P_M(B) ≈ 0,27 et P(B) = 0,2 : les deux nombres diffèrent."
           }
         ]
       },
@@ -4309,7 +4308,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Cas neuf : le contrôle des coutures",
-          "consigne": "Sur 2 000 coutures contrôlées, 160 sont à reprendre (E). 600 sont faites sur la machine neuve (N), dont 48 à reprendre. 800 sont en toile épaisse (K), dont 88 à reprendre.",
+          "consigne": "Sur 2 000 coutures, 160 sont à reprendre (E). 600 viennent de la machine neuve (N), dont 48 à reprendre. 800 sont en toile épaisse (K), dont 88 à reprendre.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -4480,15 +4479,15 @@
         "explications": [
           {
             "reference": "b2-09-a4-neuf-epaisse",
-            "texte": "P_K(E) = 88 ÷ 800 = 0,11. 88 ÷ 2 000 = 0,044 est P(K ∩ E) ; 88 ÷ 160 = 0,55 est P_E(K)."
+            "texte": "P_K(E) = 88 ÷ 800 = 0,11."
           },
           {
             "reference": "b2-09-a4-neuf-toile",
-            "texte": "P_K(E) = 0,11 et P(E) = 160 ÷ 2 000 = 0,08 : la toile épaisse va avec plus de reprises. Non indépendants."
+            "texte": "P_K(E) = 0,11 et P(E) = 160 ÷ 2 000 = 0,08 : non indépendants."
           },
           {
             "reference": "b2-09-a4-neuf-machine",
-            "texte": "P_N(E) = 48 ÷ 600 = 0,08 et P(E) = 0,08 : la machine neuve ne change pas la part des reprises. Indépendants."
+            "texte": "P_N(E) = 48 ÷ 600 = 0,08 et P(E) = 0,08 : indépendants."
           }
         ]
       },
@@ -4520,7 +4519,7 @@
           "rang": 5,
           "total": 5
         },
-        "notes": "• Tous reçoivent les deux questions obligatoires (lire P_A(B), pondérer les probabilités totales), en plus de leurs points faibles.\n• Correction de « P(A) + P(B) − P(A ∩ B) » : la part commune est comptée deux fois, on la retire une fois.\n• Correction de « P(A) × P_A(B) + P(Ā) × P_Ā(B) » : chaque chemin est multiplié par la probabilité de sa première branche.\n• Correction de « P_achat(lettre) » : la condition est l’achat.\n• Correction de « Ils sont indépendants » : B ne dépend pas de A.",
+        "notes": "• Tous reçoivent les deux questions obligatoires : lire P_A(B), pondérer les probabilités totales.\n• « P(A) + P(B) − P(A ∩ B) » : la part commune est comptée deux fois, on la retire une fois.\n• « P(A) × P_A(B) + P(Ā) × P_Ā(B) » : un produit par chemin.\n• « P_achat(lettre) » : la condition est l’achat.\n• « Ils sont indépendants » : B ne dépend pas de A.",
         "diffusion": "seance",
         "seuil": 0.7,
         "corriges": [
@@ -4800,7 +4799,7 @@
           },
           {
             "id": "b2-09-r-sens",
-            "enonce": "« Parmi les clients qui achètent, la part venue de la lettre. » Quelle probabilité est-ce ?",
+            "enonce": "« Parmi les clients qui achètent, la part venue de la lettre. » Quelle probabilité ?",
             "options": [
               {
                 "id": "p-achat-lettre-9ac8455d",
@@ -4925,47 +4924,46 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : probabilités conditionnelles",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Contraire et réunion",
                     "description": "Que valent P(Ā) et P(A ∪ B) ?",
-                    "back": "P(Ā) = 1 − P(A). P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : la part commune ne se compte qu’une fois."
+                    "back": "P(Ā) = 1 − P(A)\nP(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
                   },
                   {
                     "title": "Arbre pondéré",
                     "description": "Que porte une branche ?",
-                    "back": "La première génération porte P(A) ; la seconde porte P_A(B). Les branches d’un même nœud somment à 1."
+                    "back": "D’abord P(A), puis P_A(B). Les branches d’un même nœud somment à 1."
                   },
                   {
                     "title": "Un chemin",
                     "description": "Que vaut P(A ∩ B) ?",
-                    "back": "P(A) × P_A(B) : on multiplie le long du chemin. On n’additionne jamais le long d’un chemin."
+                    "back": "P(A) × P_A(B) : on multiplie le long du chemin."
                   },
                   {
                     "title": "Tableau croisé",
                     "description": "Comment lire P_A(B) ?",
-                    "back": "Effectif de A ∩ B ÷ effectif de A : on divise par le total de la condition, ligne ou colonne, pas par le total général."
+                    "back": "Effectif de A ∩ B ÷ effectif de A, pas le total général."
                   },
                   {
                     "title": "Sachant",
                     "description": "Laquelle est la condition ?",
-                    "back": "Dans P_A(B), A est la condition : « parmi les A, la part des B ». P_A(B) et P_B(A) sont deux nombres différents."
+                    "back": "A est la condition : « parmi les A, la part des B ». P_A(B) n’est pas P_B(A)."
                   },
                   {
                     "title": "Probabilités totales",
                     "description": "Comment obtenir P(B) ?",
-                    "back": "Sur une partition A, Ā : P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B). On somme tous les chemins qui mènent à B."
+                    "back": "P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B) : tous les chemins qui mènent à B."
                   },
                   {
                     "title": "Remonter l’arbre",
                     "description": "Comment obtenir P_B(A) ?",
-                    "back": "P_B(A) = P(A ∩ B) ÷ P(B) : le chemin, divisé par la probabilité totale de B."
+                    "back": "P_B(A) = P(A ∩ B) ÷ P(B)"
                   },
                   {
                     "title": "Indépendance",
                     "description": "Comment la justifier ?",
-                    "back": "A et B sont indépendants si P(A ∩ B) = P(A) × P(B), ou si P_A(B) = P(B). Indépendants n’est pas incompatibles."
+                    "back": "P(A ∩ B) = P(A) × P(B), ou P_A(B) = P(B). Indépendants n’est pas incompatibles."
                   }
                 ],
                 "imprimable": true
@@ -5026,7 +5024,7 @@
               "renderer": "hero",
               "props": {
                 "title": "Probabilités conditionnelles : arbres, tableaux, indépendance",
-                "subtitle": "Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ? Le mode de paiement change-t-il le risque de retard ?",
+                "subtitle": "Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ?",
                 "bgImage": "/assets/cours/gravures/v1/bernoulli-ars-conjectandi-1713.jpg",
                 "bgImageAlt": "Page de titre de l’Ars Conjectandi de Jacques Bernoulli, publié à Bâle en 1713, l’un des premiers livres consacrés au calcul des probabilités"
               }
@@ -5060,7 +5058,7 @@
               "renderer": "table",
               "props": {
                 "title": "Le dossier des clients de l’atelier",
-                "subtitle": "Ce que sait Hélène Garnier avant de lire ses clients par groupes.",
+                "subtitle": "Les clients de l’atelier, par groupes.",
                 "note": "Données fictives Atelier Rivage, créées pour ce cours.",
                 "columns": [
                   {
@@ -5075,15 +5073,15 @@
                 "rows": [
                   {
                     "rubrique": "La boutique en ligne",
-                    "contenu": "Les sacs et les accessoires de l’atelier se vendent en ligne. Une partie des clients arrive par la lettre d’information, les autres par la recherche."
+                    "contenu": "Une partie des clients en ligne arrive par la lettre d’information, les autres par la recherche."
                   },
                   {
                     "rubrique": "Les deux ateliers",
-                    "contenu": "Les voiles sont cousues à La Rochelle et à Rochefort. Chaque atelier a sa propre part de voiles défectueuses."
+                    "contenu": "Les voiles sont cousues à La Rochelle et à Rochefort. Chaque atelier a sa part de défectueuses."
                   },
                   {
                     "rubrique": "Les paiements",
-                    "contenu": "Les clients paient en une fois ou en trois fois, sur mobile ou sur ordinateur. Quelques paiements arrivent en retard."
+                    "contenu": "Les clients paient en une ou trois fois. Quelques paiements arrivent en retard."
                   }
                 ]
               }
@@ -5154,7 +5152,7 @@
                   {
                     "kind": "property",
                     "title": "A et B, A ou B",
-                    "text": "A ∩ B : les deux arrivent. A ∪ B : au moins un arrive ; la partie commune ne se compte qu’une fois.",
+                    "text": "A ∩ B : les deux arrivent. A ∪ B : au moins un arrive.",
                     "formula": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
                   }
                 ]
@@ -5204,7 +5202,7 @@
                 "image": "/assets/cours/b2-09/v1/ruisseaux-qui-se-partagent.webp",
                 "imageAlt": "Une source en haut d’une colline. Son eau se partage en deux ruisseaux, l’un large, l’autre étroit ; chaque ruisseau se partage à nouveau en deux. En bas, quatre petits bassins recueillent l’eau, plus ou moins remplis.",
                 "paragraphs": [
-                  "En maths, on écrit : Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1."
+                  "En maths, on écrit : P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin. Les branches d’un même nœud somment à 1."
                 ]
               }
             },
@@ -5237,7 +5235,7 @@
               "renderer": "arbre",
               "props": {
                 "title": "Le paiement sur la boutique",
-                "subtitle": "Exemple de cours, données fictives.",
+                "subtitle": "Données fictives.",
                 "branches": [
                   {
                     "evenement": "M",
@@ -5272,7 +5270,7 @@
                     ]
                   }
                 ],
-                "reading": "M : le client paie sur mobile ; C : il paie par carte. Le chemin M puis C porte 0,35 × 0,8 = 0,28.",
+                "reading": "M : le client paie sur mobile ; C : par carte. Le chemin M puis C porte 0,35 × 0,8 = 0,28.",
                 "description": "Arbre pondéré à deux générations. De la racine partent M, 0,35, et M̄, 0,65. Sous M : C, 0,8, et C̄, 0,2. Sous M̄ : C, 0,65, et C̄, 0,35. Au bout des chemins, les produits : 0,28 ; 0,07 ; 0,4225 ; 0,2275."
               }
             },
@@ -5309,7 +5307,7 @@
                   {
                     "kind": "definition",
                     "title": "Sachant A",
-                    "text": "P_A(B) est la part des B parmi les A. A est la condition : P_A(B) n’est pas P_B(A).",
+                    "text": "La part des B parmi les A. A est la condition : P_A(B) n’est pas P_B(A).",
                     "formula": "P_A(B) = P(A ∩ B) ÷ P(A)\nP_A(B) = effectif de A ∩ B ÷ effectif de A"
                   },
                   {
@@ -5362,7 +5360,7 @@
       {
         "id": "B2-09-A2-07-TABLEAU-CROISE",
         "type": "ecran-verrouille",
-        "titre": "Exercice 2 — Le tableau croisé des 1 000 commandes",
+        "titre": "Exercice 2 — Le tableau croisé",
         "duree": 9,
         "interactif": false,
         "donnees": {},
@@ -5410,7 +5408,7 @@
               "renderer": "arbre",
               "props": {
                 "title": "Les clients qui reviennent",
-                "subtitle": "Exemple de cours, données fictives.",
+                "subtitle": "Données fictives.",
                 "branches": [
                   {
                     "evenement": "R",
@@ -5485,13 +5483,13 @@
                   {
                     "kind": "property",
                     "title": "Les probabilités totales",
-                    "text": "A et Ā forment une partition : tout cas est dans l’un, et un seul. P(B) additionne tous les chemins qui finissent par B, chacun multiplié.",
+                    "text": "A et Ā forment une partition : tout cas est dans l’un, et un seul. On additionne tous les chemins qui finissent par B.",
                     "formula": "P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B)"
                   },
                   {
                     "kind": "property",
                     "title": "Remonter l’arbre",
-                    "text": "On sait que B est arrivé : on divise le chemin A puis B par P(B).",
+                    "text": "B est arrivé : on divise le chemin A puis B par P(B).",
                     "formula": "P_B(A) = P(A ∩ B) ÷ P(B)"
                   }
                 ]
@@ -5613,7 +5611,7 @@
               "renderer": "arbre",
               "props": {
                 "title": "La lettre et la satisfaction",
-                "subtitle": "Exemple de cours, données fictives.",
+                "subtitle": "Données fictives.",
                 "branches": [
                   {
                     "evenement": "L",
@@ -5648,7 +5646,7 @@
                     ]
                   }
                 ],
-                "reading": "P_L(S) = P_L̄(S) = 0,65 : savoir que le client vient de la lettre ne change pas sa chance d’être satisfait.",
+                "reading": "P_L(S) = P_L̄(S) = 0,65 : venir de la lettre ne change pas la chance d’être satisfait.",
                 "description": "Arbre pondéré à deux générations. L, le client vient de la lettre : 0,28 ; L̄ : 0,72. Sous L : S, il est satisfait, 0,65, et S̄, 0,35. Sous L̄, les mêmes : S, 0,65, et S̄, 0,35. Produits : 0,182 ; 0,098 ; 0,468 ; 0,252."
               }
             },
@@ -5685,13 +5683,13 @@
                   {
                     "kind": "definition",
                     "title": "Indépendants",
-                    "text": "Savoir A ne change pas la chance de B. On calcule deux nombres, on les compare, on conclut.",
+                    "text": "Savoir A ne change pas la chance de B. On calcule deux nombres, on compare.",
                     "formula": "P(A ∩ B) = P(A) × P(B)\nou P_A(B) = P(B)"
                   },
                   {
                     "kind": "property",
                     "title": "Incompatibles",
-                    "text": "Ils n’arrivent jamais ensemble. Si leurs probabilités ne sont pas nulles, ils ne sont pas indépendants : savoir A rend B impossible.",
+                    "text": "Ils n’arrivent jamais ensemble. Si leurs probabilités ne sont pas nulles, ils ne sont pas indépendants.",
                     "formula": "P(A ∩ B) = 0"
                   }
                 ]
@@ -5774,47 +5772,46 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : probabilités conditionnelles",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Contraire et réunion",
                     "description": "Que valent P(Ā) et P(A ∪ B) ?",
-                    "back": "P(Ā) = 1 − P(A). P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : la part commune ne se compte qu’une fois."
+                    "back": "P(Ā) = 1 − P(A)\nP(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
                   },
                   {
                     "title": "Arbre pondéré",
                     "description": "Que porte une branche ?",
-                    "back": "La première génération porte P(A) ; la seconde porte P_A(B). Les branches d’un même nœud somment à 1."
+                    "back": "D’abord P(A), puis P_A(B). Les branches d’un même nœud somment à 1."
                   },
                   {
                     "title": "Un chemin",
                     "description": "Que vaut P(A ∩ B) ?",
-                    "back": "P(A) × P_A(B) : on multiplie le long du chemin. On n’additionne jamais le long d’un chemin."
+                    "back": "P(A) × P_A(B) : on multiplie le long du chemin."
                   },
                   {
                     "title": "Tableau croisé",
                     "description": "Comment lire P_A(B) ?",
-                    "back": "Effectif de A ∩ B ÷ effectif de A : on divise par le total de la condition, ligne ou colonne, pas par le total général."
+                    "back": "Effectif de A ∩ B ÷ effectif de A, pas le total général."
                   },
                   {
                     "title": "Sachant",
                     "description": "Laquelle est la condition ?",
-                    "back": "Dans P_A(B), A est la condition : « parmi les A, la part des B ». P_A(B) et P_B(A) sont deux nombres différents."
+                    "back": "A est la condition : « parmi les A, la part des B ». P_A(B) n’est pas P_B(A)."
                   },
                   {
                     "title": "Probabilités totales",
                     "description": "Comment obtenir P(B) ?",
-                    "back": "Sur une partition A, Ā : P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B). On somme tous les chemins qui mènent à B."
+                    "back": "P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B) : tous les chemins qui mènent à B."
                   },
                   {
                     "title": "Remonter l’arbre",
                     "description": "Comment obtenir P_B(A) ?",
-                    "back": "P_B(A) = P(A ∩ B) ÷ P(B) : le chemin, divisé par la probabilité totale de B."
+                    "back": "P_B(A) = P(A ∩ B) ÷ P(B)"
                   },
                   {
                     "title": "Indépendance",
                     "description": "Comment la justifier ?",
-                    "back": "A et B sont indépendants si P(A ∩ B) = P(A) × P(B), ou si P_A(B) = P(B). Indépendants n’est pas incompatibles."
+                    "back": "P(A ∩ B) = P(A) × P(B), ou P_A(B) = P(B). Indépendants n’est pas incompatibles."
                   }
                 ],
                 "imprimable": true

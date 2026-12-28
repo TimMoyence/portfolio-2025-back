@@ -139,10 +139,10 @@ export const ACTE_5: moteur.Acte = [
     { screenId: 'B1-06-A5-01-RAPPEL', concepts: [...CONCEPTS_DU_COURS] },
     'b1-06-a5-rappel',
     QUESTIONS_DU_RAPPEL,
-    'Correction de « 22 », puis de « 19 » : faire compter les étapes, quatre depuis u₀, trois depuis u₁.',
-    'Correction de « 40 » : 5 × 2 × 2 × 2.',
-    'Correction de « 21 % » : la seconde hausse porte sur une valeur déjà montée.',
-    'Correction de « 100 » : cinq termes, moyenne 20.',
+    '« 22 », puis « 19 » : quatre étapes depuis u₀, trois depuis u₁.',
+    '« 40 » : 5 × 2 × 2 × 2.',
+    '« 21 % » : la seconde hausse porte sur une valeur déjà montée.',
+    '« 100 » : cinq termes, moyenne 20.',
   ),
   moteur.ficheMemo(
     {
@@ -154,48 +154,48 @@ export const ACTE_5: moteur.Acte = [
       {
         title: 'Quelle suite ?',
         description: 'Ajoute-t-on ou multiplie-t-on ?',
-        back: 'On ajoute toujours le même nombre : arithmétique, raison r. On multiplie toujours par le même nombre : géométrique, raison q. Tester sur deux passages.',
+        back: 'uₙ₊₁ = uₙ + r : arithmétique.\nuₙ₊₁ = uₙ × q : géométrique.',
       },
       {
         title: 'Un taux',
         description:
           'Quelle raison pour une hausse ou une baisse d’un taux t ?',
-        back: 'Hausse : q = 1 + t. Baisse : q = 1 − t. Pour 5 %, t = 0,05.',
+        back: 'hausse de t : q = 1 + t\nbaisse de t : q = 1 − t\nPour 5 %, t = 0,05.',
       },
       {
         title: 'Terme, arithmétique',
         description: 'Comment aller droit au rang n ?',
-        back: 'uₙ = u₀ + n × r, ou uₙ = u₁ + (n − 1) × r. Le multiplicateur de r est le nombre d’étapes.',
+        back: 'uₙ = u₀ + n × r\nuₙ = u₁ + (n − 1) × r',
       },
       {
         title: 'Terme, géométrique',
         description: 'Comment aller droit au rang n ?',
-        back: 'uₙ = u₀ × qⁿ, ou uₙ = u₁ × qⁿ⁻¹. L’exposant est le nombre d’étapes.',
+        back: 'uₙ = u₀ × qⁿ\nuₙ = u₁ × qⁿ⁻¹',
       },
       {
         title: 'Sens',
         description: 'La suite monte-t-elle ?',
-        back: 'Arithmétique : r positif monte, r négatif descend. Géométrique, premier terme positif : q > 1 monte, q entre 0 et 1 descend.',
+        back: 'r > 0 : elle monte. r < 0 : elle descend.\nSi u₀ > 0, q > 1 : elle monte. 0 < q < 1 : elle descend.',
       },
       {
         title: 'Combien de termes ?',
         description: 'Du rang p au rang n ?',
-        back: 'n − p + 1 : les deux bouts comptent.',
+        back: 'n − p + 1 termes',
       },
       {
         title: 'Somme, arithmétique',
         description: 'Quel total sur n termes ?',
-        back: 'n × (premier + dernier) ÷ 2.',
+        back: 'u₁ + u₂ + … + uₙ = n × (u₁ + uₙ) ÷ 2',
       },
       {
         title: 'Somme, géométrique',
         description: 'Quel total sur n termes ?',
-        back: 'Premier terme × (1 − qⁿ) ÷ (1 − q), avec q différent de 1.',
+        back: 'u₁ + u₂ + … + uₙ = u₁ × (1 − qⁿ) ÷ (1 − q), si q ≠ 1',
       },
       {
         title: 'Terme ou total ?',
         description: 'Que demande la question ?',
-        back: '« La dixième année » : un terme. « Pendant dix ans », « en tout » : une somme.',
+        back: '« La dixième année » : un terme. « En tout » : une somme.',
       },
     ],
   ),

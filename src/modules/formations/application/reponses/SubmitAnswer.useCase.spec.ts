@@ -15,6 +15,7 @@ import {
 import { questionsDe } from '../../domain/cours/structure/Cours';
 import { lireCoursStocke } from '../../domain/cours/stockage/CoursStocke';
 import { ouvrirTirages } from '../../domain/cours/tirage/OuvertureTirages';
+import { tirerEnDetail } from '../../domain/cours/tirage/Tirage';
 import {
   buildBaremeV2,
   buildParticipantRecord,
@@ -31,6 +32,7 @@ import {
   casDesVotes,
   COURS_SERVIS_ET_BAREMES,
   graineDuVote,
+  VOTES_D_EPREUVE,
   VOTES_JUMELES,
   VOTES_SIMPLES,
   type VoteDUnCoursServi,
@@ -477,12 +479,15 @@ describe('SubmitAnswerUseCase', () => {
       );
     };
 
-    const verdictEnregistre = () => {
+    const verdictEnregistre = (vote: VoteDUnCoursServi) => {
       const [[enregistre]] = deps.answers.create.mock.calls;
       return {
         correcte: enregistre.correcte,
         misconception: enregistre.misconception,
-        libelleConfusion: phraseDeConfusion(enregistre.misconception),
+        libelleConfusion:
+          tirerEnDetail(vote.cours, graineDuVote(vote)).indices[
+            vote.question.id
+          ]?.[0] ?? phraseDeConfusion(enregistre.misconception),
       };
     };
 
@@ -496,10 +501,11 @@ describe('SubmitAnswerUseCase', () => {
     it('trouve la principale et la jumelle de chaque vote jumelé', () => {
       expect(PRINCIPALES.length).toBeGreaterThan(0);
       expect(JUMELLES).toHaveLength(PRINCIPALES.length);
+      expect(VOTES_D_EPREUVE.length).toBeGreaterThan(0);
     });
 
-    it.each(casDesVotes(PRINCIPALES))(
-      '%s : au premier vote, enregistre le verdict sans le servir',
+    it.each(casDesVotes([...PRINCIPALES, ...VOTES_D_EPREUVE]))(
+      '%s : au premier vote ou dans une épreuve, enregistre le verdict sans le servir',
       async (_id, vote) => {
         const result = await repondreAuVote(vote);
 
@@ -530,7 +536,7 @@ describe('SubmitAnswerUseCase', () => {
       async (_id, vote) => {
         const result = await repondreAuVote(vote);
 
-        expect(result).toMatchObject(verdictEnregistre());
+        expect(result).toMatchObject(verdictEnregistre(vote));
       },
     );
   });

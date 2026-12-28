@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "2c459104361adbe1f8b672738a615574c149c1983b452809b10e94050f25b568",
+  "empreinte": "083ed633e08e9071be188ec6ec5dee5853e657bdf6b9168246f4f07ad58a94a2",
   "sujet": {
     "id": "b2-07-derivee-optimisation",
     "titre": "Dérivée et optimisation",
@@ -2177,7 +2177,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : dérivée et optimisation",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nombre dérivé",
@@ -5912,7 +5911,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : dérivée et optimisation",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nombre dérivé",
@@ -7387,7 +7385,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : dérivée et optimisation",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nombre dérivé",

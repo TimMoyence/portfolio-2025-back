@@ -44,6 +44,11 @@ const SANS_MINI_SITUATION: readonly string[] = [
   'b1-05-logique-conditions',
   'b1-06-suites-arithmetiques-geometriques',
   'b1-07-seuils-cumuls-algorithmes',
+  'b1-08-placer-de-l-argent',
+  'b1-09-emprunter',
+  'b1-10-fixer-un-prix',
+  'b1-11-suivre-une-croissance',
+  'b1-12-epreuve-blanche',
   'b2-05-mathematiques-financieres',
   'b2-06-exponentielle-logarithme',
 ];

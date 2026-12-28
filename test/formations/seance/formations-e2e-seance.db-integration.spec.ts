@@ -43,6 +43,11 @@ import {
   COURS_B1_05,
   COURS_B1_06,
   COURS_B1_07,
+  COURS_B1_08,
+  COURS_B1_09,
+  COURS_B1_10,
+  COURS_B1_11,
+  COURS_B1_12,
 } from '../../factories/formations/cours/contenus-publies';
 import { prefixeDuCours } from '../../factories/formations/cours/contenus-de-cours.factory';
 import {
@@ -342,6 +347,12 @@ function seanceComplete(
 
       const rangDOuverture = (): number =>
         cours.ecrans.findIndex((ecran) => questionsDe(ecran).length > 0);
+
+      const questionDuDernierQuestionnaire = (): Question =>
+        questionsDe(
+          cours.ecrans.findLast(({ brique }) => brique === 'questionnaire') ??
+            ecranDe('questionnaire'),
+        )[0];
 
       const questionDOuverture = (): Question =>
         questionsDe(cours.ecrans[rangDOuverture()])[0];
@@ -906,10 +917,11 @@ function seanceComplete(
       const conflitsAttendus = (): string[] =>
         [
           'ECRAN_NON_SERVI',
-          'PHASE_FERMEE',
-          'PHASE_NON_MONOTONE',
           'SEANCE_COMPLETE',
           'SEANCE_NON_DEMARREE',
+          ...(ecranFacultatif('fp-vote') === undefined
+            ? []
+            : ['PHASE_FERMEE', 'PHASE_NON_MONOTONE']),
           ...(cours.ecrans.some((ecran) =>
             questionsDe(ecran).some(estProduction),
           )
@@ -1159,7 +1171,7 @@ function seanceComplete(
 
           const exercice = ecranDuCours(cours, attendu.exerciceEnAvance);
           const enAvance = [
-            await repondre(postes[1], questionsDe(ecranDe('questionnaire'))[0]),
+            await repondre(postes[1], questionDuDernierQuestionnaire()),
             ...(ecranFacultatif('fp-spaced') === undefined
               ? []
               : [
@@ -1837,4 +1849,50 @@ seanceComplete(COURS_B1_07, {
   exerciceEnAvance: 'B1-07-A2-04-EXEMPLE',
   jalons: 0,
   enigmes: 0,
+});
+
+seanceComplete(COURS_B1_08, {
+  ...TRAME_DES_COURS_B2,
+  questionsNotees: 22,
+  cellulesDesFeuilles: [11],
+  exerciceEnAvance: 'B1-08-A2-04-EXEMPLE',
+  jalons: 0,
+  enigmes: 0,
+});
+
+seanceComplete(COURS_B1_09, {
+  ...TRAME_DES_COURS_B2,
+  questionsNotees: 22,
+  cellulesDesFeuilles: [15],
+  exerciceEnAvance: 'B1-09-A2-04-EXEMPLE',
+  jalons: 0,
+  enigmes: 0,
+});
+
+seanceComplete(COURS_B1_10, {
+  ...TRAME_DES_COURS_B2,
+  questionsNotees: 25,
+  cellulesDesFeuilles: [],
+  exerciceEnAvance: 'B1-10-A2-04-EXEMPLE',
+  jalons: 0,
+  enigmes: 0,
+});
+
+seanceComplete(COURS_B1_11, {
+  ...TRAME_DES_COURS_B2,
+  questionsNotees: 23,
+  cellulesDesFeuilles: [],
+  exerciceEnAvance: 'B1-11-A2-04-EXEMPLE',
+  jalons: 0,
+  enigmes: 0,
+});
+
+seanceComplete(COURS_B1_12, {
+  ...TRAME_DES_COURS_B2,
+  questionsNotees: 18,
+  cellulesDesFeuilles: [],
+  exerciceEnAvance: 'B1-12-A4-01-REVISIONS',
+  jalons: 0,
+  enigmes: 0,
+  intervalleLibre: { premier: 1, dernier: 13 },
 });

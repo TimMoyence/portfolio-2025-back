@@ -1,3 +1,4 @@
+import { auCentime } from '../../../../common/domain/nombres/arrondi';
 import type { z } from 'zod';
 import {
   mapperAuMoinsUn,
@@ -35,12 +36,16 @@ type EcranDExemple = Extract<EcranDuCours, { readonly brique: 'fp-worked' }>;
 type EcranDePulsation = Extract<EcranDuCours, { readonly brique: 'fp-pulse' }>;
 export type VoteDuCours = z.input<typeof voteStocke>;
 type NumeriqueDuCours = z.input<typeof numeriqueStockee>;
-export type Piege = readonly [string, ConfusionId];
-export type PiegeChiffre = readonly [number, ConfusionId];
+export type Piege = readonly [string, ConfusionId, string?];
+export type PiegeChiffre = readonly [number, ConfusionId, string?];
 
-export const enPiege = ([valeur, confusion]: PiegeChiffre) => ({
+const avecIndice = (indice?: string) =>
+  indice === undefined ? {} : { indice };
+
+export const enPiege = ([valeur, confusion, indice]: PiegeChiffre) => ({
   valeur,
   confusion,
+  ...avecIndice(indice),
 });
 type EcranDeTableau = Extract<
   EcranDuCours,
@@ -118,8 +123,17 @@ export function pulsation(
   };
 }
 
-function option(libelle: string, confusion: ConfusionId | null) {
-  return { id: slugOption(libelle), libelle, confusion };
+function option(
+  libelle: string,
+  confusion: ConfusionId | null,
+  indice?: string,
+) {
+  return {
+    id: slugOption(libelle),
+    libelle,
+    confusion,
+    ...avecIndice(indice),
+  };
 }
 
 export function vote(
@@ -473,8 +487,6 @@ export function ficheMemo(
     'grid',
     {
       title: titre,
-      subtitle:
-        'Chaque carte part d’une question et donne la méthode et son piège.',
       imprimable: true,
       items,
     },
@@ -684,3 +696,20 @@ export const coursB2 = coursDuNiveau('B2');
 export const DONNEES_FICTIVES_DU_B2 =
   'Données fictives Atelier Rivage, créées pour ce cours.';
 export const coursB1 = coursDuNiveau('B1');
+
+export const figureDeLaColline = (
+  racine: number,
+  hauteurDuCadre: number,
+  description: string,
+) => ({
+  formula: `f(x) = −x² + ${racine}x`,
+  xLabel: 'x',
+  yLabel: 'f(x)',
+  xRange: [0, racine],
+  yRange: [0, hauteurDuCadre],
+  points: Array.from({ length: (5 * racine) / 2 + 1 }, (_, rang) => {
+    const x = (2 * rang) / 5;
+    return { x, y: auCentime(x * (racine - x)) };
+  }),
+  description,
+});

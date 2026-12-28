@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "32c6a373d6672b065c30b37bac26e2769232016a34117f649d582d320274788e",
+  "empreinte": "afb6c058f184ced237fb49c58838827544d92548180ba3ba347561d70d05a569",
   "sujet": {
     "id": "b1-02-evolutions-coefficients-indices",
     "titre": "Évolutions : taux, coefficients, indices",
@@ -1782,7 +1782,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : évolutions, coefficients, indices",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Taux d’évolution",
@@ -4902,7 +4901,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : évolutions, coefficients, indices",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Taux d’évolution",
@@ -5877,7 +5875,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : évolutions, coefficients, indices",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Taux d’évolution",

@@ -295,3 +295,47 @@ describe('verifierStructure — gabarit b3', () => {
     ).toThrow(ContenuDeCoursInvalideError);
   });
 });
+
+describe('verifierStructure — gabarit epreuve', () => {
+  const buildEpreuve = (ecrans: readonly EcranDeCoursBrut[]): Cours =>
+    lireCoursStocke(buildCoursDeBriques(ecrans, { gabarit: 'epreuve' }));
+  const violations = (ecrans: readonly EcranDeCoursBrut[]) =>
+    verifierStructure(buildEpreuve(ecrans))
+      .filter(({ regle }) => regle.startsWith('gabarit-'))
+      .map(({ regle, ecran }) => ({ regle, ecran }));
+  const sansLecon = buildEcransSansMiniSituation().filter(
+    ({ screenId }) => screenId !== IDS_V3.lecon,
+  );
+
+  it('accepte une épreuve sans aucune trace écrite', () => {
+    expect(violations(sansLecon)).toEqual([]);
+  });
+
+  it('refuse plus de vingt-six écrans', () => {
+    expect(violations(auDelaDuBudget(sansLecon))).toContainEqual(
+      BUDGET_DEPASSE,
+    );
+  });
+
+  it('refuse plus de cent vingt et une minutes, et en accepte cent vingt et une', () => {
+    expect(
+      violations(enMinutesDeTravail(121, buildEcransSansMiniSituation())),
+    ).toEqual([]);
+    expect(
+      violations(enMinutesDeTravail(122, buildEcransSansMiniSituation())),
+    ).toEqual([BUDGET_DEPASSE]);
+  });
+
+  it.each(['fp-escape', 'fp-spaced'] as const)(
+    'refuse un écran %s, qui trahit un verdict avant la fin',
+    (brique) => {
+      const ecran = buildEcranDeBrique(brique, {
+        screenId: 'B2-02-A3-90-EPREUVE',
+      });
+
+      expect(
+        violations([...sansLecon.slice(0, -1), ecran, ...sansLecon.slice(-1)]),
+      ).toContainEqual({ regle: 'gabarit-epreuve', ecran: ecran.screenId });
+    },
+  );
+});

@@ -232,8 +232,8 @@ export const PLAN_DU_BALAYAGE = {
   cellules: CELLULES_DU_BALAYAGE,
   verrouillees: Object.keys(CELLULES_DU_BALAYAGE),
   consignes: [
-    `En B2, écrivez N(t) = 3 000 / (1 + 29e^(−0,5t)) pour le mois de la ligne, avec EXP et des parenthèses autour du dénominateur. Recopiez-la jusqu’en B${DERNIERE_LIGNE} : ${gesteDeRecopie(['B2'], DERNIERE_LIGNE)}.`,
-    'Repérez les deux lignes entre lesquelles N(t) passe 2 800 : la solution de N(t) = 2 800 est entre leurs deux mois.',
+    `En B2, écrivez N(t) = 3 000 / (1 + 29e^(−0,5t)) avec EXP et des parenthèses autour du dénominateur. Recopiez jusqu’en B${DERNIERE_LIGNE} : ${gesteDeRecopie(['B2'], DERNIERE_LIGNE)}.`,
+    'Repérez les deux mois entre lesquels N(t) passe 2 800.',
   ],
 };
 

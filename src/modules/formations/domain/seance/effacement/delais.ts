@@ -19,10 +19,16 @@ export const prochainEssaiDEnvoi = (maintenant: Date): Date =>
 export const effacableSiCloseAvant = (maintenant: Date): Date =>
   apres(maintenant, -REPIT_APRES_CLOTURE_MS);
 
-export const effacementPrevu = (seance: {
-  readonly fermeeLe: Date | null;
-  readonly syntheseParMail: EtatDeLaSynthese | null;
-}): Date | null =>
-  seance.fermeeLe !== null && seance.syntheseParMail === 'envoyee'
-    ? apres(seance.fermeeLe, REPIT_APRES_CLOTURE_MS)
-    : null;
+export const effacementPrevu = (
+  seance: {
+    readonly fermeeLe: Date | null;
+    readonly syntheseParMail: EtatDeLaSynthese | null;
+  },
+  maintenant: Date,
+): Date | null => {
+  if (seance.fermeeLe === null || seance.syntheseParMail !== 'envoyee') {
+    return null;
+  }
+  const prevu = apres(seance.fermeeLe, REPIT_APRES_CLOTURE_MS);
+  return prevu > maintenant ? prevu : maintenant;
+};

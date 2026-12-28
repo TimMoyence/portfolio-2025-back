@@ -1,0 +1,5614 @@
+{
+  "graine": 0,
+  "empreinte": "a76f409148ddad33fd4178a6dfc27801c1b7cace4a479aa6605b9fcdfff438b5",
+  "sujet": {
+    "id": "b1-10-fixer-un-prix",
+    "titre": "Fixer un prix",
+    "niveau": "B1",
+    "duree": 117,
+    "concepts": [
+      "fonction-affine",
+      "second-degre",
+      "fonctions-economiques",
+      "ajustement-affine",
+      "tableur"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-10-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Fixer un prix",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Fixer un prix",
+                "subtitle": "Comment trouver le bon prix par le calcul ?",
+                "bgImage": "/assets/cours/gravures/v1/cournot-richesses-1838.jpg",
+                "bgImageAlt": "Page de titre du livre de Cournot sur les principes mathématiques de la théorie des richesses, 1838"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-affine", "second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A1-02-MISSION",
+        "type": "fp-pro",
+        "titre": "Votre mission : le prix de la soirée jeux",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B1-10-A1-02-MISSION",
+            "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
+            "situation": "Inès Marchal, la gérante, veut fixer le prix d’entrée des soirées jeux.\nÀ 8 € l’entrée, 90 joueurs sont venus. À 12 €, ils étaient 66.\nThéo : « Mettons le prix le plus haut possible, on gagnera plus. »\nDonnées fictives Partie Libre, créées pour ce cours.",
+            "geste": null,
+            "consequence": null,
+            "questionsLibres": [
+              {
+                "id": "b1-10-a1-mission:demande",
+                "question": "Combien de joueurs viendraient à 9 € ? Comment le calculer ?",
+                "placeholder": "À 9 €, je dirais…"
+              },
+              {
+                "id": "b1-10-a1-mission:prix",
+                "question": "Théo a-t-il raison ? Pourquoi ?",
+                "placeholder": "Théo a…, car…"
+              },
+              {
+                "id": "b1-10-a1-mission:gain",
+                "question": "Encaisser le plus, est-ce toujours gagner le plus ?",
+                "placeholder": "Non, parce que… / Oui, parce que…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": [
+                "fonction-affine",
+                "second-degre",
+                "fonctions-economiques"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : une part fixe, une part qui change",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-10-a2-vote-club",
+            "enonce": "Un club demande 20 € à l’inscription, puis 15 € par mois. Combien en tout pour 4 mois ?",
+            "options": [
+              {
+                "id": "60-eur-ce389eab",
+                "libelle": "60 €"
+              },
+              {
+                "id": "95-eur-a0ae0638",
+                "libelle": "95 €"
+              },
+              {
+                "id": "80-eur-b769a78d",
+                "libelle": "80 €"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-10-a2-vote-baisse",
+            "enonce": "Au prix de x euros, il vient 30 − 2x clients. Et si le prix augmente de 1 € ?",
+            "options": [
+              {
+                "id": "il-en-vient-2-de-plus-0e99d034",
+                "libelle": "Il en vient 2 de plus"
+              },
+              {
+                "id": "il-en-vient-30-de-moins-883e05a3",
+                "libelle": "Il en vient 30 de moins"
+              },
+              {
+                "id": "il-en-vient-2-de-moins-016e24ed",
+                "libelle": "Il en vient 2 de moins"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-02-GRAPHE-DROITE",
+        "type": "fp-story",
+        "titre": "Une droite : toujours le même pas",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A2-02-GRAPHE-DROITE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A2-02-GRAPHE-DROITE",
+              "renderer": "chart",
+              "props": {
+                "title": "Une droite : toujours le même pas",
+                "caption": "f(x) = −8x + 50, de x = 0 à x = 5",
+                "labels": [
+                  "x = 0",
+                  "x = 1",
+                  "x = 2",
+                  "x = 3",
+                  "x = 4",
+                  "x = 5"
+                ],
+                "series": [
+                  {
+                    "label": "f(x)",
+                    "values": [50, 42, 34, 26, 18, 10],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "On part de 50, puis on descend de 8 à chaque pas.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Six points alignés qui descendent, de x = 0 à x = 5 : 50, 42, 34, 26, 18 et 10."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la fonction affine",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A2-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A2-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La fonction affine",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Deux nombres",
+                    "text": "a : ce qu’on ajoute quand x augmente de 1. b : la valeur pour x = 0. Au tableur, on fige a et b avec des $.",
+                    "formula": "f(x) = ax + b"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Trouver a, puis b",
+                    "text": "Deux points suffisent :",
+                    "formula": "a = (y₂ − y₁) ÷ (x₂ − x₁), puis b = y₁ − a × x₁"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Résoudre une inégalité",
+                    "text": "On divise par un nombre négatif : le sens change. Pour « au plus », on arrondit en dessous."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : le concours de Tours",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-10-a2-exemple-tours",
+            "enonce": "À 10 € l’entrée, 70 joueurs viennent. À 14 €, ils sont 50. La demande est affine. À quels prix a-t-on au moins 40 joueurs ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "pente",
+                "intitule": "Trouver a",
+                "raisonnement": "(50 − 70) ÷ (14 − 10) = −5.",
+                "invite": "Que vaut a ?"
+              },
+              {
+                "id": "ordonnee",
+                "intitule": "Trouver b",
+                "raisonnement": "70 + 5 × 10 = 120 : la demande est −5x + 120.",
+                "invite": "Que vaut b ?"
+              },
+              {
+                "id": "inequation",
+                "intitule": "Écrire l’inégalité",
+                "raisonnement": "−5x + 120 ≥ 40, donc −5x ≥ −80.",
+                "invite": "Quelle inégalité écrire ?"
+              },
+              {
+                "id": "conclusion",
+                "intitule": "Conclure",
+                "raisonnement": "On divise par −5, le sens change : x ≤ 16. Il faut 16 € au plus.",
+                "invite": "Que devient le sens de l’inégalité ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["fonction-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 1 — La demande de Nantes",
+        "duree": 10,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 1 — La demande de Nantes",
+          "consigne": "À 8 € l’entrée, 90 joueurs viennent. À 12 €, ils sont 66. La demande est affine : D(x) = ax + b. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-pente",
+                  "enonce": "Que vaut a ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["fonction-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-ordonnee",
+                  "enonce": "Que vaut b ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["fonction-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-seuil",
+                  "enonce": "À quels prix a-t-on au moins 75 joueurs ?",
+                  "options": [
+                    {
+                      "id": "10-50-eur-ou-moins-27efb843",
+                      "libelle": "10,50 € ou moins"
+                    },
+                    {
+                      "id": "12-50-eur-ou-moins-388606af",
+                      "libelle": "12,50 € ou moins"
+                    },
+                    {
+                      "id": "10-50-eur-ou-plus-3f7af29e",
+                      "libelle": "10,50 € ou plus"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : la facture de l’imprimeur",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : la facture de l’imprimeur",
+          "consigne": "Un imprimeur demande 240 € pour préparer un jeu, puis 3,20 € par carte. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-neuf-facture",
+                  "enonce": "Combien coûtent 500 cartes ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["fonction-affine", "tableur"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-neuf-budget",
+                  "enonce": "Avec 1 300 €, combien de cartes au plus ?",
+                  "unite": "cartes",
+                  "metadonnees": {
+                    "concepts": ["fonction-affine", "tableur"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-neuf-formule",
+                  "enonce": "Prix d’une carte en B1, prix de la préparation en B2, nombre de cartes en A5. Quelle formule recopier vers le bas pour la facture ?",
+                  "options": [
+                    {
+                      "id": "a5-b-1-plus-b-2-383f7616",
+                      "libelle": "=A5*$B$1+$B$2"
+                    },
+                    {
+                      "id": "a5-b-2-plus-b-1-1236a3ba",
+                      "libelle": "=A5*$B$2+$B$1"
+                    },
+                    {
+                      "id": "a5-b1-plus-b2-9deddeaa",
+                      "libelle": "=A5*B1+B2"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : le prix qui fait encaisser le plus",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-10-a3-vote-recette",
+            "enonce": "Au prix de x euros, on vend 10 − x places. Combien encaisse-t-on à 2 € ?",
+            "options": [
+              {
+                "id": "16-eur-1da27676",
+                "libelle": "16 €"
+              },
+              {
+                "id": "10-eur-42e0f727",
+                "libelle": "10 €"
+              },
+              {
+                "id": "8-eur-c826309e",
+                "libelle": "8 €"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-10-a3-vote-sommet",
+            "enonce": "Toujours 10 − x places au prix de x euros. À quel prix encaisse-t-on le plus ?",
+            "options": [
+              {
+                "id": "25-eur-451283d4",
+                "libelle": "25 €"
+              },
+              {
+                "id": "1-eur-59384556",
+                "libelle": "1 €"
+              },
+              {
+                "id": "5-eur-e8577860",
+                "libelle": "5 €"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-02-COURBE-SOMMET",
+        "type": "fp-story",
+        "titre": "Une colline, un sommet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A3-02-COURBE-SOMMET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A3-02-COURBE-SOMMET",
+              "renderer": "courbe",
+              "props": {
+                "title": "Une colline, un sommet",
+                "figure": {
+                  "formula": "f(x) = −x² + 12x",
+                  "xLabel": "x",
+                  "yLabel": "f(x)",
+                  "xRange": [0, 12],
+                  "yRange": [0, 40],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.4,
+                      "y": 4.64
+                    },
+                    {
+                      "x": 0.8,
+                      "y": 8.96
+                    },
+                    {
+                      "x": 1.2,
+                      "y": 12.96
+                    },
+                    {
+                      "x": 1.6,
+                      "y": 16.64
+                    },
+                    {
+                      "x": 2,
+                      "y": 20
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 23.04
+                    },
+                    {
+                      "x": 2.8,
+                      "y": 25.76
+                    },
+                    {
+                      "x": 3.2,
+                      "y": 28.16
+                    },
+                    {
+                      "x": 3.6,
+                      "y": 30.24
+                    },
+                    {
+                      "x": 4,
+                      "y": 32
+                    },
+                    {
+                      "x": 4.4,
+                      "y": 33.44
+                    },
+                    {
+                      "x": 4.8,
+                      "y": 34.56
+                    },
+                    {
+                      "x": 5.2,
+                      "y": 35.36
+                    },
+                    {
+                      "x": 5.6,
+                      "y": 35.84
+                    },
+                    {
+                      "x": 6,
+                      "y": 36
+                    },
+                    {
+                      "x": 6.4,
+                      "y": 35.84
+                    },
+                    {
+                      "x": 6.8,
+                      "y": 35.36
+                    },
+                    {
+                      "x": 7.2,
+                      "y": 34.56
+                    },
+                    {
+                      "x": 7.6,
+                      "y": 33.44
+                    },
+                    {
+                      "x": 8,
+                      "y": 32
+                    },
+                    {
+                      "x": 8.4,
+                      "y": 30.24
+                    },
+                    {
+                      "x": 8.8,
+                      "y": 28.16
+                    },
+                    {
+                      "x": 9.2,
+                      "y": 25.76
+                    },
+                    {
+                      "x": 9.6,
+                      "y": 23.04
+                    },
+                    {
+                      "x": 10,
+                      "y": 20
+                    },
+                    {
+                      "x": 10.4,
+                      "y": 16.64
+                    },
+                    {
+                      "x": 10.8,
+                      "y": 12.96
+                    },
+                    {
+                      "x": 11.2,
+                      "y": 8.96
+                    },
+                    {
+                      "x": 11.6,
+                      "y": 4.64
+                    },
+                    {
+                      "x": 12,
+                      "y": 0
+                    }
+                  ],
+                  "description": "La courbe de f(x) = −x² + 12x : elle part de 0, monte jusqu’à 36 en x = 6, puis redescend à 0 en x = 12."
+                },
+                "steps": [
+                  {
+                    "title": "Elle monte, puis descend",
+                    "text": "f(x) = −x² + 12x part de 0, monte, puis redescend à 0 en x = 12."
+                  },
+                  {
+                    "title": "Elle est symétrique",
+                    "text": "En x = 4 et en x = 8, même hauteur : 32."
+                  },
+                  {
+                    "title": "Le sommet est au milieu",
+                    "text": "Au milieu, x = 6 : la hauteur, 36, est la plus grande.",
+                    "tangent": {
+                      "x": 6,
+                      "y": 36,
+                      "slope": 0,
+                      "label": "sommet"
+                    }
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : le sommet",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A3-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A3-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Le sommet",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Fonction du second degré",
+                    "text": "La recette contient x² quand la demande est affine.",
+                    "formula": "f(x) = ax² + bx + c\nrecette = prix × quantité vendue"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Où est le sommet",
+                    "text": "a négatif : le point le plus haut. a positif : le plus bas.",
+                    "formula": "x = −b ÷ (2a)"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Combien il vaut",
+                    "text": "On remplace x par la valeur trouvée dans f(x)."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["second-degre", "fonctions-economiques"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : la recette du Mans",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-10-a3-exemple-mans",
+            "enonce": "Au Mans, la recette, en euros, est R(x) = −4x² + 96x, où x est le prix d’entrée. Quel prix donne la plus grande recette ? Combien ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "lettres",
+                "intitule": "Les lettres",
+                "raisonnement": "a = −4, b = 96. a est négatif : le point le plus haut.",
+                "invite": "Que valent a et b ?"
+              },
+              {
+                "id": "sommet",
+                "intitule": "Le prix",
+                "raisonnement": "−96 ÷ (2 × (−4)) = 12 €.",
+                "invite": "Que vaut −b ÷ (2a) ?"
+              },
+              {
+                "id": "valeur",
+                "intitule": "La recette",
+                "raisonnement": "−4 × 12² + 96 × 12 = 576 €.",
+                "invite": "Que vaut R(x) à ce prix ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 2 — La recette d’Angers",
+        "duree": 11,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 2 — La recette d’Angers",
+          "consigne": "Au prix de x euros, il vient −5x + 172 joueurs. R(x) est la recette, en euros. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-formule",
+                  "enonce": "Quelle formule donne R(x) ?",
+                  "options": [
+                    {
+                      "id": "moins-5x-plus-172-af480e82",
+                      "libelle": "−5x + 172"
+                    },
+                    {
+                      "id": "moins-5x-plus-172x-40eb9a15",
+                      "libelle": "−5x² + 172x"
+                    },
+                    {
+                      "id": "moins-5x-plus-172-62258449",
+                      "libelle": "−5x² + 172"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-prix",
+                  "enonce": "À quel prix la recette est-elle la plus grande ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["second-degre", "fonctions-economiques"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 11,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-recette",
+                  "enonce": "Combien vaut cette plus grande recette ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["second-degre", "fonctions-economiques"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 11,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : le coût du stock",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : le coût du stock",
+          "consigne": "Coût annuel du stock, en euros, pour x commandes : C(x) = 0,25x² − 23x + 1 500, pour x de 10 à 80. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-neuf-forme",
+                  "enonce": "Le sommet est-il le point le plus haut ou le plus bas ?",
+                  "options": [
+                    {
+                      "id": "le-plus-bas-59a93ace",
+                      "libelle": "Le plus bas"
+                    },
+                    {
+                      "id": "le-plus-haut-9c5d97bc",
+                      "libelle": "Le plus haut"
+                    },
+                    {
+                      "id": "ni-l-un-ni-l-autre-72bfe897",
+                      "libelle": "Ni l’un ni l’autre"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-neuf-commandes",
+                  "enonce": "Pour combien de commandes se trouve-t-on au sommet ?",
+                  "unite": "commandes",
+                  "metadonnees": {
+                    "concepts": ["second-degre"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-neuf-cout",
+                  "enonce": "Combien coûte alors le stock ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["second-degre"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : encaisser ou gagner ?",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-10-a4-vote-benefice",
+            "enonce": "Une soirée rapporte 500 € et coûte 420 €. Quel est le bénéfice ?",
+            "options": [
+              {
+                "id": "80-eur-b769a78d",
+                "libelle": "80 €"
+              },
+              {
+                "id": "500-eur-2338052f",
+                "libelle": "500 €"
+              },
+              {
+                "id": "920-eur-fb4524ec",
+                "libelle": "920 €"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-10-a4-vote-meme-prix",
+            "enonce": "Le prix de la plus grande recette donne-t-il le plus grand bénéfice ?",
+            "options": [
+              {
+                "id": "jamais-a3f6f2fe",
+                "libelle": "Jamais"
+              },
+              {
+                "id": "pas-toujours-eddbfe5b",
+                "libelle": "Pas toujours"
+              },
+              {
+                "id": "toujours-f2cd7e89",
+                "libelle": "Toujours"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-02-GRAPHE-DEUX-SOMMETS",
+        "type": "fp-story",
+        "titre": "Deux courbes, deux sommets",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A4-02-GRAPHE-DEUX-SOMMETS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A4-02-GRAPHE-DEUX-SOMMETS",
+              "renderer": "chart",
+              "props": {
+                "title": "Deux courbes, deux sommets",
+                "caption": "Au prix x, on vend 20 − x places ; chaque place coûte 4 €",
+                "labels": ["4 €", "6 €", "8 €", "10 €", "12 €", "14 €", "16 €"],
+                "series": [
+                  {
+                    "label": "Recette",
+                    "values": [64, 84, 96, 100, 96, 84, 64],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Bénéfice",
+                    "values": [0, 28, 48, 60, 64, 60, 48],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "€",
+                "reading": "Recette la plus grande à 10 €. Bénéfice le plus grand à 12 €.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Deux courbes en colline, pour des prix de 4 à 16 €. Recette : 64, 84, 96, 100, 96, 84 et 64 €. Bénéfice : 0, 28, 48, 60, 64, 60 et 48 €."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonctions-economiques"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : le bénéfice",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A4-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A4-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Le bénéfice",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Bénéfice",
+                    "text": "Ce qui reste de la recette quand on a payé le coût.",
+                    "formula": "B(x) = R(x) − C(x)"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Retirer le coût",
+                    "text": "Chaque terme du coût change de signe.",
+                    "formula": "−(cx + d) = −cx − d"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Le meilleur prix",
+                    "text": "On cherche le sommet de B, pas celui de R."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonctions-economiques", "second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : l’atelier de Rennes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-10-a4-exemple-rennes",
+            "enonce": "Au prix de x euros, un atelier rapporte R(x) = −2x² + 80x et coûte C(x) = −12x + 500. Quel prix donne le plus grand bénéfice ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "formule",
+                "intitule": "La formule de B",
+                "raisonnement": "−2x² + 80x − (−12x + 500), donc B(x) = −2x² + 92x − 500.",
+                "invite": "Que vaut R(x) − C(x) ?"
+              },
+              {
+                "id": "prix",
+                "intitule": "Le prix",
+                "raisonnement": "−92 ÷ (2 × (−2)) = 23 €.",
+                "invite": "Où est le sommet de B ?"
+              },
+              {
+                "id": "benefice",
+                "intitule": "Le bénéfice",
+                "raisonnement": "−2 × 23² + 92 × 23 − 500 = 558 €.",
+                "invite": "Combien vaut B à ce prix ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["fonctions-economiques", "second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 3 — Le tournoi de Nantes",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 3 — Le tournoi de Nantes",
+          "consigne": "Au prix de x euros, un tournoi rapporte R(x) = −4x² + 150x et coûte C(x) = −20x + 780. B(x) est le bénéfice, en euros. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-formule",
+                  "enonce": "Quelle formule donne B(x) ?",
+                  "options": [
+                    {
+                      "id": "moins-4x-plus-130x-plus-780-da13ebad",
+                      "libelle": "−4x² + 130x + 780"
+                    },
+                    {
+                      "id": "moins-4x-plus-130x-moins-780-fcc83285",
+                      "libelle": "−4x² + 130x − 780"
+                    },
+                    {
+                      "id": "moins-4x-plus-170x-moins-780-bb888563",
+                      "libelle": "−4x² + 170x − 780"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-prix",
+                  "enonce": "À quel prix le bénéfice est-il le plus grand ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["fonctions-economiques", "second-degre"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-benefice",
+                  "enonce": "Combien vaut ce plus grand bénéfice ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["fonctions-economiques", "second-degre"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-06-SUJET",
+        "type": "fp-story",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A4-06-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A4-06-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "D’après Métropole 2025 : le prix d’une partie",
+                "subtitle": "D’après BTS Comptabilité et gestion, Métropole, 16 mai 2025, exercice 1, partie B. Énoncé adapté, non officiel. Données fictives Partie Libre, créées pour ce cours. Demande mensuelle d’une salle de jeux d’évasion, selon le prix d’une partie :",
+                "note": "Questions 2 à 4 : on ajuste le nuage par la droite y = −2,3x + 400. Question 3 : chiffre d’affaires mensuel, en euros, R(x) = −2,3x² + 400x, pour x de 40 à 140. Question 4 : chaque partie coûte 30 € au gérant, d’où un coût mensuel C(x) = −69x + 12 000.",
+                "columns": [
+                  {
+                    "key": "c1",
+                    "label": "Prix d’une partie, en €, xᵢ"
+                  },
+                  {
+                    "key": "c2",
+                    "label": "40"
+                  },
+                  {
+                    "key": "c3",
+                    "label": "60"
+                  },
+                  {
+                    "key": "c4",
+                    "label": "80"
+                  },
+                  {
+                    "key": "c5",
+                    "label": "100"
+                  },
+                  {
+                    "key": "c6",
+                    "label": "120"
+                  },
+                  {
+                    "key": "c7",
+                    "label": "140"
+                  }
+                ],
+                "rows": [
+                  {
+                    "c1": "Demande mensuelle, en parties, yᵢ",
+                    "c2": "310",
+                    "c3": "268",
+                    "c4": "205",
+                    "c5": "171",
+                    "c6": "112",
+                    "c7": "84"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "fonction-affine",
+                "second-degre",
+                "fonctions-economiques",
+                "ajustement-affine",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-07-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — la droite d’ajustement",
+        "duree": 3,
+        "interactif": true,
+        "donnees": {
+          "intitule": "D’après Métropole 2025 : le prix d’une partie — la droite d’ajustement",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-a",
+                  "enonce": "1. Déterminer à la calculatrice la droite d’ajustement y = ax + b. Saisir a, arrondi au centième.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 3,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-b",
+                  "enonce": "Même question 1. : saisir b, arrondi au centième.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 3,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-10-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-08-PARTIE-2",
+        "type": "questionnaire",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — la demande selon le prix",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "intitule": "D’après Métropole 2025 : le prix d’une partie — la demande selon le prix",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-demande",
+                  "enonce": "2. a. Combien de parties par mois au prix de 110 € ?",
+                  "unite": "parties",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-ca",
+                  "enonce": "2. b. En déduire le chiffre d’affaires mensuel correspondant.",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-prix-max",
+                  "enonce": "2. c. Quel est le prix le plus haut, en euros entiers, pour au moins 250 parties par mois ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-10-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-09-PARTIE-3",
+        "type": "questionnaire",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — le chiffre d’affaires",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "intitule": "D’après Métropole 2025 : le prix d’une partie — le chiffre d’affaires",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-sommet",
+                  "enonce": "3. a. Quel calcul donne le prix qui rend R(x) le plus grand ?",
+                  "options": [
+                    {
+                      "id": "moins-400-moins-2-3-44f01853",
+                      "libelle": "−400 ÷ (−2,3)"
+                    },
+                    {
+                      "id": "400-2-moins-2-3-d998b839",
+                      "libelle": "400 ÷ (2 × (−2,3))"
+                    },
+                    {
+                      "id": "moins-400-2-moins-2-3-c21dba7b",
+                      "libelle": "−400 ÷ (2 × (−2,3))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-prix",
+                  "enonce": "3. b. Donner ce prix, arrondi à l’euro.",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-recette",
+                  "enonce": "3. c. À ce prix arrondi, calculer le chiffre d’affaires maximal.",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-10-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-10-PARTIE-4",
+        "type": "questionnaire",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — le bénéfice",
+        "duree": 3,
+        "interactif": true,
+        "donnees": {
+          "intitule": "D’après Métropole 2025 : le prix d’une partie — le bénéfice",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-formule",
+                  "enonce": "4. a. Quelle formule donne le bénéfice mensuel B(x) ?",
+                  "options": [
+                    {
+                      "id": "moins-2-3x-plus-469x-moins-12-000-dd106517",
+                      "libelle": "−2,3x² + 469x − 12 000"
+                    },
+                    {
+                      "id": "moins-2-3x-plus-331x-moins-12-000-ae2853b8",
+                      "libelle": "−2,3x² + 331x − 12 000"
+                    },
+                    {
+                      "id": "moins-2-3x-plus-331x-plus-12-000-51511c85",
+                      "libelle": "−2,3x² + 331x + 12 000"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-benefice",
+                  "enonce": "4. b. Quel prix, arrondi à l’euro, donne le plus grand bénéfice ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 3,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-10-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A5-01-RAPPEL",
+        "type": "fp-spaced",
+        "titre": "Rappel : de mémoire, sans vos notes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "rappel": {
+            "id": "b1-10-a5-rappel",
+            "intitule": "Rappel : de mémoire, sans vos notes",
+            "metadonnees": {
+              "concepts": [
+                "fonction-affine",
+                "second-degre",
+                "fonctions-economiques",
+                "ajustement-affine",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A5-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : fixer un prix",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A5-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A5-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : fixer un prix",
+                "items": [
+                  {
+                    "title": "Fonction affine",
+                    "description": "Que veulent dire a et b ?",
+                    "back": "f(x) = ax + b. a : ce qu’on ajoute quand x augmente de 1. b : la valeur pour x = 0."
+                  },
+                  {
+                    "title": "Trouver a, puis b",
+                    "description": "On connaît deux points de la droite.",
+                    "back": "a = (y₂ − y₁) ÷ (x₂ − x₁), puis b = y₁ − a × x₁."
+                  },
+                  {
+                    "title": "Diviser une inégalité",
+                    "description": "Que se passe-t-il avec un nombre négatif ?",
+                    "back": "On divise par un nombre négatif : le sens change."
+                  },
+                  {
+                    "title": "Recette",
+                    "description": "Combien encaisse-t-on ?",
+                    "back": "recette = prix × quantité vendue."
+                  },
+                  {
+                    "title": "Sommet",
+                    "description": "Où est le sommet de f(x) = ax² + bx + c ?",
+                    "back": "f(x) = ax² + bx + c : x = −b ÷ (2a). a négatif : le point le plus haut. a positif : le plus bas."
+                  },
+                  {
+                    "title": "Valeur au sommet",
+                    "description": "Combien vaut le maximum ou le minimum ?",
+                    "back": "On remplace x par la valeur trouvée dans f(x)."
+                  },
+                  {
+                    "title": "Bénéfice",
+                    "description": "Combien reste-t-il ?",
+                    "back": "B(x) = R(x) − C(x)\n−(cx + d) = −cx − d"
+                  },
+                  {
+                    "title": "Le meilleur prix",
+                    "description": "Quel sommet chercher ?",
+                    "back": "Le sommet de B, pas celui de R."
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "fonction-affine",
+                "second-degre",
+                "fonctions-economiques",
+                "ajustement-affine",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      }
+    ]
+  },
+  "deroule": {
+    "id": "b1-10-fixer-un-prix",
+    "titre": "Fixer un prix",
+    "niveau": "B1",
+    "duree": 117,
+    "concepts": [
+      "fonction-affine",
+      "second-degre",
+      "fonctions-economiques",
+      "ajustement-affine",
+      "tableur"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-10-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Fixer un prix",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Fixer un prix",
+                "subtitle": "Comment trouver le bon prix par le calcul ?",
+                "bgImage": "/assets/cours/gravures/v1/cournot-richesses-1838.jpg",
+                "bgImageAlt": "Page de titre du livre de Cournot sur les principes mathématiques de la théorie des richesses, 1838"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-affine", "second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
+        "notes": "• Écrire au tableau l’adresse et le code de séance.\n• Deux pauses de 15 minutes : après les actes 2 et 3.\n• Raconter : en 1838, Cournot décrit la demande par une fonction du prix, puis cherche le prix qui rapporte le plus.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A1-02-MISSION",
+        "type": "fp-pro",
+        "titre": "Votre mission : le prix de la soirée jeux",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B1-10-A1-02-MISSION",
+            "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
+            "situation": "Inès Marchal, la gérante, veut fixer le prix d’entrée des soirées jeux.\nÀ 8 € l’entrée, 90 joueurs sont venus. À 12 €, ils étaient 66.\nThéo : « Mettons le prix le plus haut possible, on gagnera plus. »\nDonnées fictives Partie Libre, créées pour ce cours.",
+            "geste": null,
+            "consequence": null,
+            "questionsLibres": [
+              {
+                "id": "b1-10-a1-mission:demande",
+                "question": "Combien de joueurs viendraient à 9 € ? Comment le calculer ?",
+                "placeholder": "À 9 €, je dirais…"
+              },
+              {
+                "id": "b1-10-a1-mission:prix",
+                "question": "Théo a-t-il raison ? Pourquoi ?",
+                "placeholder": "Théo a…, car…"
+              },
+              {
+                "id": "b1-10-a1-mission:gain",
+                "question": "Encaisser le plus, est-ce toujours gagner le plus ?",
+                "placeholder": "Non, parce que… / Oui, parce que…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": [
+                "fonction-affine",
+                "second-degre",
+                "fonctions-economiques"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
+        "notes": "• 1 min de lecture, 4 min d’écriture, 1 min de mise en commun.\n• Question 2 : ne pas trancher.\n• Papier : trois lignes d’écriture dans le livret.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A2-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : une part fixe, une part qui change",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-10-a2-vote-club",
+            "enonce": "Un club demande 20 € à l’inscription, puis 15 € par mois. Combien en tout pour 4 mois ?",
+            "options": [
+              {
+                "id": "60-eur-ce389eab",
+                "libelle": "60 €"
+              },
+              {
+                "id": "95-eur-a0ae0638",
+                "libelle": "95 €"
+              },
+              {
+                "id": "80-eur-b769a78d",
+                "libelle": "80 €"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-10-a2-vote-baisse",
+            "enonce": "Au prix de x euros, il vient 30 − 2x clients. Et si le prix augmente de 1 € ?",
+            "options": [
+              {
+                "id": "il-en-vient-2-de-plus-0e99d034",
+                "libelle": "Il en vient 2 de plus"
+              },
+              {
+                "id": "il-en-vient-30-de-moins-883e05a3",
+                "libelle": "Il en vient 30 de moins"
+              },
+              {
+                "id": "il-en-vient-2-de-moins-016e24ed",
+                "libelle": "Il en vient 2 de moins"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• « 80 € » : 20 + 4 × 15 = 80. Les 20 € ne se paient qu’une fois.\n• « Il en vient 2 de moins » : le nombre devant x dit ce qui change.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a2-vote-club",
+            "bonneReponse": "80 €",
+            "optionId": "80-eur-b769a78d",
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a2-vote-baisse",
+            "bonneReponse": "Il en vient 2 de moins",
+            "optionId": "il-en-vient-2-de-moins-016e24ed",
+            "confusions": [
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a2-vote-club",
+            "enonce": "Un club demande 20 € à l’inscription, puis 15 € par mois. Combien en tout pour 4 mois ?",
+            "options": [
+              {
+                "id": "60-eur-ce389eab",
+                "libelle": "60 €"
+              },
+              {
+                "id": "95-eur-a0ae0638",
+                "libelle": "95 €"
+              },
+              {
+                "id": "80-eur-b769a78d",
+                "libelle": "80 €"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-a2-vote-baisse",
+            "enonce": "Au prix de x euros, il vient 30 − 2x clients. Et si le prix augmente de 1 € ?",
+            "options": [
+              {
+                "id": "il-en-vient-2-de-plus-0e99d034",
+                "libelle": "Il en vient 2 de plus"
+              },
+              {
+                "id": "il-en-vient-30-de-moins-883e05a3",
+                "libelle": "Il en vient 30 de moins"
+              },
+              {
+                "id": "il-en-vient-2-de-moins-016e24ed",
+                "libelle": "Il en vient 2 de moins"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A2-02-GRAPHE-DROITE",
+        "type": "fp-story",
+        "titre": "Une droite : toujours le même pas",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A2-02-GRAPHE-DROITE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A2-02-GRAPHE-DROITE",
+              "renderer": "chart",
+              "props": {
+                "title": "Une droite : toujours le même pas",
+                "caption": "f(x) = −8x + 50, de x = 0 à x = 5",
+                "labels": [
+                  "x = 0",
+                  "x = 1",
+                  "x = 2",
+                  "x = 3",
+                  "x = 4",
+                  "x = 5"
+                ],
+                "series": [
+                  {
+                    "label": "f(x)",
+                    "values": [50, 42, 34, 26, 18, 10],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "On part de 50, puis on descend de 8 à chaque pas.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Six points alignés qui descendent, de x = 0 à x = 5 : 50, 42, 34, 26, 18 et 10."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• Question : « Où lit-on 50 et −8 dans la formule ? » 50 est seul, −8 est devant x.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A2-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la fonction affine",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A2-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A2-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La fonction affine",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Deux nombres",
+                    "text": "a : ce qu’on ajoute quand x augmente de 1. b : la valeur pour x = 0. Au tableur, on fige a et b avec des $.",
+                    "formula": "f(x) = ax + b"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Trouver a, puis b",
+                    "text": "Deux points suffisent :",
+                    "formula": "a = (y₂ − y₁) ÷ (x₂ − x₁), puis b = y₁ − a × x₁"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Résoudre une inégalité",
+                    "text": "On divise par un nombre négatif : le sens change. Pour « au plus », on arrondit en dessous."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• La droite d’ajustement est une fonction affine.\n• Tester l’inégalité : 2 < 6, mais −1 > −3 quand on divise par −2.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A2-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : le concours de Tours",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-10-a2-exemple-tours",
+            "enonce": "À 10 € l’entrée, 70 joueurs viennent. À 14 €, ils sont 50. La demande est affine. À quels prix a-t-on au moins 40 joueurs ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "pente",
+                "intitule": "Trouver a",
+                "raisonnement": "(50 − 70) ÷ (14 − 10) = −5.",
+                "invite": "Que vaut a ?"
+              },
+              {
+                "id": "ordonnee",
+                "intitule": "Trouver b",
+                "raisonnement": "70 + 5 × 10 = 120 : la demande est −5x + 120.",
+                "invite": "Que vaut b ?"
+              },
+              {
+                "id": "inequation",
+                "intitule": "Écrire l’inégalité",
+                "raisonnement": "−5x + 120 ≥ 40, donc −5x ≥ −80.",
+                "invite": "Quelle inégalité écrire ?"
+              },
+              {
+                "id": "conclusion",
+                "intitule": "Conclure",
+                "raisonnement": "On divise par −5, le sens change : x ≤ 16. Il faut 16 € au plus.",
+                "invite": "Que devient le sens de l’inégalité ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["fonction-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur l’étape 4 : à 17 €, il ne viendrait que 35 joueurs.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A2-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 1 — La demande de Nantes",
+        "duree": 10,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 1 — La demande de Nantes",
+          "consigne": "À 8 € l’entrée, 90 joueurs viennent. À 12 €, ils sont 66. La demande est affine : D(x) = ax + b. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-pente",
+                  "enonce": "Que vaut a ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["fonction-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-ordonnee",
+                  "enonce": "Que vaut b ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["fonction-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-seuil",
+                  "enonce": "À quels prix a-t-on au moins 75 joueurs ?",
+                  "options": [
+                    {
+                      "id": "10-50-eur-ou-moins-27efb843",
+                      "libelle": "10,50 € ou moins"
+                    },
+                    {
+                      "id": "12-50-eur-ou-moins-388606af",
+                      "libelle": "12,50 € ou moins"
+                    },
+                    {
+                      "id": "10-50-eur-ou-plus-3f7af29e",
+                      "libelle": "10,50 € ou plus"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• Faire placer les deux essais sur un repère.\n• Papier : exercice 1 du livret.\n• Revenir à la mission : à 9 €, il viendrait 84 joueurs.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a2-pente",
+            "bonneReponse": "−6",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a2-ordonnee",
+            "bonneReponse": "138",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              },
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a2-seuil",
+            "bonneReponse": "10,50 € ou moins",
+            "optionId": "10-50-eur-ou-moins-27efb843",
+            "confusions": [
+              {
+                "id": "sens-inegalite-ln-negatif",
+                "libelle": "Garder le sens d’une inégalité en divisant par un nombre négatif, comme ln q quand q < 1 ou un coefficient négatif devant x : diviser par un nombre négatif change le sens."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a2-pente",
+            "enonce": "Que vaut a ?",
+            "options": null
+          },
+          {
+            "id": "b1-10-a2-ordonnee",
+            "enonce": "Que vaut b ?",
+            "options": null
+          },
+          {
+            "id": "b1-10-a2-seuil",
+            "enonce": "À quels prix a-t-on au moins 75 joueurs ?",
+            "options": [
+              {
+                "id": "10-50-eur-ou-moins-27efb843",
+                "libelle": "10,50 € ou moins"
+              },
+              {
+                "id": "12-50-eur-ou-moins-388606af",
+                "libelle": "12,50 € ou moins"
+              },
+              {
+                "id": "10-50-eur-ou-plus-3f7af29e",
+                "libelle": "10,50 € ou plus"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-10-a2-pente",
+            "texte": "(66 − 90) ÷ (12 − 8) = −6."
+          },
+          {
+            "reference": "b1-10-a2-ordonnee",
+            "texte": "90 + 6 × 8 = 138."
+          },
+          {
+            "reference": "b1-10-a2-seuil",
+            "texte": "−6x + 138 ≥ 75, donc −6x ≥ −63. Le sens change : x ≤ 10,5."
+          }
+        ]
+      },
+      {
+        "id": "B1-10-A2-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : la facture de l’imprimeur",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : la facture de l’imprimeur",
+          "consigne": "Un imprimeur demande 240 € pour préparer un jeu, puis 3,20 € par carte. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-neuf-facture",
+                  "enonce": "Combien coûtent 500 cartes ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["fonction-affine", "tableur"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-neuf-budget",
+                  "enonce": "Avec 1 300 €, combien de cartes au plus ?",
+                  "unite": "cartes",
+                  "metadonnees": {
+                    "concepts": ["fonction-affine", "tableur"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a2-neuf-formule",
+                  "enonce": "Prix d’une carte en B1, prix de la préparation en B2, nombre de cartes en A5. Quelle formule recopier vers le bas pour la facture ?",
+                  "options": [
+                    {
+                      "id": "a5-b-1-plus-b-2-383f7616",
+                      "libelle": "=A5*$B$1+$B$2"
+                    },
+                    {
+                      "id": "a5-b-2-plus-b-1-1236a3ba",
+                      "libelle": "=A5*$B$2+$B$1"
+                    },
+                    {
+                      "id": "a5-b1-plus-b2-9deddeaa",
+                      "libelle": "=A5*B1+B2"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• Ici la fonction monte.\n• Papier : cas neuf 1 du livret.\n• Transition : « Combien encaisse-t-on ? »",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a2-neuf-facture",
+            "bonneReponse": "1 840",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a2-neuf-budget",
+            "bonneReponse": "331",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "maximum-arrondi-au-dessus",
+                "libelle": "Arrondir au-dessus alors que la question demande une valeur « au plus » : la limite est alors dépassée, il faut arrondir en dessous."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a2-neuf-formule",
+            "bonneReponse": "=A5*$B$1+$B$2",
+            "optionId": "a5-b-1-plus-b-2-383f7616",
+            "confusions": [
+              {
+                "id": "reference-relative-non-figee",
+                "libelle": "Recopier une formule dont une référence fixe n’est pas figée ($) : elle glisse d’une ligne à chaque recopie."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a2-neuf-facture",
+            "enonce": "Combien coûtent 500 cartes ?",
+            "options": null
+          },
+          {
+            "id": "b1-10-a2-neuf-budget",
+            "enonce": "Avec 1 300 €, combien de cartes au plus ?",
+            "options": null
+          },
+          {
+            "id": "b1-10-a2-neuf-formule",
+            "enonce": "Prix d’une carte en B1, prix de la préparation en B2, nombre de cartes en A5. Quelle formule recopier vers le bas pour la facture ?",
+            "options": [
+              {
+                "id": "a5-b-1-plus-b-2-383f7616",
+                "libelle": "=A5*$B$1+$B$2"
+              },
+              {
+                "id": "a5-b-2-plus-b-1-1236a3ba",
+                "libelle": "=A5*$B$2+$B$1"
+              },
+              {
+                "id": "a5-b1-plus-b2-9deddeaa",
+                "libelle": "=A5*B1+B2"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-10-a2-neuf-facture",
+            "texte": "500 × 3,2 + 240 = 1 840."
+          },
+          {
+            "reference": "b1-10-a2-neuf-budget",
+            "texte": "1 300 − 240 = 1 060, puis 1 060 ÷ 3,2 = 331,25 : 331 cartes."
+          },
+          {
+            "reference": "b1-10-a2-neuf-formule",
+            "texte": "Les deux prix restent en B1 et B2 grâce aux $."
+          }
+        ]
+      },
+      {
+        "id": "B1-10-A3-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : le prix qui fait encaisser le plus",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-10-a3-vote-recette",
+            "enonce": "Au prix de x euros, on vend 10 − x places. Combien encaisse-t-on à 2 € ?",
+            "options": [
+              {
+                "id": "16-eur-1da27676",
+                "libelle": "16 €"
+              },
+              {
+                "id": "10-eur-42e0f727",
+                "libelle": "10 €"
+              },
+              {
+                "id": "8-eur-c826309e",
+                "libelle": "8 €"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-10-a3-vote-sommet",
+            "enonce": "Toujours 10 − x places au prix de x euros. À quel prix encaisse-t-on le plus ?",
+            "options": [
+              {
+                "id": "25-eur-451283d4",
+                "libelle": "25 €"
+              },
+              {
+                "id": "1-eur-59384556",
+                "libelle": "1 €"
+              },
+              {
+                "id": "5-eur-e8577860",
+                "libelle": "5 €"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• « 16 € » : 8 places à 2 €.\n• « 5 € » : 5 places à 5 €, soit 25 €. À 4 € et à 6 € : 24 €.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a3-vote-recette",
+            "bonneReponse": "16 €",
+            "optionId": "16-eur-1da27676",
+            "confusions": [
+              {
+                "id": "recette-sans-prix",
+                "libelle": "Prendre la quantité vendue pour la recette : la recette vaut prix × quantité, R(p) = p × D(p)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a3-vote-sommet",
+            "bonneReponse": "5 €",
+            "optionId": "5-eur-e8577860",
+            "confusions": [
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              },
+              {
+                "id": "recette-sans-prix",
+                "libelle": "Prendre la quantité vendue pour la recette : la recette vaut prix × quantité, R(p) = p × D(p)."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a3-vote-recette",
+            "enonce": "Au prix de x euros, on vend 10 − x places. Combien encaisse-t-on à 2 € ?",
+            "options": [
+              {
+                "id": "16-eur-1da27676",
+                "libelle": "16 €"
+              },
+              {
+                "id": "10-eur-42e0f727",
+                "libelle": "10 €"
+              },
+              {
+                "id": "8-eur-c826309e",
+                "libelle": "8 €"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-a3-vote-sommet",
+            "enonce": "Toujours 10 − x places au prix de x euros. À quel prix encaisse-t-on le plus ?",
+            "options": [
+              {
+                "id": "25-eur-451283d4",
+                "libelle": "25 €"
+              },
+              {
+                "id": "1-eur-59384556",
+                "libelle": "1 €"
+              },
+              {
+                "id": "5-eur-e8577860",
+                "libelle": "5 €"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A3-02-COURBE-SOMMET",
+        "type": "fp-story",
+        "titre": "Une colline, un sommet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A3-02-COURBE-SOMMET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A3-02-COURBE-SOMMET",
+              "renderer": "courbe",
+              "props": {
+                "title": "Une colline, un sommet",
+                "figure": {
+                  "formula": "f(x) = −x² + 12x",
+                  "xLabel": "x",
+                  "yLabel": "f(x)",
+                  "xRange": [0, 12],
+                  "yRange": [0, 40],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.4,
+                      "y": 4.64
+                    },
+                    {
+                      "x": 0.8,
+                      "y": 8.96
+                    },
+                    {
+                      "x": 1.2,
+                      "y": 12.96
+                    },
+                    {
+                      "x": 1.6,
+                      "y": 16.64
+                    },
+                    {
+                      "x": 2,
+                      "y": 20
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 23.04
+                    },
+                    {
+                      "x": 2.8,
+                      "y": 25.76
+                    },
+                    {
+                      "x": 3.2,
+                      "y": 28.16
+                    },
+                    {
+                      "x": 3.6,
+                      "y": 30.24
+                    },
+                    {
+                      "x": 4,
+                      "y": 32
+                    },
+                    {
+                      "x": 4.4,
+                      "y": 33.44
+                    },
+                    {
+                      "x": 4.8,
+                      "y": 34.56
+                    },
+                    {
+                      "x": 5.2,
+                      "y": 35.36
+                    },
+                    {
+                      "x": 5.6,
+                      "y": 35.84
+                    },
+                    {
+                      "x": 6,
+                      "y": 36
+                    },
+                    {
+                      "x": 6.4,
+                      "y": 35.84
+                    },
+                    {
+                      "x": 6.8,
+                      "y": 35.36
+                    },
+                    {
+                      "x": 7.2,
+                      "y": 34.56
+                    },
+                    {
+                      "x": 7.6,
+                      "y": 33.44
+                    },
+                    {
+                      "x": 8,
+                      "y": 32
+                    },
+                    {
+                      "x": 8.4,
+                      "y": 30.24
+                    },
+                    {
+                      "x": 8.8,
+                      "y": 28.16
+                    },
+                    {
+                      "x": 9.2,
+                      "y": 25.76
+                    },
+                    {
+                      "x": 9.6,
+                      "y": 23.04
+                    },
+                    {
+                      "x": 10,
+                      "y": 20
+                    },
+                    {
+                      "x": 10.4,
+                      "y": 16.64
+                    },
+                    {
+                      "x": 10.8,
+                      "y": 12.96
+                    },
+                    {
+                      "x": 11.2,
+                      "y": 8.96
+                    },
+                    {
+                      "x": 11.6,
+                      "y": 4.64
+                    },
+                    {
+                      "x": 12,
+                      "y": 0
+                    }
+                  ],
+                  "description": "La courbe de f(x) = −x² + 12x : elle part de 0, monte jusqu’à 36 en x = 6, puis redescend à 0 en x = 12."
+                },
+                "steps": [
+                  {
+                    "title": "Elle monte, puis descend",
+                    "text": "f(x) = −x² + 12x part de 0, monte, puis redescend à 0 en x = 12."
+                  },
+                  {
+                    "title": "Elle est symétrique",
+                    "text": "En x = 4 et en x = 8, même hauteur : 32."
+                  },
+                  {
+                    "title": "Le sommet est au milieu",
+                    "text": "Au milieu, x = 6 : la hauteur, 36, est la plus grande.",
+                    "tangent": {
+                      "x": 6,
+                      "y": 36,
+                      "slope": 0,
+                      "label": "sommet"
+                    }
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Question : « Pourquoi le milieu ? » La courbe est la même des deux côtés.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A3-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : le sommet",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A3-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A3-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Le sommet",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Fonction du second degré",
+                    "text": "La recette contient x² quand la demande est affine.",
+                    "formula": "f(x) = ax² + bx + c\nrecette = prix × quantité vendue"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Où est le sommet",
+                    "text": "a négatif : le point le plus haut. a positif : le plus bas.",
+                    "formula": "x = −b ÷ (2a)"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Combien il vaut",
+                    "text": "On remplace x par la valeur trouvée dans f(x)."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["second-degre", "fonctions-economiques"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Deux questions à ne pas mélanger : « à quel prix ? » et « combien d’euros ? ».",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A3-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : la recette du Mans",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-10-a3-exemple-mans",
+            "enonce": "Au Mans, la recette, en euros, est R(x) = −4x² + 96x, où x est le prix d’entrée. Quel prix donne la plus grande recette ? Combien ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "lettres",
+                "intitule": "Les lettres",
+                "raisonnement": "a = −4, b = 96. a est négatif : le point le plus haut.",
+                "invite": "Que valent a et b ?"
+              },
+              {
+                "id": "sommet",
+                "intitule": "Le prix",
+                "raisonnement": "−96 ÷ (2 × (−4)) = 12 €.",
+                "invite": "Que vaut −b ÷ (2a) ?"
+              },
+              {
+                "id": "valeur",
+                "intitule": "La recette",
+                "raisonnement": "−4 × 12² + 96 × 12 = 576 €.",
+                "invite": "Que vaut R(x) à ce prix ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur l’étape 3 : le carré porte sur 12, pas sur −4 × 12.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A3-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 2 — La recette d’Angers",
+        "duree": 11,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 2 — La recette d’Angers",
+          "consigne": "Au prix de x euros, il vient −5x + 172 joueurs. R(x) est la recette, en euros. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-formule",
+                  "enonce": "Quelle formule donne R(x) ?",
+                  "options": [
+                    {
+                      "id": "moins-5x-plus-172-af480e82",
+                      "libelle": "−5x + 172"
+                    },
+                    {
+                      "id": "moins-5x-plus-172x-40eb9a15",
+                      "libelle": "−5x² + 172x"
+                    },
+                    {
+                      "id": "moins-5x-plus-172-62258449",
+                      "libelle": "−5x² + 172"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-prix",
+                  "enonce": "À quel prix la recette est-elle la plus grande ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["second-degre", "fonctions-economiques"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 11,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-recette",
+                  "enonce": "Combien vaut cette plus grande recette ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["second-degre", "fonctions-economiques"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 11,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Faire écrire la recette en mots avant la formule.\n• Papier : exercice 2 du livret.\n• Revenir à la mission : Théo a tort. Au-delà du sommet, la recette baisse.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a3-formule",
+            "bonneReponse": "−5x² + 172x",
+            "optionId": "moins-5x-plus-172x-40eb9a15",
+            "confusions": [
+              {
+                "id": "recette-sans-prix",
+                "libelle": "Prendre la quantité vendue pour la recette : la recette vaut prix × quantité, R(p) = p × D(p)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a3-prix",
+            "bonneReponse": "17,20",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "sommet-sans-le-deux",
+                "libelle": "Diviser par a au lieu de 2a : le sommet de ax² + bx + c est en x = −b ÷ (2a)."
+              },
+              {
+                "id": "signe-au-sommet",
+                "libelle": "Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a3-recette",
+            "bonneReponse": "1 479,20",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              },
+              {
+                "id": "recette-sans-prix",
+                "libelle": "Prendre la quantité vendue pour la recette : la recette vaut prix × quantité, R(p) = p × D(p)."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a3-formule",
+            "enonce": "Quelle formule donne R(x) ?",
+            "options": [
+              {
+                "id": "moins-5x-plus-172-af480e82",
+                "libelle": "−5x + 172"
+              },
+              {
+                "id": "moins-5x-plus-172x-40eb9a15",
+                "libelle": "−5x² + 172x"
+              },
+              {
+                "id": "moins-5x-plus-172-62258449",
+                "libelle": "−5x² + 172"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-a3-prix",
+            "enonce": "À quel prix la recette est-elle la plus grande ?",
+            "options": null
+          },
+          {
+            "id": "b1-10-a3-recette",
+            "enonce": "Combien vaut cette plus grande recette ?",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-10-a3-formule",
+            "texte": "x × (−5x + 172) : le prix multiplie les deux termes."
+          },
+          {
+            "reference": "b1-10-a3-prix",
+            "texte": "−172 ÷ (2 × (−5)) = 17,2."
+          },
+          {
+            "reference": "b1-10-a3-recette",
+            "texte": "−5 × 17,2² + 172 × 17,2 = 1 479,2."
+          }
+        ]
+      },
+      {
+        "id": "B1-10-A3-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : le coût du stock",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : le coût du stock",
+          "consigne": "Coût annuel du stock, en euros, pour x commandes : C(x) = 0,25x² − 23x + 1 500, pour x de 10 à 80. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-neuf-forme",
+                  "enonce": "Le sommet est-il le point le plus haut ou le plus bas ?",
+                  "options": [
+                    {
+                      "id": "le-plus-bas-59a93ace",
+                      "libelle": "Le plus bas"
+                    },
+                    {
+                      "id": "le-plus-haut-9c5d97bc",
+                      "libelle": "Le plus haut"
+                    },
+                    {
+                      "id": "ni-l-un-ni-l-autre-72bfe897",
+                      "libelle": "Ni l’un ni l’autre"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-neuf-commandes",
+                  "enonce": "Pour combien de commandes se trouve-t-on au sommet ?",
+                  "unite": "commandes",
+                  "metadonnees": {
+                    "concepts": ["second-degre"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a3-neuf-cout",
+                  "enonce": "Combien coûte alors le stock ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["second-degre"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Ici on cherche un minimum : regarder le signe de a.\n• Papier : cas neuf 2 du livret.\n• Transition : « Et si chaque joueur nous coûte de l’argent ? »",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a3-neuf-forme",
+            "bonneReponse": "Le plus bas",
+            "optionId": "le-plus-bas-59a93ace",
+            "confusions": [
+              {
+                "id": "signe-au-sommet",
+                "libelle": "Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a3-neuf-commandes",
+            "bonneReponse": "46",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "sommet-sans-le-deux",
+                "libelle": "Diviser par a au lieu de 2a : le sommet de ax² + bx + c est en x = −b ÷ (2a)."
+              },
+              {
+                "id": "signe-au-sommet",
+                "libelle": "Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a3-neuf-cout",
+            "bonneReponse": "971",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              },
+              {
+                "id": "signe-au-sommet",
+                "libelle": "Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a3-neuf-forme",
+            "enonce": "Le sommet est-il le point le plus haut ou le plus bas ?",
+            "options": [
+              {
+                "id": "le-plus-bas-59a93ace",
+                "libelle": "Le plus bas"
+              },
+              {
+                "id": "le-plus-haut-9c5d97bc",
+                "libelle": "Le plus haut"
+              },
+              {
+                "id": "ni-l-un-ni-l-autre-72bfe897",
+                "libelle": "Ni l’un ni l’autre"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-a3-neuf-commandes",
+            "enonce": "Pour combien de commandes se trouve-t-on au sommet ?",
+            "options": null
+          },
+          {
+            "id": "b1-10-a3-neuf-cout",
+            "enonce": "Combien coûte alors le stock ?",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-10-a3-neuf-forme",
+            "texte": "a = 0,25 est positif : la courbe descend, puis remonte."
+          },
+          {
+            "reference": "b1-10-a3-neuf-commandes",
+            "texte": "23 ÷ (2 × 0,25) = 46."
+          },
+          {
+            "reference": "b1-10-a3-neuf-cout",
+            "texte": "0,25 × 46² − 23 × 46 + 1 500 = 971."
+          }
+        ]
+      },
+      {
+        "id": "B1-10-A4-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : encaisser ou gagner ?",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-10-a4-vote-benefice",
+            "enonce": "Une soirée rapporte 500 € et coûte 420 €. Quel est le bénéfice ?",
+            "options": [
+              {
+                "id": "80-eur-b769a78d",
+                "libelle": "80 €"
+              },
+              {
+                "id": "500-eur-2338052f",
+                "libelle": "500 €"
+              },
+              {
+                "id": "920-eur-fb4524ec",
+                "libelle": "920 €"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-10-a4-vote-meme-prix",
+            "enonce": "Le prix de la plus grande recette donne-t-il le plus grand bénéfice ?",
+            "options": [
+              {
+                "id": "jamais-a3f6f2fe",
+                "libelle": "Jamais"
+              },
+              {
+                "id": "pas-toujours-eddbfe5b",
+                "libelle": "Pas toujours"
+              },
+              {
+                "id": "toujours-f2cd7e89",
+                "libelle": "Toujours"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• « 80 € » : ce qui rentre, moins ce qui sort.\n• « Pas toujours » : si chaque client coûte cher, mieux vaut en avoir moins, à un prix plus haut.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a4-vote-benefice",
+            "bonneReponse": "80 €",
+            "optionId": "80-eur-b769a78d",
+            "confusions": [
+              {
+                "id": "ca-confondu-avec-marge",
+                "libelle": "Utiliser le chiffre d’affaires là où la question porte sur la marge."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a4-vote-meme-prix",
+            "bonneReponse": "Pas toujours",
+            "optionId": "pas-toujours-eddbfe5b",
+            "confusions": [
+              {
+                "id": "ca-confondu-avec-marge",
+                "libelle": "Utiliser le chiffre d’affaires là où la question porte sur la marge."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a4-vote-benefice",
+            "enonce": "Une soirée rapporte 500 € et coûte 420 €. Quel est le bénéfice ?",
+            "options": [
+              {
+                "id": "80-eur-b769a78d",
+                "libelle": "80 €"
+              },
+              {
+                "id": "500-eur-2338052f",
+                "libelle": "500 €"
+              },
+              {
+                "id": "920-eur-fb4524ec",
+                "libelle": "920 €"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-a4-vote-meme-prix",
+            "enonce": "Le prix de la plus grande recette donne-t-il le plus grand bénéfice ?",
+            "options": [
+              {
+                "id": "jamais-a3f6f2fe",
+                "libelle": "Jamais"
+              },
+              {
+                "id": "pas-toujours-eddbfe5b",
+                "libelle": "Pas toujours"
+              },
+              {
+                "id": "toujours-f2cd7e89",
+                "libelle": "Toujours"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A4-02-GRAPHE-DEUX-SOMMETS",
+        "type": "fp-story",
+        "titre": "Deux courbes, deux sommets",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A4-02-GRAPHE-DEUX-SOMMETS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A4-02-GRAPHE-DEUX-SOMMETS",
+              "renderer": "chart",
+              "props": {
+                "title": "Deux courbes, deux sommets",
+                "caption": "Au prix x, on vend 20 − x places ; chaque place coûte 4 €",
+                "labels": ["4 €", "6 €", "8 €", "10 €", "12 €", "14 €", "16 €"],
+                "series": [
+                  {
+                    "label": "Recette",
+                    "values": [64, 84, 96, 100, 96, 84, 64],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Bénéfice",
+                    "values": [0, 28, 48, 60, 64, 60, 48],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "€",
+                "reading": "Recette la plus grande à 10 €. Bénéfice le plus grand à 12 €.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Deux courbes en colline, pour des prix de 4 à 16 €. Recette : 64, 84, 96, 100, 96, 84 et 64 €. Bénéfice : 0, 28, 48, 60, 64, 60 et 48 €."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonctions-economiques"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Question : « Que gagne-t-on en passant de 10 à 12 € ? » 4 € de recette en moins, mais 8 € de coût en moins.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A4-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : le bénéfice",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A4-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A4-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Le bénéfice",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Bénéfice",
+                    "text": "Ce qui reste de la recette quand on a payé le coût.",
+                    "formula": "B(x) = R(x) − C(x)"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Retirer le coût",
+                    "text": "Chaque terme du coût change de signe.",
+                    "formula": "−(cx + d) = −cx − d"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Le meilleur prix",
+                    "text": "On cherche le sommet de B, pas celui de R."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonctions-economiques", "second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Écrire le coût entre parenthèses avant de le retirer.\n• Si le bénéfice est négatif, on parle de perte.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A4-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : l’atelier de Rennes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-10-a4-exemple-rennes",
+            "enonce": "Au prix de x euros, un atelier rapporte R(x) = −2x² + 80x et coûte C(x) = −12x + 500. Quel prix donne le plus grand bénéfice ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "formule",
+                "intitule": "La formule de B",
+                "raisonnement": "−2x² + 80x − (−12x + 500), donc B(x) = −2x² + 92x − 500.",
+                "invite": "Que vaut R(x) − C(x) ?"
+              },
+              {
+                "id": "prix",
+                "intitule": "Le prix",
+                "raisonnement": "−92 ÷ (2 × (−2)) = 23 €.",
+                "invite": "Où est le sommet de B ?"
+              },
+              {
+                "id": "benefice",
+                "intitule": "Le bénéfice",
+                "raisonnement": "−2 × 23² + 92 × 23 − 500 = 558 €.",
+                "invite": "Combien vaut B à ce prix ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["fonctions-economiques", "second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur l’étape 1 : retirer −12x, c’est ajouter 12x.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A4-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 3 — Le tournoi de Nantes",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 3 — Le tournoi de Nantes",
+          "consigne": "Au prix de x euros, un tournoi rapporte R(x) = −4x² + 150x et coûte C(x) = −20x + 780. B(x) est le bénéfice, en euros. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-formule",
+                  "enonce": "Quelle formule donne B(x) ?",
+                  "options": [
+                    {
+                      "id": "moins-4x-plus-130x-plus-780-da13ebad",
+                      "libelle": "−4x² + 130x + 780"
+                    },
+                    {
+                      "id": "moins-4x-plus-130x-moins-780-fcc83285",
+                      "libelle": "−4x² + 130x − 780"
+                    },
+                    {
+                      "id": "moins-4x-plus-170x-moins-780-bb888563",
+                      "libelle": "−4x² + 170x − 780"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-prix",
+                  "enonce": "À quel prix le bénéfice est-il le plus grand ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["fonctions-economiques", "second-degre"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-benefice",
+                  "enonce": "Combien vaut ce plus grand bénéfice ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["fonctions-economiques", "second-degre"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Exiger les parenthèses autour du coût.\n• Papier : exercice 3 du livret.\n• Revenir à la mission : plus grande recette à 18,75 €, plus grand bénéfice à 21,25 €.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a4-formule",
+            "bonneReponse": "−4x² + 170x − 780",
+            "optionId": "moins-4x-plus-170x-moins-780-bb888563",
+            "confusions": [
+              {
+                "id": "cout-mal-retire",
+                "libelle": "Retirer le coût sans changer le signe de tous ses termes, ou l’ajouter : −(cx + d) = −cx − d."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a4-prix",
+            "bonneReponse": "21,25",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "ca-confondu-avec-marge",
+                "libelle": "Utiliser le chiffre d’affaires là où la question porte sur la marge."
+              },
+              {
+                "id": "sommet-sans-le-deux",
+                "libelle": "Diviser par a au lieu de 2a : le sommet de ax² + bx + c est en x = −b ÷ (2a)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a4-benefice",
+            "bonneReponse": "1 026,25",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              },
+              {
+                "id": "ca-confondu-avec-marge",
+                "libelle": "Utiliser le chiffre d’affaires là où la question porte sur la marge."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a4-formule",
+            "enonce": "Quelle formule donne B(x) ?",
+            "options": [
+              {
+                "id": "moins-4x-plus-130x-plus-780-da13ebad",
+                "libelle": "−4x² + 130x + 780"
+              },
+              {
+                "id": "moins-4x-plus-130x-moins-780-fcc83285",
+                "libelle": "−4x² + 130x − 780"
+              },
+              {
+                "id": "moins-4x-plus-170x-moins-780-bb888563",
+                "libelle": "−4x² + 170x − 780"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-a4-prix",
+            "enonce": "À quel prix le bénéfice est-il le plus grand ?",
+            "options": null
+          },
+          {
+            "id": "b1-10-a4-benefice",
+            "enonce": "Combien vaut ce plus grand bénéfice ?",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-10-a4-formule",
+            "texte": "−4x² + 150x − (−20x + 780) : on ajoute 20x, on retire 780."
+          },
+          {
+            "reference": "b1-10-a4-prix",
+            "texte": "−170 ÷ (2 × (−4)) = 21,25."
+          },
+          {
+            "reference": "b1-10-a4-benefice",
+            "texte": "−4 × 21,25² + 170 × 21,25 − 780 = 1 026,25."
+          }
+        ]
+      },
+      {
+        "id": "B1-10-A4-06-SUJET",
+        "type": "fp-story",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A4-06-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A4-06-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "D’après Métropole 2025 : le prix d’une partie",
+                "subtitle": "D’après BTS Comptabilité et gestion, Métropole, 16 mai 2025, exercice 1, partie B. Énoncé adapté, non officiel. Données fictives Partie Libre, créées pour ce cours. Demande mensuelle d’une salle de jeux d’évasion, selon le prix d’une partie :",
+                "note": "Questions 2 à 4 : on ajuste le nuage par la droite y = −2,3x + 400. Question 3 : chiffre d’affaires mensuel, en euros, R(x) = −2,3x² + 400x, pour x de 40 à 140. Question 4 : chaque partie coûte 30 € au gérant, d’où un coût mensuel C(x) = −69x + 12 000.",
+                "columns": [
+                  {
+                    "key": "c1",
+                    "label": "Prix d’une partie, en €, xᵢ"
+                  },
+                  {
+                    "key": "c2",
+                    "label": "40"
+                  },
+                  {
+                    "key": "c3",
+                    "label": "60"
+                  },
+                  {
+                    "key": "c4",
+                    "label": "80"
+                  },
+                  {
+                    "key": "c5",
+                    "label": "100"
+                  },
+                  {
+                    "key": "c6",
+                    "label": "120"
+                  },
+                  {
+                    "key": "c7",
+                    "label": "140"
+                  }
+                ],
+                "rows": [
+                  {
+                    "c1": "Demande mensuelle, en parties, yᵢ",
+                    "c2": "310",
+                    "c3": "268",
+                    "c4": "205",
+                    "c5": "171",
+                    "c6": "112",
+                    "c7": "84"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "fonction-affine",
+                "second-degre",
+                "fonctions-economiques",
+                "ajustement-affine",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Conditions d’examen : seul, en silence, calculatrice permise.\n• Question 1 : menu statistique de la calculatrice.\n• Dans le vrai sujet, la question 3 passe par la dérivée : même prix.\n• Papier : exercice « d’après » du livret.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A4-07-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — la droite d’ajustement",
+        "duree": 3,
+        "interactif": true,
+        "donnees": {
+          "intitule": "D’après Métropole 2025 : le prix d’une partie — la droite d’ajustement",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-a",
+                  "enonce": "1. Déterminer à la calculatrice la droite d’ajustement y = ax + b. Saisir a, arrondi au centième.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 3,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-b",
+                  "enonce": "Même question 1. : saisir b, arrondi au centième.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 3,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-10-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a4-annale-a",
+            "bonneReponse": "−2,33",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a4-annale-b",
+            "bonneReponse": "401,50",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a4-annale-a",
+            "enonce": "1. Déterminer à la calculatrice la droite d’ajustement y = ax + b. Saisir a, arrondi au centième.",
+            "options": null
+          },
+          {
+            "id": "b1-10-a4-annale-b",
+            "enonce": "Même question 1. : saisir b, arrondi au centième.",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-10-a4-annale-a",
+            "texte": "a ≈ −2,331, soit −2,33. Les prix sont en x, la demande en y."
+          },
+          {
+            "reference": "b1-10-a4-annale-b",
+            "texte": "b ≈ 401,495, soit 401,50."
+          }
+        ]
+      },
+      {
+        "id": "B1-10-A4-08-PARTIE-2",
+        "type": "questionnaire",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — la demande selon le prix",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "intitule": "D’après Métropole 2025 : le prix d’une partie — la demande selon le prix",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-demande",
+                  "enonce": "2. a. Combien de parties par mois au prix de 110 € ?",
+                  "unite": "parties",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-ca",
+                  "enonce": "2. b. En déduire le chiffre d’affaires mensuel correspondant.",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-prix-max",
+                  "enonce": "2. c. Quel est le prix le plus haut, en euros entiers, pour au moins 250 parties par mois ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-10-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a4-annale-demande",
+            "bonneReponse": "147",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a4-annale-ca",
+            "bonneReponse": "16 170",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "recette-sans-prix",
+                "libelle": "Prendre la quantité vendue pour la recette : la recette vaut prix × quantité, R(p) = p × D(p)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a4-annale-prix-max",
+            "bonneReponse": "65",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "maximum-arrondi-au-dessus",
+                "libelle": "Arrondir au-dessus alors que la question demande une valeur « au plus » : la limite est alors dépassée, il faut arrondir en dessous."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a4-annale-demande",
+            "enonce": "2. a. Combien de parties par mois au prix de 110 € ?",
+            "options": null
+          },
+          {
+            "id": "b1-10-a4-annale-ca",
+            "enonce": "2. b. En déduire le chiffre d’affaires mensuel correspondant.",
+            "options": null
+          },
+          {
+            "id": "b1-10-a4-annale-prix-max",
+            "enonce": "2. c. Quel est le prix le plus haut, en euros entiers, pour au moins 250 parties par mois ?",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-10-a4-annale-demande",
+            "texte": "−2,3 × 110 + 400 = 147."
+          },
+          {
+            "reference": "b1-10-a4-annale-ca",
+            "texte": "110 × 147 = 16 170."
+          },
+          {
+            "reference": "b1-10-a4-annale-prix-max",
+            "texte": "−2,3x + 400 ≥ 250, donc −2,3x ≥ −150. Le sens change : x ≤ 65,2 environ, soit 65 €."
+          }
+        ]
+      },
+      {
+        "id": "B1-10-A4-09-PARTIE-3",
+        "type": "questionnaire",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — le chiffre d’affaires",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "intitule": "D’après Métropole 2025 : le prix d’une partie — le chiffre d’affaires",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-sommet",
+                  "enonce": "3. a. Quel calcul donne le prix qui rend R(x) le plus grand ?",
+                  "options": [
+                    {
+                      "id": "moins-400-moins-2-3-44f01853",
+                      "libelle": "−400 ÷ (−2,3)"
+                    },
+                    {
+                      "id": "400-2-moins-2-3-d998b839",
+                      "libelle": "400 ÷ (2 × (−2,3))"
+                    },
+                    {
+                      "id": "moins-400-2-moins-2-3-c21dba7b",
+                      "libelle": "−400 ÷ (2 × (−2,3))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-prix",
+                  "enonce": "3. b. Donner ce prix, arrondi à l’euro.",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-recette",
+                  "enonce": "3. c. À ce prix arrondi, calculer le chiffre d’affaires maximal.",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 4,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-10-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a4-annale-sommet",
+            "bonneReponse": "−400 ÷ (2 × (−2,3))",
+            "optionId": "moins-400-2-moins-2-3-c21dba7b",
+            "confusions": [
+              {
+                "id": "sommet-sans-le-deux",
+                "libelle": "Diviser par a au lieu de 2a : le sommet de ax² + bx + c est en x = −b ÷ (2a)."
+              },
+              {
+                "id": "signe-au-sommet",
+                "libelle": "Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a4-annale-prix",
+            "bonneReponse": "87",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "sommet-sans-le-deux",
+                "libelle": "Diviser par a au lieu de 2a : le sommet de ax² + bx + c est en x = −b ÷ (2a)."
+              },
+              {
+                "id": "signe-au-sommet",
+                "libelle": "Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a4-annale-recette",
+            "bonneReponse": "17 391,30",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              },
+              {
+                "id": "recette-sans-prix",
+                "libelle": "Prendre la quantité vendue pour la recette : la recette vaut prix × quantité, R(p) = p × D(p)."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a4-annale-sommet",
+            "enonce": "3. a. Quel calcul donne le prix qui rend R(x) le plus grand ?",
+            "options": [
+              {
+                "id": "moins-400-moins-2-3-44f01853",
+                "libelle": "−400 ÷ (−2,3)"
+              },
+              {
+                "id": "400-2-moins-2-3-d998b839",
+                "libelle": "400 ÷ (2 × (−2,3))"
+              },
+              {
+                "id": "moins-400-2-moins-2-3-c21dba7b",
+                "libelle": "−400 ÷ (2 × (−2,3))"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-a4-annale-prix",
+            "enonce": "3. b. Donner ce prix, arrondi à l’euro.",
+            "options": null
+          },
+          {
+            "id": "b1-10-a4-annale-recette",
+            "enonce": "3. c. À ce prix arrondi, calculer le chiffre d’affaires maximal.",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-10-a4-annale-sommet",
+            "texte": "−b ÷ (2a), avec a = −2,3 et b = 400."
+          },
+          {
+            "reference": "b1-10-a4-annale-prix",
+            "texte": "−400 ÷ (2 × (−2,3)) ≈ 86,96, soit 87 €."
+          },
+          {
+            "reference": "b1-10-a4-annale-recette",
+            "texte": "−2,3 × 87² + 400 × 87 = 17 391,3."
+          }
+        ]
+      },
+      {
+        "id": "B1-10-A4-10-PARTIE-4",
+        "type": "questionnaire",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — le bénéfice",
+        "duree": 3,
+        "interactif": true,
+        "donnees": {
+          "intitule": "D’après Métropole 2025 : le prix d’une partie — le bénéfice",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-formule",
+                  "enonce": "4. a. Quelle formule donne le bénéfice mensuel B(x) ?",
+                  "options": [
+                    {
+                      "id": "moins-2-3x-plus-469x-moins-12-000-dd106517",
+                      "libelle": "−2,3x² + 469x − 12 000"
+                    },
+                    {
+                      "id": "moins-2-3x-plus-331x-moins-12-000-ae2853b8",
+                      "libelle": "−2,3x² + 331x − 12 000"
+                    },
+                    {
+                      "id": "moins-2-3x-plus-331x-plus-12-000-51511c85",
+                      "libelle": "−2,3x² + 331x + 12 000"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-10-a4-annale-benefice",
+                  "enonce": "4. b. Quel prix, arrondi à l’euro, donne le plus grand bénéfice ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": [
+                      "fonction-affine",
+                      "second-degre",
+                      "fonctions-economiques",
+                      "ajustement-affine",
+                      "tableur"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 3,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-10-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Revenir à l’écran « la demande selon le prix », question 2. c. : à 66 €, il n’y aurait plus que 248 parties.\n• Comparer au prix de la plus grande recette : payer 30 € par partie pousse à un prix plus haut.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-a4-annale-formule",
+            "bonneReponse": "−2,3x² + 469x − 12 000",
+            "optionId": "moins-2-3x-plus-469x-moins-12-000-dd106517",
+            "confusions": [
+              {
+                "id": "cout-mal-retire",
+                "libelle": "Retirer le coût sans changer le signe de tous ses termes, ou l’ajouter : −(cx + d) = −cx − d."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-a4-annale-benefice",
+            "bonneReponse": "102",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "ca-confondu-avec-marge",
+                "libelle": "Utiliser le chiffre d’affaires là où la question porte sur la marge."
+              },
+              {
+                "id": "sommet-sans-le-deux",
+                "libelle": "Diviser par a au lieu de 2a : le sommet de ax² + bx + c est en x = −b ÷ (2a)."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-a4-annale-formule",
+            "enonce": "4. a. Quelle formule donne le bénéfice mensuel B(x) ?",
+            "options": [
+              {
+                "id": "moins-2-3x-plus-469x-moins-12-000-dd106517",
+                "libelle": "−2,3x² + 469x − 12 000"
+              },
+              {
+                "id": "moins-2-3x-plus-331x-moins-12-000-ae2853b8",
+                "libelle": "−2,3x² + 331x − 12 000"
+              },
+              {
+                "id": "moins-2-3x-plus-331x-plus-12-000-51511c85",
+                "libelle": "−2,3x² + 331x + 12 000"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-a4-annale-benefice",
+            "enonce": "4. b. Quel prix, arrondi à l’euro, donne le plus grand bénéfice ?",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-10-a4-annale-formule",
+            "texte": "−2,3x² + 400x − (−69x + 12 000) : on ajoute 69x, on retire 12 000."
+          },
+          {
+            "reference": "b1-10-a4-annale-benefice",
+            "texte": "−469 ÷ (2 × (−2,3)) ≈ 101,96, soit 102 €."
+          }
+        ]
+      },
+      {
+        "id": "B1-10-A5-01-RAPPEL",
+        "type": "fp-spaced",
+        "titre": "Rappel : de mémoire, sans vos notes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "rappel": {
+            "id": "b1-10-a5-rappel",
+            "intitule": "Rappel : de mémoire, sans vos notes",
+            "metadonnees": {
+              "concepts": [
+                "fonction-affine",
+                "second-degre",
+                "fonctions-economiques",
+                "ajustement-affine",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        },
+        "notes": "• « −3 » : (50 − 80) ÷ (12 − 2) = −3.\n• « x ≤ 25 » : on divise par −2, l’inégalité change de sens.\n• « 9 » : −18 ÷ (2 × (−1)) = 9.\n• « 30x − 300 » : 50x − 20x − 300.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-10-r-image",
+            "bonneReponse": "58",
+            "optionId": "58-6208ef0f",
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-pente",
+            "bonneReponse": "−3",
+            "optionId": "moins-3-1d1de0da",
+            "confusions": [
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-sens",
+            "bonneReponse": "Elle baisse",
+            "optionId": "elle-baisse-08c31aea",
+            "confusions": [
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-inequation",
+            "bonneReponse": "x ≤ 25",
+            "optionId": "x-25-1d3a264b",
+            "confusions": [
+              {
+                "id": "sens-inegalite-ln-negatif",
+                "libelle": "Garder le sens d’une inégalité en divisant par un nombre négatif, comme ln q quand q < 1 ou un coefficient négatif devant x : diviser par un nombre négatif change le sens."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-recette",
+            "bonneReponse": "540 €",
+            "optionId": "540-eur-e2bb7e48",
+            "confusions": [
+              {
+                "id": "recette-sans-prix",
+                "libelle": "Prendre la quantité vendue pour la recette : la recette vaut prix × quantité, R(p) = p × D(p)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-formule-recette",
+            "bonneReponse": "100x − 2x²",
+            "optionId": "100x-moins-2x-759b071d",
+            "confusions": [
+              {
+                "id": "recette-sans-prix",
+                "libelle": "Prendre la quantité vendue pour la recette : la recette vaut prix × quantité, R(p) = p × D(p)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-sommet",
+            "bonneReponse": "9",
+            "optionId": "9-19581e27",
+            "confusions": [
+              {
+                "id": "sommet-sans-le-deux",
+                "libelle": "Diviser par a au lieu de 2a : le sommet de ax² + bx + c est en x = −b ÷ (2a)."
+              },
+              {
+                "id": "signe-au-sommet",
+                "libelle": "Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-haut-ou-bas",
+            "bonneReponse": "Sa plus petite valeur",
+            "optionId": "sa-plus-petite-valeur-d8bb1fdc",
+            "confusions": [
+              {
+                "id": "signe-au-sommet",
+                "libelle": "Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-valeur",
+            "bonneReponse": "50",
+            "optionId": "50-1a656259",
+            "confusions": [
+              {
+                "id": "abscisse-pour-extremum",
+                "libelle": "Donner la valeur de x qui réalise l’optimum à la place de l’optimum, ou l’inverse : le prix optimal est x, le bénéfice maximal est f(x)."
+              },
+              {
+                "id": "signe-au-sommet",
+                "libelle": "Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-benefice",
+            "bonneReponse": "250 €",
+            "optionId": "250-eur-c72a0c6f",
+            "confusions": [
+              {
+                "id": "ca-confondu-avec-marge",
+                "libelle": "Utiliser le chiffre d’affaires là où la question porte sur la marge."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-soustraire",
+            "bonneReponse": "30x − 300",
+            "optionId": "30x-moins-300-7224138b",
+            "confusions": [
+              {
+                "id": "cout-mal-retire",
+                "libelle": "Retirer le coût sans changer le signe de tous ses termes, ou l’ajouter : −(cx + d) = −cx − d."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-10-r-figer",
+            "bonneReponse": "=A4*$F$1+$F$2",
+            "optionId": "a4-f-1-plus-f-2-dedf0bd3",
+            "confusions": [
+              {
+                "id": "reference-relative-non-figee",
+                "libelle": "Recopier une formule dont une référence fixe n’est pas figée ($) : elle glisse d’une ligne à chaque recopie."
+              },
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-10-r-image",
+            "enonce": "f(x) = 7x + 30. Que vaut f(4) ?",
+            "options": [
+              {
+                "id": "58-6208ef0f",
+                "libelle": "58"
+              },
+              {
+                "id": "127-922c7954",
+                "libelle": "127"
+              },
+              {
+                "id": "28-59e19706",
+                "libelle": "28"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-pente",
+            "enonce": "Une droite passe de 80 à 50 quand x passe de 2 à 12. Que vaut le coefficient a ?",
+            "options": [
+              {
+                "id": "80-48449a14",
+                "libelle": "80"
+              },
+              {
+                "id": "moins-3-1d1de0da",
+                "libelle": "−3"
+              },
+              {
+                "id": "3-4e074085",
+                "libelle": "3"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-sens",
+            "enonce": "f(x) = 90 − 4x. Quand x augmente, que fait f(x) ?",
+            "options": [
+              {
+                "id": "elle-baisse-08c31aea",
+                "libelle": "Elle baisse"
+              },
+              {
+                "id": "elle-reste-a-90-2342da63",
+                "libelle": "Elle reste à 90"
+              },
+              {
+                "id": "elle-augmente-791f787f",
+                "libelle": "Elle augmente"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-inequation",
+            "enonce": "−2x ≥ −50. Que peut-on dire de x ?",
+            "options": [
+              {
+                "id": "x-25-1d3a264b",
+                "libelle": "x ≤ 25"
+              },
+              {
+                "id": "x-25-23d06319",
+                "libelle": "x ≥ 25"
+              },
+              {
+                "id": "x-moins-25-7e33f478",
+                "libelle": "x ≤ −25"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-recette",
+            "enonce": "Au prix de 9 €, on vend 60 places. Quelle est la recette ?",
+            "options": [
+              {
+                "id": "540-eur-e2bb7e48",
+                "libelle": "540 €"
+              },
+              {
+                "id": "60-eur-ce389eab",
+                "libelle": "60 €"
+              },
+              {
+                "id": "69-eur-f7ca357c",
+                "libelle": "69 €"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-formule-recette",
+            "enonce": "Au prix x, on vend 100 − 2x places. Quelle formule donne la recette ?",
+            "options": [
+              {
+                "id": "100x-moins-2x-e280d5ed",
+                "libelle": "100x − 2x"
+              },
+              {
+                "id": "100x-moins-2x-759b071d",
+                "libelle": "100x − 2x²"
+              },
+              {
+                "id": "100-moins-2x-fae4806b",
+                "libelle": "100 − 2x"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-sommet",
+            "enonce": "f(x) = −x² + 18x. Pour quelle valeur de x est-on au sommet ?",
+            "options": [
+              {
+                "id": "9-19581e27",
+                "libelle": "9"
+              },
+              {
+                "id": "18-4ec9599f",
+                "libelle": "18"
+              },
+              {
+                "id": "moins-9-606b3165",
+                "libelle": "−9"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-haut-ou-bas",
+            "enonce": "f(x) = 3x² − 24x + 100. Au sommet, que vaut f(x) ?",
+            "options": [
+              {
+                "id": "sa-plus-petite-valeur-d8bb1fdc",
+                "libelle": "Sa plus petite valeur"
+              },
+              {
+                "id": "sa-plus-grande-valeur-ecc47814",
+                "libelle": "Sa plus grande valeur"
+              },
+              {
+                "id": "on-ne-peut-pas-savoir-3acc35b6",
+                "libelle": "On ne peut pas savoir"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-valeur",
+            "enonce": "f(x) = −2x² + 20x, sommet en x = 5. Quelle est sa plus grande valeur ?",
+            "options": [
+              {
+                "id": "5-ef2d127d",
+                "libelle": "5"
+              },
+              {
+                "id": "150-9ae2bdd7",
+                "libelle": "150"
+              },
+              {
+                "id": "50-1a656259",
+                "libelle": "50"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-benefice",
+            "enonce": "Recette de 900 €, coût de 650 €. Quel est le bénéfice ?",
+            "options": [
+              {
+                "id": "250-eur-c72a0c6f",
+                "libelle": "250 €"
+              },
+              {
+                "id": "900-eur-22d6349a",
+                "libelle": "900 €"
+              },
+              {
+                "id": "1-550-eur-f3ac1813",
+                "libelle": "1 550 €"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-soustraire",
+            "enonce": "R(x) = 50x et C(x) = 20x + 300. Quelle formule donne le bénéfice ?",
+            "options": [
+              {
+                "id": "70x-plus-300-0617e4a6",
+                "libelle": "70x + 300"
+              },
+              {
+                "id": "30x-moins-300-7224138b",
+                "libelle": "30x − 300"
+              },
+              {
+                "id": "30x-plus-300-f0a47280",
+                "libelle": "30x + 300"
+              }
+            ]
+          },
+          {
+            "id": "b1-10-r-figer",
+            "enonce": "x est en A4, a est en F1 et b en F2. Quelle formule recopier vers le bas pour ax + b ?",
+            "options": [
+              {
+                "id": "a4-f-2-plus-f-1-965015eb",
+                "libelle": "=A4*$F$2+$F$1"
+              },
+              {
+                "id": "a4-f1-plus-f2-75cbd618",
+                "libelle": "=A4*F1+F2"
+              },
+              {
+                "id": "a4-f-1-plus-f-2-dedf0bd3",
+                "libelle": "=A4*$F$1+$F$2"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-10-A5-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : fixer un prix",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A5-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A5-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : fixer un prix",
+                "items": [
+                  {
+                    "title": "Fonction affine",
+                    "description": "Que veulent dire a et b ?",
+                    "back": "f(x) = ax + b. a : ce qu’on ajoute quand x augmente de 1. b : la valeur pour x = 0."
+                  },
+                  {
+                    "title": "Trouver a, puis b",
+                    "description": "On connaît deux points de la droite.",
+                    "back": "a = (y₂ − y₁) ÷ (x₂ − x₁), puis b = y₁ − a × x₁."
+                  },
+                  {
+                    "title": "Diviser une inégalité",
+                    "description": "Que se passe-t-il avec un nombre négatif ?",
+                    "back": "On divise par un nombre négatif : le sens change."
+                  },
+                  {
+                    "title": "Recette",
+                    "description": "Combien encaisse-t-on ?",
+                    "back": "recette = prix × quantité vendue."
+                  },
+                  {
+                    "title": "Sommet",
+                    "description": "Où est le sommet de f(x) = ax² + bx + c ?",
+                    "back": "f(x) = ax² + bx + c : x = −b ÷ (2a). a négatif : le point le plus haut. a positif : le plus bas."
+                  },
+                  {
+                    "title": "Valeur au sommet",
+                    "description": "Combien vaut le maximum ou le minimum ?",
+                    "back": "On remplace x par la valeur trouvée dans f(x)."
+                  },
+                  {
+                    "title": "Bénéfice",
+                    "description": "Combien reste-t-il ?",
+                    "back": "B(x) = R(x) − C(x)\n−(cx + d) = −cx − d"
+                  },
+                  {
+                    "title": "Le meilleur prix",
+                    "description": "Quel sommet chercher ?",
+                    "back": "Le sommet de B, pas celui de R."
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "fonction-affine",
+                "second-degre",
+                "fonctions-economiques",
+                "ajustement-affine",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        },
+        "notes": "",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      }
+    ]
+  },
+  "catalogue": {
+    "id": "b1-10-fixer-un-prix",
+    "titre": "Fixer un prix",
+    "niveau": "B1",
+    "duree": 117,
+    "concepts": [
+      "fonction-affine",
+      "second-degre",
+      "fonctions-economiques",
+      "ajustement-affine",
+      "tableur"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-10-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Fixer un prix",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Fixer un prix",
+                "subtitle": "Comment trouver le bon prix par le calcul ?",
+                "bgImage": "/assets/cours/gravures/v1/cournot-richesses-1838.jpg",
+                "bgImageAlt": "Page de titre du livre de Cournot sur les principes mathématiques de la théorie des richesses, 1838"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-affine", "second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A1-02-MISSION",
+        "type": "ecran-verrouille",
+        "titre": "Votre mission : le prix de la soirée jeux",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-01-QUESTION",
+        "type": "ecran-verrouille",
+        "titre": "Vote : une part fixe, une part qui change",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-02-GRAPHE-DROITE",
+        "type": "fp-story",
+        "titre": "Une droite : toujours le même pas",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A2-02-GRAPHE-DROITE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A2-02-GRAPHE-DROITE",
+              "renderer": "chart",
+              "props": {
+                "title": "Une droite : toujours le même pas",
+                "caption": "f(x) = −8x + 50, de x = 0 à x = 5",
+                "labels": [
+                  "x = 0",
+                  "x = 1",
+                  "x = 2",
+                  "x = 3",
+                  "x = 4",
+                  "x = 5"
+                ],
+                "series": [
+                  {
+                    "label": "f(x)",
+                    "values": [50, 42, 34, 26, 18, 10],
+                    "tone": "teal"
+                  }
+                ],
+                "reading": "On part de 50, puis on descend de 8 à chaque pas.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Six points alignés qui descendent, de x = 0 à x = 5 : 50, 42, 34, 26, 18 et 10."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la fonction affine",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A2-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A2-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La fonction affine",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Deux nombres",
+                    "text": "a : ce qu’on ajoute quand x augmente de 1. b : la valeur pour x = 0. Au tableur, on fige a et b avec des $.",
+                    "formula": "f(x) = ax + b"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Trouver a, puis b",
+                    "text": "Deux points suffisent :",
+                    "formula": "a = (y₂ − y₁) ÷ (x₂ − x₁), puis b = y₁ − a × x₁"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Résoudre une inégalité",
+                    "text": "On divise par un nombre négatif : le sens change. Pour « au plus », on arrondit en dessous."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonction-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-04-EXEMPLE",
+        "type": "ecran-verrouille",
+        "titre": "Exemple guidé : le concours de Tours",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-05-EXERCICE",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 1 — La demande de Nantes",
+        "duree": 10,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A2-06-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "Cas neuf : la facture de l’imprimeur",
+        "duree": 8,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-01-QUESTION",
+        "type": "ecran-verrouille",
+        "titre": "Vote : le prix qui fait encaisser le plus",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-02-COURBE-SOMMET",
+        "type": "fp-story",
+        "titre": "Une colline, un sommet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A3-02-COURBE-SOMMET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A3-02-COURBE-SOMMET",
+              "renderer": "courbe",
+              "props": {
+                "title": "Une colline, un sommet",
+                "figure": {
+                  "formula": "f(x) = −x² + 12x",
+                  "xLabel": "x",
+                  "yLabel": "f(x)",
+                  "xRange": [0, 12],
+                  "yRange": [0, 40],
+                  "points": [
+                    {
+                      "x": 0,
+                      "y": 0
+                    },
+                    {
+                      "x": 0.4,
+                      "y": 4.64
+                    },
+                    {
+                      "x": 0.8,
+                      "y": 8.96
+                    },
+                    {
+                      "x": 1.2,
+                      "y": 12.96
+                    },
+                    {
+                      "x": 1.6,
+                      "y": 16.64
+                    },
+                    {
+                      "x": 2,
+                      "y": 20
+                    },
+                    {
+                      "x": 2.4,
+                      "y": 23.04
+                    },
+                    {
+                      "x": 2.8,
+                      "y": 25.76
+                    },
+                    {
+                      "x": 3.2,
+                      "y": 28.16
+                    },
+                    {
+                      "x": 3.6,
+                      "y": 30.24
+                    },
+                    {
+                      "x": 4,
+                      "y": 32
+                    },
+                    {
+                      "x": 4.4,
+                      "y": 33.44
+                    },
+                    {
+                      "x": 4.8,
+                      "y": 34.56
+                    },
+                    {
+                      "x": 5.2,
+                      "y": 35.36
+                    },
+                    {
+                      "x": 5.6,
+                      "y": 35.84
+                    },
+                    {
+                      "x": 6,
+                      "y": 36
+                    },
+                    {
+                      "x": 6.4,
+                      "y": 35.84
+                    },
+                    {
+                      "x": 6.8,
+                      "y": 35.36
+                    },
+                    {
+                      "x": 7.2,
+                      "y": 34.56
+                    },
+                    {
+                      "x": 7.6,
+                      "y": 33.44
+                    },
+                    {
+                      "x": 8,
+                      "y": 32
+                    },
+                    {
+                      "x": 8.4,
+                      "y": 30.24
+                    },
+                    {
+                      "x": 8.8,
+                      "y": 28.16
+                    },
+                    {
+                      "x": 9.2,
+                      "y": 25.76
+                    },
+                    {
+                      "x": 9.6,
+                      "y": 23.04
+                    },
+                    {
+                      "x": 10,
+                      "y": 20
+                    },
+                    {
+                      "x": 10.4,
+                      "y": 16.64
+                    },
+                    {
+                      "x": 10.8,
+                      "y": 12.96
+                    },
+                    {
+                      "x": 11.2,
+                      "y": 8.96
+                    },
+                    {
+                      "x": 11.6,
+                      "y": 4.64
+                    },
+                    {
+                      "x": 12,
+                      "y": 0
+                    }
+                  ],
+                  "description": "La courbe de f(x) = −x² + 12x : elle part de 0, monte jusqu’à 36 en x = 6, puis redescend à 0 en x = 12."
+                },
+                "steps": [
+                  {
+                    "title": "Elle monte, puis descend",
+                    "text": "f(x) = −x² + 12x part de 0, monte, puis redescend à 0 en x = 12."
+                  },
+                  {
+                    "title": "Elle est symétrique",
+                    "text": "En x = 4 et en x = 8, même hauteur : 32."
+                  },
+                  {
+                    "title": "Le sommet est au milieu",
+                    "text": "Au milieu, x = 6 : la hauteur, 36, est la plus grande.",
+                    "tangent": {
+                      "x": 6,
+                      "y": 36,
+                      "slope": 0,
+                      "label": "sommet"
+                    }
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : le sommet",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A3-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A3-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Le sommet",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Fonction du second degré",
+                    "text": "La recette contient x² quand la demande est affine.",
+                    "formula": "f(x) = ax² + bx + c\nrecette = prix × quantité vendue"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Où est le sommet",
+                    "text": "a négatif : le point le plus haut. a positif : le plus bas.",
+                    "formula": "x = −b ÷ (2a)"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Combien il vaut",
+                    "text": "On remplace x par la valeur trouvée dans f(x)."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["second-degre", "fonctions-economiques"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-04-EXEMPLE",
+        "type": "ecran-verrouille",
+        "titre": "Exemple guidé : la recette du Mans",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-05-EXERCICE",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 2 — La recette d’Angers",
+        "duree": 11,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A3-06-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "Cas neuf : le coût du stock",
+        "duree": 8,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-01-QUESTION",
+        "type": "ecran-verrouille",
+        "titre": "Vote : encaisser ou gagner ?",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-02-GRAPHE-DEUX-SOMMETS",
+        "type": "fp-story",
+        "titre": "Deux courbes, deux sommets",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A4-02-GRAPHE-DEUX-SOMMETS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A4-02-GRAPHE-DEUX-SOMMETS",
+              "renderer": "chart",
+              "props": {
+                "title": "Deux courbes, deux sommets",
+                "caption": "Au prix x, on vend 20 − x places ; chaque place coûte 4 €",
+                "labels": ["4 €", "6 €", "8 €", "10 €", "12 €", "14 €", "16 €"],
+                "series": [
+                  {
+                    "label": "Recette",
+                    "values": [64, 84, 96, 100, 96, 84, 64],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Bénéfice",
+                    "values": [0, 28, 48, 60, 64, 60, 48],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "€",
+                "reading": "Recette la plus grande à 10 €. Bénéfice le plus grand à 12 €.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Deux courbes en colline, pour des prix de 4 à 16 €. Recette : 64, 84, 96, 100, 96, 84 et 64 €. Bénéfice : 0, 28, 48, 60, 64, 60 et 48 €."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonctions-economiques"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : le bénéfice",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A4-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A4-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Le bénéfice",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Bénéfice",
+                    "text": "Ce qui reste de la recette quand on a payé le coût.",
+                    "formula": "B(x) = R(x) − C(x)"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Retirer le coût",
+                    "text": "Chaque terme du coût change de signe.",
+                    "formula": "−(cx + d) = −cx − d"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Le meilleur prix",
+                    "text": "On cherche le sommet de B, pas celui de R."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["fonctions-economiques", "second-degre"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-04-EXEMPLE",
+        "type": "ecran-verrouille",
+        "titre": "Exemple guidé : l’atelier de Rennes",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-05-EXERCICE",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 3 — Le tournoi de Nantes",
+        "duree": 8,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-06-SUJET",
+        "type": "ecran-verrouille",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-07-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — la droite d’ajustement",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-08-PARTIE-2",
+        "type": "ecran-verrouille",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — la demande selon le prix",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-09-PARTIE-3",
+        "type": "ecran-verrouille",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — le chiffre d’affaires",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A4-10-PARTIE-4",
+        "type": "ecran-verrouille",
+        "titre": "D’après Métropole 2025 : le prix d’une partie — le bénéfice",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A5-01-RAPPEL",
+        "type": "ecran-verrouille",
+        "titre": "Rappel : de mémoire, sans vos notes",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-10-A5-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : fixer un prix",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-10-A5-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-10-A5-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : fixer un prix",
+                "items": [
+                  {
+                    "title": "Fonction affine",
+                    "description": "Que veulent dire a et b ?",
+                    "back": "f(x) = ax + b. a : ce qu’on ajoute quand x augmente de 1. b : la valeur pour x = 0."
+                  },
+                  {
+                    "title": "Trouver a, puis b",
+                    "description": "On connaît deux points de la droite.",
+                    "back": "a = (y₂ − y₁) ÷ (x₂ − x₁), puis b = y₁ − a × x₁."
+                  },
+                  {
+                    "title": "Diviser une inégalité",
+                    "description": "Que se passe-t-il avec un nombre négatif ?",
+                    "back": "On divise par un nombre négatif : le sens change."
+                  },
+                  {
+                    "title": "Recette",
+                    "description": "Combien encaisse-t-on ?",
+                    "back": "recette = prix × quantité vendue."
+                  },
+                  {
+                    "title": "Sommet",
+                    "description": "Où est le sommet de f(x) = ax² + bx + c ?",
+                    "back": "f(x) = ax² + bx + c : x = −b ÷ (2a). a négatif : le point le plus haut. a positif : le plus bas."
+                  },
+                  {
+                    "title": "Valeur au sommet",
+                    "description": "Combien vaut le maximum ou le minimum ?",
+                    "back": "On remplace x par la valeur trouvée dans f(x)."
+                  },
+                  {
+                    "title": "Bénéfice",
+                    "description": "Combien reste-t-il ?",
+                    "back": "B(x) = R(x) − C(x)\n−(cx + d) = −cx − d"
+                  },
+                  {
+                    "title": "Le meilleur prix",
+                    "description": "Quel sommet chercher ?",
+                    "back": "Le sommet de B, pas celui de R."
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "fonction-affine",
+                "second-degre",
+                "fonctions-economiques",
+                "ajustement-affine",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      }
+    ]
+  }
+}

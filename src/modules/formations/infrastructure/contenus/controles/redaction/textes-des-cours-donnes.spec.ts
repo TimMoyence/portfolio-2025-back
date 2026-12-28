@@ -11,6 +11,7 @@ import {
   COURS_B2_06,
   COURS_B2_07,
 } from '../../../../../../../test/helpers/formations/cours/contenus-sources';
+import { correlation } from '../../../../../../../test/helpers/formations/cours/corrige/fonctions-de-cours';
 import { buildCoursDuContenu } from '../../../../../../../test/factories/formations/cours/contenus-de-cours.factory';
 import {
   proprietesV2,
@@ -23,7 +24,6 @@ import {
 } from '../../../../../../../test/helpers/formations/cours/lecture-de-cours';
 import { arrondi } from '../../../../../../common/domain/nombres/arrondi';
 import { avecVirgule } from '../../../../../../common/domain/nombres/ecriture-francaise';
-import { somme } from '../../../../../../common/domain/nombres/statistiques';
 import type {
   Question,
   QuestionProduction,
@@ -251,16 +251,6 @@ function resultatsRepris(contenu: ContenuDeCours): string[] {
   });
 }
 
-function correlation(points: readonly (readonly [number, number])[]): number {
-  const mx = somme(points.map(([x]) => x)) / points.length;
-  const my = somme(points.map(([, y]) => y)) / points.length;
-  const produits = somme(points.map(([x, y]) => (x - mx) * (y - my)));
-  const carres =
-    somme(points.map(([x]) => (x - mx) ** 2)) *
-    somme(points.map(([, y]) => (y - my) ** 2));
-  return produits / Math.sqrt(carres);
-}
-
 describe('ERR-3 · les textes disent le vrai', () => {
   it.each(COURS_DONNES)(
     'ERR-3 · %s ne montre à l’étudiant ni code de cours ni code de média',
@@ -434,14 +424,7 @@ describe('ERR-3 · les textes disent le vrai', () => {
 
   it('ERR-3 · B1-04 : r se recalcule sur les trois semaines de Léa, et le second nuage reste le mieux aligné', () => {
     const lecon = texteDeLEcran(COURS_B1_04, 'B1-04-A2-02-COURS-CORRELATION');
-    const revisions = arrondi(
-      correlation([
-        [2, 9],
-        [4, 11],
-        [6, 16],
-      ]),
-      2,
-    );
+    const revisions = arrondi(correlation([2, 4, 6], [9, 11, 16]), 2);
 
     expect(revisions).toBeCloseTo(0.97, 5);
     expect(lecon).toContain('note : r ≈ 0,97');

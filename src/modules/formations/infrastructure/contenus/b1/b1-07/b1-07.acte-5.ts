@@ -67,7 +67,7 @@ const QUESTIONS_DU_RAPPEL: AuMoinsUnModifiable<moteur.VoteDuCours> = [
   moteur.rappel(
     'b1-07-r-cumul-suivant',
     'somme-de-termes',
-    'Le cumul vaut 700 € au 5ᵉ mois. Le 6ᵉ versement est de 95 €. Que vaut le cumul au 6ᵉ mois ?',
+    'Le cumul vaut 700 € au 5ᵉ mois. Le 6ᵉ versement est de 95 €. Quel est le nouveau cumul ?',
     '795 €',
     [
       ['95 €', DERNIER_TERME],
@@ -127,7 +127,7 @@ const QUESTIONS_DU_RAPPEL: AuMoinsUnModifiable<moteur.VoteDuCours> = [
   moteur.rappel(
     'b1-07-r-jamais',
     'algorithme-de-seuil',
-    'La condition après « Tant que » est fausse dès le départ. Combien de passages la boucle fait-elle ?',
+    'La condition après « Tant que » est fausse dès le départ. Combien de passages ?',
     'Aucun',
     [
       ['Un seul', CONDITION],
@@ -141,10 +141,10 @@ export const ACTE_5: moteur.Acte = [
     { screenId: 'B1-07-A5-01-RAPPEL', concepts: [...CONCEPTS_DU_COURS] },
     'b1-07-a5-rappel',
     QUESTIONS_DU_RAPPEL,
-    'Correction de « 21 » : 480 ne suffit pas, 510 suffit.',
-    'Correction de « 68 » : 17, 34, 68. À 68, la condition U < 68 est fausse, la boucle s’arrête.',
-    'Correction de « 14 » : treize passages donnent 196, il en faut un de plus.',
-    'Correction de « Aucun » : la condition se teste avant chaque passage, le premier compris.',
+    '« 21 » : 480 ne suffit pas, 510 suffit.',
+    '« 68 » : 17, 34, 68. À 68, la boucle s’arrête.',
+    '« 14 » : treize passages donnent 196, il en faut un de plus.',
+    '« Aucun » : la condition se teste avant chaque passage.',
   ),
   moteur.ficheMemo(
     {
@@ -156,17 +156,17 @@ export const ACTE_5: moteur.Acte = [
       {
         title: 'Chercher un seuil',
         description: 'Quel rang garder ?',
-        back: 'Le premier rang qui convient. Preuve, si la suite monte toujours ou descend toujours : le rang d’avant ne convient pas, celui-ci convient.',
+        back: 'Si la suite monte toujours, ou descend toujours : le rang d’avant ne convient pas, celui-ci convient.',
       },
       {
         title: 'Écrire uₙ',
         description: 'Avec quelle formule essayer ?',
-        back: 'On ajoute r : uₙ = u₀ + n × r. Taux t : uₙ = u₀ × (1 + t)ⁿ. Pour − 5 %, t = −0,05.',
+        back: 'uₙ = u₀ + n × r\nuₙ = u₀ × (1 + t)ⁿ',
       },
       {
         title: 'Atteindre, dépasser',
         description: 'Avec ou sans le signe égal ?',
-        back: 'En montant, atteindre s : uₙ ≥ s. Dépasser s : uₙ > s. Passer sous s : uₙ < s.',
+        back: 'Atteindre s : uₙ ≥ s\nDépasser s : uₙ > s\nPasser sous s : uₙ < s',
       },
       {
         title: 'Rang ou année ?',
@@ -176,17 +176,17 @@ export const ACTE_5: moteur.Acte = [
       {
         title: 'Cumul',
         description: 'Comment le calculer ligne après ligne ?',
-        back: 'Premier cumul = premier terme. Ensuite : cumul du dessus + terme de la ligne.',
+        back: 'S₁ = u₁\nSₙ₊₁ = Sₙ + uₙ₊₁',
       },
       {
         title: 'Terme ou cumul ?',
         description: 'Que compare-t-on au budget ?',
-        back: '« Ce mois-ci » : le terme. « En tout » : le cumul.',
+        back: '« Ce mois-ci » : le terme uₙ. « En tout » : Sₙ = u₁ + u₂ + … + uₙ.\nBudget dépassé : premier n où Sₙ > budget.',
       },
       {
         title: '« Tant que »',
         description: 'Quelle condition écrire ?',
-        back: 'La condition pour continuer, donc le contraire de l’objectif. Objectif U > 90 : Tant que U ≤ 90.',
+        back: 'Le contraire de l’objectif. Objectif U > 90 : Tant que U ≤ 90.',
       },
       {
         title: 'Dans la boucle',
@@ -196,7 +196,7 @@ export const ACTE_5: moteur.Acte = [
       {
         title: 'À la fin',
         description: 'Que contient N ?',
-        back: 'Le premier rang qui convient. Si une dernière ligne ajoute l’année de départ, N contient l’année.',
+        back: 'Le premier rang qui convient.\nannée = année du rang 0 + N',
       },
     ],
   ),

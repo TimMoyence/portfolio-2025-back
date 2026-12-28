@@ -302,7 +302,7 @@ export class SessionResultsResponseDto {
   fermeeLe: Date | null;
 
   @ApiProperty({
-    enum: ETATS_DE_LA_SYNTHESE,
+    enum: [...ETATS_DE_LA_SYNTHESE, null],
     nullable: true,
     description:
       'Mail de synthese au formateur : la seance ne s efface qu une fois ce mail parti. Null tant que la seance est ouverte',

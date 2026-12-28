@@ -17,6 +17,11 @@ const COURS_DE_BTS = [
   'b1-05',
   'b1-06',
   'b1-07',
+  'b1-08',
+  'b1-09',
+  'b1-10',
+  'b1-11',
+  'b1-12',
   'b2-01',
   'b2-02',
   'b2-03',
@@ -28,10 +33,10 @@ const COURS_DE_BTS = [
   'b2-09',
 ];
 
-describe('B3R-2 · seize cours, tous de BTS', () => {
+describe('B3R-2 · vingt et un cours, tous de BTS', () => {
   const slugs = CONTENUS.map(({ slug }) => slug);
 
-  it('publie les sept cours de première année et les neuf de seconde', () => {
+  it('publie les douze cours de première année et les neuf de seconde', () => {
     expect(slugs).toHaveLength(COURS_DE_BTS.length);
     expect(new Set(slugs.map((slug) => slug.slice(0, 5)))).toEqual(
       new Set(COURS_DE_BTS),
@@ -41,15 +46,26 @@ describe('B3R-2 · seize cours, tous de BTS', () => {
   it('ne laisse à l’ancien gabarit que les cours déjà donnés et ceux dont la refonte suit', () => {
     expect(
       new Set(
-        CONTENUS.filter(({ gabarit }) => gabarit !== 'v4').map(({ slug }) =>
-          slug.slice(0, 5),
-        ),
+        CONTENUS.filter(
+          ({ gabarit }) => gabarit !== 'v4' && gabarit !== 'epreuve',
+        ).map(({ slug }) => slug.slice(0, 5)),
       ),
     ).toEqual(
       new Set(
         COURS_DE_BTS.filter(
           (code) =>
-            !['b1-05', 'b1-06', 'b1-07', 'b2-08', 'b2-09'].includes(code),
+            ![
+              'b1-05',
+              'b1-06',
+              'b1-07',
+              'b1-08',
+              'b1-09',
+              'b1-10',
+              'b1-11',
+              'b1-12',
+              'b2-08',
+              'b2-09',
+            ].includes(code),
         ),
       ),
     );

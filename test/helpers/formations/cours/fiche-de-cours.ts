@@ -314,10 +314,14 @@ export function attendreDeuxPiegesParVote(votes: readonly VoteStocke[]): void {
 
 export function decrireUnCoursPubliable(
   cours: Cours,
-  budget: { readonly ecrans: number; readonly minutes: number },
+  budget: {
+    readonly ecrans: number;
+    readonly minutes: number;
+    readonly gabarit?: NonNullable<Cours['gabarit']>;
+  },
 ): void {
   it(`tient en ${budget.ecrans} écrans et ${budget.minutes} minutes, et passe tous les contrôles de publication`, () => {
-    expect(cours.gabarit).toBe('v4');
+    expect(cours.gabarit).toBe(budget.gabarit ?? 'v4');
     expect(cours.ecrans.length).toBeLessThanOrEqual(budget.ecrans);
     expect(cours.dureeMinutes).toBeLessThanOrEqual(budget.minutes);
     expect(verifierStructure(cours)).toEqual([]);

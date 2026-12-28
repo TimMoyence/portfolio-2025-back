@@ -95,7 +95,7 @@ describe('productions du B2-01 corrigées par le cas d’usage (B5, B11)', () =>
     });
 
     expect(verdict.score).toBeLessThan(1);
-    expect(verdict.details.find((detail) => detail.cle === 'D2')).toEqual({
+    expect(verdict.details?.find((detail) => detail.cle === 'D2')).toEqual({
       cle: 'D2',
       juste: false,
       libelleConfusion: expect.any(String),

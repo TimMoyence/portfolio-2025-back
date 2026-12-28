@@ -1,5 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, type ApiPropertyOptions } from '@nestjs/swagger';
 import { phraseEtudiante } from '../../../domain/cours/banque/confusions';
+import { VerdictDeReponse } from '../verdict-de-reponse.decorator';
 import { CorrectionDuPosteResponseDto } from '../reponses/retour-etudiant.response.dto';
 
 export class DetailVerdictResponseDto {
@@ -20,18 +21,26 @@ export class DetailVerdictResponseDto {
   libelleConfusion: string | null;
 }
 
+export const DETAILS_DU_VERDICT = {
+  type: [DetailVerdictResponseDto],
+  nullable: true,
+} satisfies ApiPropertyOptions;
+
 export class SubmitProductionResponseDto extends CorrectionDuPosteResponseDto {
-  @ApiProperty({ example: false })
-  correcte: boolean;
+  @VerdictDeReponse()
+  correcte: boolean | null;
 
   @ApiProperty({
-    description: 'Part des attendus justes, de 0 a 1',
+    description:
+      'Part des attendus justes, de 0 a 1, null tant que le verdict est retenu',
     example: 0.7647,
+    nullable: true,
+    type: Number,
   })
-  score: number;
+  score: number | null;
 
-  @ApiProperty({ type: [DetailVerdictResponseDto] })
-  details: readonly DetailVerdictResponseDto[];
+  @ApiProperty(DETAILS_DU_VERDICT)
+  details: readonly DetailVerdictResponseDto[] | null;
 
   @ApiProperty({
     description:

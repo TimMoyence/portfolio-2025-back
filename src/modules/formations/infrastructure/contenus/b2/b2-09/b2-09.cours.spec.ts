@@ -171,7 +171,7 @@ describe('B2-09 — chaque notion porte sa règle', () => {
     expect(lecon).toContain('effectif de A ∩ B ÷ effectif de A');
     expect(
       feuille.texteDeLEcran(COURS_B2_09, 'B2-09-A5-02-FICHE-MEMO'),
-    ).toContain('on divise par le total de la condition, ligne ou colonne');
+    ).toContain('÷ effectif de A, pas le total général');
   });
 
   it('B209-04 · somme les chemins d’une partition, puis remonte l’arbre', () => {

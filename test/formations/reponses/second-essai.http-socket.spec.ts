@@ -1,24 +1,11 @@
-import request from 'supertest';
-import type { PilotageEcran } from '../../../src/modules/formations/domain/contrats/pilotage';
-import type { ResultatsDeSeance } from '../../../src/modules/formations/domain/contrats/resultats';
+import type { Response } from 'supertest';
+import { phraseEtudiante } from '../../../src/modules/formations/domain/cours/banque/confusions';
 import { lireNombreSaisi } from '../../../src/modules/formations/domain/cours/formule/Formule';
-import type { SessionRecord } from '../../../src/modules/formations/domain/seance/acces/ISessions.repository';
 import { solutionFor } from '../../../src/modules/formations/domain/notation/Bareme';
 import {
   NE_SAIT_PAS,
   type AnswerValue,
 } from '../../../src/modules/formations/domain/notation/GradingCore';
-import {
-  EN_TETE_JETON,
-  ParticipantTokenService,
-} from '../../../src/modules/formations/interfaces/etudiant/ParticipantToken.service';
-import { creerCatalogueDeTest } from '../../factories/formations/cours/cours.factory';
-import {
-  buildParticipantRecord,
-  buildSessionRecord,
-  createMockDepotsFormations,
-} from '../../factories/formations/formation.factory';
-import { creerReponsesEnMemoire } from '../../factories/formations/reponses-en-memoire.factory';
 import {
   COURS_SERVIS_ET_BAREMES,
   VOTES_JUMELES,
@@ -28,22 +15,10 @@ import {
 import {
   attendreRefus,
   codeDe,
-  FORMATEUR_DE_TEST,
 } from '../../helpers/formations/seance/formations-banc-seance';
-import { installerSecretDeSignature } from '../../helpers/formations/seance/env-formations';
-import {
-  EN_TETE_IDENTITE,
-  monterApplicationFormations,
-  remettreLesCompteursAZero,
-  routeFormations,
-  serveurHttpDe,
-  simulerSeance,
-} from '../../helpers/formations/seance/formations-harness';
-import { applicationDeLaSuite } from '../../helpers/http/nest-test-app';
+import { posteEnSeance } from '../../helpers/formations/seance/poste-http';
 
-const SESSION_ID = 'c3333333-3333-4333-8333-333333333333';
 const AUTRE_SESSION_ID = 'd4444444-4444-4444-8444-444444444444';
-const PARTICIPANT_ID = 'e5555555-5555-4555-8555-555555555555';
 
 const solutionDe = ({ bareme, question }: VoteDUnCoursServi) => {
   const solution = solutionFor(bareme, bareme.tirages[0].seed, question.id);
@@ -91,6 +66,58 @@ const juste = (cible: VoteDUnCoursServi): AnswerValue =>
 const NOMBRE_FAUX = Number(juste(NOMBRE)) + 12_345;
 const fausse = (cible: VoteDUnCoursServi, rang = 0): AnswerValue =>
   cible === NOMBRE ? NOMBRE_FAUX : solutionDe(cible).pieges[rang].valeur;
+
+describe('ESS-1 · une seule relance pour une même erreur', () => {
+  const poste = posteEnSeance(
+    questionQui(
+      NOMBRES,
+      ({ question }) => question.id === 'b1-11-a4-angers-mois',
+    ),
+  );
+  const RELANCE = {
+    correcte: false,
+    libelleConfusion: expect.stringContaining(
+      'Testez les deux nombres entiers autour de x',
+    ),
+  };
+
+  it('sert à l’envoi, à la relecture et au second essai la relance propre au piège', async () => {
+    const envoi = await poste.repondre(46).expect(201);
+    expect(envoi.body).toMatchObject(RELANCE);
+
+    const relue = await poste.relire().expect(200);
+    expect(relue.body).toMatchObject({ reponses: [RELANCE] });
+
+    const second = await poste.reprendre(134).expect(201);
+    expect(second.body).toMatchObject({
+      correcte: false,
+      libelleConfusion: phraseEtudiante('seuil-par-division'),
+    });
+  });
+
+  it('ne relit que les champs du contrat', async () => {
+    await poste.repondre(46).expect(201);
+    const { body } = await poste.relire().expect(200);
+    const [reponse] = (body as { reponses: object[] }).reponses;
+
+    expect(new Set(Object.keys(reponse))).toEqual(
+      new Set([
+        'bonneReponse',
+        'calcul',
+        'correcte',
+        'details',
+        'indice',
+        'lecon',
+        'libelleConfusion',
+        'questionId',
+        'score',
+        'secondEssai',
+        'secondEssaiOuvert',
+        'valeur',
+      ]),
+    );
+  });
+});
 
 describe.each([
   ['un choix', CHOIX],
@@ -316,91 +343,6 @@ describe('ESS-1 · une production garde sa règle de reprise', () => {
   });
 });
 
-function messageDe(reponse: request.Response): unknown {
+function messageDe(reponse: Response): unknown {
   return (reponse.body as { detail?: unknown }).detail;
-}
-
-function posteEnSeance(cible: VoteDUnCoursServi) {
-  const depots = createMockDepotsFormations();
-  let reponses = creerReponsesEnMemoire();
-  let seance: SessionRecord;
-  installerSecretDeSignature();
-  const app = applicationDeLaSuite(() =>
-    monterApplicationFormations(depots, creerCatalogueDeTest(cible.cours)),
-  );
-  const inscrit = buildParticipantRecord({
-    id: PARTICIPANT_ID,
-    sessionId: SESSION_ID,
-    seed: cible.bareme.tirages[0].seed,
-  });
-
-  const changerLaSeance = (changement: Partial<SessionRecord>): void => {
-    seance = { ...seance, ...changement };
-    depots.sessions.findById.mockResolvedValue(seance);
-  };
-  const repartirDeZero = (): void => {
-    reponses = creerReponsesEnMemoire();
-    for (const nom of Object.keys(reponses) as (keyof typeof reponses)[]) {
-      depots.answers[nom].mockImplementation(reponses[nom] as never);
-    }
-  };
-  const envoyer = (
-    chemin: string,
-    valeur: AnswerValue,
-    sessionDuJeton = SESSION_ID,
-  ): request.Test =>
-    request(serveurHttpDe(app()))
-      .post(routeFormations(`/sessions/${SESSION_ID}/${chemin}`))
-      .set(
-        EN_TETE_JETON,
-        app()
-          .get(ParticipantTokenService)
-          .sign(sessionDuJeton, PARTICIPANT_ID, 0),
-      )
-      .send({ questionId: cible.question.id, valeur, dureeMs: 4000 });
-
-  beforeEach(() => {
-    seance = buildSessionRecord({
-      id: SESSION_ID,
-      teacherId: FORMATEUR_DE_TEST,
-      courseSlug: cible.cours.slug,
-      bareme: cible.bareme,
-      etat: 'en_cours',
-      modeRythme: 'libre',
-      intervalleLibre: null,
-    });
-    simulerSeance(depots, seance, inscrit);
-    depots.participants.listBySession.mockResolvedValue([inscrit]);
-    repartirDeZero();
-    remettreLesCompteursAZero(app());
-  });
-
-  return {
-    depots,
-    changerLaSeance,
-    repartirDeZero,
-    repondre: (valeur: AnswerValue) => envoyer('answers', valeur),
-    reprendre: (valeur: AnswerValue, sessionDuJeton?: string) =>
-      envoyer('second-essai', valeur, sessionDuJeton),
-    piloter: (pilotage: PilotageEcran): void =>
-      changerLaSeance({
-        pilotageEcrans: { [cible.question.ecranId]: pilotage },
-      }),
-    evincer: (): void => {
-      depots.participants.findById.mockResolvedValue({
-        ...inscrit,
-        evinceLe: new Date(),
-      });
-    },
-    reponseGardee: async () => (await reponses.listBySession(SESSION_ID))[0],
-    resultatDuFormateur: async () => {
-      const reponse = await request(serveurHttpDe(app()))
-        .get(routeFormations(`/sessions/${SESSION_ID}/results`))
-        .set(EN_TETE_IDENTITE, `${FORMATEUR_DE_TEST}:teacher`)
-        .expect(200);
-      return (reponse.body as ResultatsDeSeance).resultats.questions.find(
-        ({ questionId }) => questionId === cible.question.id,
-      );
-    },
-  };
 }

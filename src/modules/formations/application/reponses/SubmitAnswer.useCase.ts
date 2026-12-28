@@ -1,5 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import { retourEtudiant } from '../../domain/cours/correction/RetourEtudiant';
+import {
+  avecLaRelanceDuPiege,
+  retourEtudiant,
+} from '../../domain/cours/correction/RetourEtudiant';
 import { verdictServiDe } from '../../domain/cours/diffusion/EcranServi';
 import { AnswerAlreadySubmittedError } from '../../domain/errors/FormationErrors';
 import type { CreateAnswerInput } from '../../domain/reponses/IAnswers.repository';
@@ -55,7 +58,12 @@ export class SubmitAnswerUseCase extends EnregistrementDeReponse {
     this.participation.signalerActivite(command.sessionId);
 
     return {
-      ...verdictServiDe(session, question, verdict),
+      ...avecLaRelanceDuPiege(
+        session,
+        cours,
+        reponse,
+        verdictServiDe(session, cours, question, verdict),
+      ),
       ...retourEtudiant(session, cours, { ...reponse, ...PREMIER_ENVOI }),
     };
   }

@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "8821b692802acd720d44c771ba83a839fc9f3282f19b5146a3773383817224db",
+  "empreinte": "df15baa5fbc0cb72bc2756c2819a014cc1bd5f52b006a743a691895a4d7f1853",
   "sujet": {
     "id": "b2-03-logique",
     "titre": "Logique : écrire et contrôler une règle",
@@ -2696,7 +2696,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : écrire et contrôler une règle",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Proposition",
@@ -7134,7 +7133,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : écrire et contrôler une règle",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Proposition",
@@ -8458,7 +8456,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : écrire et contrôler une règle",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Proposition",

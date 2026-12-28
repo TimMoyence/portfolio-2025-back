@@ -8,11 +8,13 @@ const ECRANS_MAXIMUM_DU_GABARIT: Readonly<Record<Gabarit, number>> = {
   v3: 40,
   b3: 40,
   v4: 28,
+  epreuve: 26,
 };
 const MINUTES_MAXIMUM_DU_GABARIT: Readonly<Record<Gabarit, number>> = {
   v3: 180,
   b3: 180,
   v4: 135,
+  epreuve: 121,
 };
 const BRIQUES_HORS_CYCLE: readonly string[] = [
   'fp-recall',
@@ -22,6 +24,11 @@ const BRIQUES_HORS_CYCLE: readonly string[] = [
 const BRIQUES_D_EXERCICE_OUVERT: readonly string[] = [
   'fp-escape',
   'fp-challenge',
+];
+
+const BRIQUES_QUI_TRAHISSENT_UN_VERDICT: readonly string[] = [
+  'fp-escape',
+  'fp-spaced',
 ];
 
 type Temps = 'reflechir' | 'comprendre' | 'exercer';
@@ -146,6 +153,15 @@ export function controlerTempsDesExercices(
     .map((ecran) => ({
       ecran: ecran.id,
       raison: `l'exercice « ${ecran.id} » n'a aucune correction, ni sur place ni sur un écran qui le suit.`,
+    }));
+}
+
+export function controlerEpreuve(cours: Cours): readonly Manquement[] {
+  return cours.ecrans
+    .filter(({ brique }) => BRIQUES_QUI_TRAHISSENT_UN_VERDICT.includes(brique))
+    .map(({ id }) => ({
+      ecran: id,
+      raison: `l'écran « ${id} » laisse deviner un verdict avant la fin : une épreuve ne porte ni énigme ni rappel choisi selon les erreurs.`,
     }));
 }
 

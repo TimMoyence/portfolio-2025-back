@@ -42,7 +42,7 @@ const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
 
 const IMAGES_DU_B2_09 = '/assets/cours/b2-09/v1';
 const pourComprendre = moteur.pourComprendreDans(IMAGES_DU_B2_09);
-const SOURCE_DES_EXEMPLES = 'Exemple de cours, données fictives.';
+const SOURCE_DES_EXEMPLES = 'Données fictives.';
 
 const RAPPEL_DU_LYCEE = 'B2-09-A1-05-RAPPEL-LYCEE';
 const COURS_CONDITIONNELLE = 'B2-09-A2-04-COURS';
@@ -115,15 +115,14 @@ const ACTE_1: moteur.Acte = [
       dureeMinutes: 1,
       concepts: ['probabilite-conditionnelle', 'independance'],
       notes: moteur.puces(
-        'Annoncer le chemin de chaque notion : on essaie, on comprend, on refait sur un cas neuf.',
-        'Annoncer les deux pauses de 15 minutes, après l’acte 2 et après l’acte 3.',
+        'Deux pauses de 15 minutes : après les actes 2 et 3.',
       ),
     },
     'hero',
     {
       title: 'Probabilités conditionnelles : arbres, tableaux, indépendance',
       subtitle:
-        'Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ? Le mode de paiement change-t-il le risque de retard ?',
+        'Parmi les clients venus par la lettre, combien achètent ? D’où vient une voile défectueuse ?',
       bgImage: GRAVURE_DE_L_ACCROCHE.chemins[0],
       bgImageAlt:
         'Page de titre de l’Ars Conjectandi de Jacques Bernoulli, publié à Bâle en 1713, l’un des premiers livres consacrés au calcul des probabilités',
@@ -141,24 +140,23 @@ const ACTE_1: moteur.Acte = [
     'table',
     {
       title: 'Le dossier des clients de l’atelier',
-      subtitle:
-        'Ce que sait Hélène Garnier avant de lire ses clients par groupes.',
+      subtitle: 'Les clients de l’atelier, par groupes.',
       columns: [...moteur.COLONNES_DU_DOSSIER],
       rows: [
         {
           rubrique: 'La boutique en ligne',
           contenu:
-            'Les sacs et les accessoires de l’atelier se vendent en ligne. Une partie des clients arrive par la lettre d’information, les autres par la recherche.',
+            'Une partie des clients en ligne arrive par la lettre d’information, les autres par la recherche.',
         },
         {
           rubrique: 'Les deux ateliers',
           contenu:
-            'Les voiles sont cousues à La Rochelle et à Rochefort. Chaque atelier a sa propre part de voiles défectueuses.',
+            'Les voiles sont cousues à La Rochelle et à Rochefort. Chaque atelier a sa part de défectueuses.',
         },
         {
           rubrique: 'Les paiements',
           contenu:
-            'Les clients paient en une fois ou en trois fois, sur mobile ou sur ordinateur. Quelques paiements arrivent en retard.',
+            'Les clients paient en une ou trois fois. Quelques paiements arrivent en retard.',
         },
       ],
       note: moteur.DONNEES_FICTIVES_DU_B2,
@@ -172,8 +170,8 @@ const ACTE_1: moteur.Acte = [
     dureeMinutes: 5,
     concepts: ['probabilite-conditionnelle', 'independance'],
     notes: moteur.puces(
-      'Lecture à voix haute du courriel (1 min), puis 3 min d’écriture individuelle et 1 min de mise en commun au pupitre.',
-      'Question 1 : faire dire que « parmi les clients de la lettre » restreint le groupe qu’on regarde.',
+      '1 min de lecture, 3 min d’écriture, 1 min de mise en commun.',
+      'Question 1 : « parmi les clients de la lettre » restreint le groupe.',
       'Question 3 : laisser ouvert ; c’est l’acte 4.',
       'Papier : trois lignes d’écriture dans le livret.',
     ),
@@ -181,11 +179,9 @@ const ACTE_1: moteur.Acte = [
       metier:
         'Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)',
       situation:
-        'Lundi, 9 h. Hélène Garnier écrit : « Je voudrais mieux connaître nos clients : ceux de la lettre achètent-ils plus que les autres ? Quand une voile revient défectueuse, de quel atelier vient-elle le plus souvent ? Et le paiement en trois fois augmente-t-il les retards ? » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, la part des acheteurs parmi les clients de la lettre n’est pas la part des clients de la lettre parmi les acheteurs. »',
-      geste:
-        'Sans calculatrice, répondez aux trois questions à partir du dossier.',
-      consequence:
-        'Confondre les groupes fait viser le mauvais atelier ou la mauvaise lettre d’information.',
+        'Hélène Garnier : « Les clients de la lettre achètent-ils plus que les autres ? De quel atelier viennent les voiles défectueuses ? Le paiement en trois fois augmente-t-il les retards ? »',
+      geste: 'Sans calculatrice, répondez aux trois questions.',
+      consequence: 'Confondre les groupes fait viser le mauvais atelier.',
       questionsLibres: [
         {
           id: 'b2-09-a1-mission:lettre',
@@ -196,7 +192,7 @@ const ACTE_1: moteur.Acte = [
         {
           id: 'b2-09-a1-mission:atelier',
           question:
-            'Un atelier qui coud peu de voiles peut-il fournir beaucoup des défectueuses ?',
+            'Un atelier qui coud peu de voiles peut-il fournir beaucoup de défectueuses ?',
           placeholder: 'Oui ou non, parce que…',
         },
         {
@@ -215,9 +211,9 @@ const ACTE_1: moteur.Acte = [
       dureeMinutes: 6,
       concepts: ['probabilite-d-un-evenement'],
       notes: moteur.puces(
-        'Avant la révélation, faire dire ce que vaut la probabilité de l’univers : 1.',
+        'Rappeler que la probabilité de l’univers vaut 1.',
         'Correction de « 0,85 » : 1 − 0,15.',
-        'Correction de « 0,75 » : 0,5 + 0,4 − 0,15.',
+        '« 0,75 » : 0,5 + 0,4 − 0,15.',
       ),
     },
     [
@@ -225,7 +221,7 @@ const ACTE_1: moteur.Acte = [
         'b2-09-a1-vote-contraire',
         'probabilite-d-un-evenement',
         false,
-        'Dans un sac, la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?',
+        'La probabilité de tirer une bille rouge vaut 0,15. Que vaut celle de ne pas en tirer une ?',
         '0,85',
         [
           ['0,15', COMPLEMENT],
@@ -269,7 +265,7 @@ const ACTE_1: moteur.Acte = [
         {
           kind: 'property',
           title: 'A et B, A ou B',
-          text: 'A ∩ B : les deux arrivent. A ∪ B : au moins un arrive ; la partie commune ne se compte qu’une fois.',
+          text: 'A ∩ B : les deux arrivent. A ∪ B : au moins un arrive.',
           formula: 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)',
         },
       ],
@@ -286,7 +282,7 @@ const ACTE_2: moteur.Acte = [
       concepts: ['probabilite-conditionnelle'],
       notes: moteur.puces(
         'Correction de « 0,25 » : 40 ÷ 160.',
-        'Correction de « Par le nombre d’acheteurs » : la condition est l’achat.',
+        '« Par le nombre d’acheteurs » : la condition est l’achat.',
       ),
     },
     [
@@ -294,7 +290,7 @@ const ACTE_2: moteur.Acte = [
         'b2-09-a2-vote-groupe',
         'probabilite-conditionnelle',
         false,
-        'Sur 800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?',
+        '800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?',
         '0,25',
         [
           ['0,05', MAUVAIS_TOTAL],
@@ -325,9 +321,9 @@ const ACTE_2: moteur.Acte = [
       imageAlt:
         'Une source en haut d’une colline. Son eau se partage en deux ruisseaux, l’un large, l’autre étroit ; chaque ruisseau se partage à nouveau en deux. En bas, quatre petits bassins recueillent l’eau, plus ou moins remplis.',
       regle:
-        'Sur un arbre pondéré, P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin, et les branches d’un même nœud somment à 1.',
+        'P(A ∩ B) = P(A) × P_A(B) : on multiplie le long d’un chemin. Les branches d’un même nœud somment à 1.',
     },
-    'Question : « Toute l’eau de la source arrive-t-elle dans les bassins ? » Oui : les quatre produits somment à 1.',
+    'Question : « Toute l’eau arrive-t-elle dans les bassins ? » Oui : les quatre produits somment à 1.',
   ),
   moteur.ecranV2(
     {
@@ -337,8 +333,8 @@ const ACTE_2: moteur.Acte = [
       dureeMinutes: 1,
       concepts: ['probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Lire l’arbre de gauche à droite : la première génération, puis la seconde, puis les produits.',
-        'Faire vérifier que chaque nœud somme à 1, et que les quatre produits aussi.',
+        'Lire l’arbre de gauche à droite.',
+        'Faire vérifier que chaque nœud somme à 1, et les quatre produits aussi.',
       ),
     },
     'arbre',
@@ -347,7 +343,7 @@ const ACTE_2: moteur.Acte = [
       subtitle: SOURCE_DES_EXEMPLES,
       branches: PAIEMENTS,
       reading:
-        'M : le client paie sur mobile ; C : il paie par carte. Le chemin M puis C porte 0,35 × 0,8 = 0,28.',
+        'M : le client paie sur mobile ; C : par carte. Le chemin M puis C porte 0,35 × 0,8 = 0,28.',
       description:
         'Arbre pondéré à deux générations. De la racine partent M, 0,35, et M̄, 0,65. Sous M : C, 0,8, et C̄, 0,2. Sous M̄ : C, 0,65, et C̄, 0,35. Au bout des chemins, les produits : 0,28 ; 0,07 ; 0,4225 ; 0,2275.',
     },
@@ -360,8 +356,8 @@ const ACTE_2: moteur.Acte = [
       dureeMinutes: 3,
       concepts: ['probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Faire lire P_A(B) à voix haute : « probabilité de B sachant A ».',
-        'Faire souligner la condition dans la phrase : « parmi… », « sachant… ».',
+        'Lire P_A(B) à voix haute : « probabilité de B sachant A ».',
+        'Faire souligner la condition : « parmi… », « sachant… ».',
       ),
     },
     'lesson',
@@ -371,7 +367,7 @@ const ACTE_2: moteur.Acte = [
         {
           kind: 'definition',
           title: 'Sachant A',
-          text: 'P_A(B) est la part des B parmi les A. A est la condition : P_A(B) n’est pas P_B(A).',
+          text: 'La part des B parmi les A. A est la condition : P_A(B) n’est pas P_B(A).',
           formula:
             'P_A(B) = P(A ∩ B) ÷ P(A)\nP_A(B) = effectif de A ∩ B ÷ effectif de A',
         },
@@ -398,7 +394,7 @@ const ACTE_2: moteur.Acte = [
         exemple: {
           id: 'b2-09-a2-exemple-envois',
           enonce:
-            '45 % des colis partent en point relais (R). 90 % d’entre eux arrivent à l’heure (H) ; parmi les autres, 70 %. Construire l’arbre, puis calculer P(R ∩ H).',
+            '45 % des colis partent en point relais (R). 90 % d’entre eux arrivent à l’heure (H) ; parmi les autres, 70 %. Calculer P(R ∩ H).',
           etapes: [
             {
               id: 'premiere-generation',
@@ -410,21 +406,20 @@ const ACTE_2: moteur.Acte = [
               id: 'seconde-generation',
               intitule: 'La seconde génération',
               raisonnement:
-                '« 90 % d’entre eux » est une part parmi les R : P_R(H) = 0,9 et P_R(H̄) = 0,1. Sous R̄ : 0,7 et 0,3.',
+                '« 90 % d’entre eux » : P_R(H) = 0,9 et P_R(H̄) = 0,1. Sous R̄ : 0,7 et 0,3.',
               invite: 'Quelles sont les quatre branches suivantes ?',
             },
             {
               id: 'chemin',
               intitule: 'Le chemin R puis H',
-              raisonnement:
-                'P(R ∩ H) = 0,45 × 0,9 = 0,405. 0,9 est P_R(H), sur la branche, pas P(R ∩ H).',
+              raisonnement: 'P(R ∩ H) = 0,45 × 0,9 = 0,405.',
               invite: 'Que vaut P(R ∩ H) ?',
             },
             {
               id: 'effectifs',
               intitule: 'Le même calcul en effectifs',
               raisonnement:
-                'Sur 2 000 colis : 900 en point relais, dont 810 à l’heure. P_R(H) = 810 ÷ 900 = 0,9 : on divise par la ligne R, pas par 2 000.',
+                'P_R(H) = 810 ÷ 900 = 0,9 : on divise par la ligne R, pas par 2 000.',
               invite:
                 'Sur 2 000 colis, 900 sont en point relais, dont 810 à l’heure. Comment retrouver P_R(H) ?',
             },
@@ -449,13 +444,13 @@ const ACTE_2: moteur.Acte = [
       dureeMinutes: 7,
       concepts: ['probabilite-conditionnelle', 'probabilite-d-un-evenement'],
       notes: moteur.puces(
-        'Faire dessiner l’arbre sur papier, chaque nœud complété à 1, avant toute question.',
+        'Faire dessiner l’arbre avant toute question.',
         'Papier : exercice 1 du livret.',
       ),
       proprietes: {
         intitule: 'Exercice 1 — L’arbre des clients de la lettre',
         consigne:
-          '40 % des clients de la boutique sont venus par la lettre d’information (L). Parmi eux, 55 % achètent (A) ; parmi les autres clients, 20 % achètent.',
+          '40 % des clients sont venus par la lettre (L). Parmi eux, 55 % achètent (A) ; parmi les autres, 20 %.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -508,32 +503,29 @@ const ACTE_2: moteur.Acte = [
     [
       [
         'b2-09-a2-lecture',
-        '« Parmi eux, 55 % » est une part parmi les clients de la lettre : 0,55 est P_L(A), sur la branche de L vers A.',
+        '« Parmi eux, 55 % » : 0,55 est P_L(A), sur la branche de L vers A.',
       ],
       [
         'b2-09-a2-intersection',
-        'P(L ∩ A) = P(L) × P_L(A) = 0,4 × 0,55 = 0,22. Additionner les deux branches ne suit pas un chemin ; répondre 0,55 confond P_L(A) et P(L ∩ A).',
+        'P(L ∩ A) = P(L) × P_L(A) = 0,4 × 0,55 = 0,22.',
       ],
-      [
-        'b2-09-a2-complement',
-        'Le nœud L̄ porte A, 0,2, et Ā : P_L̄(Ā) = 1 − 0,2 = 0,8. 0,45 complète le nœud L, pas celui-ci.',
-      ],
+      ['b2-09-a2-complement', 'Sous L̄ : P_L̄(Ā) = 1 − 0,2 = 0,8.'],
       [
         'b2-09-a2-chemin',
-        'P(L̄) = 1 − 0,4 = 0,6, puis P(L̄ ∩ Ā) = 0,6 × 0,8 = 0,48. Additionner donne 1,4, plus que 1.',
+        'P(L̄) = 1 − 0,4 = 0,6, puis P(L̄ ∩ Ā) = 0,6 × 0,8 = 0,48.',
       ],
     ],
   ),
   moteur.corrigeSurPlace(
     {
       screenId: 'B2-09-A2-07-TABLEAU-CROISE',
-      titre: 'Exercice 2 — Le tableau croisé des 1 000 commandes',
+      titre: 'Exercice 2 — Le tableau croisé',
       diffusion: 'seance',
       brique: 'fp-table-build',
       dureeMinutes: 7,
       concepts: ['probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Faire écrire sur papier quelle ligne porte 35 %, et laquelle 20 %.',
+        'Faire dire quelle ligne porte 35 %, et laquelle 20 %.',
         'Papier : tableau du livret, rempli à la main.',
       ),
       proprietes: {
@@ -551,14 +543,12 @@ const ACTE_2: moteur.Acte = [
     },
     {
       minutes: 2,
-      notes: [
-        'Projeter le tableau juste ; faire vérifier que les totaux des deux colonnes saisies redonnent 1 000.',
-      ],
+      notes: ['Vérifier que les totaux des deux colonnes redonnent 1 000.'],
     },
     [
       [
         'b2-09-a2-tableau-croise',
-        `${CORRIGE_DU_TABLEAU}. Les parts se prennent sur la ligne : 35 % des 1 000 commandes mélange les deux groupes.`,
+        `${CORRIGE_DU_TABLEAU}. Chaque part se prend sur sa ligne.`,
       ],
     ],
   ),
@@ -571,14 +561,14 @@ const ACTE_2: moteur.Acte = [
       dureeMinutes: 7,
       concepts: ['probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Faire dresser le tableau croisé avant de diviser : combien de devis en tout ?',
+        'Faire dresser le tableau croisé : combien de devis en tout ?',
         'Papier : cas neuf 1 du livret.',
-        'Transition : « On sait descendre l’arbre. Comment obtenir P(B) toute seule, puis remonter ? »',
+        'Transition : « Comment obtenir P(B) toute seule, puis remonter ? »',
       ),
       proprietes: {
         intitule: 'Cas neuf : les devis du salon nautique',
         consigne:
-          '500 visiteurs du salon nautique : 200 ont déjà un bateau (B), dont 62 demandent un devis (D). Parmi les 300 autres, 99 demandent un devis.',
+          '500 visiteurs d’un salon : 200 ont un bateau (B), dont 62 demandent un devis (D). Parmi les 300 autres, 99 demandent un devis.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -620,15 +610,12 @@ const ACTE_2: moteur.Acte = [
     [
       [
         'b2-09-a2-neuf-ligne',
-        'Sachant B, on ne garde que les 200 propriétaires : 62 ÷ 200 = 0,31. Diviser par 500 donne P(B ∩ D).',
+        '62 ÷ 200 = 0,31 : sachant B, on divise par les 200 propriétaires.',
       ],
-      [
-        'b2-09-a2-neuf-colonne',
-        'Sachant D, on ne garde que les devis : 62 + 99 = 161, puis 62 ÷ 161 ≈ 0,39. La condition a changé, le diviseur aussi.',
-      ],
+      ['b2-09-a2-neuf-colonne', '62 + 99 = 161 devis, puis 62 ÷ 161 ≈ 0,39.'],
       [
         'b2-09-a2-neuf-lecture',
-        '300 est l’effectif des visiteurs sans bateau : c’est la part des devis parmi eux, P_B̄(D).',
+        '300 est l’effectif sans bateau : c’est P_B̄(D).',
       ],
     ],
   ),
@@ -642,8 +629,8 @@ const ACTE_3: moteur.Acte = [
       dureeMinutes: 4,
       concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Correction de « Deux » : l’un passe par M, l’autre par M̄.',
-        'Correction de « P_D(F) » : on sait déjà que la voile est défectueuse.',
+        '« Deux » : l’un passe par M, l’autre par M̄.',
+        '« P_D(F) » : on sait déjà que la voile est défectueuse.',
       ),
     },
     [
@@ -651,7 +638,7 @@ const ACTE_3: moteur.Acte = [
         'b2-09-a3-vote-chemins',
         'probabilites-totales',
         false,
-        'Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Sur cet arbre, combien de chemins finissent par C ?',
+        'Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Combien de chemins finissent par C ?',
         'Deux',
         [
           ['Un seul, celui qui passe par M', INCOMPLETES],
@@ -662,7 +649,7 @@ const ACTE_3: moteur.Acte = [
         'b2-09-a3-vote-condition',
         'probabilite-conditionnelle',
         false,
-        'D : la voile est défectueuse ; F : elle vient de Rochefort. Une voile revient défectueuse. Quelle probabilité dit si elle vient de Rochefort ?',
+        'D : la voile est défectueuse ; F : elle vient de Rochefort. Une voile est défectueuse. Quelle probabilité dit si elle vient de Rochefort ?',
         'P_D(F)',
         [
           ['P_F(D)', INVERSEE],
@@ -680,7 +667,7 @@ const ACTE_3: moteur.Acte = [
       concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
       notes: moteur.puces(
         'Faire repasser au doigt les deux chemins qui finissent par V.',
-        'Faire dire que P_V(R) ne se lit sur aucune branche : il se calcule.',
+        'P_V(R) ne se lit sur aucune branche : il se calcule.',
       ),
     },
     'arbre',
@@ -712,13 +699,13 @@ const ACTE_3: moteur.Acte = [
         {
           kind: 'property',
           title: 'Les probabilités totales',
-          text: 'A et Ā forment une partition : tout cas est dans l’un, et un seul. P(B) additionne tous les chemins qui finissent par B, chacun multiplié.',
+          text: 'A et Ā forment une partition : tout cas est dans l’un, et un seul. On additionne tous les chemins qui finissent par B.',
           formula: 'P(B) = P(A) × P_A(B) + P(Ā) × P_Ā(B)',
         },
         {
           kind: 'property',
           title: 'Remonter l’arbre',
-          text: 'On sait que B est arrivé : on divise le chemin A puis B par P(B).',
+          text: 'B est arrivé : on divise le chemin A puis B par P(B).',
           formula: 'P_B(A) = P(A ∩ B) ÷ P(B)',
         },
       ],
@@ -738,13 +725,13 @@ const ACTE_3: moteur.Acte = [
         exemple: {
           id: 'b2-09-a3-exemple-rouleaux',
           enonce:
-            '75 % des rouleaux de toile viennent du fournisseur habituel (H), les autres d’un nouveau. 4 % des rouleaux habituels sont refusés (X), contre 14 % des nouveaux. Calculer P(X), puis P_X(H).',
+            '75 % des rouleaux viennent du fournisseur habituel (H), les autres d’un nouveau. 4 % des rouleaux habituels sont refusés (X), contre 14 % des nouveaux. Calculer P(X), puis P_X(H).',
           etapes: [
             {
               id: 'partition',
               intitule: 'La partition',
               raisonnement:
-                'Un rouleau vient du fournisseur habituel ou non : H et H̄ forment une partition. P(H̄) = 1 − 0,75 = 0,25.',
+                'H et H̄ forment une partition : P(H̄) = 1 − 0,75 = 0,25.',
               invite: 'Quelle est la partition ?',
             },
             {
@@ -757,15 +744,13 @@ const ACTE_3: moteur.Acte = [
             {
               id: 'somme',
               intitule: 'La somme',
-              raisonnement:
-                'P(X) = 0,03 + 0,035 = 0,065. Ajouter 0,04 et 0,14 oublierait que les deux groupes n’ont pas la même taille.',
+              raisonnement: 'P(X) = 0,03 + 0,035 = 0,065.',
               invite: 'Que vaut P(X) ?',
             },
             {
               id: 'remonter',
               intitule: 'Remonter l’arbre',
-              raisonnement:
-                'P_X(H) = 0,03 ÷ 0,065 ≈ 0,46. La branche, 0,04, est P_H(X) : l’autre sens.',
+              raisonnement: 'P_X(H) = 0,03 ÷ 0,065 ≈ 0,46.',
               invite:
                 'Un rouleau est refusé. Quelle est la probabilité qu’il soit du fournisseur habituel ?',
             },
@@ -777,7 +762,7 @@ const ACTE_3: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'S’arrêter sur l’étape 4 : 0,46 est plus petit que 0,75 ; savoir X a changé la probabilité de H.',
+        'S’arrêter sur l’étape 4 : savoir X fait passer la probabilité de H de 0,75 à 0,46.',
       ],
     },
   ),
@@ -790,13 +775,13 @@ const ACTE_3: moteur.Acte = [
       dureeMinutes: 9,
       concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Faire dessiner l’arbre des ateliers, puis repérer les chemins qui finissent par D.',
+        'Faire dessiner l’arbre, puis repérer les chemins qui finissent par D.',
         'Papier : exercice 3 du livret.',
       ),
       proprietes: {
         intitule: 'Exercice 3 — Les voiles défectueuses',
         consigne:
-          '70 % des voiles sont cousues à La Rochelle (R), les autres à Rochefort (F). 4 % des voiles de La Rochelle sont défectueuses (D), contre 9 % de celles de Rochefort.',
+          '70 % des voiles viennent de La Rochelle (R), les autres de Rochefort (F). 4 % des voiles de La Rochelle sont défectueuses (D), contre 9 % de celles de Rochefort.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -825,7 +810,7 @@ const ACTE_3: moteur.Acte = [
             'b2-09-a3-remonter',
             'probabilite-conditionnelle',
             true,
-            'Une voile est défectueuse. Quelle écriture donne la probabilité qu’elle vienne de Rochefort ?',
+            'Une voile est défectueuse. Quelle est la probabilité qu’elle vienne de Rochefort ?',
             'P(F ∩ D) ÷ P(D)',
             [
               ['P(F ∩ D) ÷ P(F)', INVERSEE],
@@ -848,25 +833,22 @@ const ACTE_3: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'Faire remarquer que Rochefort, qui coud 30 % des voiles, fournit près de la moitié des défectueuses : c’est la question 2 de la mission.',
+        'Revenir à la question 2 de la mission : Rochefort coud 30 % des voiles et fournit près de la moitié des défectueuses.',
       ],
     },
     [
       [
         'b2-09-a3-formule',
-        'R et F forment une partition : P(D) somme les deux chemins, chacun multiplié. Ajouter 0,04 et 0,09 oublie que les ateliers n’ont pas la même taille ; garder 0,7 × 0,04 oublie Rochefort.',
+        'R et F forment une partition : P(D) somme les deux chemins.',
       ],
       [
         'b2-09-a3-defaut',
         'P(D) = 0,7 × 0,04 + 0,3 × 0,09 = 0,028 + 0,027 = 0,055.',
       ],
-      [
-        'b2-09-a3-remonter',
-        'On sait que la voile est défectueuse : D est la condition, on divise par P(D). Diviser par P(F) redonne P_F(D), la branche de l’arbre.',
-      ],
+      ['b2-09-a3-remonter', 'D est la condition : on divise par P(D).'],
       [
         'b2-09-a3-rochefort',
-        'P(F ∩ D) = 0,3 × 0,09 = 0,027, puis 0,027 ÷ 0,055 ≈ 0,49. 0,09 est la branche ; 0,027 est le chemin ; 0,3 oublie la condition.',
+        'P(F ∩ D) = 0,3 × 0,09 = 0,027, puis 0,027 ÷ 0,055 ≈ 0,49.',
       ],
     ],
   ),
@@ -880,19 +862,19 @@ const ACTE_3: moteur.Acte = [
       concepts: ['probabilites-totales', 'probabilite-conditionnelle'],
       notes: moteur.puces(
         'Papier : cas neuf 2 du livret.',
-        'Transition : « Payer en trois fois change le risque de retard. Comment le prouver par le calcul ? »',
+        'Transition : « Payer en trois fois change-t-il le risque de retard ? »',
       ),
       proprietes: {
         intitule: 'Cas neuf : le paiement en trois fois',
         consigne:
-          '30 % des paiements se font en trois fois (T). 16 % d’entre eux arrivent en retard (R), contre 5 % des paiements en une fois.',
+          '30 % des paiements se font en trois fois (T). 16 % d’entre eux arrivent en retard (R), contre 5 % des autres.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
           moteur.numerique(
             'b2-09-a3-neuf-retard',
             'probabilites-totales',
-            'Combien vaut P(R), la probabilité qu’un paiement arrive en retard ? Arrondir au millième.',
+            'Combien vaut P(R) ? Arrondir au millième.',
             null,
             PAIEMENTS_EN_RETARD.solution,
             moteur.TROIS_DECIMALES,
@@ -903,7 +885,7 @@ const ACTE_3: moteur.Acte = [
             'b2-09-a3-neuf-sens',
             'probabilite-conditionnelle',
             true,
-            'Hélène demande : « Parmi les paiements en retard, la part de ceux en trois fois. » Quelle probabilité cherche-t-elle ?',
+            '« Parmi les paiements en retard, la part de ceux en trois fois. » Quelle probabilité ?',
             'P_R(T)',
             [
               ['P_T(R)', INVERSEE],
@@ -925,23 +907,18 @@ const ACTE_3: moteur.Acte = [
     },
     {
       minutes: 2,
-      notes: [
-        'Faire remarquer que 30 % des paiements fournissent plus de la moitié des retards.',
-      ],
+      notes: ['30 % des paiements fournissent plus de la moitié des retards.'],
     },
     [
       [
         'b2-09-a3-neuf-retard',
-        'P(R) = 0,3 × 0,16 + 0,7 × 0,05 = 0,048 + 0,035 = 0,083. Additionner 0,16 et 0,05 oublie la taille des deux groupes.',
+        'P(R) = 0,3 × 0,16 + 0,7 × 0,05 = 0,048 + 0,035 = 0,083.',
       ],
       [
         'b2-09-a3-neuf-sens',
-        '« Parmi les paiements en retard » : la condition est R. P_T(R) est la branche de l’arbre, 0,16.',
+        '« Parmi les paiements en retard » : la condition est R.',
       ],
-      [
-        'b2-09-a3-neuf-trois-fois',
-        'P(T ∩ R) ÷ P(R) = 0,048 ÷ 0,083 ≈ 0,58. 0,3 oublie la condition.',
-      ],
+      ['b2-09-a3-neuf-trois-fois', 'P(T ∩ R) ÷ P(R) = 0,048 ÷ 0,083 ≈ 0,58.'],
     ],
   ),
 ];
@@ -953,16 +930,14 @@ const ACTE_4: moteur.Acte = [
       titre: 'Vote : indépendants ou incompatibles ?',
       dureeMinutes: 4,
       concepts: ['independance'],
-      notes: moteur.puces(
-        'Correction de « Non » : savoir R rend F impossible.',
-      ),
+      notes: moteur.puces('« Non » : savoir R rend F impossible.'),
     },
     [
       moteur.vote(
         'b2-09-a4-vote-incompatibles',
         'independance',
         false,
-        'Une voile ne peut pas être cousue à la fois à La Rochelle (R) et à Rochefort (F). R et F sont-ils indépendants ?',
+        'Une voile est cousue à La Rochelle (R) ou à Rochefort (F), jamais aux deux. R et F sont-ils indépendants ?',
         'Non',
         [
           ['Oui', INCOMPATIBILITE],
@@ -995,7 +970,7 @@ const ACTE_4: moteur.Acte = [
       regle:
         'A et B sont indépendants quand P_A(B) = P(B) : savoir A ne change pas la chance de B.',
     },
-    'Question : « Une pièce peut-elle tomber à la fois sur pile et sur face ? » Non : pile et face sont incompatibles, et pas indépendants.',
+    'Question : « Une pièce peut-elle tomber à la fois sur pile et sur face ? » Non : incompatibles, et pas indépendants.',
   ),
   moteur.ecranV2(
     {
@@ -1004,9 +979,7 @@ const ACTE_4: moteur.Acte = [
       diffusion: 'catalogue',
       dureeMinutes: 1,
       concepts: ['independance'],
-      notes: moteur.puces(
-        'Faire remarquer que S porte la même probabilité sous L et sous L̄.',
-      ),
+      notes: moteur.puces('S porte la même probabilité sous L et sous L̄.'),
     },
     'arbre',
     {
@@ -1014,7 +987,7 @@ const ACTE_4: moteur.Acte = [
       subtitle: SOURCE_DES_EXEMPLES,
       branches: LETTRE_ET_AVIS,
       reading:
-        'P_L(S) = P_L̄(S) = 0,65 : savoir que le client vient de la lettre ne change pas sa chance d’être satisfait.',
+        'P_L(S) = P_L̄(S) = 0,65 : venir de la lettre ne change pas la chance d’être satisfait.',
       description:
         'Arbre pondéré à deux générations. L, le client vient de la lettre : 0,28 ; L̄ : 0,72. Sous L : S, il est satisfait, 0,65, et S̄, 0,35. Sous L̄, les mêmes : S, 0,65, et S̄, 0,35. Produits : 0,182 ; 0,098 ; 0,468 ; 0,252.',
     },
@@ -1026,9 +999,7 @@ const ACTE_4: moteur.Acte = [
       diffusion: 'catalogue',
       dureeMinutes: 3,
       concepts: ['independance'],
-      notes: moteur.puces(
-        'Faire écrire les deux justifications possibles : une seule suffit.',
-      ),
+      notes: moteur.puces('Une seule des deux justifications suffit.'),
     },
     'lesson',
     {
@@ -1037,13 +1008,13 @@ const ACTE_4: moteur.Acte = [
         {
           kind: 'definition',
           title: 'Indépendants',
-          text: 'Savoir A ne change pas la chance de B. On calcule deux nombres, on les compare, on conclut.',
+          text: 'Savoir A ne change pas la chance de B. On calcule deux nombres, on compare.',
           formula: 'P(A ∩ B) = P(A) × P(B)\nou P_A(B) = P(B)',
         },
         {
           kind: 'property',
           title: 'Incompatibles',
-          text: 'Ils n’arrivent jamais ensemble. Si leurs probabilités ne sont pas nulles, ils ne sont pas indépendants : savoir A rend B impossible.',
+          text: 'Ils n’arrivent jamais ensemble. Si leurs probabilités ne sont pas nulles, ils ne sont pas indépendants.',
           formula: 'P(A ∩ B) = 0',
         },
       ],
@@ -1063,7 +1034,7 @@ const ACTE_4: moteur.Acte = [
         exemple: {
           id: 'b2-09-a4-exemple-independance',
           enonce:
-            'Un samedi, sur 240 clients, 84 viennent de la lettre (L), 120 achètent un sac (B) et 42 font les deux. L et B sont-ils indépendants ? Le justifier de deux façons.',
+            'Sur 240 clients, 84 viennent de la lettre (L), 120 achètent un sac (B) et 42 font les deux. L et B sont-ils indépendants ? Le justifier de deux façons.',
           etapes: [
             {
               id: 'probabilites',
@@ -1075,14 +1046,13 @@ const ACTE_4: moteur.Acte = [
               id: 'produit',
               intitule: 'Le produit et l’intersection',
               raisonnement:
-                '0,35 × 0,5 = 0,175 et P(L ∩ B) = 42 ÷ 240 = 0,175. Égaux : L et B sont indépendants.',
+                '0,35 × 0,5 = 0,175 et P(L ∩ B) = 42 ÷ 240 = 0,175 : indépendants.',
               invite: 'P(L ∩ B) est-elle égale à P(L) × P(B) ?',
             },
             {
               id: 'conditionnelle',
               intitule: 'Par la probabilité conditionnelle',
-              raisonnement:
-                'P_L(B) = 42 ÷ 84 = 0,5 : c’est P(B). Savoir L ne change pas la chance de B.',
+              raisonnement: 'P_L(B) = 42 ÷ 84 = 0,5 : c’est P(B).',
               invite: 'P_L(B) est-elle égale à P(B) ?',
             },
           ],
@@ -1106,13 +1076,13 @@ const ACTE_4: moteur.Acte = [
       dureeMinutes: 7,
       concepts: ['independance', 'probabilite-conditionnelle'],
       notes: moteur.puces(
-        'Faire écrire les deux nombres à comparer avant de calculer.',
+        'Faire écrire les deux nombres à comparer.',
         'Papier : exercice 4 du livret.',
       ),
       proprietes: {
         intitule: 'Exercice 4 — Lettre, mobile et sac',
         consigne:
-          'Un autre mois, sur 500 clients : 150 viennent de la lettre (L), 100 achètent un sac (B), 30 font les deux. 225 sont sur mobile (M), dont 60 achètent un sac.',
+          'Sur 500 clients : 150 viennent de la lettre (L), 100 achètent un sac (B), 30 font les deux. 225 sont sur mobile (M), dont 60 achètent un sac.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -1154,21 +1124,18 @@ const ACTE_4: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'Revenir à la question 3 de la mission : P_T(R) vaut 0,16 et P(R) vaut 0,083. T et R ne sont pas indépendants : payer en trois fois va avec plus de retards.',
+        'Revenir à la question 3 de la mission : P_T(R) vaut 0,16 et P(R) vaut 0,083. T et R ne sont pas indépendants.',
       ],
     },
     [
       [
         'b2-09-a4-lettre-sac',
-        'P(L) = 150 ÷ 500 = 0,3 et P(B) = 100 ÷ 500 = 0,2. 0,3 × 0,2 = 0,06 et P(L ∩ B) = 30 ÷ 500 = 0,06 : indépendants. 30 clients font les deux : L et B ne sont pas incompatibles.',
+        'P(L) = 150 ÷ 500 = 0,3 et P(B) = 100 ÷ 500 = 0,2. 0,3 × 0,2 = 0,06 et P(L ∩ B) = 30 ÷ 500 = 0,06 : indépendants.',
       ],
-      [
-        'b2-09-a4-mobile',
-        'P_M(B) = 60 ÷ 225 ≈ 0,27. 60 ÷ 500 = 0,12 est P(M ∩ B) ; 60 ÷ 100 = 0,6 est P_B(M).',
-      ],
+      ['b2-09-a4-mobile', 'P_M(B) = 60 ÷ 225 ≈ 0,27.'],
       [
         'b2-09-a4-mobile-sac',
-        'P_M(B) ≈ 0,27 et P(B) = 0,2 : les deux nombres diffèrent. Savoir que le client est sur mobile change la chance qu’il achète un sac.',
+        'P_M(B) ≈ 0,27 et P(B) = 0,2 : les deux nombres diffèrent.',
       ],
     ],
   ),
@@ -1184,7 +1151,7 @@ const ACTE_4: moteur.Acte = [
       proprietes: {
         intitule: 'Cas neuf : le contrôle des coutures',
         consigne:
-          'Sur 2 000 coutures contrôlées, 160 sont à reprendre (E). 600 sont faites sur la machine neuve (N), dont 48 à reprendre. 800 sont en toile épaisse (K), dont 88 à reprendre.',
+          'Sur 2 000 coutures, 160 sont à reprendre (E). 600 viennent de la machine neuve (N), dont 48 à reprendre. 800 sont en toile épaisse (K), dont 88 à reprendre.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -1225,17 +1192,14 @@ const ACTE_4: moteur.Acte = [
     },
     moteur.CORRECTION_DE_DEUX_MINUTES,
     [
-      [
-        'b2-09-a4-neuf-epaisse',
-        'P_K(E) = 88 ÷ 800 = 0,11. 88 ÷ 2 000 = 0,044 est P(K ∩ E) ; 88 ÷ 160 = 0,55 est P_E(K).',
-      ],
+      ['b2-09-a4-neuf-epaisse', 'P_K(E) = 88 ÷ 800 = 0,11.'],
       [
         'b2-09-a4-neuf-toile',
-        'P_K(E) = 0,11 et P(E) = 160 ÷ 2 000 = 0,08 : la toile épaisse va avec plus de reprises. Non indépendants.',
+        'P_K(E) = 0,11 et P(E) = 160 ÷ 2 000 = 0,08 : non indépendants.',
       ],
       [
         'b2-09-a4-neuf-machine',
-        'P_N(E) = 48 ÷ 600 = 0,08 et P(E) = 0,08 : la machine neuve ne change pas la part des reprises. Indépendants.',
+        'P_N(E) = 48 ÷ 600 = 0,08 et P(E) = 0,08 : indépendants.',
       ],
     ],
   ),

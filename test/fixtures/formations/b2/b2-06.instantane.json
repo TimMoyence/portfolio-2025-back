@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "314e78187a581934b7e74bb7c295c65570546505603ccdbd1bc2f92de4d86226",
+  "empreinte": "f54f362381e19f42946d66da04fb2f3491ad8f70e488ac51d038108502167a2f",
   "sujet": {
     "id": "b2-06-exponentielle-logarithme",
     "titre": "Exponentielle et logarithme",
@@ -2211,7 +2211,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : exponentielle et logarithme",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Fonction exponentielle",
@@ -6072,7 +6071,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : exponentielle et logarithme",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Fonction exponentielle",
@@ -7407,7 +7405,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : exponentielle et logarithme",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Fonction exponentielle",

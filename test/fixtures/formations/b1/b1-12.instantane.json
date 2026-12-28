@@ -1,0 +1,2932 @@
+{
+  "graine": 0,
+  "empreinte": "e71d43d6e98728b0ea3dc33660c782873d0d434a5de73904367ce78c7935c664",
+  "sujet": {
+    "id": "b1-12-epreuve-blanche",
+    "titre": "Épreuve blanche",
+    "niveau": "B1",
+    "duree": 101,
+    "concepts": [
+      "taux-evolution",
+      "taux-moyen",
+      "evolutions-successives",
+      "suite-geometrique",
+      "algorithme-de-seuil",
+      "correlation",
+      "ajustement-affine",
+      "prevision"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-12-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Épreuve blanche",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Épreuve blanche",
+                "subtitle": "Une vraie situation d’examen. La correction vient après.",
+                "bgImage": "/assets/cours/gravures/v1/galton-correlation-1875.jpg",
+                "bgImageAlt": "Diagramme de corrélation de Francis Galton (1875) : la taille de pois de parents en abscisse, celle de leurs descendants en ordonnée, et la droite qui les relie"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A1-02-CONSIGNES",
+        "type": "fp-pro",
+        "titre": "Avant de commencer",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {
+          "cas": {
+            "id": "B1-12-A1-02-CONSIGNES",
+            "metier": "Candidat·e au BTS Comptabilité et gestion",
+            "situation": "Quatre parties : A, B, C, puis D.\nVous travaillez seul·e, en silence, avec votre calculatrice.\nA, B et C sont indépendantes : si une partie bloque, passez à la suivante.\nÉcrivez toujours un essai.\nVous verrez la correction à la fin.",
+            "geste": null,
+            "consequence": null,
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 4,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A1-03-SUJET",
+        "type": "fp-story",
+        "titre": "Le sujet : la connexion internet des ménages",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A1-03-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A1-03-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "La connexion internet des ménages",
+                "subtitle": "BTS Comptabilité et gestion, Métropole, septembre 2020, deuxième exercice : énoncé officiel. Dans ce problème, on s’intéresse au taux d’équipement des ménages en connexion internet. Le tableau suivant, où xᵢ désigne le rang de l’année mesuré à partir de l’année 2010, donne le taux d’équipement en connexion internet yᵢ (en pourcentage) des ménages pour chaque année entre 2011 et 2016.",
+                "note": "Source : Insee. Les parties A, B et C de cet exercice sont indépendantes",
+                "columns": [
+                  {
+                    "key": "Année",
+                    "label": "Année"
+                  },
+                  {
+                    "key": "2011",
+                    "label": "2011"
+                  },
+                  {
+                    "key": "2012",
+                    "label": "2012"
+                  },
+                  {
+                    "key": "2013",
+                    "label": "2013"
+                  },
+                  {
+                    "key": "2014",
+                    "label": "2014"
+                  },
+                  {
+                    "key": "2015",
+                    "label": "2015"
+                  },
+                  {
+                    "key": "2016",
+                    "label": "2016"
+                  }
+                ],
+                "rows": [
+                  {
+                    "2011": "1",
+                    "2012": "2",
+                    "2013": "3",
+                    "2014": "4",
+                    "2015": "5",
+                    "2016": "6",
+                    "Année": "Rang xᵢ"
+                  },
+                  {
+                    "2011": "69,2",
+                    "2012": "73",
+                    "2013": "75,3",
+                    "2014": "77,9",
+                    "2015": "79,7",
+                    "2016": "81,7",
+                    "Année": "Taux (en %) d’équipement en connexion internet yᵢ"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-01-PARTIE-A",
+        "type": "questionnaire",
+        "titre": "Partie A : premier modèle",
+        "duree": 15,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie A : premier modèle",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-a-global",
+                  "enonce": "1. « Calculer le taux global d’évolution du taux d’équipement en connexion internet des ménages entre 2011 et 2016, exprimé en pourcentage et arrondi à 0,01 %. »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": [
+                      "taux-evolution",
+                      "taux-moyen",
+                      "evolutions-successives"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-a-moyen",
+                  "enonce": "2. « Calculer le taux moyen annuel d’évolution du taux d’équipement en connexion internet des ménages entre 2011 et 2016, exprimé en pourcentage et arrondi à 0,01 %. »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": [
+                      "taux-evolution",
+                      "taux-moyen",
+                      "evolutions-successives"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-a-2020",
+                  "enonce": "3. « En supposant que le taux d’équipement en connexion internet des ménages augmente annuellement de 3,4 % depuis 2016, quel devrait être ce taux d’équipement, exprimé en pourcentage et arrondi à 0,1 %, en 2020 ? »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": [
+                      "taux-evolution",
+                      "taux-moyen",
+                      "evolutions-successives"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-02-PARTIE-B",
+        "type": "questionnaire",
+        "titre": "Partie B : deuxième modèle",
+        "duree": 15,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie B : deuxième modèle",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nOn suppose que le taux d’équipement en connexion internet des ménages augmente chaque année de 2,5 % à partir de 2016 après avoir constaté cette augmentation entre 2015 et 2016.\nOn note uₙ le taux d’équipement en connexion internet des ménages pour l’année 2016 + n. Ainsi u₀ = 81,7.",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-u1",
+                  "enonce": "1. « Calculer u₁ arrondi à 0,1 près. Interpréter ce résultat. » Saisir la valeur de u₁.",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-sens-u1",
+                  "enonce": "Même question 1. : que représente u₁ ?",
+                  "options": [
+                    {
+                      "id": "le-taux-d-equipement-estime-pour-2016-f00e4108",
+                      "libelle": "Le taux d’équipement estimé pour 2016"
+                    },
+                    {
+                      "id": "la-hausse-entre-2016-et-2017-aaca8b57",
+                      "libelle": "La hausse entre 2016 et 2017"
+                    },
+                    {
+                      "id": "le-taux-d-equipement-estime-pour-2017-c9cfd654",
+                      "libelle": "Le taux d’équipement estimé pour 2017"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-nature",
+                  "enonce": "2. « Quelle est la nature de la suite (uₙ) ? Justifier la réponse et préciser sa raison. »",
+                  "options": [
+                    {
+                      "id": "arithmetique-de-raison-2-5-fc3208f2",
+                      "libelle": "Arithmétique, de raison 2,5"
+                    },
+                    {
+                      "id": "geometrique-de-raison-0-025-900b5838",
+                      "libelle": "Géométrique, de raison 0,025"
+                    },
+                    {
+                      "id": "geometrique-de-raison-1-025-25e6aba4",
+                      "libelle": "Géométrique, de raison 1,025"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-formule",
+                  "enonce": "3. « Donner, pour tout entier naturel n non nul, uₙ en fonction de n. »",
+                  "options": [
+                    {
+                      "id": "u-81-7-1-025-f2990e58",
+                      "libelle": "uₙ = 81,7 × 1,025ⁿ"
+                    },
+                    {
+                      "id": "u-81-7-0-025-45333f66",
+                      "libelle": "uₙ = 81,7 × 0,025ⁿ"
+                    },
+                    {
+                      "id": "u-81-7-plus-2-5n-b805edd4",
+                      "libelle": "uₙ = 81,7 + 2,5n"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-2020",
+                  "enonce": "4. « Déterminer le taux d’équipement en connexion internet des ménages en 2020, arrondi à 0,1 près. »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-03-PARTIE-B-ALGORITHME",
+        "type": "questionnaire",
+        "titre": "Partie B : l’algorithme",
+        "duree": 12,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie B : l’algorithme",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nOn suppose que le taux d’équipement en connexion internet des ménages augmente chaque année de 2,5 % à partir de 2016 après avoir constaté cette augmentation entre 2015 et 2016.\nOn note uₙ le taux d’équipement en connexion internet des ménages pour l’année 2016 + n. Ainsi u₀ = 81,7.\nOn considère l’algorithme ci-dessous.\nN ← 2016\nU ← 81,7\nTant que U < 92\nN ← N + 1\nU ← 1,025 × U\nFin tant que",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-sortie",
+                  "enonce": "5. « Quelle est la valeur de N affichée à la sortie de cet algorithme ? Que représente cette valeur ? » Saisir la valeur de N.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 12,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-sens-n",
+                  "enonce": "Même question 5. : « Que représente cette valeur ? »",
+                  "options": [
+                    {
+                      "id": "la-premiere-annee-ou-le-taux-atteint-92-43614f06",
+                      "libelle": "La première année où le taux atteint 92 %"
+                    },
+                    {
+                      "id": "la-derniere-annee-ou-le-taux-est-sous-92-05df2b7c",
+                      "libelle": "La dernière année où le taux est sous 92 %"
+                    },
+                    {
+                      "id": "le-nombre-d-annees-ecoulees-depuis-2016-0db8ce95",
+                      "libelle": "Le nombre d’années écoulées depuis 2016"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-04-PARTIE-C",
+        "type": "questionnaire",
+        "titre": "Partie C : troisième modèle",
+        "duree": 15,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie C : troisième modèle",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nÀ partir des données du tableau fourni au début de l’énoncé :",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-correlation",
+                  "enonce": "1. « Donner, sans justifier, le coefficient de corrélation linéaire r de la série statistique (xᵢ ; yᵢ). Arrondir à 0,001 près. Expliquer pourquoi le résultat obtenu permet d’envisager un ajustement affine. » Saisir la valeur de r.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["correlation", "ajustement-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-ajustement",
+                  "enonce": "Même question 1. : pourquoi peut-on envisager un ajustement affine ?",
+                  "options": [
+                    {
+                      "id": "les-points-sont-presque-alignes-c50d2971",
+                      "libelle": "Les points sont presque alignés"
+                    },
+                    {
+                      "id": "r-n-est-pas-egal-a-0-77ab43db",
+                      "libelle": "r n’est pas égal à 0"
+                    },
+                    {
+                      "id": "les-taux-augmentent-chaque-annee-35d5fb18",
+                      "libelle": "Les taux augmentent chaque année"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-a",
+                  "enonce": "2. « Donner, sans justifier, l’équation de la droite de régression de y en x par la méthode des moindres carrés sous la forme y = ax + b, où a et b sont à arrondir à 0,01 près. » Saisir a.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["correlation", "ajustement-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-b",
+                  "enonce": "Même question 2. : saisir b.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["correlation", "ajustement-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-05-PARTIE-C-PREVISION",
+        "type": "questionnaire",
+        "titre": "Partie C : prévoir avec la droite",
+        "duree": 13,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie C : prévoir avec la droite",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-2020",
+                  "enonce": "3. « On décide d’ajuster ce nuage de points par la droite D d’équation y = 2,4x + 67,6. » 3. a. « À l’aide de ce modèle, calculer une estimation du taux d’équipement en connexion internet des ménages en 2020. »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["prevision"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 13,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-annee",
+                  "enonce": "3. b. « Selon ce modèle, en quelle année, pour la première fois, le taux d’équipement en connexion internet des ménages dépassera-t-il 95 % ? »",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["prevision"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 13,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-06-PARTIE-D",
+        "type": "questionnaire",
+        "titre": "Partie D : conclusion",
+        "duree": 9,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie D : conclusion",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nRappel ajouté par le cours, modèles des parties précédentes : + 3,4 % par an depuis 2016 ; + 2,5 % par an depuis 2016 ; la droite y = 2,4x + 67,6, où x est le rang de l’année à partir de 2010.",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-d-conclusion",
+                  "enonce": "« Ces trois modèles peuvent-ils convenir ? Justifier la réponse. »",
+                  "options": [
+                    {
+                      "id": "oui-tous-les-trois-1194d766",
+                      "libelle": "Oui, tous les trois"
+                    },
+                    {
+                      "id": "oui-mais-seulement-le-troisieme-ac10d176",
+                      "libelle": "Oui, mais seulement le troisième"
+                    },
+                    {
+                      "id": "non-aucun-a-long-terme-a4806d2f",
+                      "libelle": "Non, aucun à long terme"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-d-2025",
+                  "enonce": "Question ajoutée par le cours : avec la droite de la partie C, quel taux obtient-on pour 2025 ? Arrondir au dixième.",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["prevision"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 9,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A3-01-LECON-EVOLUTIONS",
+        "type": "fp-story",
+        "titre": "Leçon : les évolutions en pourcentage",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-01-LECON-EVOLUTIONS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-01-LECON-EVOLUTIONS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : les évolutions en pourcentage",
+                "blocks": [
+                  {
+                    "kind": "method",
+                    "title": "Taux global",
+                    "text": "(arrivée − départ) ÷ départ."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Plusieurs hausses",
+                    "text": "On multiplie par le même coefficient à chaque passage. On n’additionne pas les taux."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Taux moyen",
+                    "text": "La racine n-ième du coefficient global, moins 1. n est le nombre de passages."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "taux-evolution",
+                "taux-moyen",
+                "evolutions-successives"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A3-02-LECON-SUITES",
+        "type": "fp-story",
+        "titre": "Leçon : la suite et son algorithme",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-02-LECON-SUITES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-02-LECON-SUITES",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : la suite et son algorithme",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Ajouter ou multiplier",
+                    "text": "Ajouter le même nombre : arithmétique. Multiplier par le même nombre : géométrique."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Une hausse de t %",
+                    "text": "1 + t ÷ 100, pas t. Pour 4 %, on multiplie par 1,04."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "« Tant que »",
+                    "text": "La boucle continue quand la condition est vraie. À la sortie, le seuil est atteint."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["suite-geometrique", "algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A3-03-LECON-AJUSTEMENT",
+        "type": "fp-story",
+        "titre": "Leçon : la droite et la corrélation",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-03-LECON-AJUSTEMENT",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-03-LECON-AJUSTEMENT",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : la droite et la corrélation",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Lire r",
+                    "text": "r proche de 1 ou de −1 : points bien alignés. Son signe donne le sens, pas de combien y augmente."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "La droite de y en x",
+                    "text": "Première liste : x. Seconde liste : y. a : de combien y augmente quand x augmente de 1. b : la valeur pour x = 0."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["correlation", "ajustement-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A3-04-LECON-MODELES",
+        "type": "fp-story",
+        "titre": "Leçon : prévoir avec un modèle",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-04-LECON-MODELES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-04-LECON-MODELES",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : prévoir avec un modèle",
+                "blocks": [
+                  {
+                    "kind": "method",
+                    "title": "Trouver le rang",
+                    "text": "x est un rang, pas une année : on compte depuis l’année de rang 0."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Passer un seuil",
+                    "text": "On teste les entiers autour du résultat, on garde le premier qui convient."
+                  },
+                  {
+                    "kind": "definition",
+                    "title": "Les limites",
+                    "text": "Un modèle vaut près des données. Loin d’elles, le résultat doit rester possible."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A4-01-REVISIONS",
+        "type": "fp-pro",
+        "titre": "Votre plan de révision",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B1-12-A4-01-REVISIONS",
+            "metier": "Candidat·e au BTS Comptabilité et gestion",
+            "situation": "Relisez vos réponses. Que travailler avant l’examen ?",
+            "geste": null,
+            "consequence": null,
+            "questionsLibres": [
+              {
+                "id": "b1-12-a4-plan:erreur",
+                "question": "Quelle erreur ne voulez-vous plus refaire ?",
+                "placeholder": "J’ai…, il fallait…"
+              },
+              {
+                "id": "b1-12-a4-plan:lecon",
+                "question": "Quelle leçon allez-vous relire, et quel jour ?",
+                "placeholder": "Je relis…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 8,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A4-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : le jour de l’examen",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A4-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A4-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : le jour de l’examen",
+                "items": [
+                  {
+                    "title": "Taux global",
+                    "description": "À quelle valeur compare-t-on ?",
+                    "back": "(arrivée − départ) ÷ départ."
+                  },
+                  {
+                    "title": "Taux moyen",
+                    "description": "Quelle racine prendre ?",
+                    "back": "La racine n-ième du coefficient global, moins 1. n est le nombre de passages."
+                  },
+                  {
+                    "title": "Suite géométrique",
+                    "description": "Quelle est la raison d’une hausse de t % ?",
+                    "back": "1 + t ÷ 100. Pour n hausses : uₙ = u₀ × qⁿ."
+                  },
+                  {
+                    "title": "« Tant que »",
+                    "description": "Quand la boucle s’arrête-t-elle ?",
+                    "back": "Dès que la condition devient fausse. À la sortie, le seuil est atteint."
+                  },
+                  {
+                    "title": "Corrélation",
+                    "description": "Quand la droite convient-elle ?",
+                    "back": "Quand les points sont bien alignés : r proche de 1 ou de −1."
+                  },
+                  {
+                    "title": "Rang et année",
+                    "description": "Que met-on à la place de x ?",
+                    "back": "Le rang, compté depuis l’année de rang 0. Puis on revient à l’année."
+                  },
+                  {
+                    "title": "Limites d’un modèle",
+                    "description": "Que vérifier avant de conclure ?",
+                    "back": "Le résultat est-il possible ? Un modèle vaut près des données."
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "taux-evolution",
+                "taux-moyen",
+                "evolutions-successives",
+                "suite-geometrique",
+                "algorithme-de-seuil",
+                "correlation",
+                "ajustement-affine",
+                "prevision"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
+      }
+    ]
+  },
+  "deroule": {
+    "id": "b1-12-epreuve-blanche",
+    "titre": "Épreuve blanche",
+    "niveau": "B1",
+    "duree": 101,
+    "concepts": [
+      "taux-evolution",
+      "taux-moyen",
+      "evolutions-successives",
+      "suite-geometrique",
+      "algorithme-de-seuil",
+      "correlation",
+      "ajustement-affine",
+      "prevision"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-12-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Épreuve blanche",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Épreuve blanche",
+                "subtitle": "Une vraie situation d’examen. La correction vient après.",
+                "bgImage": "/assets/cours/gravures/v1/galton-correlation-1875.jpg",
+                "bgImageAlt": "Diagramme de corrélation de Francis Galton (1875) : la taille de pois de parents en abscisse, celle de leurs descendants en ordonnée, et la droite qui les relie"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
+        "notes": "• Écrire au tableau l’adresse et le code de séance.\n• 55 minutes d’épreuve, 15 minutes de pause, puis la correction.\n• Raconter : en 1875, Francis Galton cherche une droite dans un nuage de points, comme en partie C.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-12-A1-02-CONSIGNES",
+        "type": "fp-pro",
+        "titre": "Avant de commencer",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {
+          "cas": {
+            "id": "B1-12-A1-02-CONSIGNES",
+            "metier": "Candidat·e au BTS Comptabilité et gestion",
+            "situation": "Quatre parties : A, B, C, puis D.\nVous travaillez seul·e, en silence, avec votre calculatrice.\nA, B et C sont indépendantes : si une partie bloque, passez à la suivante.\nÉcrivez toujours un essai.\nVous verrez la correction à la fin.",
+            "geste": null,
+            "consequence": null,
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 4,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
+        "notes": "• Faire ouvrir le menu statistique de la calculatrice, pour la partie C.\n• Papier : distribuer la page du sujet et les pages des parties A à D. Garder les leçons et la fiche mémo pour la fin.\n• Passer en rythme libre : les leçons et la fiche mémo restent fermées jusqu’à la correction.\n• Ne révéler aucune correction pendant l’épreuve.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-12-A1-03-SUJET",
+        "type": "fp-story",
+        "titre": "Le sujet : la connexion internet des ménages",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A1-03-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A1-03-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "La connexion internet des ménages",
+                "subtitle": "BTS Comptabilité et gestion, Métropole, septembre 2020, deuxième exercice : énoncé officiel. Dans ce problème, on s’intéresse au taux d’équipement des ménages en connexion internet. Le tableau suivant, où xᵢ désigne le rang de l’année mesuré à partir de l’année 2010, donne le taux d’équipement en connexion internet yᵢ (en pourcentage) des ménages pour chaque année entre 2011 et 2016.",
+                "note": "Source : Insee. Les parties A, B et C de cet exercice sont indépendantes",
+                "columns": [
+                  {
+                    "key": "Année",
+                    "label": "Année"
+                  },
+                  {
+                    "key": "2011",
+                    "label": "2011"
+                  },
+                  {
+                    "key": "2012",
+                    "label": "2012"
+                  },
+                  {
+                    "key": "2013",
+                    "label": "2013"
+                  },
+                  {
+                    "key": "2014",
+                    "label": "2014"
+                  },
+                  {
+                    "key": "2015",
+                    "label": "2015"
+                  },
+                  {
+                    "key": "2016",
+                    "label": "2016"
+                  }
+                ],
+                "rows": [
+                  {
+                    "2011": "1",
+                    "2012": "2",
+                    "2013": "3",
+                    "2014": "4",
+                    "2015": "5",
+                    "2016": "6",
+                    "Année": "Rang xᵢ"
+                  },
+                  {
+                    "2011": "69,2",
+                    "2012": "73",
+                    "2013": "75,3",
+                    "2014": "77,9",
+                    "2015": "79,7",
+                    "2016": "81,7",
+                    "Année": "Taux (en %) d’équipement en connexion internet yᵢ"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
+        "notes": "",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-12-A2-01-PARTIE-A",
+        "type": "questionnaire",
+        "titre": "Partie A : premier modèle",
+        "duree": 15,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie A : premier modèle",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-a-global",
+                  "enonce": "1. « Calculer le taux global d’évolution du taux d’équipement en connexion internet des ménages entre 2011 et 2016, exprimé en pourcentage et arrondi à 0,01 %. »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": [
+                      "taux-evolution",
+                      "taux-moyen",
+                      "evolutions-successives"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-a-moyen",
+                  "enonce": "2. « Calculer le taux moyen annuel d’évolution du taux d’équipement en connexion internet des ménages entre 2011 et 2016, exprimé en pourcentage et arrondi à 0,01 %. »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": [
+                      "taux-evolution",
+                      "taux-moyen",
+                      "evolutions-successives"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-a-2020",
+                  "enonce": "3. « En supposant que le taux d’équipement en connexion internet des ménages augmente annuellement de 3,4 % depuis 2016, quel devrait être ce taux d’équipement, exprimé en pourcentage et arrondi à 0,1 %, en 2020 ? »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": [
+                      "taux-evolution",
+                      "taux-moyen",
+                      "evolutions-successives"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
+        "notes": "• Papier : partie A du sujet.\n• Question 2 : faire compter les flèches. Six années, mais cinq passages.\n• Question 2 : la moyenne simple des cinq taux annuels donne aussi 3,38 %. Demander le calcul.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-12-a-global",
+            "bonneReponse": "18,06",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "ecart-absolu-au-lieu-du-taux",
+                "libelle": "Donner l’écart en valeur au lieu du taux en pourcentage."
+              },
+              {
+                "id": "base-arrivee",
+                "libelle": "Diviser l’écart par la valeur d’arrivée au lieu de la valeur de départ."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-a-moyen",
+            "bonneReponse": "3,38",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "taux-moyen-arithmetique",
+                "libelle": "Prendre pour taux moyen une moyenne arithmétique, le taux global divisé par le nombre de périodes ou la moyenne des taux de chaque période, au lieu de la racine n-ième du coefficient global."
+              },
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-a-2020",
+            "bonneReponse": "93,4",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "taux-successifs-additionnes",
+                "libelle": "Additionner des taux successifs au lieu de multiplier les coefficients."
+              },
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-12-a-global",
+            "enonce": "1. « Calculer le taux global d’évolution du taux d’équipement en connexion internet des ménages entre 2011 et 2016, exprimé en pourcentage et arrondi à 0,01 %. »",
+            "options": null
+          },
+          {
+            "id": "b1-12-a-moyen",
+            "enonce": "2. « Calculer le taux moyen annuel d’évolution du taux d’équipement en connexion internet des ménages entre 2011 et 2016, exprimé en pourcentage et arrondi à 0,01 %. »",
+            "options": null
+          },
+          {
+            "id": "b1-12-a-2020",
+            "enonce": "3. « En supposant que le taux d’équipement en connexion internet des ménages augmente annuellement de 3,4 % depuis 2016, quel devrait être ce taux d’équipement, exprimé en pourcentage et arrondi à 0,1 %, en 2020 ? »",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-12-a-global",
+            "texte": "81,7 − 69,2 = 12,5, puis 12,5 ÷ 69,2 ≈ 0,1806, soit + 18,06 %."
+          },
+          {
+            "reference": "b1-12-a-moyen",
+            "texte": "81,7 ÷ 69,2 ≈ 1,1806. Cinq hausses : la racine cinquième vaut environ 1,0338, soit + 3,38 % par an."
+          },
+          {
+            "reference": "b1-12-a-2020",
+            "texte": "Quatre hausses : on multiplie 81,7 quatre fois par 1,034. Environ 93,39, soit 93,4 %."
+          }
+        ]
+      },
+      {
+        "id": "B1-12-A2-02-PARTIE-B",
+        "type": "questionnaire",
+        "titre": "Partie B : deuxième modèle",
+        "duree": 15,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie B : deuxième modèle",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nOn suppose que le taux d’équipement en connexion internet des ménages augmente chaque année de 2,5 % à partir de 2016 après avoir constaté cette augmentation entre 2015 et 2016.\nOn note uₙ le taux d’équipement en connexion internet des ménages pour l’année 2016 + n. Ainsi u₀ = 81,7.",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-u1",
+                  "enonce": "1. « Calculer u₁ arrondi à 0,1 près. Interpréter ce résultat. » Saisir la valeur de u₁.",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-sens-u1",
+                  "enonce": "Même question 1. : que représente u₁ ?",
+                  "options": [
+                    {
+                      "id": "le-taux-d-equipement-estime-pour-2016-f00e4108",
+                      "libelle": "Le taux d’équipement estimé pour 2016"
+                    },
+                    {
+                      "id": "la-hausse-entre-2016-et-2017-aaca8b57",
+                      "libelle": "La hausse entre 2016 et 2017"
+                    },
+                    {
+                      "id": "le-taux-d-equipement-estime-pour-2017-c9cfd654",
+                      "libelle": "Le taux d’équipement estimé pour 2017"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-nature",
+                  "enonce": "2. « Quelle est la nature de la suite (uₙ) ? Justifier la réponse et préciser sa raison. »",
+                  "options": [
+                    {
+                      "id": "arithmetique-de-raison-2-5-fc3208f2",
+                      "libelle": "Arithmétique, de raison 2,5"
+                    },
+                    {
+                      "id": "geometrique-de-raison-0-025-900b5838",
+                      "libelle": "Géométrique, de raison 0,025"
+                    },
+                    {
+                      "id": "geometrique-de-raison-1-025-25e6aba4",
+                      "libelle": "Géométrique, de raison 1,025"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-formule",
+                  "enonce": "3. « Donner, pour tout entier naturel n non nul, uₙ en fonction de n. »",
+                  "options": [
+                    {
+                      "id": "u-81-7-1-025-f2990e58",
+                      "libelle": "uₙ = 81,7 × 1,025ⁿ"
+                    },
+                    {
+                      "id": "u-81-7-0-025-45333f66",
+                      "libelle": "uₙ = 81,7 × 0,025ⁿ"
+                    },
+                    {
+                      "id": "u-81-7-plus-2-5n-b805edd4",
+                      "libelle": "uₙ = 81,7 + 2,5n"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-2020",
+                  "enonce": "4. « Déterminer le taux d’équipement en connexion internet des ménages en 2020, arrondi à 0,1 près. »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
+        "notes": "• Papier : partie B du sujet, questions 1 à 4.\n• Question 3 : faire écrire u₁, u₂ et u₃ comme des produits.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-12-b-u1",
+            "bonneReponse": "83,7",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              },
+              {
+                "id": "taux-valeur-facteur-cent",
+                "libelle": "Confondre le taux 70 % et la valeur 0,7 : le résultat est décalé d’un facteur 100."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-b-sens-u1",
+            "bonneReponse": "Le taux d’équipement estimé pour 2017",
+            "optionId": "le-taux-d-equipement-estime-pour-2017-c9cfd654",
+            "confusions": [
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              },
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-b-nature",
+            "bonneReponse": "Géométrique, de raison 1,025",
+            "optionId": "geometrique-de-raison-1-025-25e6aba4",
+            "confusions": [
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              },
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-b-formule",
+            "bonneReponse": "uₙ = 81,7 × 1,025ⁿ",
+            "optionId": "u-81-7-1-025-f2990e58",
+            "confusions": [
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              },
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-b-2020",
+            "bonneReponse": "90,2",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "taux-successifs-additionnes",
+                "libelle": "Additionner des taux successifs au lieu de multiplier les coefficients."
+              },
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-12-b-u1",
+            "enonce": "1. « Calculer u₁ arrondi à 0,1 près. Interpréter ce résultat. » Saisir la valeur de u₁.",
+            "options": null
+          },
+          {
+            "id": "b1-12-b-sens-u1",
+            "enonce": "Même question 1. : que représente u₁ ?",
+            "options": [
+              {
+                "id": "le-taux-d-equipement-estime-pour-2016-f00e4108",
+                "libelle": "Le taux d’équipement estimé pour 2016"
+              },
+              {
+                "id": "la-hausse-entre-2016-et-2017-aaca8b57",
+                "libelle": "La hausse entre 2016 et 2017"
+              },
+              {
+                "id": "le-taux-d-equipement-estime-pour-2017-c9cfd654",
+                "libelle": "Le taux d’équipement estimé pour 2017"
+              }
+            ]
+          },
+          {
+            "id": "b1-12-b-nature",
+            "enonce": "2. « Quelle est la nature de la suite (uₙ) ? Justifier la réponse et préciser sa raison. »",
+            "options": [
+              {
+                "id": "arithmetique-de-raison-2-5-fc3208f2",
+                "libelle": "Arithmétique, de raison 2,5"
+              },
+              {
+                "id": "geometrique-de-raison-0-025-900b5838",
+                "libelle": "Géométrique, de raison 0,025"
+              },
+              {
+                "id": "geometrique-de-raison-1-025-25e6aba4",
+                "libelle": "Géométrique, de raison 1,025"
+              }
+            ]
+          },
+          {
+            "id": "b1-12-b-formule",
+            "enonce": "3. « Donner, pour tout entier naturel n non nul, uₙ en fonction de n. »",
+            "options": [
+              {
+                "id": "u-81-7-1-025-f2990e58",
+                "libelle": "uₙ = 81,7 × 1,025ⁿ"
+              },
+              {
+                "id": "u-81-7-0-025-45333f66",
+                "libelle": "uₙ = 81,7 × 0,025ⁿ"
+              },
+              {
+                "id": "u-81-7-plus-2-5n-b805edd4",
+                "libelle": "uₙ = 81,7 + 2,5n"
+              }
+            ]
+          },
+          {
+            "id": "b1-12-b-2020",
+            "enonce": "4. « Déterminer le taux d’équipement en connexion internet des ménages en 2020, arrondi à 0,1 près. »",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-12-b-u1",
+            "texte": "81,7 × 1,025 = 83,7425, soit 83,7 %."
+          },
+          {
+            "reference": "b1-12-b-sens-u1",
+            "texte": "n = 1 donne 2016 + 1, donc 2017."
+          },
+          {
+            "reference": "b1-12-b-nature",
+            "texte": "On multiplie toujours par 1 + 0,025 = 1,025."
+          },
+          {
+            "reference": "b1-12-b-formule",
+            "texte": "On part de 81,7 et on multiplie n fois par 1,025."
+          },
+          {
+            "reference": "b1-12-b-2020",
+            "texte": "n = 4 : on multiplie 81,7 quatre fois par 1,025. Environ 90,18, soit 90,2 %."
+          }
+        ]
+      },
+      {
+        "id": "B1-12-A2-03-PARTIE-B-ALGORITHME",
+        "type": "questionnaire",
+        "titre": "Partie B : l’algorithme",
+        "duree": 12,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie B : l’algorithme",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nOn suppose que le taux d’équipement en connexion internet des ménages augmente chaque année de 2,5 % à partir de 2016 après avoir constaté cette augmentation entre 2015 et 2016.\nOn note uₙ le taux d’équipement en connexion internet des ménages pour l’année 2016 + n. Ainsi u₀ = 81,7.\nOn considère l’algorithme ci-dessous.\nN ← 2016\nU ← 81,7\nTant que U < 92\nN ← N + 1\nU ← 1,025 × U\nFin tant que",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-sortie",
+                  "enonce": "5. « Quelle est la valeur de N affichée à la sortie de cet algorithme ? Que représente cette valeur ? » Saisir la valeur de N.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 12,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-b-sens-n",
+                  "enonce": "Même question 5. : « Que représente cette valeur ? »",
+                  "options": [
+                    {
+                      "id": "la-premiere-annee-ou-le-taux-atteint-92-43614f06",
+                      "libelle": "La première année où le taux atteint 92 %"
+                    },
+                    {
+                      "id": "la-derniere-annee-ou-le-taux-est-sous-92-05df2b7c",
+                      "libelle": "La dernière année où le taux est sous 92 %"
+                    },
+                    {
+                      "id": "le-nombre-d-annees-ecoulees-depuis-2016-0db8ce95",
+                      "libelle": "Le nombre d’années écoulées depuis 2016"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
+        "notes": "• Papier : partie B, question 5, avec un tableau pour N et U.\n• Question 5 : remplir le tableau ligne par ligne, avec une personne qui joue l’algorithme.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-12-b-sortie",
+            "bonneReponse": "2021",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "rang-confondu-avec-annee",
+                "libelle": "Répondre par l’année alors que la question porte sur le rang, ou l’inverse : l’année est l’année de départ plus le rang."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-b-sens-n",
+            "bonneReponse": "La première année où le taux atteint 92 %",
+            "optionId": "la-premiere-annee-ou-le-taux-atteint-92-43614f06",
+            "confusions": [
+              {
+                "id": "rang-confondu-avec-annee",
+                "libelle": "Répondre par l’année alors que la question porte sur le rang, ou l’inverse : l’année est l’année de départ plus le rang."
+              },
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-12-b-sortie",
+            "enonce": "5. « Quelle est la valeur de N affichée à la sortie de cet algorithme ? Que représente cette valeur ? » Saisir la valeur de N.",
+            "options": null
+          },
+          {
+            "id": "b1-12-b-sens-n",
+            "enonce": "Même question 5. : « Que représente cette valeur ? »",
+            "options": [
+              {
+                "id": "la-premiere-annee-ou-le-taux-atteint-92-43614f06",
+                "libelle": "La première année où le taux atteint 92 %"
+              },
+              {
+                "id": "la-derniere-annee-ou-le-taux-est-sous-92-05df2b7c",
+                "libelle": "La dernière année où le taux est sous 92 %"
+              },
+              {
+                "id": "le-nombre-d-annees-ecoulees-depuis-2016-0db8ce95",
+                "libelle": "Le nombre d’années écoulées depuis 2016"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-12-b-sortie",
+            "texte": "u₄ ≈ 90,2 : on continue. u₅ ≈ 92,4 : on s’arrête. 2016 + 5 = 2021."
+          },
+          {
+            "reference": "b1-12-b-sens-n",
+            "texte": "N part de 2016 : c’est une année. La boucle s’arrête dès que U atteint 92."
+          }
+        ]
+      },
+      {
+        "id": "B1-12-A2-04-PARTIE-C",
+        "type": "questionnaire",
+        "titre": "Partie C : troisième modèle",
+        "duree": 15,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie C : troisième modèle",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nÀ partir des données du tableau fourni au début de l’énoncé :",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-correlation",
+                  "enonce": "1. « Donner, sans justifier, le coefficient de corrélation linéaire r de la série statistique (xᵢ ; yᵢ). Arrondir à 0,001 près. Expliquer pourquoi le résultat obtenu permet d’envisager un ajustement affine. » Saisir la valeur de r.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["correlation", "ajustement-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-ajustement",
+                  "enonce": "Même question 1. : pourquoi peut-on envisager un ajustement affine ?",
+                  "options": [
+                    {
+                      "id": "les-points-sont-presque-alignes-c50d2971",
+                      "libelle": "Les points sont presque alignés"
+                    },
+                    {
+                      "id": "r-n-est-pas-egal-a-0-77ab43db",
+                      "libelle": "r n’est pas égal à 0"
+                    },
+                    {
+                      "id": "les-taux-augmentent-chaque-annee-35d5fb18",
+                      "libelle": "Les taux augmentent chaque année"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-a",
+                  "enonce": "2. « Donner, sans justifier, l’équation de la droite de régression de y en x par la méthode des moindres carrés sous la forme y = ax + b, où a et b sont à arrondir à 0,01 près. » Saisir a.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["correlation", "ajustement-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-b",
+                  "enonce": "Même question 2. : saisir b.",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["correlation", "ajustement-affine"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 15,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
+        "notes": "• Papier : partie C du sujet, questions 1 et 2.\n• Échanger les deux listes : r ne change pas, la droite change.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-12-c-correlation",
+            "bonneReponse": "0,992",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "correlation-lue-comme-pente",
+                "libelle": "Lire le coefficient de corrélation comme la pente de la droite d’ajustement."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-c-ajustement",
+            "bonneReponse": "Les points sont presque alignés",
+            "optionId": "les-points-sont-presque-alignes-c50d2971",
+            "confusions": [
+              {
+                "id": "correlation-jugee-au-signe",
+                "libelle": "Juger la qualité d’un ajustement au signe du coefficient de corrélation au lieu de sa proximité avec 1 ou −1."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-c-a",
+            "bonneReponse": "2,43",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-c-b",
+            "bonneReponse": "67,61",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "pente-ordonnee-inversees",
+                "libelle": "Inverser les deux séries dans PENTE ou ORDONNEE.ORIGINE, ou confondre le coefficient de x (la pente) et la valeur pour x = 0 (l’ordonnée à l’origine), dans un sens ou dans l’autre."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-12-c-correlation",
+            "enonce": "1. « Donner, sans justifier, le coefficient de corrélation linéaire r de la série statistique (xᵢ ; yᵢ). Arrondir à 0,001 près. Expliquer pourquoi le résultat obtenu permet d’envisager un ajustement affine. » Saisir la valeur de r.",
+            "options": null
+          },
+          {
+            "id": "b1-12-c-ajustement",
+            "enonce": "Même question 1. : pourquoi peut-on envisager un ajustement affine ?",
+            "options": [
+              {
+                "id": "les-points-sont-presque-alignes-c50d2971",
+                "libelle": "Les points sont presque alignés"
+              },
+              {
+                "id": "r-n-est-pas-egal-a-0-77ab43db",
+                "libelle": "r n’est pas égal à 0"
+              },
+              {
+                "id": "les-taux-augmentent-chaque-annee-35d5fb18",
+                "libelle": "Les taux augmentent chaque année"
+              }
+            ]
+          },
+          {
+            "id": "b1-12-c-a",
+            "enonce": "2. « Donner, sans justifier, l’équation de la droite de régression de y en x par la méthode des moindres carrés sous la forme y = ax + b, où a et b sont à arrondir à 0,01 près. » Saisir a.",
+            "options": null
+          },
+          {
+            "id": "b1-12-c-b",
+            "enonce": "Même question 2. : saisir b.",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-12-c-correlation",
+            "texte": "La calculatrice donne r ≈ 0,992."
+          },
+          {
+            "reference": "b1-12-c-ajustement",
+            "texte": "r ≈ 0,992 est proche de 1."
+          },
+          {
+            "reference": "b1-12-c-a",
+            "texte": "Rangs en x, taux en y : a ≈ 2,434."
+          },
+          {
+            "reference": "b1-12-c-b",
+            "texte": "La calculatrice donne b ≈ 67,613."
+          }
+        ]
+      },
+      {
+        "id": "B1-12-A2-05-PARTIE-C-PREVISION",
+        "type": "questionnaire",
+        "titre": "Partie C : prévoir avec la droite",
+        "duree": 13,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie C : prévoir avec la droite",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-2020",
+                  "enonce": "3. « On décide d’ajuster ce nuage de points par la droite D d’équation y = 2,4x + 67,6. » 3. a. « À l’aide de ce modèle, calculer une estimation du taux d’équipement en connexion internet des ménages en 2020. »",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["prevision"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 13,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-c-annee",
+                  "enonce": "3. b. « Selon ce modèle, en quelle année, pour la première fois, le taux d’équipement en connexion internet des ménages dépassera-t-il 95 % ? »",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["prevision"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 13,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
+        "notes": "• Papier : partie C du sujet, question 3.\n• Question 3. b. : calculer le taux des rangs 11 et 12, comparer à 95.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-12-c-2020",
+            "bonneReponse": "91,6",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "rang-pris-pour-annee",
+                "libelle": "Remplacer x par l’année, ou par l’écart à l’année de départ, au lieu de son rang dans l’équation de la droite."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-c-annee",
+            "bonneReponse": "2022",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "rang-confondu-avec-annee",
+                "libelle": "Répondre par l’année alors que la question porte sur le rang, ou l’inverse : l’année est l’année de départ plus le rang."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-12-c-2020",
+            "enonce": "3. « On décide d’ajuster ce nuage de points par la droite D d’équation y = 2,4x + 67,6. » 3. a. « À l’aide de ce modèle, calculer une estimation du taux d’équipement en connexion internet des ménages en 2020. »",
+            "options": null
+          },
+          {
+            "id": "b1-12-c-annee",
+            "enonce": "3. b. « Selon ce modèle, en quelle année, pour la première fois, le taux d’équipement en connexion internet des ménages dépassera-t-il 95 % ? »",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-12-c-2020",
+            "texte": "2010 a le rang 0, donc 2020 a le rang 10 : 2,4 × 10 + 67,6 = 91,6."
+          },
+          {
+            "reference": "b1-12-c-annee",
+            "texte": "2,4x + 67,6 > 95 donne x > 11,42. Rang 12 : 2010 + 12 = 2022."
+          }
+        ]
+      },
+      {
+        "id": "B1-12-A2-06-PARTIE-D",
+        "type": "questionnaire",
+        "titre": "Partie D : conclusion",
+        "duree": 9,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Partie D : conclusion",
+          "consigne": "Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.\nRappel ajouté par le cours, modèles des parties précédentes : + 3,4 % par an depuis 2016 ; + 2,5 % par an depuis 2016 ; la droite y = 2,4x + 67,6, où x est le rang de l’année à partir de 2010.",
+          "regime": "ouvert",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-d-conclusion",
+                  "enonce": "« Ces trois modèles peuvent-ils convenir ? Justifier la réponse. »",
+                  "options": [
+                    {
+                      "id": "oui-tous-les-trois-1194d766",
+                      "libelle": "Oui, tous les trois"
+                    },
+                    {
+                      "id": "oui-mais-seulement-le-troisieme-ac10d176",
+                      "libelle": "Oui, mais seulement le troisième"
+                    },
+                    {
+                      "id": "non-aucun-a-long-terme-a4806d2f",
+                      "libelle": "Non, aucun à long terme"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-12-d-2025",
+                  "enonce": "Question ajoutée par le cours : avec la droite de la partie C, quel taux obtient-on pour 2025 ? Arrondir au dixième.",
+                  "unite": "%",
+                  "metadonnees": {
+                    "concepts": ["prevision"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 9,
+                    "modalite": "solo",
+                    "regime": "ouvert"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-12-A1-03-SUJET",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
+        "notes": "• Ramasser les copies, puis pause de 15 minutes.\n• Au retour, révéler les corrections depuis la partie A.\n• Papier : partie D, trois lignes pour justifier.\n• Faire lire deux justifications écrites, sans nommer leurs auteurs.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-12-d-conclusion",
+            "bonneReponse": "Non, aucun à long terme",
+            "optionId": "non-aucun-a-long-terme-a4806d2f",
+            "confusions": [
+              {
+                "id": "extrapolation-sans-reserve",
+                "libelle": "Se fier à une tendance au-delà de ce que les données permettent : la prolonger loin des données sans signaler la limite de la prévision, ou ne pas mesurer l’écart entre ce que prévoit le modèle et ce qui est observé."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-12-d-2025",
+            "bonneReponse": "103,6",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "rang-pris-pour-annee",
+                "libelle": "Remplacer x par l’année, ou par l’écart à l’année de départ, au lieu de son rang dans l’équation de la droite."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-12-d-conclusion",
+            "enonce": "« Ces trois modèles peuvent-ils convenir ? Justifier la réponse. »",
+            "options": [
+              {
+                "id": "oui-tous-les-trois-1194d766",
+                "libelle": "Oui, tous les trois"
+              },
+              {
+                "id": "oui-mais-seulement-le-troisieme-ac10d176",
+                "libelle": "Oui, mais seulement le troisième"
+              },
+              {
+                "id": "non-aucun-a-long-terme-a4806d2f",
+                "libelle": "Non, aucun à long terme"
+              }
+            ]
+          },
+          {
+            "id": "b1-12-d-2025",
+            "enonce": "Question ajoutée par le cours : avec la droite de la partie C, quel taux obtient-on pour 2025 ? Arrondir au dixième.",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-12-d-conclusion",
+            "texte": "Un taux d’équipement ne dépasse pas 100 %. Or le premier modèle dépasse 100 % en 2023, le deuxième en 2025, le troisième en 2024."
+          },
+          {
+            "reference": "b1-12-d-2025",
+            "texte": "Rang 15 : 2,4 × 15 + 67,6 = 103,6."
+          }
+        ]
+      },
+      {
+        "id": "B1-12-A3-01-LECON-EVOLUTIONS",
+        "type": "fp-story",
+        "titre": "Leçon : les évolutions en pourcentage",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-01-LECON-EVOLUTIONS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-01-LECON-EVOLUTIONS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : les évolutions en pourcentage",
+                "blocks": [
+                  {
+                    "kind": "method",
+                    "title": "Taux global",
+                    "text": "(arrivée − départ) ÷ départ."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Plusieurs hausses",
+                    "text": "On multiplie par le même coefficient à chaque passage. On n’additionne pas les taux."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Taux moyen",
+                    "text": "La racine n-ième du coefficient global, moins 1. n est le nombre de passages."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "taux-evolution",
+                "taux-moyen",
+                "evolutions-successives"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
+        "notes": "• Partir de la question la moins réussie de la partie A.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-12-A3-02-LECON-SUITES",
+        "type": "fp-story",
+        "titre": "Leçon : la suite et son algorithme",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-02-LECON-SUITES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-02-LECON-SUITES",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : la suite et son algorithme",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Ajouter ou multiplier",
+                    "text": "Ajouter le même nombre : arithmétique. Multiplier par le même nombre : géométrique."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Une hausse de t %",
+                    "text": "1 + t ÷ 100, pas t. Pour 4 %, on multiplie par 1,04."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "« Tant que »",
+                    "text": "La boucle continue quand la condition est vraie. À la sortie, le seuil est atteint."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["suite-geometrique", "algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
+        "notes": "• Partir de la question la moins réussie de la partie B.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-12-A3-03-LECON-AJUSTEMENT",
+        "type": "fp-story",
+        "titre": "Leçon : la droite et la corrélation",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-03-LECON-AJUSTEMENT",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-03-LECON-AJUSTEMENT",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : la droite et la corrélation",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Lire r",
+                    "text": "r proche de 1 ou de −1 : points bien alignés. Son signe donne le sens, pas de combien y augmente."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "La droite de y en x",
+                    "text": "Première liste : x. Seconde liste : y. a : de combien y augmente quand x augmente de 1. b : la valeur pour x = 0."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["correlation", "ajustement-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
+        "notes": "• Partir de la question la moins réussie de la partie C.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-12-A3-04-LECON-MODELES",
+        "type": "fp-story",
+        "titre": "Leçon : prévoir avec un modèle",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-04-LECON-MODELES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-04-LECON-MODELES",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : prévoir avec un modèle",
+                "blocks": [
+                  {
+                    "kind": "method",
+                    "title": "Trouver le rang",
+                    "text": "x est un rang, pas une année : on compte depuis l’année de rang 0."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Passer un seuil",
+                    "text": "On teste les entiers autour du résultat, on garde le premier qui convient."
+                  },
+                  {
+                    "kind": "definition",
+                    "title": "Les limites",
+                    "text": "Un modèle vaut près des données. Loin d’elles, le résultat doit rester possible."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
+        "notes": "• Demander un autre taux qui ne peut pas dépasser 100 %.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-12-A4-01-REVISIONS",
+        "type": "fp-pro",
+        "titre": "Votre plan de révision",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B1-12-A4-01-REVISIONS",
+            "metier": "Candidat·e au BTS Comptabilité et gestion",
+            "situation": "Relisez vos réponses. Que travailler avant l’examen ?",
+            "geste": null,
+            "consequence": null,
+            "questionsLibres": [
+              {
+                "id": "b1-12-a4-plan:erreur",
+                "question": "Quelle erreur ne voulez-vous plus refaire ?",
+                "placeholder": "J’ai…, il fallait…"
+              },
+              {
+                "id": "b1-12-a4-plan:lecon",
+                "question": "Quelle leçon allez-vous relire, et quel jour ?",
+                "placeholder": "Je relis…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 8,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
+        "notes": "• Cinq minutes d’écriture, puis chacun lit son plan à son voisin.\n• Papier : dernière page du livret.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-12-A4-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : le jour de l’examen",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A4-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A4-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : le jour de l’examen",
+                "items": [
+                  {
+                    "title": "Taux global",
+                    "description": "À quelle valeur compare-t-on ?",
+                    "back": "(arrivée − départ) ÷ départ."
+                  },
+                  {
+                    "title": "Taux moyen",
+                    "description": "Quelle racine prendre ?",
+                    "back": "La racine n-ième du coefficient global, moins 1. n est le nombre de passages."
+                  },
+                  {
+                    "title": "Suite géométrique",
+                    "description": "Quelle est la raison d’une hausse de t % ?",
+                    "back": "1 + t ÷ 100. Pour n hausses : uₙ = u₀ × qⁿ."
+                  },
+                  {
+                    "title": "« Tant que »",
+                    "description": "Quand la boucle s’arrête-t-elle ?",
+                    "back": "Dès que la condition devient fausse. À la sortie, le seuil est atteint."
+                  },
+                  {
+                    "title": "Corrélation",
+                    "description": "Quand la droite convient-elle ?",
+                    "back": "Quand les points sont bien alignés : r proche de 1 ou de −1."
+                  },
+                  {
+                    "title": "Rang et année",
+                    "description": "Que met-on à la place de x ?",
+                    "back": "Le rang, compté depuis l’année de rang 0. Puis on revient à l’année."
+                  },
+                  {
+                    "title": "Limites d’un modèle",
+                    "description": "Que vérifier avant de conclure ?",
+                    "back": "Le résultat est-il possible ? Un modèle vaut près des données."
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "taux-evolution",
+                "taux-moyen",
+                "evolutions-successives",
+                "suite-geometrique",
+                "algorithme-de-seuil",
+                "correlation",
+                "ajustement-affine",
+                "prevision"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
+        "notes": "",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      }
+    ]
+  },
+  "catalogue": {
+    "id": "b1-12-epreuve-blanche",
+    "titre": "Épreuve blanche",
+    "niveau": "B1",
+    "duree": 101,
+    "concepts": [
+      "taux-evolution",
+      "taux-moyen",
+      "evolutions-successives",
+      "suite-geometrique",
+      "algorithme-de-seuil",
+      "correlation",
+      "ajustement-affine",
+      "prevision"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-12-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Épreuve blanche",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Épreuve blanche",
+                "subtitle": "Une vraie situation d’examen. La correction vient après.",
+                "bgImage": "/assets/cours/gravures/v1/galton-correlation-1875.jpg",
+                "bgImageAlt": "Diagramme de corrélation de Francis Galton (1875) : la taille de pois de parents en abscisse, celle de leurs descendants en ordonnée, et la droite qui les relie"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A1-02-CONSIGNES",
+        "type": "ecran-verrouille",
+        "titre": "Avant de commencer",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A1-03-SUJET",
+        "type": "ecran-verrouille",
+        "titre": "Le sujet : la connexion internet des ménages",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-01-PARTIE-A",
+        "type": "ecran-verrouille",
+        "titre": "Partie A : premier modèle",
+        "duree": 15,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-02-PARTIE-B",
+        "type": "ecran-verrouille",
+        "titre": "Partie B : deuxième modèle",
+        "duree": 15,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-03-PARTIE-B-ALGORITHME",
+        "type": "ecran-verrouille",
+        "titre": "Partie B : l’algorithme",
+        "duree": 12,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-04-PARTIE-C",
+        "type": "ecran-verrouille",
+        "titre": "Partie C : troisième modèle",
+        "duree": 15,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-05-PARTIE-C-PREVISION",
+        "type": "ecran-verrouille",
+        "titre": "Partie C : prévoir avec la droite",
+        "duree": 13,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A2-06-PARTIE-D",
+        "type": "ecran-verrouille",
+        "titre": "Partie D : conclusion",
+        "duree": 9,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A3-01-LECON-EVOLUTIONS",
+        "type": "fp-story",
+        "titre": "Leçon : les évolutions en pourcentage",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-01-LECON-EVOLUTIONS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-01-LECON-EVOLUTIONS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : les évolutions en pourcentage",
+                "blocks": [
+                  {
+                    "kind": "method",
+                    "title": "Taux global",
+                    "text": "(arrivée − départ) ÷ départ."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Plusieurs hausses",
+                    "text": "On multiplie par le même coefficient à chaque passage. On n’additionne pas les taux."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Taux moyen",
+                    "text": "La racine n-ième du coefficient global, moins 1. n est le nombre de passages."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "taux-evolution",
+                "taux-moyen",
+                "evolutions-successives"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A3-02-LECON-SUITES",
+        "type": "fp-story",
+        "titre": "Leçon : la suite et son algorithme",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-02-LECON-SUITES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-02-LECON-SUITES",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : la suite et son algorithme",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Ajouter ou multiplier",
+                    "text": "Ajouter le même nombre : arithmétique. Multiplier par le même nombre : géométrique."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Une hausse de t %",
+                    "text": "1 + t ÷ 100, pas t. Pour 4 %, on multiplie par 1,04."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "« Tant que »",
+                    "text": "La boucle continue quand la condition est vraie. À la sortie, le seuil est atteint."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["suite-geometrique", "algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A3-03-LECON-AJUSTEMENT",
+        "type": "fp-story",
+        "titre": "Leçon : la droite et la corrélation",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-03-LECON-AJUSTEMENT",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-03-LECON-AJUSTEMENT",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : la droite et la corrélation",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Lire r",
+                    "text": "r proche de 1 ou de −1 : points bien alignés. Son signe donne le sens, pas de combien y augmente."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "La droite de y en x",
+                    "text": "Première liste : x. Seconde liste : y. a : de combien y augmente quand x augmente de 1. b : la valeur pour x = 0."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["correlation", "ajustement-affine"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A3-04-LECON-MODELES",
+        "type": "fp-story",
+        "titre": "Leçon : prévoir avec un modèle",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A3-04-LECON-MODELES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A3-04-LECON-MODELES",
+              "renderer": "lesson",
+              "props": {
+                "title": "Leçon : prévoir avec un modèle",
+                "blocks": [
+                  {
+                    "kind": "method",
+                    "title": "Trouver le rang",
+                    "text": "x est un rang, pas une année : on compte depuis l’année de rang 0."
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Passer un seuil",
+                    "text": "On teste les entiers autour du résultat, on garde le premier qui convient."
+                  },
+                  {
+                    "kind": "definition",
+                    "title": "Les limites",
+                    "text": "Un modèle vaut près des données. Loin d’elles, le résultat doit rester possible."
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["prevision"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A4-01-REVISIONS",
+        "type": "ecran-verrouille",
+        "titre": "Votre plan de révision",
+        "duree": 8,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
+      },
+      {
+        "id": "B1-12-A4-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : le jour de l’examen",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-12-A4-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-12-A4-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : le jour de l’examen",
+                "items": [
+                  {
+                    "title": "Taux global",
+                    "description": "À quelle valeur compare-t-on ?",
+                    "back": "(arrivée − départ) ÷ départ."
+                  },
+                  {
+                    "title": "Taux moyen",
+                    "description": "Quelle racine prendre ?",
+                    "back": "La racine n-ième du coefficient global, moins 1. n est le nombre de passages."
+                  },
+                  {
+                    "title": "Suite géométrique",
+                    "description": "Quelle est la raison d’une hausse de t % ?",
+                    "back": "1 + t ÷ 100. Pour n hausses : uₙ = u₀ × qⁿ."
+                  },
+                  {
+                    "title": "« Tant que »",
+                    "description": "Quand la boucle s’arrête-t-elle ?",
+                    "back": "Dès que la condition devient fausse. À la sortie, le seuil est atteint."
+                  },
+                  {
+                    "title": "Corrélation",
+                    "description": "Quand la droite convient-elle ?",
+                    "back": "Quand les points sont bien alignés : r proche de 1 ou de −1."
+                  },
+                  {
+                    "title": "Rang et année",
+                    "description": "Que met-on à la place de x ?",
+                    "back": "Le rang, compté depuis l’année de rang 0. Puis on revient à l’année."
+                  },
+                  {
+                    "title": "Limites d’un modèle",
+                    "description": "Que vérifier avant de conclure ?",
+                    "back": "Le résultat est-il possible ? Un modèle vaut près des données."
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "taux-evolution",
+                "taux-moyen",
+                "evolutions-successives",
+                "suite-geometrique",
+                "algorithme-de-seuil",
+                "correlation",
+                "ajustement-affine",
+                "prevision"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
+      }
+    ]
+  }
+}

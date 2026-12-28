@@ -111,7 +111,7 @@ describe('SubmitProductionUseCase', () => {
 
     expect(verdict.correcte).toBe(false);
     expect(verdict.libelleConfusion).not.toBeNull();
-    expect(verdict.details[0]).toEqual(
+    expect(verdict.details?.[0]).toEqual(
       expect.objectContaining({ cle: 'D2', juste: false }),
     );
   });
@@ -254,7 +254,7 @@ describe('SubmitProductionUseCase', () => {
     });
 
     expect(verdict.correcte).toBe(true);
-    expect(verdict.details.map((detail) => detail.cle)).toEqual([
+    expect(verdict.details?.map((detail) => detail.cle)).toEqual([
       '0:prix',
       '1:prix',
     ]);

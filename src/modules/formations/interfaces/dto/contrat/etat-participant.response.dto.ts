@@ -14,7 +14,10 @@ import { ReferenceOuNul } from '../../../../../common/interfaces/dto/reference-o
 import type { AnswerValue } from '../../../domain/notation/GradingCore';
 import { RetourEtudiantResponseDto } from '../reponses/retour-etudiant.response.dto';
 import { VerdictDeReponse } from '../verdict-de-reponse.decorator';
-import { DetailVerdictResponseDto } from './verdict-production.response.dto';
+import {
+  DETAILS_DU_VERDICT,
+  DetailVerdictResponseDto,
+} from './verdict-production.response.dto';
 import { EtatDesEnigmesResponseDto } from './defis/tentative-enigme.response.dto';
 
 export class SecondEssaiResponseDto {
@@ -52,7 +55,7 @@ export class ReponseParticipantResponseDto extends RetourEtudiantResponseDto {
   })
   score: number | null;
 
-  @ApiProperty({ type: [DetailVerdictResponseDto], nullable: true })
+  @ApiProperty(DETAILS_DU_VERDICT)
   details: readonly DetailVerdictResponseDto[] | null;
 
   @ApiProperty({ nullable: true, type: String })

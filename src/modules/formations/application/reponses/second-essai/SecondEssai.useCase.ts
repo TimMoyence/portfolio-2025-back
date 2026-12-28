@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import {
+  avecLaRelanceDuPiege,
   retourEtudiant,
   seReprend,
 } from '../../../domain/cours/correction/RetourEtudiant';
@@ -31,7 +32,7 @@ export class SecondEssaiUseCase extends EnregistrementDeReponse {
   async execute(command: SubmitAnswerCommand): Promise<SubmitAnswerResult> {
     const { session, cours } = await this.participation.ouverte(command);
     const question = questionFermee(session, command.questionId);
-    if (!verdictRevele(session, question)) {
+    if (!verdictRevele(session, cours, question)) {
       throw new VerdictRetenuError();
     }
     assertQuestionOuverte(session, cours, question);
@@ -68,7 +69,12 @@ export class SecondEssaiUseCase extends EnregistrementDeReponse {
     this.participation.signalerActivite(command.sessionId);
 
     return {
-      ...verdictServiDe(session, question, verdict),
+      ...avecLaRelanceDuPiege(
+        session,
+        cours,
+        { ...premiere, valeur },
+        verdictServiDe(session, cours, question, verdict),
+      ),
       ...retourEtudiant(session, cours, { ...premiere, secondEssai }),
     };
   }

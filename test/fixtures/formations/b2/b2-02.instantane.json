@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "8fccd4fc8768afeb232666b1b85829bfd0342f1f45639e9a98dc2fd61e8365de",
+  "empreinte": "d281595432a127a83ce4576871e8c6a3ed893d063741fba5994a4a0bb19a8400",
   "sujet": {
     "id": "b2-02-series-statistiques",
     "titre": "Séries statistiques : résumer, relier, prévoir",
@@ -2169,7 +2169,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : résumer, relier, prévoir",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Moyenne",
@@ -5805,7 +5804,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : résumer, relier, prévoir",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Moyenne",
@@ -7082,7 +7080,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : résumer, relier, prévoir",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Moyenne",

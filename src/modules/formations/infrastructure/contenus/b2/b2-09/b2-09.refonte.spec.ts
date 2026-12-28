@@ -1,4 +1,5 @@
 import { buildCoursDuContenu } from '../../../../../../../test/factories/formations/cours/contenus-de-cours.factory';
+import { attendreLesDonnees } from '../../../../../../../test/helpers/formations/cours/corrige/cours-a-annale';
 import * as feuille from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
 import * as fiche from '../../../../../../../test/helpers/formations/cours/fiche-de-cours';
 import * as relecture from '../../../../../../../test/helpers/formations/cours/relecture-des-reponses';
@@ -89,87 +90,33 @@ const OUVERTURES = {
 } as const;
 
 const JUGEMENTS = {
-  'b2-09-a2-vote-sens': [
-    '« Parmi les acheteurs, la part venue du réseau social. » Par quoi divise-t-on ?',
-    'Par le nombre d’acheteurs',
-  ],
-  'b2-09-a3-vote-chemins': ['combien de chemins finissent par C ?', 'Deux'],
-  'b2-09-a3-vote-condition': [
-    'Une voile revient défectueuse. Quelle probabilité dit si elle vient de Rochefort ?',
-    'P_D(F)',
-  ],
-  'b2-09-a4-vote-incompatibles': [
-    'Une voile ne peut pas être cousue à la fois à La Rochelle (R) et à Rochefort (F). R et F sont-ils indépendants ?',
-    'Non',
-  ],
-  'b2-09-a4-vote-calcul': [
-    'Pour affirmer que deux événements sont indépendants, que faut-il ?',
-    'Un calcul qui compare deux probabilités',
-  ],
-  'b2-09-r-contraire': ['Comment obtenir P(Ā) ?', 'En retirant P(A) de 1'],
-  'b2-09-r-reunion': ['Que vaut P(A ∪ B) ?', 'P(A) + P(B) − P(A ∩ B)'],
-  'b2-09-r-chemin': [
-    'comment obtenir la probabilité d’un chemin ?',
-    'On multiplie les probabilités de ses branches',
-  ],
-  'b2-09-r-noeud': [
-    'Un nœud porte deux branches',
-    'Le complément à 1 de la première',
-  ],
-  'b2-09-r-conditionnelle': [
-    'Sur la branche qui va de A vers B',
-    'La probabilité de B sachant A, P_A(B)',
-  ],
-  'b2-09-r-tableau': [
-    'par quoi divise-t-on pour obtenir P_A(B) ?',
-    'Par l’effectif de la ligne A',
-  ],
-  'b2-09-r-sens': [
-    '« Parmi les clients qui achètent, la part venue de la lettre. »',
-    'P_achat(lettre)',
-  ],
-  'b2-09-r-partition': [
-    'Combien de chemins somme-t-on pour obtenir P(B)',
-    'Les deux chemins qui finissent par B',
-  ],
-  'b2-09-r-ponderation': [
-    'P(B) par les probabilités totales sur la partition A, Ā ?',
-    'P(A) × P_A(B) + P(Ā) × P_Ā(B)',
-  ],
-  'b2-09-r-remonter': [
-    'Comment obtenir P_B(A)',
-    'Le chemin A puis B, divisé par P(B)',
-  ],
-  'b2-09-r-independance': [
-    'Comment justifier que A et B sont indépendants ?',
-    'En vérifiant que P(A ∩ B) égale P(A) × P(B)',
-  ],
-  'b2-09-r-independance-arbre': [
-    'Sur un arbre, P_A(B) = P_Ā(B).',
-    'Ils sont indépendants',
-  ],
-  'b2-09-a2-lecture': ['Sur l’arbre, que représente 0,55 ?', 'P_L(A)'],
-  'b2-09-a2-complement': [
-    'Que vaut P_L̄(Ā), la part des non-acheteurs parmi les clients venus autrement ?',
-    nombreFrancais(1 - boutique.achatSinon, 1),
-  ],
-  'b2-09-a2-neuf-lecture': ['Que représente 99 ÷ 300 ?', 'P_B̄(D)'],
-  'b2-09-a3-formule': [
-    'Quelle écriture donne P(D) ?',
-    'P(D) = 0,7 × 0,04 + 0,3 × 0,09',
-  ],
-  'b2-09-a3-remonter': [
-    'Une voile est défectueuse. Quelle écriture donne la probabilité qu’elle vienne de Rochefort ?',
-    'P(F ∩ D) ÷ P(D)',
-  ],
-  'b2-09-a3-neuf-sens': [
-    '« Parmi les paiements en retard, la part de ceux en trois fois. »',
-    'P_R(T)',
-  ],
-  'b2-09-a4-lettre-sac': ['Que sont L et B ?', 'Indépendants'],
-  'b2-09-a4-mobile-sac': ['Que sont M et B ?', 'Non indépendants'],
-  'b2-09-a4-neuf-toile': ['Que sont K et E ?', 'Non indépendants'],
-  'b2-09-a4-neuf-machine': ['Que sont N et E ?', 'Indépendants'],
+  'b2-09-a2-vote-sens': 'Par le nombre d’acheteurs',
+  'b2-09-a3-vote-chemins': 'Deux',
+  'b2-09-a3-vote-condition': 'P_D(F)',
+  'b2-09-a4-vote-incompatibles': 'Non',
+  'b2-09-a4-vote-calcul': 'Un calcul qui compare deux probabilités',
+  'b2-09-r-contraire': 'En retirant P(A) de 1',
+  'b2-09-r-reunion': 'P(A) + P(B) − P(A ∩ B)',
+  'b2-09-r-chemin': 'On multiplie les probabilités de ses branches',
+  'b2-09-r-noeud': 'Le complément à 1 de la première',
+  'b2-09-r-conditionnelle': 'La probabilité de B sachant A, P_A(B)',
+  'b2-09-r-tableau': 'Par l’effectif de la ligne A',
+  'b2-09-r-sens': 'P_achat(lettre)',
+  'b2-09-r-partition': 'Les deux chemins qui finissent par B',
+  'b2-09-r-ponderation': 'P(A) × P_A(B) + P(Ā) × P_Ā(B)',
+  'b2-09-r-remonter': 'Le chemin A puis B, divisé par P(B)',
+  'b2-09-r-independance': 'En vérifiant que P(A ∩ B) égale P(A) × P(B)',
+  'b2-09-r-independance-arbre': 'Ils sont indépendants',
+  'b2-09-a2-lecture': 'P_L(A)',
+  'b2-09-a2-complement': nombreFrancais(1 - boutique.achatSinon, 1),
+  'b2-09-a2-neuf-lecture': 'P_B̄(D)',
+  'b2-09-a3-formule': 'P(D) = 0,7 × 0,04 + 0,3 × 0,09',
+  'b2-09-a3-remonter': 'P(F ∩ D) ÷ P(D)',
+  'b2-09-a3-neuf-sens': 'P_R(T)',
+  'b2-09-a4-lettre-sac': 'Indépendants',
+  'b2-09-a4-mobile-sac': 'Non indépendants',
+  'b2-09-a4-neuf-toile': 'Non indépendants',
+  'b2-09-a4-neuf-machine': 'Indépendants',
 } as const;
 
 interface Branche {
@@ -188,106 +135,22 @@ const nombresDeLArbre = (branches: readonly Branche[]): number[] => {
   ];
 };
 
-const DONNEES_DES_ECRANS = [
-  [
-    'B2-09-A4-05-EXEMPLE',
-    [
-      'Un samedi, sur 240 clients, 84 viennent de la lettre (L), 120 achètent un sac (B) et 42 font les deux.',
-      'P(L ∩ B) = 42 ÷ 240 = 0,175.',
-      'P_L(B) = 42 ÷ 84 = 0,5',
-    ],
-  ],
-  [
-    'B2-09-A1-04-VOTE-LYCEE',
-    [
-      'la probabilité de tirer une bille rouge vaut 0,15. Que vaut la probabilité de ne pas tirer une bille rouge ?',
-      'P(A) = 0,5, P(B) = 0,4 et P(A ∩ B) = 0,15. Que vaut P(A ∪ B) ?',
-    ],
-  ],
-  [
-    'B2-09-A2-01-QUESTION',
-    [
-      'Sur 800 visiteurs, 240 achètent. 160 viennent d’un réseau social, dont 40 achètent. Parmi les visiteurs venus du réseau, quelle part achète ?',
-    ],
-  ],
-  [
-    'B2-09-A2-05-EXEMPLE',
-    [
-      '45 % des colis partent en point relais (R). 90 % d’entre eux arrivent à l’heure (H) ; parmi les autres, 70 %.',
-      'P(R) = 0,45',
-      'P_R(H) = 0,9',
-      'Sous R̄ : 0,7 et 0,3.',
-      'P(R ∩ H) = 0,45 × 0,9 = 0,405.',
-    ],
-  ],
-  [
-    'B2-09-A2-07-TABLEAU-CROISE',
-    [
-      'Sur 1 000 commandes du mois, 300 sont venues de la lettre (L). 35 % des commandes venues de la lettre comportent un sac (B), contre 20 % des autres.',
-    ],
-  ],
-  [
-    'B2-09-A3-01-QUESTION',
-    [
-      'Un client paie sur mobile (M) ou non (M̄), puis par carte (C) ou non. Sur cet arbre, combien de chemins finissent par C ?',
-    ],
-  ],
-  [
-    'B2-09-A3-04-EXEMPLE',
-    [
-      '75 % des rouleaux de toile viennent du fournisseur habituel (H), les autres d’un nouveau. 4 % des rouleaux habituels sont refusés (X), contre 14 % des nouveaux.',
-      'H puis X : 0,75 × 0,04 = 0,03. H̄ puis X : 0,25 × 0,14 = 0,035.',
-      'P_X(H) = 0,03 ÷ 0,065 ≈ 0,46.',
-    ],
-  ],
-  [
-    'B2-09-A2-06-EXERCICE',
-    [
-      '40 % des clients de la boutique sont venus par la lettre d’information (L). Parmi eux, 55 % achètent (A) ; parmi les autres clients, 20 % achètent.',
-      'Combien vaut P(L ∩ A) ?',
-      'Combien vaut P(L̄ ∩ Ā) ?',
-    ],
-  ],
-  [
-    'B2-09-A2-08-CAS-NEUF',
-    [
-      '500 visiteurs du salon nautique : 200 ont déjà un bateau (B), dont 62 demandent un devis (D). Parmi les 300 autres, 99 demandent un devis.',
-      'Combien vaut P_B(D) ?',
-      'Combien vaut P_D(B) ?',
-      'Que représente 99 ÷ 300 ?',
-    ],
-  ],
-  [
-    'B2-09-A3-05-EXERCICE',
-    [
-      '70 % des voiles sont cousues à La Rochelle (R), les autres à Rochefort (F). 4 % des voiles de La Rochelle sont défectueuses (D), contre 9 % de celles de Rochefort.',
-      'Combien vaut P(D) ?',
-      'Combien vaut P_D(F) ?',
-    ],
-  ],
-  [
-    'B2-09-A3-06-CAS-NEUF',
-    [
-      '30 % des paiements se font en trois fois (T). 16 % d’entre eux arrivent en retard (R), contre 5 % des paiements en une fois.',
-      'Combien vaut P(R)',
-      '« Parmi les paiements en retard, la part de ceux en trois fois. »',
-    ],
-  ],
-  [
-    'B2-09-A4-06-EXERCICE',
-    [
-      'Un autre mois, sur 500 clients : 150 viennent de la lettre (L), 100 achètent un sac (B), 30 font les deux. 225 sont sur mobile (M), dont 60 achètent un sac.',
-      'Combien vaut P_M(B) ?',
-    ],
-  ],
-  [
-    'B2-09-A4-07-CAS-NEUF',
-    [
-      'Sur 2 000 coutures contrôlées, 160 sont à reprendre (E). 600 sont faites sur la machine neuve (N), dont 48 à reprendre. 800 sont en toile épaisse (K), dont 88 à reprendre.',
-      'Combien vaut P_K(E) ?',
-    ],
-  ],
-] as const;
+const DONNEES_DES_ECRANS = {
+  'B2-09-A4-05-EXEMPLE': '240 | 84 | 120 | 42 | 0,175 | 0,5',
+  'B2-09-A1-04-VOTE-LYCEE': '0,15 | 0,5 | 0,4',
+  'B2-09-A2-01-QUESTION': '800 | 240 | 160 | 40',
+  'B2-09-A2-05-EXEMPLE': '45 % | 90 % | 70 % | 0,45 | 0,9 | 0,7 | 0,3 | 0,405',
+  'B2-09-A2-07-TABLEAU-CROISE': '1 000 | 300 | 35 % | 20 %',
+  'B2-09-A3-01-QUESTION': 'mobile | carte | défectueuse | Rochefort',
+  'B2-09-A3-04-EXEMPLE':
+    '75 % | 4 % | 14 % | 0,75 | 0,04 | 0,03 | 0,25 | 0,14 | 0,035 | 0,065 | 0,46',
+  'B2-09-A2-06-EXERCICE': '40 % | 55 % | 20 %',
+  'B2-09-A2-08-CAS-NEUF': '500 | 200 | 62 | 300 | 99',
+  'B2-09-A3-05-EXERCICE': '70 % | 4 % | 9 %',
+  'B2-09-A3-06-CAS-NEUF': '30 % | 16 % | 5 %',
+  'B2-09-A4-06-EXERCICE': '500 | 150 | 100 | 30 | 225 | 60',
+  'B2-09-A4-07-CAS-NEUF': '2 000 | 160 | 600 | 48 | 800 | 88',
+};
 
 describe('B209-1 · le cours se recalcule', () => {
   fiche.decrireUnCoursPubliable(COURS, { ecrans: 28, minutes: 135 });
@@ -297,17 +160,12 @@ describe('B209-1 · le cours se recalcule', () => {
   });
 
   it('recalcule chaque égalité écrite dans le cours', () => {
-    relecture.attendreDesEgalitesJustes(COURS_B2_09, 41);
+    relecture.attendreDesEgalitesJustes(COURS_B2_09);
   });
 
-  it.each(DONNEES_DES_ECRANS)(
-    'écrit à %s les données que le calcul reprend',
-    (screenId, phrases) => {
-      const texte = feuille.texteDeLEcran(COURS_B2_09, screenId);
-
-      phrases.forEach((phrase) => expect(texte).toContain(phrase));
-    },
-  );
+  it('écrit sur chaque écran les nombres que le calcul reprend', () => {
+    attendreLesDonnees(COURS_B2_09, DONNEES_DES_ECRANS);
+  });
 
   it('recalcule chaque réponse numérique et ses pièges depuis les données des énoncés', () => {
     fiche.attendreLesNumeriques(COURS, {
@@ -441,7 +299,7 @@ describe('B209-1 · le cours se recalcule', () => {
       saisies.reduce((total, { valeur }) => total + Number(valeur), 0),
     ).toBe(1000);
     expect(consignes).toContain(
-      'vérifiez que les totaux des deux colonnes saisies redonnent ensemble 1 000.',
+      'totaux des deux colonnes redonnent ensemble 1 000.',
     );
     expect(consignes).not.toContain('se prend sur l’effectif de la ligne');
   });

@@ -36,11 +36,11 @@ describe('délais de la vie d une séance', () => {
 
   it('annonce l effacement d une synthèse remise, et de rien d autre', () => {
     expect([
-      effacementPrevu({ fermeeLe: MIDI, syntheseParMail: 'envoyee' }),
-      effacementPrevu({ fermeeLe: MIDI, syntheseParMail: 'en-attente' }),
-      effacementPrevu({ fermeeLe: MIDI, syntheseParMail: 'non-partie' }),
-      effacementPrevu({ fermeeLe: MIDI, syntheseParMail: null }),
-      effacementPrevu({ fermeeLe: null, syntheseParMail: null }),
+      effacementPrevu({ fermeeLe: MIDI, syntheseParMail: 'envoyee' }, MIDI),
+      effacementPrevu({ fermeeLe: MIDI, syntheseParMail: 'en-attente' }, MIDI),
+      effacementPrevu({ fermeeLe: MIDI, syntheseParMail: 'non-partie' }, MIDI),
+      effacementPrevu({ fermeeLe: MIDI, syntheseParMail: null }, MIDI),
+      effacementPrevu({ fermeeLe: null, syntheseParMail: null }, MIDI),
     ]).toEqual([new Date('2026-12-27T12:15:00.000Z'), null, null, null, null]);
   });
 });

@@ -1339,6 +1339,34 @@ const DEFINITIONS = {
     libelle:
       'Croire qu’une implication, si P alors Q, est fausse dès que sa condition P est fausse, alors qu’elle n’est fausse que lorsque P est vraie et Q fausse.',
   },
+  'sommet-sans-le-deux': {
+    phrase:
+      'Relisez la formule du sommet : par quoi divise-t-on b, une fois le signe changé ?',
+    concept: 'second-degre',
+    libelle:
+      'Diviser par a au lieu de 2a : le sommet de ax² + bx + c est en x = −b ÷ (2a).',
+  },
+  'signe-au-sommet': {
+    phrase:
+      'Quel est le signe de a, puis celui de −b ? Reprenez les signes un par un.',
+    concept: 'second-degre',
+    libelle:
+      'Se tromper de signe au sommet : perdre un signe moins dans −b ÷ (2a) ou dans f(x), ou prendre le plus bas point pour le plus haut sans regarder le signe de a.',
+  },
+  'maximum-arrondi-au-dessus': {
+    phrase:
+      'Testez votre réponse dans la formule : la limite demandée est-elle encore respectée ?',
+    concept: 'fonction-affine',
+    libelle:
+      'Arrondir au-dessus alors que la question demande une valeur « au plus » : la limite est alors dépassée, il faut arrondir en dessous.',
+  },
+  'cout-mal-retire': {
+    phrase:
+      'Mettez le coût entre parenthèses, puis retirez-le : que devient le signe de chaque terme ?',
+    concept: 'fonctions-economiques',
+    libelle:
+      'Retirer le coût sans changer le signe de tous ses termes, ou l’ajouter : −(cx + d) = −cx − d.',
+  },
 } as const satisfies Readonly<Record<string, DefinitionConfusion>>;
 
 export const CONFUSIONS = typographierEnProfondeur(DEFINITIONS);

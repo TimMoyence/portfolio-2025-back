@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "4adf7eec08b31ab09dcadd159da67f6271d7fda2cde8a29608311a813fdeebba",
+  "empreinte": "0b257e260651405556499ce18c32068498683249c5ae27b0b6d347874a4bede5",
   "sujet": {
     "id": "b2-05-mathematiques-financieres",
     "titre": "Mathématiques financières : placer, emprunter",
@@ -1952,7 +1952,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : placer, emprunter",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Intérêts composés",
@@ -5462,7 +5461,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : placer, emprunter",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Intérêts composés",
@@ -6521,7 +6519,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : placer, emprunter",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Intérêts composés",

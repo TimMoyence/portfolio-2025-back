@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "53b7f4ffc56bbf941e7f2cad35cee108b044fa2066dfae0279ae58f8c7d4426d",
+  "empreinte": "d1b39cf80eedb810ac3e650a7d8e81f87ca5aaa4a41397d799cb800a2360f605",
   "sujet": {
     "id": "b1-04-series-deux-variables",
     "titre": "Séries à deux variables : ajuster et prévoir",
@@ -2060,7 +2060,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : ajuster et prévoir",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nuage de points",
@@ -5237,7 +5236,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : ajuster et prévoir",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nuage de points",
@@ -6251,7 +6249,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : ajuster et prévoir",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nuage de points",
