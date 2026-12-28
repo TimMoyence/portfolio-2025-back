@@ -1,4 +1,5 @@
 import type { AnswerValue } from '../../domain/notation/AnswerGrading';
+import type { RetourEtudiant } from '../../domain/cours/correction/RetourEtudiant';
 import type { VerdictServi } from '../../domain/cours/diffusion/EcranServi';
 
 export interface SubmitAnswerCommand {
@@ -9,4 +10,4 @@ export interface SubmitAnswerCommand {
   dureeMs: number;
 }
 
-export type SubmitAnswerResult = VerdictServi;
+export type SubmitAnswerResult = VerdictServi & RetourEtudiant;

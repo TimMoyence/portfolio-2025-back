@@ -5,6 +5,10 @@ import {
 import { croissanceComposee } from '../../../../../../common/domain/nombres/statistiques';
 import type { AuMoinsUnModifiable } from '../../../../../../common/domain/objets/au-moins-un';
 import type { ConceptId } from '../../../../domain/cours/banque/concepts';
+import {
+  annuiteConstante,
+  tableauDAmortissement,
+} from '../../exercices/amortissement';
 import * as moteur from '../../briques';
 import {
   anneesEtRangs,
@@ -72,12 +76,6 @@ export const VPM_NON_SIGNE = 'capital-de-vpm-non-signe';
 
 export const RENVOI_AU_DOSSIER = 'B2-05-A1-05-DOSSIER';
 
-const annuiteConstante = (
-  capital: number,
-  taux: number,
-  duree: number,
-): number => (capital * taux) / (1 - (1 + taux) ** -duree);
-
 const placement = (rang: number): number =>
   auMillionieme(croissanceComposee(TRESORERIE, TAUX_DU_PLACEMENT, rang));
 const interetsDuPlacement = (rang: number): number =>
@@ -90,40 +88,6 @@ function epargne(rang: number): number {
 }
 const interetsDeLEpargne = (rang: number): number =>
   auMillionieme(epargne(rang - 1) * TAUX_DE_L_EPARGNE);
-
-interface LigneDAmortissement {
-  readonly capital: number;
-  readonly interets: number;
-  readonly amortissement: number;
-}
-
-function tableauDAmortissement(
-  capital: number,
-  taux: number,
-  versement: number,
-  duree: number,
-  auPas: (valeur: number) => number,
-): LigneDAmortissement[] {
-  return termes((annee) => annee, 1, duree).reduce<LigneDAmortissement[]>(
-    (lignes) => {
-      const precedente = lignes.at(-1);
-      const restant =
-        precedente === undefined
-          ? capital
-          : auPas(precedente.capital - precedente.amortissement);
-      const interets = auPas(restant * taux);
-      return [
-        ...lignes,
-        {
-          capital: restant,
-          interets,
-          amortissement: auPas(versement - interets),
-        },
-      ];
-    },
-    [],
-  );
-}
 
 const LIGNES_DE_L_EMPRUNT = tableauDAmortissement(
   EMPRUNT,

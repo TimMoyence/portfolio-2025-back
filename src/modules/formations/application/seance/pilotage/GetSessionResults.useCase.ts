@@ -3,6 +3,7 @@ import {
   questionsAAgreger,
   resumeDuBareme,
 } from '../../../domain/notation/Bareme';
+import { effacementPrevu } from '../../../domain/seance/effacement/delais';
 import type { ResultatsDeSeance } from '../../../domain/contrats/resultats';
 import { remediationsDe } from '../../../domain/cours/diffusion/DeroulePresentateur';
 import { agregerEnigmes } from '../../../domain/cours/defis/Enigmes';
@@ -21,6 +22,8 @@ import type {
   ISessionsRepository,
   SessionRecord,
 } from '../../../domain/seance/acces/ISessions.repository';
+import { bilanDuFormateur } from '../../../domain/bilan/bilan-du-formateur';
+import { enoncesDe } from '../../../domain/cours/diffusion/Enonces';
 import { rapportEnCsv } from '../../../domain/bilan/RapportCsv';
 import { REGLE_DE_NOTATION } from '../../../domain/notation/RegleDeNotation';
 import { agregerResultats } from '../../../domain/bilan/ResultatsSeance';
@@ -124,6 +127,12 @@ export class GetSessionResultsUseCase {
       participants: participantsListe,
       resultats: {
         ...rapport,
+        syntheseParMail: session.syntheseParMail,
+        effacementLe: effacementPrevu(session, new Date()),
+        bilan: bilanDuFormateur(
+          resultats.questions,
+          enoncesDe(cours, session.bareme.graineReference),
+        ),
         resultats,
         statistiques: calculerStatistiquesSeance(
           rapport.participants,

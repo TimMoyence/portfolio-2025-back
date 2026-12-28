@@ -28,13 +28,13 @@ const PASSAGES_DES_CORRIGES: PassagesParAtelier = {
   'audit-seo-diy': {
     fr: {
       constat: `2${FINE}098${INSECABLE}impressions et aucun clic`,
-      blocage: 'Le rang y est pour beaucoup, vers la dixième place',
+      blocage: 'elles ne semblent pas venir des lecteurs visés',
       titre: 'Trier ses mails avec une IA sans perdre la main',
       mesure: 'Dans 28 jours, je compare le taux de clic',
     },
     en: {
       constat: '2,098 impressions and no clicks',
-      blocage: 'Its rank, around tenth place, explains a lot',
+      blocage: 'they do not seem to come from the intended readers',
       titre: 'Sort your inbox with AI and stay in control',
       mesure: 'In 28 days, I compare the click-through rate',
     },

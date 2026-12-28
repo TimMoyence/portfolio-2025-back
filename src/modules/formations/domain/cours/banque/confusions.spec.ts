@@ -16,6 +16,7 @@ import {
   detailsLisibles,
   libelleDeConfusion,
   libelleLisible,
+  phraseDeConfusion,
 } from './confusions';
 import { sansTypographie } from '../../../../../common/domain/texte/formats/typographie-de-la-prose';
 import { typographierEnProfondeur } from '../formule/Typographie';
@@ -1031,8 +1032,25 @@ describe('libelleLisible', () => {
   });
 });
 
+describe('phraseDeConfusion', () => {
+  it.each([
+    ['base-arrivee', CONFUSIONS['base-arrivee'].phrase],
+    ['inconnue', null],
+    ['toString', null],
+    [null, null],
+  ])('%s → %s', (confusion, attendue) => {
+    expect(phraseDeConfusion(confusion)).toBe(attendue);
+  });
+
+  it('écrit une phrase propre à chaque confusion, en 110 signes au plus', () => {
+    const phrases = Object.values(CONFUSIONS).map(({ phrase }) => phrase);
+    expect(new Set(phrases).size).toBe(phrases.length);
+    expect(phrases.filter((phrase) => phrase.length > 110)).toEqual([]);
+  });
+});
+
 describe('detailsLisibles', () => {
-  it('remplace la confusion de chaque detail par son libelle lisible', () => {
+  it('remplace la confusion de chaque detail par la phrase ecrite pour l etudiant', () => {
     expect(
       detailsLisibles([
         { cle: 'B2', juste: false, confusion: 'hausse-baisse-symetriques' },
@@ -1042,7 +1060,7 @@ describe('detailsLisibles', () => {
       {
         cle: 'B2',
         juste: false,
-        libelleConfusion: CONFUSIONS['hausse-baisse-symetriques'].libelle,
+        libelleConfusion: CONFUSIONS['hausse-baisse-symetriques'].phrase,
       },
       { cle: 'B3', juste: true, libelleConfusion: null },
     ]);

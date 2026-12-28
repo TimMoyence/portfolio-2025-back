@@ -5,6 +5,7 @@ import type {
   VotePhase,
 } from './contrat-de-l-api';
 import type { SortiesMachine } from './donnees-publiques';
+import type { AnswerValue } from '../notation/GradingCore';
 import type { ValeurReponse } from './resultats';
 
 export {
@@ -82,6 +83,15 @@ export interface EtatParticipant {
         }[]
       | null;
     readonly libelleConfusion: string | null;
+    readonly secondEssai: {
+      readonly valeur: AnswerValue;
+      readonly correcte: boolean;
+    } | null;
+    readonly indice: string | null;
+    readonly secondEssaiOuvert: boolean;
+    readonly calcul: string | null;
+    readonly bonneReponse: string | null;
+    readonly lecon: string | null;
   }[];
   readonly reponsesLibres: readonly {
     readonly activityId: string;

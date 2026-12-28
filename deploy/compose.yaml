@@ -72,6 +72,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       SCHEDULE: '@daily'
+      POSTGRES_EXTRA_OPTS: '-Z1 --exclude-table-data=formation_sessions --exclude-table-data=formation_participants --exclude-table-data=formation_answers --exclude-table-data=formation_incidents --exclude-table-data=formation_free_responses --exclude-table-data=formation_teacher_annotations --exclude-table-data=formation_escape_progress --exclude-table-data=formation_escape_attempts --exclude-table-data=formation_pulses --exclude-table-data=formation_rappels_servis'
       BACKUP_KEEP_DAYS: 7
       BACKUP_KEEP_WEEKS: 4
       BACKUP_KEEP_MONTHS: 6
@@ -88,6 +89,29 @@ services:
       - ALL
     mem_limit: 256m
     cpus: 0.25
+
+  menage-des-copies:
+    image: busybox:1.37
+    restart: unless-stopped
+    init: true
+    entrypoint: ['sh', '-c']
+    command:
+      - |
+        while find /sauvegardes -name 'avant-migrate-*.dump' -mmin +10020 -delete && sleep 3600; do
+          :
+        done
+    volumes:
+      - ./sauvegardes:/sauvegardes
+    network_mode: none
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - DAC_OVERRIDE
+    mem_limit: 32m
+    cpus: 0.1
 
   api:
     image: ${BACK_IMAGE:?BACK_IMAGE is required}

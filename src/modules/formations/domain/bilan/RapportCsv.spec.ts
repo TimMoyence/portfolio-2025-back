@@ -39,9 +39,9 @@ describe('rapportEnCsv', () => {
     expect(csv.charCodeAt(0)).toBe(0xfeff);
     const lignes = csv.slice(1).split('\r\n');
     expect(lignes[0]).toBe(
-      'prénom;nom;email;question;concept;réponse;correcte;confusion;durée_ms;horodatage',
+      'prénom;nom;email;question;concept;réponse;correcte;second_essai;confusion;durée_ms;horodatage',
     );
-    expect(lignes[1].split(';')).toHaveLength(10);
+    expect(lignes[1].split(';')).toHaveLength(11);
     expect(lignes[1].split(';')[5]).toBe('"1338,23"');
   });
 
@@ -106,12 +106,33 @@ describe('rapportEnCsv', () => {
     );
     const cellules = csv.slice(1).split('\r\n')[1].split(';');
 
-    expect({ reponse: cellules[5], confusion: cellules[7] }).toEqual({
+    expect({ reponse: cellules[5], confusion: cellules[8] }).toEqual({
       reponse: '"revenu au prix de départ"',
       confusion: `"${LIBELLE_CONFUSION}"`,
     });
     expect(csv).not.toContain('"o3"');
     expect(csv).not.toContain('hausse-baisse-symetriques');
+  });
+
+  it('ESS-3 · écrit l’énoncé et « repris au second essai », jamais l’identifiant', () => {
+    const [, reprise, simple] = texteDe(
+      buildRapportAvecReponses([
+        buildRapportQuestion({
+          questionId: 'q-part',
+          enonce: 'Quelle part ?',
+          correcte: false,
+          repris: true,
+        }),
+        buildRapportQuestion({ questionId: 'q-taux' }),
+      ]),
+    ).split('\r\n');
+
+    expect([reprise, simple].map((ligne) => ligne.split(';')[7])).toEqual([
+      '"repris au second essai"',
+      '""',
+    ]);
+    expect(reprise.split(';')[3]).toBe('"Quelle part ?"');
+    expect(`${reprise}${simple}`).not.toMatch(/q-part|q-taux/);
   });
 
   it('V6 · ajoute une ligne par réponse libre du participant, après ses réponses notées et sans verdict', () => {
@@ -121,6 +142,7 @@ describe('rapportEnCsv', () => {
           {
             screenId: 'B3-01-A3-12-CAHIER-DE-REGLES',
             activityId: 'b3-01-a3-regles:regle-visualiser',
+            enonce: 'Votre cahier de règles',
             reponse: '=SOMME seulement après la colonne "controle"',
           },
         ],
@@ -134,9 +156,10 @@ describe('rapportEnCsv', () => {
       '"Theo"',
       '"Martin"',
       '"theo.martin@example.com"',
-      '"b3-01-a3-regles:regle-visualiser"',
+      '"Votre cahier de règles"',
       '"réponse libre"',
       '"\'=SOMME seulement après la colonne ""controle"""',
+      '""',
       '""',
       '""',
       '""',
@@ -166,6 +189,7 @@ describe('rapportEnCsv', () => {
       '"incident"',
       '"paste_attempt"',
       '"champ==reponse, longueur=42"',
+      '""',
       '""',
       '""',
       '""',

@@ -67,7 +67,7 @@ const DOSSIER_DES_ILLUSTRATIONS = '/assets/cours/b2-07/v1';
 
 const pourComprendre = moteur.pourComprendreDans(DOSSIER_DES_ILLUSTRATIONS);
 
-export const VELO_SUR_LA_COLLINE = {
+const VELO_SUR_LA_COLLINE = {
   fichier: 'velo-sur-la-colline.webp',
   imageAlt:
     'Une colline vue de côté et trois fois le même enfant à vélo : il monte en pédalant fort, flèche verte +, roule à plat au sommet, trait bleu 0, puis descend, flèche rouge −. Sous chaque roue, un petit segment suit la pente.',
@@ -107,7 +107,7 @@ const ACTE_1: moteur.Acte = [
       imageAlt:
         'Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.',
       regle:
-        'uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ.',
+        'une suite géométrique s’écrit uₙ = u₀ × qⁿ, un modèle exponentiel f(x) = a e^(kx). À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ.',
     },
     'Intérêts simples : on ajoute chaque année le même montant. Intérêts composés : on multiplie. 1 000 € à 5 % pendant 10 ans donnent 1 500 € d’un côté, environ 1 628,89 € de l’autre.',
   ),
@@ -587,7 +587,7 @@ const ACTE_2: moteur.Acte = [
         'b2-07-a2-vote-vitesse',
         'fonction-exponentielle',
         false,
-        'Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?',
+        'Les ventes en ligne de la gamme Sillage suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?',
         'Oui',
         [['Non', AJOUTER_POUR_MULTIPLIER]],
       ),
@@ -643,7 +643,7 @@ const ACTE_2: moteur.Acte = [
         {
           kind: 'property',
           title: 'La dérivée de e^(kx)',
-          text: 'Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du B2-06.',
+          text: 'Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du modèle a e^(kx).',
           formula: [
             '(eˣ)′ = eˣ',
             '(e^(kx))′ = k e^(kx)',
@@ -676,7 +676,7 @@ const ACTE_2: moteur.Acte = [
   moteur.corrigeSurPlace(
     {
       screenId: 'B2-07-A2-11-ATELIER-VENTES',
-      titre: 'Exercice 2 — La vitesse des ventes du B2-06',
+      titre: 'Exercice 2 — La vitesse des ventes en ligne',
       diffusion: 'seance',
       brique: 'questionnaire',
       dureeMinutes: 8,
@@ -686,7 +686,7 @@ const ACTE_2: moteur.Acte = [
         'Le revers : V double en ln 2 ÷ 0,06 ≈ 11,6 mois, un peu moins d’un an.',
       ),
       proprietes: {
-        intitule: 'Exercice 2 — La vitesse des ventes du B2-06',
+        intitule: 'Exercice 2 — La vitesse des ventes en ligne',
         consigne:
           'Ventes en ligne du sac Sillage : V(x) = 400e^(0,06x) sacs au mois x. Ventes en boutique d’un ancien sac : W(x) = 900e^(−0,04x) sacs au mois x. Le mois x = 0 est janvier 2026.',
         regime: 'focus',
@@ -746,7 +746,7 @@ const ACTE_2: moteur.Acte = [
       ],
       [
         'b2-07-a2-sens-boutique',
-        'W′(x) = 900 × (−0,04) × e^(−0,04x) = −36e^(−0,04x) : négatif, car e^(−0,04x) > 0. Les ventes baissent, comme au B2-06 quand k < 0.',
+        'W′(x) = 900 × (−0,04) × e^(−0,04x) = −36e^(−0,04x) : négatif, car e^(−0,04x) > 0. Les ventes baissent : k < 0.',
       ],
       [
         'b2-07-a2-vitesse-boutique',
@@ -931,7 +931,7 @@ const ACTE_3: moteur.Acte = [
         renvoi: RENVOI_AU_DOSSIER,
         intitule: 'Exercice 3 — Le signe de B′ et les variations',
         consigne:
-          'B(x) = −12x² + 456x − 2 880 et B′(x) = −24x + 456, pour un prix x de 12 € à 28 €.',
+          'B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 €. Reprenez la dérivée B′ trouvée à l’exercice 1.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -939,7 +939,7 @@ const ACTE_3: moteur.Acte = [
             'b2-07-a3-signe',
             'variations-d-une-fonction',
             true,
-            'Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?',
+            'Que donne la résolution de B′(x) ≥ 0 ?',
             'x ≤ 19',
             [['x ≥ 19, en gardant le sens', SENS_INCHANGE]],
           ),
@@ -947,7 +947,7 @@ const ACTE_3: moteur.Acte = [
             'b2-07-a3-sens',
             'variations-d-une-fonction',
             true,
-            'Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?',
+            'Quand B′(x) est négatif, que fait le bénéfice ?',
             'Il décroît quand le prix monte',
             [['Il est négatif', SIGNE_DE_F]],
           ),
@@ -1014,7 +1014,7 @@ const ACTE_4: moteur.Acte = [
         id: 'b2-07-a4-reflexion-capacite',
         type: 'reflection',
         question:
-          'Le bénéfice monte jusqu’au prix de 19 €, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à 19 € les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?',
+          'Le bénéfice monte jusqu’à un certain prix, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à ce prix les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?',
         placeholder: 'Je proposerais…, parce que…',
         competency: 'Raisonner · optimiser sous contrainte',
       },
@@ -1076,7 +1076,7 @@ const ACTE_4: moteur.Acte = [
         xLabel: 'x',
         yLabel: 'f(x)',
         xRange: [0, 15],
-        yRange: [0, 220],
+        yRange: [0, 250],
         points: tracer(PARABOLE, [0, 15], 0.5),
         tangents: [tangenteEn(PARABOLE, 10, 'sommet : f(10) = 205')],
         zone: { from: 12, to: 15, label: 'contrainte x ≥ 12' },
@@ -1137,7 +1137,7 @@ const ACTE_4: moteur.Acte = [
         exemple: {
           id: 'b2-07-a4-exemple-optimum',
           enonce:
-            'On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation : f monte de 0 à 52, descend à 25, puis remonte à 77.',
+            'On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation, dressé à l’exemple guidé précédent.',
           etapes: [
             {
               id: 'maximum-local',
@@ -1191,7 +1191,7 @@ const ACTE_4: moteur.Acte = [
         renvoi: RENVOI_AU_DOSSIER,
         intitule: 'Exercice 4 — Le prix optimal du cabas',
         consigne:
-          'B(x) = −12x² + 456x − 2 880 croît sur [12 ; 19] et décroît sur [19 ; 28]. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.',
+          'B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 € : reprenez son tableau de variation de l’exercice 3. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [

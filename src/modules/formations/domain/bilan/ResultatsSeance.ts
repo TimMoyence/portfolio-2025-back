@@ -1,3 +1,4 @@
+import { ecranDeLaLecon } from '../cours/correction/RetourEtudiant';
 import { arrondi } from '../../../../common/domain/nombres/arrondi';
 import { moyenneOu } from '../../../../common/domain/nombres/statistiques';
 import type { TypeQuestion } from '../contrats/cours';
@@ -73,6 +74,8 @@ function agregerQuestion(
     type: question.type,
     noteCompte: question.noteCompte,
     ...decompte,
+    repris: reponses.filter(({ secondEssai }) => secondEssai?.correcte === true)
+      .length,
     neSaitPas: reponses.filter((reponse) => estNeSaitPas(reponse.valeur))
       .length,
     parOption: question.type === 'vote' ? compterParOption(reponses) : null,
@@ -164,10 +167,7 @@ function lectureDuSeuil(
   const sousLeSeuil =
     question.seuil !== null && total > 0 && part < question.seuil;
   const dominante = confusions.at(0)?.id ?? null;
-  const ecranId =
-    dominante !== null && Object.hasOwn(remediations, dominante)
-      ? remediations[dominante]
-      : null;
+  const ecranId = ecranDeLaLecon(remediations, dominante);
   return {
     confusionDominante: dominante,
     sousLeSeuil,

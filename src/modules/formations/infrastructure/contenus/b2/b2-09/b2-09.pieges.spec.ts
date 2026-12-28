@@ -25,7 +25,7 @@ const piegesDesNumeriques = () =>
   );
 
 describe('B2-09 — chaque piège porte la confusion qui produit sa valeur', () => {
-  it('B209-06 · rattache chaque piège des neuf questions numériques à l’erreur qui le calcule', () => {
+  it('B209-06 · rattache chaque piège des dix questions numériques à l’erreur qui le calcule', () => {
     expect(piegesDesNumeriques()).toEqual({
       'b2-09-a2-intersection': [
         [0.95, 'branches-additionnees'],
@@ -39,25 +39,32 @@ describe('B2-09 — chaque piège porte la confusion qui produit sa valeur', () 
         [0.13, 'totales-sans-ponderation'],
         [0.028, 'totales-incompletes'],
       ],
-      'b2-09-a3-sans-defaut': [[0.87, 'totales-sans-ponderation']],
+      'b2-09-a2-neuf-ligne': [
+        [0.124, 'intersection-pour-conditionnelle'],
+        [0.39, 'conditionnelle-inversee'],
+      ],
+      'b2-09-a2-neuf-colonne': [
+        [0.124, 'intersection-pour-conditionnelle'],
+        [0.31, 'conditionnelle-inversee'],
+      ],
       'b2-09-a3-rochefort': [
         [0.09, 'conditionnelle-inversee'],
         [0.027, 'intersection-pour-conditionnelle'],
         [0.3, 'condition-ignoree'],
       ],
-      'b2-09-a3-la-rochelle': [
-        [0.04, 'conditionnelle-inversee'],
-        [0.7, 'condition-ignoree'],
-      ],
       'b2-09-a4-mobile': [
         [0.12, 'intersection-pour-conditionnelle'],
         [0.6, 'conditionnelle-inversee'],
       ],
-      'b2-09-a4-retard': [
+      'b2-09-a3-neuf-retard': [
         [0.21, 'totales-sans-ponderation'],
         [0.048, 'totales-incompletes'],
       ],
-      'b2-09-a4-trois-fois': [
+      'b2-09-a4-neuf-epaisse': [
+        [0.044, 'intersection-pour-conditionnelle'],
+        [0.55, 'conditionnelle-inversee'],
+      ],
+      'b2-09-a3-neuf-trois-fois': [
         [0.16, 'conditionnelle-inversee'],
         [0.3, 'condition-ignoree'],
       ],

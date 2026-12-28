@@ -15,6 +15,7 @@ import {
 import { questionsDe } from '../../domain/cours/structure/Cours';
 import { lireCoursStocke } from '../../domain/cours/stockage/CoursStocke';
 import { ouvrirTirages } from '../../domain/cours/tirage/OuvertureTirages';
+import { tirerEnDetail } from '../../domain/cours/tirage/Tirage';
 import {
   buildBaremeV2,
   buildParticipantRecord,
@@ -31,14 +32,15 @@ import {
   casDesVotes,
   COURS_SERVIS_ET_BAREMES,
   graineDuVote,
+  VOTES_D_EPREUVE,
   VOTES_JUMELES,
   VOTES_SIMPLES,
   type VoteDUnCoursServi,
 } from '../../../../../test/factories/formations/votes-des-cours-servis.factory';
 import { solutionFor } from '../../domain/notation/Bareme';
 import {
-  libelleDeConfusion,
-  libelleLisible,
+  phraseDeConfusion,
+  phraseEtudiante,
 } from '../../domain/cours/banque/confusions';
 import type { PilotageEcran } from '../../domain/contrats/pilotage';
 import { NE_SAIT_PAS } from '../../domain/notation/GradingCore';
@@ -140,7 +142,7 @@ describe('SubmitAnswerUseCase', () => {
 
   it('accepte une reponse juste', async () => {
     const result = await soumettre();
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       correcte: true,
       misconception: null,
       libelleConfusion: null,
@@ -149,10 +151,10 @@ describe('SubmitAnswerUseCase', () => {
 
   it('identifie la misconception d une reponse fausse et son libelle', async () => {
     const result = await sut.execute({ ...commande, valeur: 1300 });
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       correcte: false,
       misconception: 'interet-simple',
-      libelleConfusion: 'interet-simple',
+      libelleConfusion: null,
     });
   });
 
@@ -294,7 +296,7 @@ describe('SubmitAnswerUseCase', () => {
   it('traduit une misconception connue de la banque par son libelle humain', async () => {
     sessionDeVote([{ valeur: 'a', misconception: 'base-arrivee' }]);
     const result = await sut.execute({ ...commande, valeur: 'a' });
-    expect(result.libelleConfusion).toBe(libelleDeConfusion('base-arrivee'));
+    expect(result.libelleConfusion).toBe(phraseEtudiante('base-arrivee'));
   });
 
   describe('sur un barème v2', () => {
@@ -446,6 +448,11 @@ describe('SubmitAnswerUseCase', () => {
       correcte: null,
       misconception: null,
       libelleConfusion: null,
+      indice: null,
+      secondEssaiOuvert: false,
+      calcul: null,
+      bonneReponse: null,
+      lecon: null,
     };
 
     const repondreAuVote = (
@@ -472,12 +479,15 @@ describe('SubmitAnswerUseCase', () => {
       );
     };
 
-    const verdictEnregistre = () => {
+    const verdictEnregistre = (vote: VoteDUnCoursServi) => {
       const [[enregistre]] = deps.answers.create.mock.calls;
       return {
         correcte: enregistre.correcte,
         misconception: enregistre.misconception,
-        libelleConfusion: libelleLisible(enregistre.misconception),
+        libelleConfusion:
+          tirerEnDetail(vote.cours, graineDuVote(vote)).indices[
+            vote.question.id
+          ]?.[0] ?? phraseDeConfusion(enregistre.misconception),
       };
     };
 
@@ -491,10 +501,11 @@ describe('SubmitAnswerUseCase', () => {
     it('trouve la principale et la jumelle de chaque vote jumelé', () => {
       expect(PRINCIPALES.length).toBeGreaterThan(0);
       expect(JUMELLES).toHaveLength(PRINCIPALES.length);
+      expect(VOTES_D_EPREUVE.length).toBeGreaterThan(0);
     });
 
-    it.each(casDesVotes(PRINCIPALES))(
-      '%s : au premier vote, enregistre le verdict sans le servir',
+    it.each(casDesVotes([...PRINCIPALES, ...VOTES_D_EPREUVE]))(
+      '%s : au premier vote ou dans une épreuve, enregistre le verdict sans le servir',
       async (_id, vote) => {
         const result = await repondreAuVote(vote);
 
@@ -525,7 +536,7 @@ describe('SubmitAnswerUseCase', () => {
       async (_id, vote) => {
         const result = await repondreAuVote(vote);
 
-        expect(result).toEqual(verdictEnregistre());
+        expect(result).toMatchObject(verdictEnregistre(vote));
       },
     );
   });

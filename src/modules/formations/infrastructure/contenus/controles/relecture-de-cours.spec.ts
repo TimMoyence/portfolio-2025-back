@@ -13,30 +13,27 @@ import {
   valeursDevoileesParLesExplications,
 } from '../../../../../../test/helpers/formations/cours/relecture-de-cours';
 import { ecranDuCours } from '../../../../../../test/helpers/formations/cours/lecture-de-cours';
+import { COURS_B1_02 } from '../b1/b1-02/b1-02.cours';
 import { COURS_B2_05 } from '../b2/b2-05/b2-05.cours';
-import { COURS_B3_01 } from '../b3/b3-01/b3-01.cours';
-import { PIEGES_B3_01 } from '../b3/b3-01/b3-01.donnees';
 import { CONTENUS } from '../index';
 import {
-  COURS_B3_01_SERVI as COURS,
-  VALEURS_B3_01_PAR_QUESTION as VALEURS,
-} from '../../../../../../test/helpers/formations/b3/b3-01/cours-servi';
+  buildCoursDeRelecture,
+  PIEGES_DE_RELECTURE as PIEGES,
+  VALEURS_DE_RELECTURE as VALEURS,
+} from '../../../../../../test/factories/formations/cours-temoins/cours-de-relecture.factory';
+
+const COURS = buildCoursDeRelecture();
 
 const allonger = (reference: string, ajout: string) =>
   buildCoursAvecExplicationAllongee(COURS, reference, ajout);
 
-describe('Gardes de relecture, éprouvées par mutation du B3-01', () => {
-  it('ne signalent rien sur le cours publié', () => {
+describe('Gardes de relecture, éprouvées par mutation d’un cours témoin', () => {
+  it('ne signalent rien sur le cours témoin', () => {
     expect(valeursDevoileesParLesExplications(COURS, VALEURS)).toEqual([]);
     expect(
-      piegesDesQuestionsSuivantesDevoilesParLesExplications(
-        COURS,
-        PIEGES_B3_01,
-      ),
+      piegesDesQuestionsSuivantesDevoilesParLesExplications(COURS, PIEGES),
     ).toEqual([]);
-    expect(
-      piegesPartagesDevoilesParLesExplications(COURS, PIEGES_B3_01),
-    ).toEqual([]);
+    expect(piegesPartagesDevoilesParLesExplications(COURS, PIEGES)).toEqual([]);
     expect(valeursDevoileesAvantLeurEcran(COURS)).toEqual([]);
   });
 
@@ -110,7 +107,7 @@ describe('Gardes de relecture, éprouvées par mutation du B3-01', () => {
       expect(
         piegesDesQuestionsSuivantesDevoilesParLesExplications(
           allonger(reference, ajout),
-          PIEGES_B3_01,
+          PIEGES,
         ).join(' | '),
       ).toContain(alerte);
     },
@@ -120,7 +117,7 @@ describe('Gardes de relecture, éprouvées par mutation du B3-01', () => {
     'piegesDesQuestionsSuivantesDevoilesParLesExplications · lit un piège négatif, écrit avec le signe moins typographique ou sans signe : « %s »',
     (ajout) => {
       const pieges = {
-        ...PIEGES_B3_01,
+        ...PIEGES,
         'b3-01-a3-ca-2026': { 'periode-mal-delimitee': -23.4 },
       };
 
@@ -150,14 +147,14 @@ describe('Gardes de relecture, éprouvées par mutation du B3-01', () => {
 
   it('piegesPartagesDevoilesParLesExplications · voit la valeur-piège d’une confusion qu’une question suivante partage, même négative', () => {
     const negatifs = {
-      ...PIEGES_B3_01,
+      ...PIEGES,
       'b3-01-a2-ca-rennes-info': { 'periode-mal-delimitee': -27_862 },
     };
 
     expect(
       piegesPartagesDevoilesParLesExplications(
         allonger('b3-01-a2-ca-rennes-info', 'Sans borne de date : 27 862 €.'),
-        PIEGES_B3_01,
+        PIEGES,
       ),
     ).toEqual([
       '27 862 (periode-mal-delimitee) dans B3-01-A2-04-ATELIER-RECHERCHE (b3-01-a2-ca-rennes-info)',
@@ -179,7 +176,7 @@ describe('Gardes de relecture, éprouvées par mutation du B3-01', () => {
           'b3-01-a2-delai-strasbourg',
           'En jours calendaires, la médiane donnerait 11 jours.',
         ),
-        PIEGES_B3_01,
+        PIEGES,
       ),
     ).toEqual([
       '11 (jours-calendaires-pour-ouvres) dans B3-01-A2-07-ATELIER-DELAIS-MARGE (b3-01-a2-delai-strasbourg)',
@@ -190,7 +187,7 @@ describe('Gardes de relecture, éprouvées par mutation du B3-01', () => {
           'b3-01-a2-delai-strasbourg',
           'Sans le − 1, on lirait 9 jours.',
         ),
-        PIEGES_B3_01,
+        PIEGES,
       ),
     ).toEqual([]);
   });
@@ -271,12 +268,12 @@ describe('Gardes de relecture sur tous les cours servis', () => {
 
 describe('formulesAltereesALaPublication', () => {
   const avecTexte = (texte: string): ContenuDeCours => ({
-    ...COURS_B3_01,
-    titre: `${COURS_B3_01.titre} ${texte}`,
+    ...COURS_B1_02,
+    titre: `${COURS_B1_02.titre} ${texte}`,
   });
 
   it('ne signale rien sur le cours publié', () => {
-    expect(formulesAltereesALaPublication(COURS_B3_01)).toEqual([]);
+    expect(formulesAltereesALaPublication(COURS_B1_02)).toEqual([]);
   });
 
   it.each([

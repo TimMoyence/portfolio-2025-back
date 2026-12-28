@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "979e136ae413d8a37e14a119d4925012e14658173ca4ea0d424007abf233aa8e",
+  "empreinte": "afb6c058f184ced237fb49c58838827544d92548180ba3ba347561d70d05a569",
   "sujet": {
     "id": "b1-02-evolutions-coefficients-indices",
     "titre": "Évolutions : taux, coefficients, indices",
@@ -50,6 +50,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -80,6 +84,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -125,6 +133,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -186,6 +198,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -226,6 +242,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -254,6 +274,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -310,6 +334,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -338,6 +366,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -393,6 +425,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -428,7 +464,7 @@
                 "id": "piege",
                 "intitule": "Retrouver le HT",
                 "raisonnement": "90 ÷ 1,20 = 75 € HT. Enlever 20 % donnerait 90 × 0,80 = 72 € : faux, la TVA se calcule sur le HT.",
-                "invite": "Comment retrouver le HT depuis 90 € TTC ? Pourquoi pas − 20 % ?"
+                "invite": "Comment retrouver le HT depuis ce prix TTC ? Pourquoi pas − 20 % ?"
               },
               {
                 "id": "remise",
@@ -446,6 +482,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -548,7 +588,11 @@
             }
           ]
         },
-        "renvoi": "B1-02-A1-04-DOSSIER"
+        "renvoi": "B1-02-A1-04-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A1-10-TABLEUR-CA",
@@ -664,6 +708,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -684,6 +732,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -717,6 +769,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -731,10 +787,21 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-02-A2-02-ILLUSTRATION-LOYER",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b1-02/v1/loyer-successives.webp",
-                "imageAlt": "Infographie « + 10 %, + 20 % : pas + 30 % ». Un escalier de 100 à 110, puis à 132 : × 1,10, puis × 1,20. Encadré : C = 1,10 × 1,20 = 1,32, soit + 32 %. Le + 30 % est barré. Moyen mnémotechnique : coefficients, jamais taux."
+                "title": "+ 10 %, puis + 20 % : pas + 30 %",
+                "labels": ["Loyer de départ", "Après + 10 %", "Après + 20 %"],
+                "series": [
+                  {
+                    "label": "Loyer",
+                    "values": [100, 110, 132]
+                  }
+                ],
+                "unit": "€",
+                "formula": "C = 1,10 × 1,20",
+                "reading": "C = 1,32, soit + 32 % : la seconde hausse porte sur 110 €, pas sur 100 €.",
+                "kind": "bars",
+                "description": "Trois barres : 100 € au départ, 110 € après une hausse de 10 %, 132 € après une hausse de 20 %."
               }
             },
             "metadonnees": {
@@ -745,6 +812,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -800,6 +871,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -828,6 +903,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -883,6 +962,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -936,6 +1019,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1094,6 +1181,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1188,6 +1279,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1208,6 +1303,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1249,6 +1348,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1277,6 +1380,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1332,6 +1439,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1360,6 +1471,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1415,6 +1530,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1456,7 +1575,7 @@
                 "id": "piege",
                 "intitule": "Diviser par 3 ?",
                 "raisonnement": "72,8 ÷ 3 ≈ 24,3 % : faux, car 1,243³ ≈ 1,92, pas 1,728.",
-                "invite": "Pourquoi ne pas diviser 72,8 % par 3 ?"
+                "invite": "Pourquoi ne pas diviser la hausse totale par 3 ?"
               }
             ],
             "metadonnees": {
@@ -1468,6 +1587,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1581,6 +1704,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1601,6 +1728,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1630,6 +1761,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -1647,7 +1782,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : évolutions, coefficients, indices",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Taux d’évolution",
@@ -1715,6 +1849,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]
@@ -1768,6 +1906,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du B1-01 : un taux se rapporte à la valeur de départ.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.",
         "diffusion": "seance",
@@ -1841,6 +1983,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.\n• Dire que la trace écrite est imprimée dans le livret : on lit, on ne recopie pas.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -1892,6 +2038,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "",
         "diffusion": "seance",
@@ -2029,6 +2179,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire ce qui est HT et ce qui est TTC, ligne par ligne.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2076,6 +2230,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : une grille fausse s’affiche dans les quatre boutiques.\n• Question 2 : ajouter 20 % à 144 € ne redonne pas 180 € : Théo a retiré 20 % du mauvais prix.\n• Question 3 : ne pas donner le bon prix, c’est l’exercice 1.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2110,6 +2268,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « De 10 € à 12 €, on ajoute 2 € ou on multiplie par 1,2 ? » Seul le coefficient resservira.",
         "diffusion": "catalogue",
@@ -2174,6 +2336,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : toujours le départ en bas.\n• Lien à la mission : « De 100 € à 112 € : quel coefficient ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2208,6 +2374,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « 36 € moins 20 %, on retrouve 30 € ? » Non : 28,80 €, le retour divise.",
         "diffusion": "catalogue",
@@ -2271,6 +2441,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : aller, ×, retour, ÷.\n• Lien à la mission : la console de Théo, à 180 € TTC.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2312,7 +2486,7 @@
                 "id": "piege",
                 "intitule": "Retrouver le HT",
                 "raisonnement": "90 ÷ 1,20 = 75 € HT. Enlever 20 % donnerait 90 × 0,80 = 72 € : faux, la TVA se calcule sur le HT.",
-                "invite": "Comment retrouver le HT depuis 90 € TTC ? Pourquoi pas − 20 % ?"
+                "invite": "Comment retrouver le HT depuis ce prix TTC ? Pourquoi pas − 20 % ?"
               },
               {
                 "id": "remise",
@@ -2330,6 +2504,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• S’arrêter sur le retour au HT (étape 4) : on divise, on ne retire pas 20 %.\n• Transition : « À vous, sur la nouvelle grille : exercice 1. »",
         "diffusion": "seance",
@@ -2440,6 +2618,10 @@
           ]
         },
         "renvoi": "B1-02-A1-04-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire « départ » et « arrivée » devant chaque prix.\n• Pièges : écart en euros ; base d’arrivée ; − 20 % sur le TTC.\n• Papier : exercice 1 du livret.\n• Transition : « Faisons calculer tous les taux par le tableur : exercice 2. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -2676,6 +2858,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la formule de D2, puis ce qu’elle devient en D3 une fois recopiée.\n• Erreurs à chercher : base d’arrivée ; écart sans division ; total tapé au clavier ; ARRONDI oublié.\n• Papier : formules écrites sur la copie, puis les taux à la calculatrice.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -2808,6 +2994,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la page A1-06 après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -2848,6 +3038,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Ne rien trancher : la trace écrite suivante répond.\n• Relance : « Les 10 % de la baisse se calculent sur quel prix ? »\n• Papier : cadre de réponse du livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2875,10 +3069,21 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-02-A2-02-ILLUSTRATION-LOYER",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b1-02/v1/loyer-successives.webp",
-                "imageAlt": "Infographie « + 10 %, + 20 % : pas + 30 % ». Un escalier de 100 à 110, puis à 132 : × 1,10, puis × 1,20. Encadré : C = 1,10 × 1,20 = 1,32, soit + 32 %. Le + 30 % est barré. Moyen mnémotechnique : coefficients, jamais taux."
+                "title": "+ 10 %, puis + 20 % : pas + 30 %",
+                "labels": ["Loyer de départ", "Après + 10 %", "Après + 20 %"],
+                "series": [
+                  {
+                    "label": "Loyer",
+                    "values": [100, 110, 132]
+                  }
+                ],
+                "unit": "€",
+                "formula": "C = 1,10 × 1,20",
+                "reading": "C = 1,32, soit + 32 % : la seconde hausse porte sur 110 €, pas sur 100 €.",
+                "kind": "bars",
+                "description": "Trois barres : 100 € au départ, 110 € après une hausse de 10 %, 132 € après une hausse de 20 %."
               }
             },
             "metadonnees": {
@@ -2889,6 +3094,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « + 10 % puis + 20 %, pourquoi pas + 30 % ? » La seconde hausse porte sur un prix déjà monté.",
         "diffusion": "catalogue",
@@ -2952,6 +3161,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : coefficients, jamais taux.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2986,6 +3199,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « − 50 %, puis + 50 % : on revient au départ ? » Non : il faut + 100 %.",
         "diffusion": "catalogue",
@@ -3049,6 +3266,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : le retour n’a pas le même taux.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3108,6 +3329,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• S’arrêter sur l’addition des taux (étape 3) et sur le retour (étape 5).\n• Transition : « À vous : exercice 3. »",
         "diffusion": "seance",
@@ -3273,6 +3498,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Réflexion : dire sur quel prix porte chaque évolution.\n• Pièges : soldes calculés sur le prix de départ ; montant de la baisse saisi au lieu du nouveau prix.\n• Papier : tableau du livret, rempli à la main.\n• Projeter le tableau juste ; comparer à l’addition des taux, − 5 %.\n• Transition : « Le coefficient global se lit : exercice 4. »",
         "diffusion": "seance",
@@ -3528,6 +3757,10 @@
             }
           ]
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire chaque évolution en coefficient avant de calculer.\n• Pièges : taux additionnés ; coefficient lu comme un taux ; même taux au retour.\n• Papier : exercice 4 du livret.\n• Transition : « Faisons le point : enchaîner et revenir. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3660,6 +3893,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’exemple du loyer de la trace écrite A2-02.",
         "diffusion": "seance",
         "seuil": null,
@@ -3707,6 +3944,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "",
         "diffusion": "seance",
@@ -3803,6 +4044,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « 150, c’est un prix ? un taux ? » Ni l’un ni l’autre.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3865,6 +4110,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : ni un prix, ni un taux.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3899,6 +4148,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Question : « + 69 % en 2 ans, ça fait + 34,5 % par an ? » Non : + 30 % par an.",
         "diffusion": "catalogue",
@@ -3962,6 +4215,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « De 2021 à 2024, combien d’évolutions ? » Trois, pas quatre.\n• Faire répéter le moyen mnémotechnique : n compte les évolutions.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4009,7 +4266,7 @@
                 "id": "piege",
                 "intitule": "Diviser par 3 ?",
                 "raisonnement": "72,8 ÷ 3 ≈ 24,3 % : faux, car 1,243³ ≈ 1,92, pas 1,728.",
-                "invite": "Pourquoi ne pas diviser 72,8 % par 3 ?"
+                "invite": "Pourquoi ne pas diviser la hausse totale par 3 ?"
               }
             ],
             "metadonnees": {
@@ -4021,6 +4278,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• S’arrêter sur n = 3 (étape 4) et sur la division par 3 (étape 5).\n• Transition : « À vous, sur un vrai sujet de BTS : exercice 5. »",
         "diffusion": "seance",
@@ -4141,6 +4402,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Réflexion : le tableau est en ligne, comme au sujet : la recopie va vers la droite.\n• Erreurs à chercher : base non figée ; ARRONDI oublié ; taux global divisé par 3.\n• Papier : formules écrites sur la copie avec la grille des cellules.",
         "diffusion": "seance",
@@ -4267,6 +4532,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -4302,6 +4571,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Correction de « + 15 % » : 30 ÷ 200 = 0,15.\n• Correction de « 0,88 » : 1 − 0,12.\n• Correction de « 80 € » : 100 ÷ 1,25.\n• Correction de « 120 € TTC » : 100 × 1,20.\n• Correction de « 200 € HT » : 240 ÷ 1,20.\n• Correction de « 30 € » : 40 × 0,75.\n• Correction de « + 56 % » : 1,20 × 1,30 = 1,56.\n• Correction de « − 25 % » : 1,5 × 0,5 = 0,75.\n• Correction de « + 25 % » : 1 ÷ 0,8 = 1,25.\n• Correction de « + 25 % depuis 2020 » : 125 − 100 = 25.\n• Correction de « + 20 % par an » : 1,44^(1/2) = 1,2.",
         "diffusion": "seance",
@@ -4628,7 +4901,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : évolutions, coefficients, indices",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Taux d’évolution",
@@ -4697,6 +4969,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4729,7 +5005,11 @@
         "titre": "Diagnostic : un taux, sans calculatrice",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A1-02-ACCROCHE",
@@ -4759,6 +5039,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4767,7 +5051,11 @@
         "titre": "Vote : par quel nombre multiplier ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A1-04-DOSSIER",
@@ -4828,6 +5116,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4836,7 +5128,11 @@
         "titre": "Votre mission : vérifier la grille de prix",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A1-06-ILLUSTRATION-CINEMA",
@@ -4864,6 +5160,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4920,6 +5220,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4948,6 +5252,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5003,6 +5311,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5011,7 +5323,11 @@
         "titre": "Exemple guidé : un jeu de société, de l’achat à la caisse",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A1-09-ATELIER-PRIX",
@@ -5019,7 +5335,11 @@
         "titre": "Exercice 1 — La nouvelle grille",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A1-10-TABLEUR-CA",
@@ -5027,7 +5347,11 @@
         "titre": "Exercice 2 — L’évolution du chiffre d’affaires au tableur",
         "duree": 9,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A1-11-JALON",
@@ -5035,7 +5359,11 @@
         "titre": "Jalon 1 : du taux au coefficient",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A2-01-REFLEXION-SOLDES",
@@ -5043,7 +5371,11 @@
         "titre": "Réfléchir : + 10 %, puis − 10 %",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A2-02-ILLUSTRATION-LOYER",
@@ -5057,10 +5389,21 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-02-A2-02-ILLUSTRATION-LOYER",
-              "renderer": "illustration",
+              "renderer": "chart",
               "props": {
-                "image": "/assets/cours/b1-02/v1/loyer-successives.webp",
-                "imageAlt": "Infographie « + 10 %, + 20 % : pas + 30 % ». Un escalier de 100 à 110, puis à 132 : × 1,10, puis × 1,20. Encadré : C = 1,10 × 1,20 = 1,32, soit + 32 %. Le + 30 % est barré. Moyen mnémotechnique : coefficients, jamais taux."
+                "title": "+ 10 %, puis + 20 % : pas + 30 %",
+                "labels": ["Loyer de départ", "Après + 10 %", "Après + 20 %"],
+                "series": [
+                  {
+                    "label": "Loyer",
+                    "values": [100, 110, 132]
+                  }
+                ],
+                "unit": "€",
+                "formula": "C = 1,10 × 1,20",
+                "reading": "C = 1,32, soit + 32 % : la seconde hausse porte sur 110 €, pas sur 100 €.",
+                "kind": "bars",
+                "description": "Trois barres : 100 € au départ, 110 € après une hausse de 10 %, 132 € après une hausse de 20 %."
               }
             },
             "metadonnees": {
@@ -5071,6 +5414,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5126,6 +5473,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5154,6 +5505,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5209,6 +5564,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5217,7 +5576,11 @@
         "titre": "Exemple guidé : hausse, puis promotion",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A2-05-TABLEAU-PRIX",
@@ -5225,7 +5588,11 @@
         "titre": "Exercice 3 — Une hausse, puis des soldes",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A2-06-ATELIER-RETOUR",
@@ -5233,7 +5600,11 @@
         "titre": "Exercice 4 — Deux hausses, un retour",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A2-07-JALON",
@@ -5241,7 +5612,11 @@
         "titre": "Jalon 2 : enchaîner et revenir",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A3-01-VOTE-INDICES",
@@ -5249,7 +5624,11 @@
         "titre": "Vote : que dit un indice ?",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A3-02-ILLUSTRATION-TICKET",
@@ -5277,6 +5656,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5332,6 +5715,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5360,6 +5747,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5415,6 +5806,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5423,7 +5818,11 @@
         "titre": "Exemple guidé : les clients du réseau",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A3-05-TABLEUR-CNIL",
@@ -5431,7 +5830,11 @@
         "titre": "Exercice 5 — Les sanctions de la CNIL",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A3-06-JALON",
@@ -5439,7 +5842,11 @@
         "titre": "Jalon 3 : indice et taux moyen",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A4-01-RAPPEL",
@@ -5447,7 +5854,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B1-02-A4-02-FICHE-MEMO",
@@ -5464,7 +5875,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : évolutions, coefficients, indices",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Taux d’évolution",
@@ -5532,6 +5942,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]

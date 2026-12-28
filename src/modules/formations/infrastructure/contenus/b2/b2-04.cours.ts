@@ -11,10 +11,10 @@ import type { AuMoinsUnModifiable } from '../../../../../common/domain/objets/au
 import type { ConceptId } from '../../../domain/cours/banque/concepts';
 import type { ContenuDeCours } from '../../../domain/cours/stockage/CoursStocke';
 import * as moteur from '../briques';
+import { GRAVURE_DE_FIBONACCI as GRAVURE_DE_L_ACCROCHE } from '../gravures';
 import {
   anneesEtRangs,
   avecVirgule,
-  colonneDeValeurs,
   colonneRecopiee,
   gesteDeRecopie,
   rangIdentique,
@@ -58,15 +58,6 @@ const DERNIER_RANG_DE_LA_BOUTIQUE = 7;
 
 const NON_FIGEE = 'reference-relative-non-figee';
 const TAUX_POUR_RAISON = 'coefficient-confondu-avec-taux';
-
-const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
-  id: 'M6',
-  chemin: '/assets/cours/gravures/v1/fibonacci-liber-abbaci.jpg',
-  pageSource:
-    'https://commons.wikimedia.org/wiki/File:Liber_abbaci_magliab_f124r.jpg',
-  auteur: 'Leonardo Fibonacci, Liber abbaci',
-  date: 'XIIIᵉ siècle',
-});
 
 const DOSSIER_DES_ILLUSTRATIONS = '/assets/cours/b2-04/v1';
 
@@ -140,11 +131,13 @@ const ATTENDUS_DE_L_HYPOTHESE_A = colonneRecopiee(
 
 const FORMULE_DE_L_HYPOTHESE_B = '=D2*(1+$G$2)';
 const FORMULE_DE_L_ECART = '=D3-C3';
+const FORMULE_DE_L_HYPOTHESE_A_EN_G1 = '=C2+$G$1';
 
 const CELLULES_DE_L_EXERCICE_4 = {
   A1: 'Année',
   B1: 'Rang n',
   C1: 'Hypothèse A (k€)',
+  C2: String(CA_DE_DEPART),
   D1: 'Hypothèse B (k€)',
   D2: String(CA_DE_DEPART),
   E1: 'Écart B − A (k€)',
@@ -154,7 +147,6 @@ const CELLULES_DE_L_EXERCICE_4 = {
   F2: 'Taux annuel t',
   G2: avecVirgule(TAUX_B, 2),
   ...anneesEtRangs(ANNEE_DE_DEPART, DERNIER_RANG_DU_PLAN),
-  ...colonneDeValeurs('C', termes(hypotheseA, 0, DERNIER_RANG_DU_PLAN)),
 };
 
 const PLAN_DES_DEUX_HYPOTHESES = {
@@ -165,13 +157,23 @@ const PLAN_DES_DEUX_HYPOTHESES = {
   cellules: CELLULES_DE_L_EXERCICE_4,
   verrouillees: Object.keys(CELLULES_DE_L_EXERCICE_4),
   consignes: [
+    `En C3, refaites la formule de l’hypothèse A, comme à l’exercice 2 : la raison est maintenant en G1. Recopiez-la jusqu’en C7 : ${gesteDeRecopie(['C3'], 7)}.`,
     `En D3, écrivez la formule qui calcule l’hypothèse B de 2026 à partir de D2 et du taux (G2). Recopiez-la jusqu’en D7 : ${gesteDeRecopie(['D3'], 7)}.`,
     `En E3, écrivez l’écart entre l’hypothèse B et l’hypothèse A de la même année. Recopiez jusqu’en E7 : ${gesteDeRecopie(['E3'], 7)}.`,
-    'Le taux ne s’écrit pas dans la formule : utilisez la cellule G2.',
+    'Ni la raison ni le taux ne s’écrivent dans les formules : utilisez les cellules G1 et G2.',
   ],
 };
 
 const ATTENDUS_DES_DEUX_HYPOTHESES: AuMoinsUnModifiable<AttenduDeFeuille> = [
+  ...colonneRecopiee(
+    {
+      colonne: 'C',
+      premiereLigne: 3,
+      formule: FORMULE_DE_L_HYPOTHESE_A_EN_G1,
+      piegesDeLaRecopie: [[hypotheseA(1), NON_FIGEE]],
+    },
+    termes(hypotheseA, 1, DERNIER_RANG_DU_PLAN),
+  ),
   ...colonneRecopiee(
     {
       colonne: 'D',
@@ -290,7 +292,7 @@ const PARCOURS_DU_COFFRE = 'b2-04-a4-coffre-boutique';
 const ACTE_1: moteur.Acte = [
   {
     screenId: 'B2-04-A1-01-RAPPEL-COEFFICIENT',
-    titre: 'Rappel du B2-01 : augmenter de 6 %',
+    titre: 'Rappel : augmenter de 6 %',
     diffusion: 'seance',
     brique: 'fp-recall',
     dureeMinutes: 3,
@@ -346,7 +348,7 @@ const ACTE_1: moteur.Acte = [
   moteur.voteQuiOuvre(
     {
       screenId: 'B2-04-A1-03-VOTE-ACQUIS',
-      titre: 'Vote : deux rappels, B2-02 et B2-03',
+      titre: 'Vote : deux rappels, séries statistiques et logique',
       dureeMinutes: 4,
       concepts: ['ajustement-affine', 'negation'],
       notes: moteur.puces(
@@ -358,7 +360,7 @@ const ACTE_1: moteur.Acte = [
         'b2-04-a1-rappel-pente',
         'ajustement-affine',
         false,
-        'Rappel du B2-02. La droite d’ajustement du chiffre d’affaires d’Atelier Rivage s’écrit y = 43,9x + 564,4, où x est le rang de l’année et y le chiffre d’affaires en k€. Que mesure le nombre 43,9 ?',
+        'Rappel du cours « Séries statistiques ». La droite d’ajustement du chiffre d’affaires d’Atelier Rivage s’écrit y = 43,9x + 564,4, où x est le rang de l’année et y le chiffre d’affaires en k€. Que mesure le nombre 43,9 ?',
         'La hausse moyenne du chiffre d’affaires par an, en k€',
         [
           [
@@ -371,7 +373,7 @@ const ACTE_1: moteur.Acte = [
         'b2-04-a1-rappel-negation',
         'negation',
         false,
-        'Rappel du B2-03. Quel est le contraire de « le chiffre d’affaires est inférieur à 1 200 k€ » ?',
+        'Rappel du cours « Logique : écrire et contrôler une règle ». Quel est le contraire de « le chiffre d’affaires est inférieur à 1 200 k€ » ?',
         'Le chiffre d’affaires est supérieur ou égal à 1 200 k€',
         [
           [
@@ -401,7 +403,7 @@ const ACTE_1: moteur.Acte = [
       subtitle: 'Trois acquis réinvestis aujourd’hui.',
       columns: [
         {
-          label: 'B2-01 · Information chiffrée',
+          label: 'Information chiffrée',
           tone: 'info',
           items: [
             'Augmenter de t % : multiplier par 1 + t ÷ 100.',
@@ -410,7 +412,7 @@ const ACTE_1: moteur.Acte = [
           ],
         },
         {
-          label: 'B2-02 · Statistiques',
+          label: 'Séries statistiques',
           tone: 'success',
           items: [
             'Droite d’ajustement : y = ax + b.',
@@ -419,7 +421,7 @@ const ACTE_1: moteur.Acte = [
           ],
         },
         {
-          label: 'B2-03 · Logique',
+          label: 'Logique',
           tone: 'warning',
           items: [
             'Une condition : non, et, ou, et une borne bien placée.',
@@ -456,7 +458,7 @@ const ACTE_1: moteur.Acte = [
         { key: 'taux', label: 'Hausse sur un an (%)' },
       ],
       rows: LIGNES_DE_L_HISTORIQUE,
-      note: `Taux moyen annuel de 2020 à 2025 : (826 ÷ 610)^(1/5) − 1, soit 6,25 % par an (méthode du B2-01). ${moteur.DONNEES_FICTIVES_DU_B2}`,
+      note: `Taux moyen annuel de 2020 à 2025 : (826 ÷ 610)^(1/5) − 1, soit 6,25 % par an (méthode du cours « Lire, contrôler et décider avec l’information chiffrée »). ${moteur.DONNEES_FICTIVES_DU_B2}`,
     },
   ),
   {
@@ -869,7 +871,7 @@ const ACTE_2: moteur.Acte = [
     {
       correction: {
         expected:
-          'Il a tort : chaque hausse de 6 % s’applique au chiffre d’affaires de l’année précédente, qui a déjà grossi. On multiplie cinq fois par 1,06 ; les taux successifs ne s’ajoutent pas (B2-01). Le résultat dépasse donc 1 073,8 k€.',
+          'Il a tort : chaque hausse de 6 % s’applique au chiffre d’affaires de l’année précédente, qui a déjà grossi. On multiplie cinq fois par 1,06 ; les taux successifs ne s’ajoutent pas. Le résultat dépasse donc 1 073,8 k€.',
         nextAction:
           'Gardez votre réponse : la trace écrite donne le modèle de cette évolution.',
       },
@@ -1063,7 +1065,7 @@ const ACTE_2: moteur.Acte = [
           moteur.numerique(
             'b2-04-a2-ecart',
             'suite-geometrique',
-            'En 2030, A prévoit 1 046 k€. De combien B la dépasse-t-elle, au centième ?',
+            'En 2030, de combien B dépasse-t-elle A (826 k€ en 2025, puis + 44 k€ par an), au centième ?',
             'k€',
             59.37,
             moteur.DEUX_DECIMALES,
@@ -1108,8 +1110,8 @@ const ACTE_2: moteur.Acte = [
       concepts: ['tableur', 'suite-geometrique'],
       notes: moteur.puces(
         'Réflexion : écrire sur papier la formule de D3, puis ce qu’elle devient en D4 une fois recopiée.',
-        'Erreurs à chercher : =D2*$G$2 (le taux seul) ; G2 sans $ ; le taux écrit en dur.',
-        'Papier : les deux formules écrites sur la copie, puis les valeurs de 2026 et 2030 à la calculatrice.',
+        'Erreurs à chercher : =D2*$G$2 (le taux seul) ; G2 sans $ ; G1 sans $ : la colonne C reste bloquée à 870,06 à partir de C4 ; le taux écrit en dur.',
+        'Papier : les trois formules écrites sur la copie, puis les valeurs de 2026 et 2030 à la calculatrice.',
       ),
       proprietes: {
         modalite: 'solo',
@@ -1131,6 +1133,10 @@ const ACTE_2: moteur.Acte = [
       ],
     },
     [
+      [
+        'C3 à C7',
+        `${FORMULE_DE_L_HYPOTHESE_A_EN_G1}, recopiée : la formule de l’exercice 2, avec la raison en G1. La colonne va de 870 à 1 046 k€.`,
+      ],
       [
         'D3',
         `${FORMULE_DE_L_HYPOTHESE_B} : le terme du dessus, multiplié par le coefficient 1 + t, taux figé par les $.`,
@@ -1242,21 +1248,54 @@ const ACTE_3: moteur.Acte = [
       ),
     ],
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-04-A3-03-ILLUSTRATION-TIRELIRE',
       titre: 'Illustration : la tirelire',
       concepts: ['algorithme-de-seuil'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'table',
     {
-      fichier: 'tirelire-boucle.webp',
-      imageAlt:
-        'Infographie « La tirelire ». 150 € dans une tirelire, 20 € ajoutés par mois : dans combien de mois contiendra-t-elle au moins 200 € ? Algorithme : n ← 0 ; u ← 150 ; Tant que u < 200 : n ← n + 1 ; u ← u + 20 ; Afficher n. Passages : n = 1, u = 170 ; n = 2, u = 190 ; n = 3, u = 210. La condition 210 < 200 est fausse : la boucle s’arrête, l’algorithme affiche 3. La tirelire atteint au moins 200 € au bout de trois mois.',
+      title: 'La tirelire, passage par passage',
+      subtitle:
+        '150 € au départ, 20 € de plus par mois. Tant que u < 200 : n ← n + 1 ; u ← u + 20.',
+      columns: [
+        { key: 'etape', label: 'Étape' },
+        { key: 'n', label: 'n' },
+        { key: 'u', label: 'u' },
+        { key: 'condition', label: 'u < 200 ?' },
+      ],
+      rows: [
+        { etape: 'Départ', n: '0', u: '150 €', condition: '150 < 200 : vrai' },
+        {
+          etape: 'Passage 1',
+          n: '1',
+          u: '170 €',
+          condition: '170 < 200 : vrai',
+        },
+        {
+          etape: 'Passage 2',
+          n: '2',
+          u: '190 €',
+          condition: '190 < 200 : vrai',
+        },
+        {
+          etape: 'Passage 3',
+          n: '3',
+          u: '210 €',
+          condition: '210 < 200 : faux',
+        },
+        {
+          etape: 'Après la boucle : Afficher n',
+          n: '3',
+          u: '210 €',
+          condition: 'la boucle est finie',
+        },
+      ],
+      note: 'L’affichage vient une seule fois, après la boucle : 3. La tirelire atteint 200 € au bout de trois mois.',
     },
-    [
-      'Dérouler la tirelire au tableau, une ligne par passage : c’est le geste de l’exercice 5.',
-    ],
+
+    'Dérouler la tirelire au tableau, une ligne par passage : c’est le geste de l’exercice 5.',
   ),
   moteur.ecranV2(
     {
@@ -1370,7 +1409,7 @@ const ACTE_3: moteur.Acte = [
         exemple: {
           id: 'b2-04-a3-exemple-seuil',
           enonce:
-            'Retour à la consommation d’électricité : 48 000 kWh en 2025, puis − 5 % par an, soit cₙ = 48 000 × 0,95ⁿ. Objectif du plan de sobriété : passer sous 40 000 kWh. En quelle année, et combien aura-t-on consommé de 2026 à 2028 ?',
+            'Retour à la consommation d’électricité : 48 000 kWh en 2025, puis − 5 % par an. On note cₙ la consommation de l’année 2025 + n. Objectif du plan de sobriété : passer sous 40 000 kWh. En quelle année, et combien aura-t-on consommé de 2026 à 2028 ?',
           etapes: [
             {
               id: 'condition',
@@ -1522,7 +1561,7 @@ const ACTE_3: moteur.Acte = [
         renvoi: 'B2-04-A3-01-GRAPHIQUE',
         intitule: 'Exercice 6 — Seuil et cumul des deux hypothèses',
         consigne:
-          'A : 870, 914, 958, 1 002, 1 046 k€ de 2026 à 2030. B : v₀ = 826, puis + 6 % par an.',
+          'A : u₀ = 826, puis + 44 k€ par an. B : v₀ = 826, puis + 6 % par an. Le rang 0 est l’année 2025, en k€.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -2041,7 +2080,6 @@ const ILLUSTRATIONS = [
   ['M1', 'loyer-croissant.webp', 'Pour débuter : le loyer'],
   ['M2', 'points-alignes.webp', 'Des points alignés'],
   ['M3', 'livret-interets-composes.webp', 'Le livret'],
-  ['M4', 'tirelire-boucle.webp', 'La tirelire'],
   ['M5', 'loyers-du-bail.webp', 'Les loyers d’un bail'],
 ] as const;
 

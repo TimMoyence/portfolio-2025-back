@@ -14,6 +14,9 @@ import { appliquerLesTraitementsGlobaux } from '../../../../src/common/interface
 import { PREFIXE_API_PAR_DEFAUT } from '../../../../src/config/prefixe-api';
 import { enregistrerLesReponsesServies } from '../../http/reponses-servies';
 import { lecteurDeTrames, type EvenementFlux } from './trames-sse';
+import { EntretienDesSeancesUseCase } from '../../../../src/modules/formations/application/seance/effacement/EntretienDesSeances.useCase';
+import { RemettreLaSyntheseUseCase } from '../../../../src/modules/formations/application/seance/effacement/RemettreLaSynthese.useCase';
+import type { IEntretienDesSeancesRepository } from '../../../../src/modules/formations/domain/seance/effacement/IEntretienDesSeances.repository';
 import { CloseSessionUseCase } from '../../../../src/modules/formations/application/seance/pilotage/CloseSession.useCase';
 import { ControlSessionUseCase } from '../../../../src/modules/formations/application/seance/pilotage/ControlSession.useCase';
 import { GetSessionResultsUseCase } from '../../../../src/modules/formations/application/seance/pilotage/GetSessionResults.useCase';
@@ -29,6 +32,9 @@ import { OpenSessionUseCase } from '../../../../src/modules/formations/applicati
 import { RecordIncidentsUseCase } from '../../../../src/modules/formations/application/seance/RecordIncidents.useCase';
 import { SaveFreeResponseUseCase } from '../../../../src/modules/formations/application/reponses/SaveFreeResponse.useCase';
 import { StreamSessionUseCase } from '../../../../src/modules/formations/application/seance/pilotage/StreamSession.useCase';
+import { BilanEtudiantUseCase } from '../../../../src/modules/formations/application/bilan/BilanEtudiant.useCase';
+import { SecondEssaiUseCase } from '../../../../src/modules/formations/application/reponses/second-essai/SecondEssai.useCase';
+import { ImprimerieDuBilanService } from '../../../../src/modules/formations/infrastructure/ImprimerieDuBilan.service';
 import { SubmitAnswerUseCase } from '../../../../src/modules/formations/application/reponses/SubmitAnswer.useCase';
 import { DeclarerJalonUseCase } from '../../../../src/modules/formations/application/defis/DeclarerJalon.useCase';
 import { DefisUseCase } from '../../../../src/modules/formations/application/defis/Defis.useCase';
@@ -69,7 +75,9 @@ import {
   ANSWERS_REPOSITORY,
   CATALOGUE_COURS,
   CLASSEURS_DE_COURS,
+  ENTRETIEN_DES_SEANCES,
   FORMATION_MAILER,
+  IMPRIMERIE_DU_BILAN,
   FREE_RESPONSES_REPOSITORY,
   INCIDENTS_REPOSITORY,
   MASTERY_REPOSITORY,
@@ -143,6 +151,7 @@ const LIMITE_THROTTLE_PAR_DEFAUT = 30;
 
 export interface DepotsFormations {
   sessions: ISessionsRepository;
+  entretien: IEntretienDesSeancesRepository;
   participants: IParticipantsRepository;
   answers: IAnswersRepository;
   incidents: IIncidentsRepository;
@@ -172,9 +181,14 @@ export function fournisseursFormations(
     OpenSessionUseCase,
     ControlSessionUseCase,
     CloseSessionUseCase,
+    RemettreLaSyntheseUseCase,
+    EntretienDesSeancesUseCase,
+    { provide: ENTRETIEN_DES_SEANCES, useValue: depots.entretien },
     GetSessionResultsUseCase,
     JoinSessionUseCase,
     SubmitAnswerUseCase,
+    SecondEssaiUseCase,
+    BilanEtudiantUseCase,
     SubmitProductionUseCase,
     EvaluerFeuilleUseCase,
     EvaluerTableauUseCase,
@@ -214,6 +228,7 @@ export function fournisseursFormations(
     { provide: PULSES_REPOSITORY, useValue: depots.pulses },
     { provide: RAPPELS_SERVIS_REPOSITORY, useValue: depots.rappels },
     { provide: FORMATION_MAILER, useValue: depots.mailer },
+    { provide: IMPRIMERIE_DU_BILAN, useClass: ImprimerieDuBilanService },
     { provide: CATALOGUE_COURS, useValue: catalogue },
     { provide: SESSION_STATE_CACHE, useClass: SessionStateCacheService },
     { provide: CLASSEURS_DE_COURS, useClass: ClasseursSurDisque },

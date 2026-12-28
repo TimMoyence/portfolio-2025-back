@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { estObjet } from '../../../../common/domain/objets/est-objet';
 import { TYPES_DE_FICHIER } from '../../../../common/domain/types/types-de-fichier';
+import { ClasseurIndisponibleError } from '../../domain/errors/FormationErrors';
 import { CLASSEUR_RESERVE } from '../../domain/cours/stockage/ProprietesStockees';
 import type {
   ClasseurTelecharge,
@@ -22,10 +24,19 @@ export function classeurATelecharger(
   };
 }
 
+const estUnFichierAbsent = (erreur: unknown): boolean =>
+  estObjet(erreur) && erreur.code === 'ENOENT';
+
 @Injectable()
 export class ClasseursSurDisque implements IClasseursDeCours {
   async lire(classeur: string): Promise<ClasseurTelecharge> {
     const servi = classeurATelecharger(classeur);
-    return { ...servi, contenu: await readFile(join(__dirname, classeur)) };
+    try {
+      return { ...servi, contenu: await readFile(join(__dirname, classeur)) };
+    } catch (erreur) {
+      throw estUnFichierAbsent(erreur)
+        ? new ClasseurIndisponibleError(servi.nom)
+        : erreur;
+    }
   }
 }

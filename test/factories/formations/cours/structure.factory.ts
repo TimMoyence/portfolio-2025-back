@@ -1,6 +1,8 @@
 import type {
   Cours,
   Ecran,
+  NumeriqueStockee,
+  VoteStockee,
 } from '../../../../src/modules/formations/domain/contrats/cours';
 import type { AuMoinsUn } from '../../../../src/common/domain/objets/au-moins-un';
 import { somme } from '../../../../src/common/domain/nombres/statistiques';
@@ -73,6 +75,24 @@ export function buildCoursConforme(
 
 export function lireEcranStocke(ecran: EcranDeCoursBrut): Ecran {
   return lireCoursStocke(buildCoursDeBriques([ecran])).ecrans[0];
+}
+
+export function buildAtelierDUneQuestion(
+  screenId: string,
+  question: NumeriqueStockee | VoteStockee,
+): Ecran {
+  return lireEcranStocke(
+    buildEcranDeBrique('questionnaire', {
+      screenId,
+      titre: 'Atelier',
+      proprietes: {
+        regime: 'focus',
+        ordre: 'fixe',
+        intitule: 'Atelier',
+        questions: [question],
+      },
+    }),
+  );
 }
 
 export function fuitesDeConfidentialite(

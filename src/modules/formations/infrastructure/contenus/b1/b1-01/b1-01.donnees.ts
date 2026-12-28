@@ -89,6 +89,10 @@ const PORTEURS = CLIENTS.map((clients, rang) =>
   auMillionieme((clients * TAUX_DE_LA_CARTE[rang]) / 100),
 );
 export const TOTAL_DES_PORTEURS = somme(PORTEURS);
+const TAUX_DE_NOVEMBRE = 0.52;
+export const PORTEURS_DE_NOVEMBRE = auMillionieme(
+  TOTAL_DES_CLIENTS * TAUX_DE_NOVEMBRE,
+);
 
 interface Repartition {
   readonly id: string;

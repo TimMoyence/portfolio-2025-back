@@ -1,5 +1,6 @@
 import { Inject } from '@nestjs/common';
 import type {
+  AnswerRecord,
   CreateAnswerInput,
   IAnswersRepository,
 } from '../../domain/reponses/IAnswers.repository';
@@ -27,4 +28,22 @@ export abstract class EnregistrementDeReponse {
       reussi: reponse.correcte,
     });
   }
+
+  protected async reponseGardee(cible: {
+    readonly sessionId: string;
+    readonly participantId: string;
+    readonly questionId: string;
+  }): Promise<AnswerRecord | undefined> {
+    const reponses = await this.answers.listerDuParticipant(
+      cible.sessionId,
+      cible.participantId,
+    );
+    return reponses.find(({ questionId }) => questionId === cible.questionId);
+  }
 }
+
+export const PREMIER_ENVOI = {
+  secondEssai: null,
+  soumissions: 1,
+  confusionReprise: null,
+} as const;

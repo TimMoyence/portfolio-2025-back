@@ -2,6 +2,7 @@ import type { PilotageEcran } from '../../../../src/modules/formations/domain/co
 import type { SessionState } from '../../../../src/modules/formations/domain/seance/etat/SessionState';
 import {
   casDesVotes,
+  VOTES_D_EPREUVE,
   VOTES_JUMELES,
   VOTES_SIMPLES,
   type VoteDUnCoursServi,
@@ -64,7 +65,7 @@ export function decrireLeVerdictDesVotesServis(
   lire: LectureDuVerdict,
   { retenu, servi }: { readonly retenu: unknown; readonly servi: unknown },
 ): void {
-  it.each(casDesVotes(VOTES_JUMELES))(
+  it.each(casDesVotes([...VOTES_JUMELES, ...VOTES_D_EPREUVE]))(
     '%s : retient verdict et confusion jusqu à la révélation de son écran',
     async (_id, vote) => {
       expect(await verdictsLusAuxMoments(lire, vote)).toEqual(

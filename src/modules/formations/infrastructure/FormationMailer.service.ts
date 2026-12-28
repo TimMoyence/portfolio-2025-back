@@ -8,22 +8,16 @@ import {
 import type { EscapedHtml } from '../../../common/domain/texte/nettoyage/html-escape.util';
 import { conceptsFragilesLisibles } from '../domain/bilan/IFormationMailer.port';
 import type {
-  CopieEtudiant,
   IFormationMailer,
-  RapportParticipant,
-  RapportQuestion,
-  RapportSession,
+  SyntheseDeSeance,
 } from '../domain/bilan/IFormationMailer.port';
 import { rapportEnCsv } from '../domain/bilan/RapportCsv';
 import { pourcentageAffiche } from '../../../common/domain/nombres/ecriture-francaise';
 
-function verdictDe(reponse: RapportQuestion): string {
-  if (reponse.correcte) {
-    return "c'est juste";
-  }
-  return reponse.libelleConfusion === null
-    ? "c'est faux"
-    : `c'est faux — confusion « ${reponse.libelleConfusion} »`;
+function questionsBloquantes({ bilan }: SyntheseDeSeance): readonly string[] {
+  return bilan.lignes.flatMap(({ enonce, reussite, erreurs }) =>
+    erreurs === null ? [] : [`${enonce} : ${reussite}, ${erreurs}`],
+  );
 }
 
 @Injectable()
@@ -37,8 +31,11 @@ export class FormationMailerService
 
   async sendSyntheseFormateur(
     destinataire: string,
-    rapport: RapportSession,
-  ): Promise<void> {
+    rapport: SyntheseDeSeance,
+  ): Promise<boolean> {
+    if (!this.courrierConfigure || destinataire === '') {
+      return false;
+    }
     const csv = rapportEnCsv(rapport);
     await this.envoyer({
       to: destinataire,
@@ -47,40 +44,10 @@ export class FormationMailerService
       html: this.syntheseHtml(rapport),
       attachments: [pieceJointeCsv(csv.nom, csv.contenu)],
     });
+    return true;
   }
 
-  async sendCopieEtudiant(copie: CopieEtudiant): Promise<void> {
-    const { participant } = copie;
-    await this.envoyer({
-      to: participant.email,
-      subject: `Votre copie — ${copie.courseSlug}`,
-      text: this.copieTexte(participant),
-      html: safeHtml`
-        <div style="font-family:Arial,Helvetica,sans-serif; padding:24px;">
-          <h2>Bonjour ${escapeHtml(participant.prenom)},</h2>
-          <p>Voici le détail de vos réponses pour la session ${escapeHtml(copie.code)}.</p>
-          <p>
-            Questions répondues : <strong>${escapeHtml(pourcentageAffiche(participant.completion))}</strong>.
-          </p>
-          <ul>${this.copieReponsesHtml(participant.reponses)}</ul>
-        </div>
-      `,
-    });
-  }
-
-  private copieReponsesHtml(
-    reponses: readonly RapportQuestion[],
-  ): readonly EscapedHtml[] {
-    return reponses.map(
-      (reponse) => safeHtml`<li>
-          <strong>${escapeHtml(reponse.questionId)}</strong>
-          — ${escapeHtml(reponse.concept)} : vous avez répondu
-          « ${escapeHtml(reponse.reponse)} », ${escapeHtml(verdictDe(reponse))}.
-        </li>`,
-    );
-  }
-
-  private syntheseTexte(rapport: RapportSession): string {
+  private syntheseTexte(rapport: SyntheseDeSeance): string {
     const lignes = [
       `Synthèse de la session ${rapport.code} (${rapport.courseSlug})`,
       `${rapport.participants.length} étudiant(s) ont participé.`,
@@ -89,6 +56,14 @@ export class FormationMailerService
     if (rapport.conceptsFragiles.length > 0) {
       lignes.push(`Concepts fragiles : ${conceptsFragilesLisibles(rapport)}.`);
       lignes.push('');
+    }
+    const bloquantes = questionsBloquantes(rapport);
+    if (bloquantes.length > 0) {
+      lignes.push(
+        'Ce qui a bloqué, du plus au moins manqué :',
+        ...bloquantes.map((ligne) => `- ${ligne}`),
+        '',
+      );
     }
     for (const participant of rapport.participants) {
       lignes.push(
@@ -101,11 +76,21 @@ export class FormationMailerService
     return lignes.join('\n');
   }
 
-  private syntheseHtml(rapport: RapportSession): EscapedHtml {
+  private syntheseHtml(rapport: SyntheseDeSeance): EscapedHtml {
     const fragilesTexte =
       rapport.conceptsFragiles.length > 0
         ? escapeHtml(conceptsFragilesLisibles(rapport))
         : escapeHtml('aucun');
+    const questions = questionsBloquantes(rapport).map(
+      (ligne) => safeHtml`<li>${escapeHtml(ligne)}</li>`,
+    );
+    const bloquantes =
+      questions.length === 0
+        ? []
+        : [
+            safeHtml`<p>Ce qui a bloqué, du plus au moins manqué :</p>
+        <ul>${questions}</ul>`,
+          ];
     const lignesParticipants = rapport.participants.map(
       (participant) => safeHtml`<tr>
           <td style="padding:4px 8px;">${escapeHtml(participant.prenom)} ${escapeHtml(participant.nom)}</td>
@@ -117,25 +102,12 @@ export class FormationMailerService
         <h2>Session ${escapeHtml(rapport.code)} — ${escapeHtml(rapport.courseSlug)}</h2>
         <p>${rapport.participants.length} étudiant(s) ont participé.</p>
         <p>Concepts fragiles : ${fragilesTexte}</p>
+        ${bloquantes}
         <table style="border-collapse:collapse;">
           ${lignesParticipants}
         </table>
         <p>Le détail complet est joint en fichier CSV.</p>
       </div>
     `;
-  }
-
-  private copieTexte(participant: RapportParticipant): string {
-    return [
-      `Bonjour ${participant.prenom},`,
-      '',
-      'Voici le détail de vos réponses pour cette session.',
-      `Questions répondues : ${pourcentageAffiche(participant.completion)}.`,
-      '',
-      ...participant.reponses.map(
-        (reponse) =>
-          `${reponse.questionId} — ${reponse.concept} : vous avez répondu « ${reponse.reponse} », ${verdictDe(reponse)}.`,
-      ),
-    ].join('\n');
   }
 }

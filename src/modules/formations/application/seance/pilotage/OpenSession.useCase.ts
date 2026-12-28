@@ -8,6 +8,7 @@ import type {
   ISessionsRepository,
   SessionRecord,
 } from '../../../domain/seance/acces/ISessions.repository';
+import { clotureAutomatique } from '../../../domain/seance/effacement/delais';
 import { SessionCode } from '../../../domain/seance/acces/SessionCode';
 import { CATALOGUE_COURS, SESSIONS_REPOSITORY } from '../../../domain/token';
 import { coursPublieOuInconnu } from '../../cours/coursPublieOuInconnu';
@@ -59,6 +60,7 @@ export class OpenSessionUseCase {
           code: candidat,
           bareme,
           capacite: command.capacite,
+          aCloreLe: clotureAutomatique(new Date()),
         });
       } catch (error) {
         if (!(error instanceof SessionCodeAlreadyActiveError)) {

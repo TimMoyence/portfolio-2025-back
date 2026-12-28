@@ -16,7 +16,12 @@ import { libelleLisible } from '../cours/banque/confusions';
 import type { Cours, TypeQuestion } from '../contrats/cours';
 import type { DetailProduction, ValeurProduction } from '../contrats/resultats';
 import { activitesLibres } from '../cours/diffusion/EcranServi';
-import { tirer } from '../cours/tirage/Tirage';
+import {
+  enonceDe,
+  intitulesDe,
+  type Enonces,
+} from '../cours/diffusion/Enonces';
+import { tirerEnDetail } from '../cours/tirage/Tirage';
 import type { LibellesDesOptions } from '../cours/tirage/Tirage';
 import type { AnswerRecord } from '../reponses/IAnswers.repository';
 import type {
@@ -65,12 +70,14 @@ export function buildRapportSession(input: SessionReportInput): RapportSession {
   );
   const rangDeLibre = rangsDesActivitesLibres(input.cours);
   const tiragesEnEchec: string[] = [];
-  const libellesDe = (graine: number): LibellesDesOptions => {
+  const intitules = input.cours === null ? {} : intitulesDe(input.cours);
+  const textesDe = (graine: number): TextesDuTirage => {
     try {
-      return libellesDuTirage(input, graine);
+      const { libelles, enonces } = textesDuTirage(input, graine);
+      return { libelles, enonces: { ...intitules, ...enonces } };
     } catch (erreur) {
       tiragesEnEchec.push(nomDErreur(erreur));
-      return {};
+      return { libelles: {}, enonces: intitules };
     }
   };
 
@@ -85,10 +92,15 @@ export function buildRapportSession(input: SessionReportInput): RapportSession {
           participant.id,
           input.answers,
           rangs,
-          libellesDe(participant.seed),
+          textesDe(participant.seed),
           types,
         ),
-        reponsesLibres: reponsesLibresDe(participant.id, input, rangDeLibre),
+        reponsesLibres: reponsesLibresDe(
+          participant.id,
+          input,
+          rangDeLibre,
+          intitules,
+        ),
         incidents: incidentsDe(participant.id, input.incidents),
       };
     },
@@ -167,7 +179,7 @@ function reponsesDe(
   participantId: string,
   reponses: readonly AnswerRecord[],
   rangs: ReadonlyMap<string, number>,
-  libelles: LibellesDesOptions,
+  { libelles, enonces }: TextesDuTirage,
   types: ReadonlyMap<string, TypeQuestion>,
 ): readonly RapportQuestion[] {
   const rangDe = (reponse: AnswerRecord): number =>
@@ -177,12 +189,14 @@ function reponsesDe(
     .sort((premiere, seconde) => rangDe(premiere) - rangDe(seconde))
     .map((reponse) => ({
       questionId: reponse.questionId,
+      enonce: enonceDe(enonces, reponse.questionId),
       concept: reponse.concept,
       type: types.get(reponse.questionId) ?? 'vote',
       score: reponse.score,
       valeur: texteDeValeur(reponse.valeur),
       reponse: reponseLisible(reponse, libelles),
       correcte: reponse.correcte,
+      repris: reponse.secondEssai?.correcte === true,
       misconception: reponse.misconception,
       libelleConfusion: libelleLisible(reponse.misconception),
       dureeMs: reponse.dureeMs,
@@ -213,6 +227,7 @@ function reponsesLibresDe(
   participantId: string,
   input: SessionReportInput,
   rangDe: RangDeLibre,
+  intitules: Enonces,
 ): readonly RapportReponseLibre[] {
   const comparer = (
     premiere: FreeResponseRecord,
@@ -228,6 +243,7 @@ function reponsesLibresDe(
     .map((libre) => ({
       screenId: libre.screenId,
       activityId: libre.activityId,
+      enonce: enonceDe(intitules, libre.activityId),
       reponse: libre.response,
     }));
 }
@@ -274,18 +290,23 @@ function reponseLisible(
     : reponse.valeur;
 }
 
-function libellesDuTirage(
+interface TextesDuTirage {
+  readonly libelles: LibellesDesOptions;
+  readonly enonces: Enonces;
+}
+
+function textesDuTirage(
   input: SessionReportInput,
   graine: number,
-): LibellesDesOptions {
+): TextesDuTirage {
   if (input.cours === null) {
-    return {};
+    return { libelles: {}, enonces: {} };
   }
   const stockees = solutionsDuTirage(input.session.bareme, graine);
-  const tirage = tirer(input.cours, graine);
+  const { tirage, enonces } = tirerEnDetail(input.cours, graine);
   return solutionsIdentiques(tirage.solutions, stockees)
-    ? tirage.libellesOptions
-    : {};
+    ? { libelles: tirage.libellesOptions, enonces }
+    : { libelles: {}, enonces: {} };
 }
 
 function signalerTiragesEnEchec(

@@ -24,6 +24,7 @@ export function createMockPublicationDesCours(): jest.Mocked<IPublicationDesCour
   return {
     empreintePubliee: jest.fn().mockResolvedValue(null),
     publier: jest.fn().mockResolvedValue(VERSION_PUBLIEE_DE_TEST),
+    retirerSauf: jest.fn().mockResolvedValue([]),
   };
 }
 

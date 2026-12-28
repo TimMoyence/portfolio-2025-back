@@ -118,13 +118,6 @@ const ECRANS_POUR_COMPRENDRE = [
     'limonade-pots',
     ['champ calculé', 'taux de marge'],
   ],
-  [
-    'A2-02',
-    'FILE',
-    'MEDIANE-QUARTILES',
-    'file-rubans',
-    ['médiane', 'quartiles'],
-  ],
   ['A2-03', 'EQUIPES', 'ECART-TYPE', 'equipes-tailles', ['écart type']],
   ['A3-02', 'BOITE', 'BOITE', 'file-boite', ['boîte à moustaches']],
   ['A3-03', 'BILLES', 'CLASSES', 'billes-boites', ['classe', 'effectif']],

@@ -97,6 +97,18 @@ export const PRESENTATIONS_VISUELLES_VALIDES: Readonly<
     labels: ['2024', '2025'],
     series: [{ label: 'CA', values: [120, 138] }],
   },
+  effectifs: {
+    title: 'Dix alternants sur vingt-cinq',
+    groups: [
+      {
+        label: 'La classe',
+        size: 25,
+        marked: { label: 'En alternance', size: 10 },
+      },
+    ],
+    total: 25,
+    description: 'Vingt-cinq points, dont dix marqués.',
+  },
   boxplot: {
     title: 'Délais de paiement des clients',
     unit: 'jours',

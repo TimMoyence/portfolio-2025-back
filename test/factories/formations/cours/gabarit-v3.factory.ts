@@ -7,8 +7,15 @@ import {
   buildEcranDeBrique,
   buildProprietesStockees,
 } from './ecrans-stockes.factory';
-import { PRESENTATIONS_VISUELLES_VALIDES } from './presentation-visuelle.factory';
-import { buildNumeriqueStockee } from './questions-stockees.factory';
+import {
+  FIGURE_DE_COURBE_VALIDE,
+  PRESENTATIONS_VISUELLES_VALIDES,
+} from './presentation-visuelle.factory';
+import {
+  buildNumeriqueStockee,
+  buildOptionStockee,
+  buildVoteStocke,
+} from './questions-stockees.factory';
 import { buildEcransStockesConformes } from './structure.factory';
 
 const NOTE_DU_FORMATEUR = '• Relancer les binômes bloqués.';
@@ -128,4 +135,160 @@ export function buildCoursB3(
   ecrans: readonly EcranDeCoursBrut[] = buildEcransSansMiniSituation(),
 ): Cours {
   return lireCoursStocke(buildCoursDeBriques(ecrans, { gabarit: 'b3' }));
+}
+
+export interface NotionV4 {
+  readonly acte: number;
+  readonly mots: number;
+  readonly formule: string;
+  readonly schema: boolean;
+  readonly questionNotee: boolean;
+  readonly distracteurs: readonly string[];
+  readonly enonceDeLExemple: string;
+  readonly raisonnement: string;
+  readonly exercice: readonly [enonce: string, solution: number];
+  readonly casNeuf: readonly [enonce: string, solution: number];
+}
+
+const NOTION_V4: NotionV4 = {
+  acte: 2,
+  mots: 60,
+  formule: 'prix final = prix de départ × (1 + taux)',
+  schema: true,
+  questionNotee: false,
+  distracteurs: ['On ajoute dix', 'On divise par dix'],
+  enonceDeLExemple: 'Un prix de 200 € augmente de 10 %.',
+  raisonnement: '200 × 1,1 = 220 €.',
+  exercice: ['Un loyer de 640 € augmente de 5 %. Combien vaut-il ?', 672],
+  casNeuf: ['Un abonnement de 90 € baisse de 10 %. Combien vaut-il ?', 81],
+};
+
+export function buildNotionV4(
+  overrides: Partial<NotionV4> = {},
+): EcranDeCoursBrut[] {
+  const notion = { ...NOTION_V4, ...overrides };
+  const id = (rang: number, temps: string): string =>
+    `B2-08-A${notion.acte}-0${rang}-${temps}`;
+  const [question, cours, exemple] = [
+    id(1, 'QUESTION'),
+    id(2, 'COURS'),
+    id(3, 'EXEMPLE'),
+  ];
+  const calcul = (
+    screenId: string,
+    [enonce, solution]: NotionV4['exercice'],
+  ): EcranDeCoursBrut =>
+    buildEcranDeBrique('questionnaire', {
+      screenId,
+      proprietes: {
+        ...buildProprietesStockees('questionnaire'),
+        intitule: 'À vous',
+        consigne: 'Répondez sans arrondir.',
+        questions: [
+          buildNumeriqueStockee({
+            id: `${screenId.toLowerCase()}-q`,
+            enonce,
+            solution,
+          }),
+        ],
+      },
+    });
+  return [
+    buildEcranDeBrique('questionnaire', {
+      screenId: question,
+      proprietes: {
+        ...buildProprietesStockees('questionnaire'),
+        questions: [
+          buildVoteStocke({
+            id: `${question.toLowerCase()}-q`,
+            noteCompte: notion.questionNotee,
+            enonce: 'Comment applique-t-on une hausse ?',
+            options: [
+              buildOptionStockee('On multiplie', null),
+              ...notion.distracteurs.map((libelle) =>
+                buildOptionStockee(libelle, 'base-arrivee'),
+              ),
+            ],
+          }),
+        ],
+      },
+    }),
+    buildEcranDeBrique('fp-story', {
+      screenId: cours,
+      diffusion: 'catalogue',
+      proprietes: {
+        presentation: {
+          version: 2,
+          screenId: cours,
+          renderer: 'lesson',
+          props: {
+            title: 'La hausse',
+            blocks: [
+              {
+                kind: 'definition',
+                title: 'Règle',
+                text: Array.from({ length: notion.mots - 1 }, () => 'mot').join(
+                  ' ',
+                ),
+                formula: notion.formule,
+              },
+            ],
+            ...(notion.schema ? { figure: FIGURE_DE_COURBE_VALIDE } : {}),
+          },
+        },
+      },
+    }),
+    buildEcranDeBrique('fp-worked', {
+      screenId: exemple,
+      proprietes: {
+        ...buildProprietesStockees('fp-worked'),
+        exemple: {
+          id: exemple.toLowerCase(),
+          enonce: notion.enonceDeLExemple,
+          etapes: [
+            {
+              id: 'calcul',
+              intitule: 'Appliquer la hausse',
+              raisonnement: notion.raisonnement,
+              invite: 'Écrivez le produit.',
+            },
+          ],
+        },
+      },
+    }),
+    calcul(id(4, 'EXERCICE'), notion.exercice),
+    calcul(id(5, 'CAS-NEUF'), notion.casNeuf),
+  ];
+}
+
+export function buildExerciceAuChoix(
+  screenId: string,
+  bonne: string,
+): EcranDeCoursBrut {
+  return buildEcranDeBrique('questionnaire', {
+    screenId,
+    proprietes: {
+      ...buildProprietesStockees('questionnaire'),
+      questions: [
+        buildVoteStocke({
+          id: `${screenId.toLowerCase()}-q`,
+          enonce: 'Combien vaut le montant final ?',
+          options: [
+            buildOptionStockee(bonne, null),
+            buildOptionStockee('645 €', 'base-arrivee'),
+            buildOptionStockee('32 €', 'base-inversee'),
+          ],
+        }),
+      ],
+    },
+  });
+}
+
+export function buildCoursV4(
+  ecrans: readonly EcranDeCoursBrut[] = buildNotionV4(),
+  overrides: Parameters<typeof buildCoursDeBriques>[1] = {},
+): Cours {
+  return lireCoursStocke(
+    buildCoursDeBriques(ecrans, { gabarit: 'v4', ...overrides }),
+  );
 }

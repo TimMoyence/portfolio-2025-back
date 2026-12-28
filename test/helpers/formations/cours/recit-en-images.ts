@@ -2,6 +2,7 @@ import { arrondi } from '../../../../src/common/domain/nombres/arrondi';
 import type { Cours } from '../../../../src/modules/formations/domain/contrats/cours';
 import type { ContenuDeCours } from '../../../../src/modules/formations/domain/cours/stockage/CoursStocke';
 import { questionsDe } from '../../../../src/modules/formations/domain/cours/structure/Cours';
+import { projeterCatalogue } from '../../../../src/modules/formations/domain/cours/diffusion/Diffusion';
 import { proprietesV2 } from './feuille-de-cours';
 import { valeursEtPieges } from './fiche-de-cours';
 import { solutionsNumeriques } from './lecture-de-cours';
@@ -50,44 +51,6 @@ export function recapitulatifDe(
       .flatMap((ecran) => questionsDe(ecran))
       .filter((question) => question.noteCompte),
   };
-}
-
-export const TRAME_DE_135_MINUTES = {
-  ecrans: 40,
-  dureeMinutes: 135,
-  minutesParActe: [12, 45, 38, 32, 8, 0],
-  rythme: { expositionContinueMax: 5, interactives: 104, exposition: 31 },
-};
-
-interface RecapitulatifAttendu {
-  readonly acte: string;
-  readonly minutes: number;
-  readonly images: readonly string[];
-  readonly references: readonly [string, string];
-}
-
-export function decrireLeRecapitulatifEnImages(
-  cours: Cours,
-  contenu: ContenuDeCours,
-  {
-    acte,
-    minutes,
-    images,
-    references: [recap, illustrations],
-  }: RecapitulatifAttendu,
-): void {
-  it(`${recap} · récapitule en ${minutes} minutes, ${images.length} écrans d’image et un vote, sans aucune question notée`, () => {
-    const servi = recapitulatifDe(cours, contenu, acte);
-
-    expect(servi.minutes).toBe(minutes);
-    expect(servi.images).toEqual(images);
-    expect(servi.briques).toContain('fp-vote');
-    expect(servi.notees).toEqual([]);
-  });
-
-  it(`${illustrations} · montre sur chaque écran d’image une image du cours, décrite pour qui ne la voit pas`, () => {
-    expect(imagesMalDecrites(cours, contenu)).toEqual([]);
-  });
 }
 
 const LONGUEUR_MINIMALE_D_UNE_DESCRIPTION = 40;
@@ -156,4 +119,22 @@ export function nombresServisEgauxAuCentieme(
       )
       .map((servi) => `${servi} dans ${ecran.id}`),
   );
+}
+
+export function attendreDesSchemasSansReponse(
+  cours: Cours,
+  production: readonly AttenduDeProduction[],
+  schemas: { readonly motif: RegExp; readonly nombre: number },
+): void {
+  const servis = projeterCatalogue(cours).ecrans.filter(({ id }) =>
+    schemas.motif.test(id),
+  );
+
+  expect(servis).toHaveLength(schemas.nombre);
+  expect(
+    nombresServisEgauxAuCentieme(
+      servis,
+      reponsesEtPiegesNotables(cours, production),
+    ),
+  ).toEqual([]);
 }

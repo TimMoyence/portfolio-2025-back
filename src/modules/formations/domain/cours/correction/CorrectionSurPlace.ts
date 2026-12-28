@@ -1,21 +1,10 @@
 import type { Ecran } from '../../contrats/cours';
 import type { PilotageDemande, PilotageEcran } from '../../contrats/pilotage';
 import { PhaseFermeeError } from '../../errors/FormationErrors';
-import type { ExplicationDeCorrection } from '../structure/Cours';
-import { ecranRevele } from '../diffusion/EcranServi';
+import { questionCorrigee } from '../diffusion/EcranServi';
 
 export function correctionsRevelables(ecran: Ecran): number | null {
   return ecran.correctionSurPlace?.explications.length ?? null;
-}
-
-export function explicationsRevelees(
-  ecran: Ecran,
-  pilotage: PilotageEcran | undefined,
-): readonly ExplicationDeCorrection[] {
-  const explications = ecran.correctionSurPlace?.explications ?? [];
-  return ecranRevele(pilotage)
-    ? explications
-    : explications.slice(0, pilotage?.explicationsDevoilees ?? 0);
 }
 
 export function demandeDeCorrection(
@@ -37,13 +26,7 @@ export function assertQuestionNonCorrigee(
   ecran: Ecran | undefined,
   questionId: string,
 ): void {
-  if (ecran === undefined) {
-    return;
-  }
-  const corrigee = explicationsRevelees(ecran, pilotage[ecran.id]).some(
-    (explication) => explication.reference === questionId,
-  );
-  if (corrigee) {
+  if (ecran !== undefined && questionCorrigee(pilotage, ecran, questionId)) {
     throw new PhaseFermeeError(ecran.id);
   }
 }

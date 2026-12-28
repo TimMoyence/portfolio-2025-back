@@ -1,5 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { EntretienDesSeancesUseCase } from './application/seance/effacement/EntretienDesSeances.useCase';
+import { PlanificateurDeLEntretienService } from './infrastructure/entretien/PlanificateurDeLEntretien.service';
 import { CloseSessionUseCase } from './application/seance/pilotage/CloseSession.useCase';
 import { ControlSessionUseCase } from './application/seance/pilotage/ControlSession.useCase';
 import { GetSessionResultsUseCase } from './application/seance/pilotage/GetSessionResults.useCase';
@@ -14,6 +16,8 @@ import { OpenSessionUseCase } from './application/seance/pilotage/OpenSession.us
 import { RecordIncidentsUseCase } from './application/seance/RecordIncidents.useCase';
 import { SaveFreeResponseUseCase } from './application/reponses/SaveFreeResponse.useCase';
 import { StreamSessionUseCase } from './application/seance/pilotage/StreamSession.useCase';
+import { BilanEtudiantUseCase } from './application/bilan/BilanEtudiant.useCase';
+import { SecondEssaiUseCase } from './application/reponses/second-essai/SecondEssai.useCase';
 import { SubmitAnswerUseCase } from './application/reponses/SubmitAnswer.useCase';
 import { DeclarerJalonUseCase } from './application/defis/DeclarerJalon.useCase';
 import { DefisUseCase } from './application/defis/Defis.useCase';
@@ -72,10 +76,14 @@ const SERVICES = [
   OpenSessionUseCase,
   ControlSessionUseCase,
   CloseSessionUseCase,
+  EntretienDesSeancesUseCase,
+  PlanificateurDeLEntretienService,
   GetSessionResultsUseCase,
   JoinSessionUseCase,
   LireCoursPublicUseCase,
   SubmitAnswerUseCase,
+  SecondEssaiUseCase,
+  BilanEtudiantUseCase,
   SubmitProductionUseCase,
   EvaluerFeuilleUseCase,
   EvaluerTableauUseCase,

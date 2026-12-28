@@ -25,9 +25,9 @@ describe('sous-titres des slides', () => {
     ).toEqual([]);
   });
 
-  it('garde les autres sous-titres, comme celui de l’accroche du B3-03', () => {
+  it('garde les autres sous-titres, comme celui de l’accroche du B2-01', () => {
     expect(sousTitresServis).toContainEqual(
-      expect.stringMatching(/^B3-03-A1-02-ACCROCHE — ./u),
+      expect.stringMatching(/^B2-01-A1-02-ACCROCHE — ./u),
     );
   });
 });

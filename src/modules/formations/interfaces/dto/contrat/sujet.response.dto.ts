@@ -65,6 +65,14 @@ class PieceJointeReserveeResponseDto {
   reservee: true;
 }
 
+class PartieResponseDto {
+  @ApiProperty({ type: 'integer', minimum: 1, example: 1 })
+  rang: number;
+
+  @ApiProperty({ type: 'integer', minimum: 1, example: 4 })
+  total: number;
+}
+
 @ApiExtraModels(PieceJointePubliqueResponseDto, PieceJointeReserveeResponseDto)
 export class EcranPublicResponseDto
   extends EcranPublicServiResponseDto
@@ -100,6 +108,12 @@ export class EcranPublicResponseDto
     example: 'B3-01-A2-03-ATELIER',
   })
   ecranCorrige?: string;
+
+  @ApiPropertyOptional({
+    type: PartieResponseDto,
+    description: 'Partie du cours, absente d un cours ecrit sans actes',
+  })
+  partie?: PartieResponseDto;
 
   @ApiPropertyOptional({
     type: [String],

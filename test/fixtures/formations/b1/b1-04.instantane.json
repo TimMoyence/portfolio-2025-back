@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "8ffa39fbf779fe76e8b94335d954b2f444d8dde2ba6b049090d2cc94a276deb7",
+  "empreinte": "d1b39cf80eedb810ac3e650a7d8e81f87ca5aaa4a41397d799cb800a2360f605",
   "sujet": {
     "id": "b1-04-series-deux-variables",
     "titre": "Séries à deux variables : ajuster et prévoir",
@@ -44,6 +44,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -74,6 +78,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -111,6 +119,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -164,6 +176,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -204,6 +220,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -236,6 +256,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -291,12 +315,16 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
         "id": "B1-04-A1-07-ENFANT-BATON",
         "type": "fp-story",
-        "titre": "Le bâton au plus près des cailloux",
+        "titre": "La droite au plus près des points",
         "duree": 1,
         "interactif": false,
         "donnees": {
@@ -305,14 +333,41 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-04-A1-07-ENFANT-BATON",
-              "renderer": "image-left",
+              "renderer": "scatter",
               "props": {
-                "title": "Le bâton au plus près des cailloux",
-                "image": "/assets/cours/b1-04/v1/baton-ficelles.webp",
-                "imageAlt": "Dessin : une dizaine de cailloux qui montent de gauche à droite ; un long bâton posé en travers ; de chaque caillou, une petite ficelle verticale tendue jusqu’au bâton ; un enfant ajuste le bâton.",
-                "paragraphs": [
-                  "En maths, on écrit : la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible."
-                ]
+                "title": "La droite au plus près des points",
+                "xLabel": "Heures de révision",
+                "yLabel": "Note",
+                "xRange": [0, 8],
+                "yRange": [4, 20],
+                "points": [
+                  {
+                    "x": 2,
+                    "y": 9,
+                    "label": "9"
+                  },
+                  {
+                    "x": 4,
+                    "y": 11,
+                    "label": "11"
+                  },
+                  {
+                    "x": 6,
+                    "y": 16,
+                    "label": "16"
+                  }
+                ],
+                "meanPoint": {
+                  "x": 4,
+                  "y": 12
+                },
+                "line": {
+                  "slope": 1.75,
+                  "intercept": 5,
+                  "label": "y = 1,75x + 5"
+                },
+                "reading": "Écarts verticaux à la droite : + 0,5, − 1 et + 0,5. La droite des moindres carrés rend la somme de leurs carrés la plus petite possible.",
+                "description": "Les trois semaines de révision de Léa : 2 heures et 9, 4 heures et 11, 6 heures et 16. La droite y = 1,75x + 5 monte entre les points et passe par le point moyen G(4 ; 12)."
               }
             },
             "metadonnees": {
@@ -323,6 +378,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -378,6 +437,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -431,6 +494,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -508,6 +575,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -718,6 +789,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -738,6 +813,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -771,6 +850,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -803,6 +886,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -830,11 +917,11 @@
                   {
                     "kind": "example",
                     "title": "Pour débuter : deux nuages de Léa",
-                    "text": "Heures de révision et note : r = 0,93. Heures de jeux vidéo et note : r = −0,96.",
+                    "text": "Heures de révision et note : r ≈ 0,97. Heures de jeux vidéo et note : r = −0,99.",
                     "steps": [
-                      "|0,93| = 0,93 et |−0,96| = 0,96.",
+                      "|0,97| = 0,97 et |−0,99| = 0,99.",
                       "Le second est le mieux aligné, même s’il descend.",
-                      "r n’est pas la pente : 0,93 ne dit pas « 0,93 point par heure »."
+                      "r n’est pas la pente : 0,97 ne dit pas « 0,97 point par heure »."
                     ]
                   },
                   {
@@ -858,6 +945,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -890,6 +981,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -945,6 +1040,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -998,6 +1097,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1252,6 +1355,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1341,6 +1448,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1361,6 +1472,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1398,6 +1513,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1430,6 +1549,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1485,6 +1608,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1517,6 +1644,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1572,6 +1703,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1583,7 +1718,7 @@
         "donnees": {
           "exemple": {
             "id": "b1-04-a3-exemple-soirees",
-            "enonce": "La droite d’Angers de l’exemple guidé : y = 1,45x + 2,3, pour 2 à 10 soirées observées par mois, y en k€.",
+            "enonce": "La droite d’Angers trouvée à l’exemple guidé des soirées jeux, pour 2 à 10 soirées observées par mois, y en k€.",
             "etapes": [
               {
                 "id": "interpoler",
@@ -1625,6 +1760,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1646,7 +1785,7 @@
                 "xLabel": "Rang de l’année",
                 "yLabel": "Espérance de vie (années)",
                 "xRange": [0, 20],
-                "yRange": [83.8, 86.4],
+                "yRange": [83.5, 86.5],
                 "points": [
                   {
                     "x": 0,
@@ -1710,7 +1849,7 @@
                   "label": "D"
                 },
                 "reading": "Les onze points montent en zigzag autour de la droite D.",
-                "source": "Insee, Tableaux de l’économie française, édition 2016.",
+                "source": "Insee, Tableaux de l’économie française, édition 2017.",
                 "description": "Nuage de onze points : en abscisse les rangs 0 à 10 ; en ordonnée l’espérance de vie, de 84,2 ans au rang 0 jusqu’à son maximum, atteint aux rangs 8 et 10. Les points montent en zigzag. La droite D monte régulièrement sur tout l’axe, jusqu’au rang 20."
               }
             },
@@ -1722,6 +1861,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1841,7 +1984,11 @@
             }
           ]
         },
-        "renvoi": "B1-04-A3-05-NUAGE-ANNALE"
+        "renvoi": "B1-04-A3-05-NUAGE-ANNALE",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A3-07-JALON",
@@ -1861,6 +2008,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1888,6 +2039,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -1905,7 +2060,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : ajuster et prévoir",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nuage de points",
@@ -1971,6 +2125,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]
@@ -2018,6 +2176,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• 4 min : écrire au tableau l’adresse et le code de séance.\n• Rappel du collège : dans y = ax + b, a multiplie x, b s’ajoute.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.\n• Correction de « 11 » : 2 × 4 + 3.",
         "diffusion": "seance",
@@ -2083,6 +2245,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.\n• Raconter : en 1875, Francis Galton place sur un même dessin la taille des pois de parents et de leurs descendants ; il y voit une droite. La corrélation est née.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2126,6 +2292,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Correction de « (200 ; 8) » : la moyenne des budgets et la moyenne des chiffres d’affaires.",
         "diffusion": "seance",
@@ -2239,6 +2409,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire ce que représente un mois : un couple (budget ; chiffre d’affaires).",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2286,6 +2460,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : Inès fixe le budget de décembre.\n• Question 3 : ne pas trancher, c’est l’acte 3.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2324,6 +2502,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « Le doigt est-il au milieu du plateau ? » Non : là où les biscuits sont nombreux, comme G est la moyenne des points.",
         "diffusion": "catalogue",
@@ -2387,6 +2569,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : un mois, un point.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2398,7 +2584,7 @@
       {
         "id": "B1-04-A1-07-ENFANT-BATON",
         "type": "fp-story",
-        "titre": "Le bâton au plus près des cailloux",
+        "titre": "La droite au plus près des points",
         "duree": 1,
         "interactif": false,
         "donnees": {
@@ -2407,14 +2593,41 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-04-A1-07-ENFANT-BATON",
-              "renderer": "image-left",
+              "renderer": "scatter",
               "props": {
-                "title": "Le bâton au plus près des cailloux",
-                "image": "/assets/cours/b1-04/v1/baton-ficelles.webp",
-                "imageAlt": "Dessin : une dizaine de cailloux qui montent de gauche à droite ; un long bâton posé en travers ; de chaque caillou, une petite ficelle verticale tendue jusqu’au bâton ; un enfant ajuste le bâton.",
-                "paragraphs": [
-                  "En maths, on écrit : la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible."
-                ]
+                "title": "La droite au plus près des points",
+                "xLabel": "Heures de révision",
+                "yLabel": "Note",
+                "xRange": [0, 8],
+                "yRange": [4, 20],
+                "points": [
+                  {
+                    "x": 2,
+                    "y": 9,
+                    "label": "9"
+                  },
+                  {
+                    "x": 4,
+                    "y": 11,
+                    "label": "11"
+                  },
+                  {
+                    "x": 6,
+                    "y": 16,
+                    "label": "16"
+                  }
+                ],
+                "meanPoint": {
+                  "x": 4,
+                  "y": 12
+                },
+                "line": {
+                  "slope": 1.75,
+                  "intercept": 5,
+                  "label": "y = 1,75x + 5"
+                },
+                "reading": "Écarts verticaux à la droite : + 0,5, − 1 et + 0,5. La droite des moindres carrés rend la somme de leurs carrés la plus petite possible.",
+                "description": "Les trois semaines de révision de Léa : 2 heures et 9, 4 heures et 11, 6 heures et 16. La droite y = 1,75x + 5 monte entre les points et passe par le point moyen G(4 ; 12)."
               }
             },
             "metadonnees": {
@@ -2426,7 +2639,11 @@
             }
           }
         },
-        "notes": "• Question : « Peut-on rendre une ficelle nulle sans allonger les autres ? » Rarement : on cherche le meilleur compromis.",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
+        "notes": "• Question : « Peut-on annuler un écart sans agrandir les autres ? » Rarement : on cherche le meilleur compromis.",
         "diffusion": "catalogue",
         "seuil": null,
         "corriges": [],
@@ -2488,6 +2705,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : les y d’abord.\n• Montrer à la calculatrice le menu de régression linéaire, sans lire de résultat du dossier.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2547,6 +2768,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• S’arrêter sur le contrôle par G (étape 4) et sur la lecture de a (étape 5).\n• Transition : « Voici le nuage du site web : exercice 1. »",
         "diffusion": "seance",
@@ -2631,6 +2856,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• 1 min : faire décrire la forme du nuage, sans calculer ; l’exercice 1 calcule.",
         "diffusion": "seance",
@@ -2849,6 +3078,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier quelle plage va en premier dans PENTE.\n• Erreurs à chercher : plages inversées ; sommes au lieu des moyennes ; ARRONDI oublié.\n• Papier : formules écrites sur la copie avec la grille des cellules.\n• Contrôler au pupitre : a × x̄ + b redonne ȳ, aux arrondis près.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -2940,6 +3173,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’ordre des plages de PENTE après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -2979,6 +3216,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Ne rien trancher : la trace écrite suivante répond.\n• Relance : « Une série qui baisse peut-elle bien prévoir ? »\n• Papier : cadre de réponse du livret.",
         "diffusion": "seance",
@@ -3026,6 +3267,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Question : « La file qui descend est-elle moins bien rangée que celle qui monte ? » Non : le signe dit le sens, pas la qualité.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3059,11 +3304,11 @@
                   {
                     "kind": "example",
                     "title": "Pour débuter : deux nuages de Léa",
-                    "text": "Heures de révision et note : r = 0,93. Heures de jeux vidéo et note : r = −0,96.",
+                    "text": "Heures de révision et note : r ≈ 0,97. Heures de jeux vidéo et note : r = −0,99.",
                     "steps": [
-                      "|0,93| = 0,93 et |−0,96| = 0,96.",
+                      "|0,97| = 0,97 et |−0,99| = 0,99.",
                       "Le second est le mieux aligné, même s’il descend.",
-                      "r n’est pas la pente : 0,93 ne dit pas « 0,93 point par heure »."
+                      "r n’est pas la pente : 0,97 ne dit pas « 0,97 point par heure »."
                     ]
                   },
                   {
@@ -3087,6 +3332,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Faire répéter le moyen mnémotechnique : la distance à 1, pas le signe.",
         "diffusion": "catalogue",
@@ -3126,6 +3375,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Interdire les parapluies ferait-il disparaître les bottes ? » Non : agir sur l’une ne change pas l’autre.",
         "diffusion": "catalogue",
@@ -3189,6 +3442,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : chercher le troisième.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3248,6 +3505,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• S’arrêter sur la comparaison des valeurs absolues (étape 3).\n• Transition : « Même travail au tableur, pour Nantes : exercice 2. »",
         "diffusion": "seance",
@@ -3510,6 +3771,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la formule de F2, puis ce qu’elle devient en G2 une fois recopiée.\n• Erreurs à chercher : plage du CA non figée ; plages inversées dans PENTE ; ARRONDI oublié.\n• Papier : formules écrites sur la copie avec la grille des cellules.\n• Faire conclure : la température, malgré son r négatif.\n• Transition : « Une liaison forte, et pourtant : exercice 3. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3698,6 +3963,10 @@
             }
           ]
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : nommer ce qui change d’octobre à mars, au bar comme en boutique.\n• Pièges : cause tirée de r ; r négatif jugé mauvais ; r lu comme une pente.\n• Papier : exercice 3 du livret.\n• Transition : jalon 2.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3836,6 +4105,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’exemple des deux nuages de Léa de la trace écrite A2-02.",
         "diffusion": "seance",
         "seuil": null,
@@ -3879,6 +4152,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Correction de « Une prévision très fragile » : 5 000 € est loin des données.\n• Correction de « x = 7 » : le rang de 2027.",
         "diffusion": "seance",
@@ -3971,6 +4248,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « Où le pas est-il le plus sûr ? » Entre les pierres qu’on voit.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4033,6 +4314,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : le rang, pas l’année.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4071,6 +4356,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Question : « Pile à la hauteur du ruban, le dépasse-t-on ? » Non : il faut être au-dessus.",
         "diffusion": "catalogue",
@@ -4134,6 +4423,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : résoudre, puis arrondir au-dessus.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4151,7 +4444,7 @@
         "donnees": {
           "exemple": {
             "id": "b1-04-a3-exemple-soirees",
-            "enonce": "La droite d’Angers de l’exemple guidé : y = 1,45x + 2,3, pour 2 à 10 soirées observées par mois, y en k€.",
+            "enonce": "La droite d’Angers trouvée à l’exemple guidé des soirées jeux, pour 2 à 10 soirées observées par mois, y en k€.",
             "etapes": [
               {
                 "id": "interpoler",
@@ -4194,6 +4487,10 @@
           },
           "etayage": 0
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• S’arrêter sur le premier entier (étape 4).\n• Transition : « Une annale, avec son nuage. »",
         "diffusion": "seance",
         "seuil": null,
@@ -4221,7 +4518,7 @@
                 "xLabel": "Rang de l’année",
                 "yLabel": "Espérance de vie (années)",
                 "xRange": [0, 20],
-                "yRange": [83.8, 86.4],
+                "yRange": [83.5, 86.5],
                 "points": [
                   {
                     "x": 0,
@@ -4285,7 +4582,7 @@
                   "label": "D"
                 },
                 "reading": "Les onze points montent en zigzag autour de la droite D.",
-                "source": "Insee, Tableaux de l’économie française, édition 2016.",
+                "source": "Insee, Tableaux de l’économie française, édition 2017.",
                 "description": "Nuage de onze points : en abscisse les rangs 0 à 10 ; en ordonnée l’espérance de vie, de 84,2 ans au rang 0 jusqu’à son maximum, atteint aux rangs 8 et 10. Les points montent en zigzag. La droite D monte régulièrement sur tout l’axe, jusqu’au rang 20."
               }
             },
@@ -4297,6 +4594,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• 1 min : faire lire les valeurs des points et la droite D, sans conclure ; l’exercice 4 conclut.",
         "diffusion": "seance",
@@ -4424,6 +4725,10 @@
           ]
         },
         "renvoi": "B1-04-A3-05-NUAGE-ANNALE",
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur la copie le rang de 2018.\n• Pièges : r lu comme la pente ; plages inversées ; 2018 au lieu du rang ; seuil égal pris pour dépassé.\n• Papier : exercice 4 du livret, nuage et droite D imprimés.\n• Faire tracer au pupitre le trait de construction de 2018 sur le nuage.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4564,6 +4869,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -4597,6 +4906,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Correction de « G(4 ; 20) » : la moyenne des x et la moyenne des y.\n• Correction de « =PENTE(C2:C11;B2:B11) » : la plage des y d’abord.\n• Correction de « 40 » : l’ordonnée à l’origine.\n• Correction de « Oui » : r est proche de −1, les points sont presque alignés.\n• Correction de « Le second » : |r₂| est plus proche de 1.\n• Correction de « $B$2:$B$11 » : c’est la plage des y.\n• Correction de « Non » : le soleil fait monter les deux.\n• Correction de « x = 8 » : le rang de 2026.\n• Correction de « Rang 8 » : 2x + 10 > 25 donne x > 7,5.",
         "diffusion": "seance",
@@ -4923,7 +5236,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : ajuster et prévoir",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nuage de points",
@@ -4990,6 +5302,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -5020,7 +5336,11 @@
         "titre": "Diagnostic : une droite, sans calculatrice",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A1-02-ACCROCHE",
@@ -5050,6 +5370,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5058,7 +5382,11 @@
         "titre": "Vote : un point au centre, une droite qui monte",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A1-04-DOSSIER",
@@ -5111,6 +5439,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5119,7 +5451,11 @@
         "titre": "Votre mission : que rapporte la publicité ?",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A1-06-ENFANT-PLATEAU",
@@ -5151,6 +5487,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5206,12 +5546,16 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
         "id": "B1-04-A1-07-ENFANT-BATON",
         "type": "fp-story",
-        "titre": "Le bâton au plus près des cailloux",
+        "titre": "La droite au plus près des points",
         "duree": 1,
         "interactif": false,
         "donnees": {
@@ -5220,14 +5564,41 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-04-A1-07-ENFANT-BATON",
-              "renderer": "image-left",
+              "renderer": "scatter",
               "props": {
-                "title": "Le bâton au plus près des cailloux",
-                "image": "/assets/cours/b1-04/v1/baton-ficelles.webp",
-                "imageAlt": "Dessin : une dizaine de cailloux qui montent de gauche à droite ; un long bâton posé en travers ; de chaque caillou, une petite ficelle verticale tendue jusqu’au bâton ; un enfant ajuste le bâton.",
-                "paragraphs": [
-                  "En maths, on écrit : la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible."
-                ]
+                "title": "La droite au plus près des points",
+                "xLabel": "Heures de révision",
+                "yLabel": "Note",
+                "xRange": [0, 8],
+                "yRange": [4, 20],
+                "points": [
+                  {
+                    "x": 2,
+                    "y": 9,
+                    "label": "9"
+                  },
+                  {
+                    "x": 4,
+                    "y": 11,
+                    "label": "11"
+                  },
+                  {
+                    "x": 6,
+                    "y": 16,
+                    "label": "16"
+                  }
+                ],
+                "meanPoint": {
+                  "x": 4,
+                  "y": 12
+                },
+                "line": {
+                  "slope": 1.75,
+                  "intercept": 5,
+                  "label": "y = 1,75x + 5"
+                },
+                "reading": "Écarts verticaux à la droite : + 0,5, − 1 et + 0,5. La droite des moindres carrés rend la somme de leurs carrés la plus petite possible.",
+                "description": "Les trois semaines de révision de Léa : 2 heures et 9, 4 heures et 11, 6 heures et 16. La droite y = 1,75x + 5 monte entre les points et passe par le point moyen G(4 ; 12)."
               }
             },
             "metadonnees": {
@@ -5238,6 +5609,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5293,6 +5668,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -5301,7 +5680,11 @@
         "titre": "Exemple guidé : les soirées jeux d’Angers",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A1-09-NUAGE-SITE",
@@ -5309,7 +5692,11 @@
         "titre": "Le nuage du site web",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A1-10-TABLEUR-AJUSTEMENT",
@@ -5317,7 +5704,11 @@
         "titre": "Exercice 1 — L’ajustement du site web au tableur",
         "duree": 14,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A1-11-JALON",
@@ -5325,7 +5716,11 @@
         "titre": "Jalon 1 : un nuage, un point moyen, une droite",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A2-01-REFLEXION-PREVOIR",
@@ -5333,7 +5728,11 @@
         "titre": "Réfléchir : la température ou les soirées ?",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A2-02-ENFANT-OISEAUX",
@@ -5365,6 +5764,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5392,11 +5795,11 @@
                   {
                     "kind": "example",
                     "title": "Pour débuter : deux nuages de Léa",
-                    "text": "Heures de révision et note : r = 0,93. Heures de jeux vidéo et note : r = −0,96.",
+                    "text": "Heures de révision et note : r ≈ 0,97. Heures de jeux vidéo et note : r = −0,99.",
                     "steps": [
-                      "|0,93| = 0,93 et |−0,96| = 0,96.",
+                      "|0,97| = 0,97 et |−0,99| = 0,99.",
                       "Le second est le mieux aligné, même s’il descend.",
-                      "r n’est pas la pente : 0,93 ne dit pas « 0,93 point par heure »."
+                      "r n’est pas la pente : 0,97 ne dit pas « 0,97 point par heure »."
                     ]
                   },
                   {
@@ -5420,6 +5823,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5452,6 +5859,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5507,6 +5918,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -5515,7 +5930,11 @@
         "titre": "Exemple guidé : les cafés du bar de Tours",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A2-05-TABLEUR-CORRELATION",
@@ -5523,7 +5942,11 @@
         "titre": "Exercice 2 — Deux ajustements pour Nantes",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A2-06-ATELIER-CAUSALITE",
@@ -5531,7 +5954,11 @@
         "titre": "Exercice 3 — Les chocolats font-ils vendre des jeux ?",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A2-07-JALON",
@@ -5539,7 +5966,11 @@
         "titre": "Jalon 2 : comparer deux ajustements, sans conclure à une cause",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A3-01-VOTE-PREVOIR",
@@ -5547,7 +5978,11 @@
         "titre": "Vote : prévoir, oui, mais jusqu’où ?",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A3-02-ENFANT-PIERRES",
@@ -5579,6 +6014,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5634,6 +6073,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5666,6 +6109,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5721,6 +6168,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5729,7 +6180,11 @@
         "titre": "Exemple guidé : prévoir les soirées d’Angers",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A3-05-NUAGE-ANNALE",
@@ -5737,7 +6192,11 @@
         "titre": "Le nuage de l’annale et la droite D",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A3-06-ATELIER-ANNALE",
@@ -5745,7 +6204,11 @@
         "titre": "Exercice 4 — Annale : l’espérance de vie des femmes",
         "duree": 13,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A3-07-JALON",
@@ -5753,7 +6216,11 @@
         "titre": "Jalon 3 : prévoir avec prudence",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A4-01-RAPPEL",
@@ -5761,7 +6228,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B1-04-A4-02-FICHE-MEMO",
@@ -5778,7 +6249,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : ajuster et prévoir",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nuage de points",
@@ -5844,6 +6314,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]

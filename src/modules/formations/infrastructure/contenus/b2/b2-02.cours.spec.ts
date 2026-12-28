@@ -123,13 +123,21 @@ function corrigeDeLaFeuilleFibre() {
 const texteDeLEcran = (screenId: string): string =>
   texteDe(COURS_B2_02, screenId);
 
-const ILLUSTRATION_DE_CHAQUE_TRACE_ECRITE: Readonly<Record<string, string>> = {
-  'B2-02-A1-06-COURS-RESUMER': 'cinq-factures.webp',
-  'B2-02-A1-06-COURS-ECART': 'deux-clients-meme-moyenne.webp',
-  'B2-02-A2-03-COURS-NUAGE': 'boutique-nuage-point-moyen.webp',
-  'B2-02-A2-03-COURS-CORRELATION': 'boutique-coefficient-r.webp',
-  'B2-02-A3-02-COURS-DROITE': 'boutique-droite-moindres-carres.webp',
-  'B2-02-A3-02-COURS-PREVOIR': 'boutique-prevision-seuil.webp',
+const illustration = (fichier: string) => ({
+  renderer: 'illustration',
+  props: { image: `/assets/cours/b2-02/v2/${fichier}` },
+});
+const nuageEtDroite = {
+  renderer: 'scatter',
+  props: { line: { slope: 2.5, intercept: 1 } },
+};
+const DESSIN_DE_CHAQUE_TRACE_ECRITE: Readonly<Record<string, unknown>> = {
+  'B2-02-A1-06-COURS-RESUMER': illustration('cinq-factures.webp'),
+  'B2-02-A1-06-COURS-ECART': illustration('deux-clients-meme-moyenne.webp'),
+  'B2-02-A2-03-COURS-NUAGE': illustration('boutique-nuage-point-moyen.webp'),
+  'B2-02-A2-03-COURS-CORRELATION': illustration('boutique-coefficient-r.webp'),
+  'B2-02-A3-02-COURS-DROITE': nuageEtDroite,
+  'B2-02-A3-02-COURS-PREVOIR': nuageEtDroite,
 };
 
 function proprietesDeLEcranQuiSuit(screenId: string): unknown {
@@ -138,14 +146,11 @@ function proprietesDeLEcranQuiSuit(screenId: string): unknown {
 }
 
 describe('B2-02 — illustration de l’exemple de chaque trace écrite', () => {
-  it.each(Object.entries(ILLUSTRATION_DE_CHAQUE_TRACE_ECRITE))(
-    'fait suivre %s d’un écran qui ne montre que l’image %s',
-    (screenId, fichier) => {
+  it.each(Object.entries(DESSIN_DE_CHAQUE_TRACE_ECRITE))(
+    'fait suivre %s du dessin de son exemple',
+    (screenId, presentation) => {
       expect(proprietesDeLEcranQuiSuit(screenId)).toMatchObject({
-        presentation: {
-          renderer: 'illustration',
-          props: { image: `/assets/cours/b2-02/v2/${fichier}` },
-        },
+        presentation,
       });
     },
   );

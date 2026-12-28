@@ -38,22 +38,14 @@ import {
   auMillionieme,
 } from '../../../../../../common/domain/nombres/arrondi';
 import { termes } from '../../feuilles';
-
-const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
-  id: 'M6',
-  chemin: '/assets/cours/gravures/v1/massys-le-preteur-1514.jpg',
-  pageSource:
-    'https://commons.wikimedia.org/wiki/File:Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg',
-  auteur: 'Quentin Metsys, Le Prêteur et sa femme',
-  date: '1514',
-});
+import { GRAVURE_DU_PRETEUR as GRAVURE_DE_L_ACCROCHE } from '../../gravures';
 
 const DOSSIER_DES_ILLUSTRATIONS = '/assets/cours/b2-05/v1';
 
 const ACTE_1: moteur.Acte = [
   {
     screenId: 'B2-05-A1-01-RAPPEL-SUITE',
-    titre: 'Rappel du B2-04 : un capital qui gagne 2 % par an',
+    titre: 'Rappel : un capital qui gagne 2 % par an',
     diffusion: 'seance',
     brique: 'fp-recall',
     dureeMinutes: 3,
@@ -108,7 +100,7 @@ const ACTE_1: moteur.Acte = [
   moteur.voteQuiOuvre(
     {
       screenId: 'B2-05-A1-03-VOTE-ACQUIS',
-      titre: 'Vote : deux rappels, B2-01 et B2-04',
+      titre: 'Vote : deux rappels, information chiffrée et suites',
       dureeMinutes: 4,
       concepts: ['evolution-reciproque', 'somme-de-termes'],
       notes: moteur.puces(
@@ -122,7 +114,7 @@ const ACTE_1: moteur.Acte = [
         'b2-05-a1-rappel-reciproque',
         'evolution-reciproque',
         false,
-        'Rappel du B2-01. Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?',
+        'Rappel du cours « Lire, contrôler et décider avec l’information chiffrée ». Un prix augmente de 25 %. Par quel nombre faut-il multiplier le nouveau prix pour retrouver le prix de départ ?',
         'Par 0,8',
         [['Par 0,75', 'reciproque-meme-taux']],
       ),
@@ -130,7 +122,7 @@ const ACTE_1: moteur.Acte = [
         'b2-05-a1-rappel-termes',
         'somme-de-termes',
         false,
-        'Rappel du B2-04. Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?',
+        'Rappel du cours « Suites ». Combien de termes additionne-t-on du rang 0 au rang 4 inclus ?',
         'Cinq termes',
         [['Quatre termes', 'nombre-de-termes-decale']],
       ),
@@ -160,7 +152,7 @@ const ACTE_1: moteur.Acte = [
       subtitle: 'Trois acquis qui servent à placer et à emprunter.',
       columns: [
         {
-          label: 'B2-01 · Information chiffrée',
+          label: 'Information chiffrée',
           tone: 'info',
           items: [
             'Hausse de t % : × (1 + t).',
@@ -169,7 +161,7 @@ const ACTE_1: moteur.Acte = [
           ],
         },
         {
-          label: 'B2-04 · Suites',
+          label: 'Suites',
           tone: 'success',
           items: [
             'Géométrique : uₙ = u₀ × qⁿ.',
@@ -187,7 +179,7 @@ const ACTE_1: moteur.Acte = [
           ],
         },
       ],
-      note: 'Les fiches mémo du B2-01 et du B2-04 reprennent ces rappels.',
+      note: 'Les fiches mémo des cours « Lire, contrôler et décider avec l’information chiffrée » et « Suites » reprennent ces rappels.',
     },
   ),
   moteur.ecranV2(
@@ -347,21 +339,27 @@ const ACTE_1: moteur.Acte = [
       ],
     },
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-05-A1-08-ILLUSTRATION-FUTUR-PRESENT',
       titre: 'Illustration : futur et présent',
       concepts: ['valeur-actuelle', 'interets-composes'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'chart',
     {
-      fichier: 'capitaliser-actualiser.webp',
-      imageAlt:
-        'Infographie « Futur : ×, présent : ÷ ». Une frise d’aujourd’hui à dans 2 ans, au taux annuel de 10 %. Vers la droite, capitaliser : 1 000 × 1,1² = 1 210 €. Vers la gauche, actualiser : 1 210 ÷ 1,1² = 1 000 €. Formules générales : Cₙ = C₀ × (1 + t)ⁿ et C₀ = Cₙ ÷ (1 + t)ⁿ. À retenir : la valeur actuelle est plus petite.',
+      title: 'Vers le futur, × ; vers le présent, ÷',
+      labels: ['Aujourd’hui', 'Dans 1 an', 'Dans 2 ans'],
+      series: [{ label: 'Valeur à 10 % par an', values: [1000, 1100, 1210] }],
+      kind: 'bars',
+      unit: '€',
+      formula: '1 000 × 1,1² = 1 210 · 1 210 ÷ 1,1² = 1 000',
+      reading:
+        'Capitaliser : une somme placée aujourd’hui vaudra plus. Actualiser : 1 210 € dans deux ans valent 1 000 € aujourd’hui.',
+      description:
+        'Trois barres qui montent : 1 000 € aujourd’hui, 1 100 € dans un an, 1 210 € dans deux ans, au taux de 10 % par an.',
     },
-    [
-      'Question : « 1 210 € dans deux ans, combien aujourd’hui ? » On divise : la valeur actuelle est plus petite.',
-    ],
+
+    'Question : « 1 210 € dans deux ans, combien aujourd’hui ? » On divise : la valeur actuelle est plus petite.',
   ),
   moteur.ecranV2(
     {
@@ -415,7 +413,7 @@ const ACTE_1: moteur.Acte = [
         exemple: {
           id: 'b2-05-a1-exemple-placement',
           enonce:
-            'Le comité d’entreprise d’Atelier Rivage place 8 000 € à intérêts composés au taux annuel de 2 %. Il se demande aussi combien placer aujourd’hui pour disposer de 10 000 € dans 5 ans.',
+            'Le comité social et économique (CSE) d’Atelier Rivage place 8 000 € à intérêts composés au taux annuel de 2 %. Il se demande aussi combien placer aujourd’hui pour disposer de 10 000 € dans 5 ans.',
           etapes: [
             {
               id: 'coefficient',
@@ -726,7 +724,7 @@ const ACTE_2: moteur.Acte = [
         exemple: {
           id: 'b2-05-a2-exemple-annuites',
           enonce:
-            'Le comité d’entreprise verse 1 500 € à la fin de chaque année, pendant quatre ans, sur un compte à 2,5 % par an. Quelle épargne aura-t-il au quatrième versement ?',
+            'Le comité social et économique (CSE) verse 1 500 € à la fin de chaque année, pendant quatre ans, sur un compte à 2,5 % par an. Quelle épargne aura-t-il au quatrième versement ?',
           etapes: [
             {
               id: 'durees',
@@ -1007,21 +1005,34 @@ const ACTE_3: moteur.Acte = [
       ),
     ],
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-05-A3-03-ILLUSTRATION-ANNUITE',
       titre: 'Illustration : l’annuité',
       concepts: ['tableau-d-amortissement', 'annuites'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'chart',
     {
-      fichier: 'annuite-decomposee.webp',
-      imageAlt:
-        'Infographie « Les intérêts d’abord, le reste rembourse ». Emprunt de 10 000 € sur 3 ans à 5 %, annuité constante de 3 672,09 €. Trois barres de même hauteur : les intérêts baissent, 500 €, puis 341,40 €, puis 174,86 € ; l’amortissement monte, 3 172,09 €, puis 3 330,69 €, puis 3 497,23 €. Capital dû : 10 000 € au départ, puis 6 827,91 €, 3 497,22 € et 0 €. L’annuité reste la même, sa composition change.',
+      title: 'Les intérêts d’abord, le reste rembourse',
+      context: 'Emprunt de 10 000 € sur 3 ans à 5 %, annuité de 3 672,09 €.',
+      labels: ['Année 1', 'Année 2', 'Année 3'],
+      series: [
+        { label: 'Intérêts', values: [500, 341.4, 174.86], tone: 'gold' },
+        {
+          label: 'Capital remboursé',
+          values: [3172.09, 3330.69, 3497.23],
+          tone: 'teal',
+        },
+      ],
+      kind: 'stacked',
+      unit: '€',
+      reading:
+        'Les trois barres ont la même hauteur. La première année, les intérêts font 13,6 % de l’annuité ; ils baissent ensuite avec le capital dû.',
+      description:
+        'Trois barres empilées de même hauteur, 3 672,09 €. Les intérêts baissent : 500 €, 341,40 €, puis 174,86 €. Le capital remboursé monte : 3 172,09 €, 3 330,69 €, puis 3 497,23 €.',
     },
-    [
-      'Question : « L’annuité ne change pas : pourquoi les intérêts baissent-ils ? » Le capital dû baisse.',
-    ],
+
+    'Question : « L’annuité ne change pas : pourquoi les intérêts baissent-ils ? » Le capital dû baisse.',
   ),
   moteur.ecranV2(
     {
@@ -1073,21 +1084,30 @@ const ACTE_3: moteur.Acte = [
       ],
     },
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-05-A3-04-ILLUSTRATION-COUT',
       titre: 'Illustration : le coût du crédit',
       concepts: ['cout-du-credit', 'tableur'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'chart',
     {
-      fichier: 'cout-du-credit.webp',
-      imageAlt:
-        'Infographie « Ce que l’on paie en plus ». Emprunt de 10 000 € sur 3 ans à 5 % : 3 × 3 672,09 = 11 016,27 € remboursés pour 10 000 € empruntés. Coût du crédit : 11 016,27 − 10 000 = 1 016,27 €, la somme des intérêts à un centime près. Au tableur, VPM avec le taux 5 %, la durée 3 et le capital −10 000 donne 3 672,09 € : le signe moins rend l’annuité positive ; sans lui, −3 672,09 €.',
+      title: 'Ce que l’on paie en plus',
+      labels: ['Emprunté', 'Remboursé'],
+      series: [
+        { label: 'Capital', values: [10000, 10000], tone: 'teal' },
+        { label: 'Coût du crédit', values: [0, 1016.27], tone: 'gold' },
+      ],
+      kind: 'stacked',
+      unit: '€',
+      formula: '3 × 3 672,09 − 10 000 = 1 016,27',
+      reading:
+        'Le crédit coûte 1 016,27 €. La somme des intérêts donne 1 016,26 € : un centime d’arrondi.',
+      description:
+        'Deux barres : 10 000 € empruntés, puis 11 016,27 € remboursés, soit le même capital et 1 016,27 € de plus.',
     },
-    [
-      'Avant de lire : faire calculer 3 × 3 672,09 au tableau, puis demander combien on paie en plus.',
-    ],
+
+    'Avant de lire : faire calculer 3 × 3 672,09 au tableau, puis demander combien on paie en plus.',
   ),
   moteur.ecranV2(
     {
@@ -1115,11 +1135,11 @@ const ACTE_3: moteur.Acte = [
         {
           kind: 'method',
           title: 'VPM : le capital avec un signe moins',
-          text: 'Une ligne de formules, recopiée ; taux et annuité figés par des $.',
+          text: 'VPM suit le sens de l’argent : capital reçu en positif, annuité versée en négatif. Pour l’afficher en positif : le signe moins devant le capital rend l’annuité positive.',
           steps: [
             'Taux K1, durée K2, capital K3 : =VPM(K1;K2;-K3).',
             'Sans le signe moins : une annuité négative.',
-            'Intérêts : =B2*$K$1, recopiée.',
+            'Intérêts : =B2*$K$1, recopiée ; taux et annuité figés par des $.',
             'Coût : annuité × durée − capital.',
           ],
         },
@@ -1310,7 +1330,7 @@ const ACTE_3: moteur.Acte = [
           id: 'b2-05-a3-tableau-amortissement',
           intitule: 'Le tableau d’amortissement de l’emprunt de 60 000 €',
           consignes: [
-            'Emprunt de 60 000 € sur 5 ans à 4 %, annuité de 13 477,63 €.',
+            'Emprunt de 60 000 € sur 5 ans à 4 %. L’annuité est celle de l’exercice 5, arrondie au centime.',
             'Pour chaque année, saisissez les intérêts (capital dû × 0,04), puis l’amortissement (annuité − intérêts), arrondis au centime.',
             'Le capital dû en début d’année se calcule seul à partir de vos saisies ; le solde final contrôle votre tableau, à quelques centimes près : l’annuité est arrondie.',
           ],
@@ -1345,14 +1365,6 @@ const ACTE_3: moteur.Acte = [
               role: 'saisie',
               decimales: 2,
               soldeDe: 'capital',
-              totalise: true,
-            },
-            {
-              cle: 'annuite',
-              intitule: 'Annuité (€)',
-              role: 'donnee',
-              valeurs: termes(() => ANNUITE_ARRONDIE, 1, DUREE_DE_L_EMPRUNT),
-              decimales: 2,
               totalise: true,
             },
           ],
@@ -1416,10 +1428,7 @@ const REMEDIATIONS: ContenuDeCours['remediations'] = {
 
 const ILLUSTRATIONS = [
   ['M1', 'livret-interets-composes.webp', 'Le livret à 3 %'],
-  ['M2', 'capitaliser-actualiser.webp', 'Futur : ×, présent : ÷'],
   ['M3', 'frise-des-versements.webp', 'Chaque versement a sa durée'],
-  ['M4', 'annuite-decomposee.webp', 'Les intérêts d’abord, le reste rembourse'],
-  ['M5', 'cout-du-credit.webp', 'Ce que l’on paie en plus'],
 ] as const;
 
 const MEDIAS = moteur.mediasDesIllustrations(

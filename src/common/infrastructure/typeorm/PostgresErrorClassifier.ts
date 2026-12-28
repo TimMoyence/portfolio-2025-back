@@ -2,6 +2,7 @@ import { QueryFailedError, type ObjectLiteral, type Repository } from 'typeorm';
 import { estObjet } from '../../domain/objets/est-objet';
 
 const POSTGRES_UNIQUE_VIOLATION = '23505';
+const POSTGRES_FOREIGN_KEY_VIOLATION = '23503';
 
 interface PostgresDriverError {
   code?: string;
@@ -17,15 +18,34 @@ export abstract class PostgresErrorClassifier {
     return this.sansDoublon(() => repo.save(entite), erreurSiDoublon);
   }
 
-  protected async sansDoublon<T>(
+  protected sansDoublon<T>(
     ecriture: () => Promise<T>,
     erreurSiDoublon: () => Error,
+  ): Promise<T> {
+    return this.traduire(POSTGRES_UNIQUE_VIOLATION, ecriture, erreurSiDoublon);
+  }
+
+  protected sansOrphelin<T>(
+    ecriture: () => Promise<T>,
+    erreurSiParentAbsent: () => Error,
+  ): Promise<T> {
+    return this.traduire(
+      POSTGRES_FOREIGN_KEY_VIOLATION,
+      ecriture,
+      erreurSiParentAbsent,
+    );
+  }
+
+  private async traduire<T>(
+    violation: string,
+    ecriture: () => Promise<T>,
+    erreurDuDomaine: () => Error,
   ): Promise<T> {
     try {
       return await ecriture();
     } catch (error) {
-      if (this.isUniqueViolation(error)) {
-        throw erreurSiDoublon();
+      if (this.driverErrorOf(error)?.code === violation) {
+        throw erreurDuDomaine();
       }
       throw error;
     }

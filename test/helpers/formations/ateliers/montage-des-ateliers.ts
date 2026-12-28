@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import type { ModuleMetadata } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import type { ReglagesOpenAi } from '../../../../src/common/infrastructure/llm/reglages-openai';
@@ -34,6 +35,7 @@ import { createChatOpenAIFactoryQuiInvoque } from '../../../factories/audits/sec
 import {
   applicationDeLaSuite,
   bootstrapTestApp,
+  derriereUnProxy,
   serveurHttpDe,
 } from '../../http/nest-test-app';
 
@@ -170,13 +172,16 @@ export function avisRendu(correction: Correction): CorrectionRendue {
   return correction as CorrectionRendue;
 }
 
-export function applicationDesAteliers(options: OptionsDeMontage = {}) {
+export function applicationDesAteliers(
+  options: OptionsDeMontage = {},
+  voisins: Pick<ModuleMetadata, 'controllers' | 'providers'> = {},
+) {
   const montage = monterLesAteliers(options);
   const app = applicationDeLaSuite(async () =>
     bootstrapTestApp(
       await Test.createTestingModule({
         imports: [ThrottlerModule.forRoot([{ ttl: 60_000, limit: 30 }])],
-        controllers: [AteliersController],
+        controllers: [AteliersController, ...(voisins.controllers ?? [])],
         providers: [
           { provide: APP_GUARD, useClass: ThrottlerGuard },
           {
@@ -184,11 +189,10 @@ export function applicationDesAteliers(options: OptionsDeMontage = {}) {
             useValue: montage.corriger,
           },
           { provide: EpreuvesDeCalcul, useValue: montage.epreuves },
+          ...(voisins.providers ?? []),
         ],
       }).compile(),
-      (nouvelle) => {
-        nouvelle.getHttpAdapter().getInstance().set('trust proxy', 1);
-      },
+      derriereUnProxy,
     ),
   );
   let adresses = 0;
@@ -233,5 +237,5 @@ export function applicationDesAteliers(options: OptionsDeMontage = {}) {
     };
   };
 
-  return { ...montage, demanderUneEpreuve, envoyer, issueDe, corpsValide };
+  return { ...montage, app, demanderUneEpreuve, envoyer, issueDe, corpsValide };
 }

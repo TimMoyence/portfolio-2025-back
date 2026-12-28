@@ -31,6 +31,7 @@ import {
   TAUX_DE_LA_CARTE,
   TAUX_D_OCTOBRE,
   TOTAL_DES_CLIENTS,
+  PORTEURS_DE_NOVEMBRE,
   TOTAL_DES_PORTEURS,
   VALEUR_POUR_TAUX,
   ACHAT_DE_LA_MANETTE,
@@ -228,19 +229,29 @@ const ACTE_1: moteur.Acte = [
       ],
     },
   },
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B1-01-A1-06-ILLUSTRATION-CLASSE',
       titre: 'Illustration : la classe de 25',
       concepts: ['proportion', 'pourcentage'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'effectifs',
     {
-      fichier: 'classe-alternants.webp',
-      imageAlt:
-        'Infographie « Pour débuter : la classe de 25 ». Une classe de 25 étudiants, dont 10 en alternance, représentés par 25 silhouettes dont 10 colorées. La partie, 10 alternants, se divise par le tout, 25 étudiants : p = 10 ÷ 25 = 0,4, soit 40 %. Moyen mnémotechnique : partie en haut, tout en bas. Encadré : 60 % de la classe font 0,6 × 25 = 15 étudiants.',
+      title: 'La partie sur le tout : 10 sur 25',
+      groups: [
+        {
+          label: 'La classe',
+          size: 25,
+          marked: { label: 'En alternance', size: 10 },
+        },
+      ],
+      total: 25,
+      reading:
+        '10 ÷ 25 = 0,4, soit 40 % de la classe : la partie en haut, le tout en bas.',
+      description:
+        'Vingt-cinq points, un par étudiant de la classe ; dix sont marqués, un par alternant.',
     },
-    ['Avant de lire : « 10 sur 25, c’est plus ou moins de la moitié ? »'],
+    'Avant de lire : « 10 sur 25, c’est plus ou moins de la moitié ? »',
   ),
   moteur.ecranV2(
     {
@@ -599,21 +610,31 @@ const ACTE_2: moteur.Acte = [
       renvoi: RENVOI_AU_DOSSIER,
     },
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B1-01-A2-02-ILLUSTRATION-SALLE',
       titre: 'Illustration : la part d’une part',
       concepts: ['proportion'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'effectifs',
     {
-      fichier: 'salle-de-spectacle.webp',
-      imageAlt:
-        'Infographie « La part d’une part ». Une salle de 200 spectateurs : 30 % ont moins de 18 ans, soit 60 ; parmi eux, 40 % ont une place gratuite, soit 24. Part de la salle : 0,30 × 0,40 = 0,12, soit 12 %, et 24 ÷ 200 = 0,12. L’addition 30 % + 40 % = 70 % est barrée. Moyen mnémotechnique : parmi, je multiplie.',
+      title: 'La part d’une part : 24 sur 200',
+      groups: [
+        {
+          label: 'Moins de 18 ans',
+          size: 60,
+          marked: { label: 'Place gratuite', size: 24 },
+        },
+        { label: '18 ans et plus', size: 140 },
+      ],
+      total: 200,
+      reading:
+        '40 % des 60 jeunes, soit 24 places gratuites. Dans la salle : 0,30 × 0,40 = 0,12, soit 12 %, et non 70 %.',
+      description:
+        'Deux cents points, un par spectateur, en deux groupes : soixante de moins de 18 ans, dont vingt-quatre marqués pour leur place gratuite, et cent quarante de 18 ans et plus.',
     },
-    [
-      'Question : « Les 40 %, ce sont 40 % de qui ? » Des moins de 18 ans, pas de la salle.',
-    ],
+
+    'Question : « Les 40 %, ce sont 40 % de qui ? » Des moins de 18 ans, pas de la salle.',
   ),
   moteur.ecranV2(
     {
@@ -660,21 +681,35 @@ const ACTE_2: moteur.Acte = [
       ],
     },
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B1-01-A2-03-ILLUSTRATION-DEUX-CLASSES',
       titre: 'Illustration : deux classes, un taux',
       concepts: ['moyenne-ponderee'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'effectifs',
     {
-      fichier: 'deux-classes.webp',
-      imageAlt:
-        'Infographie « Deux classes, un taux ». Classe A : 20 élèves, 50 % reçus, soit 10 ; classe B : 30 élèves, 80 % reçus, soit 24. Taux global : 34 reçus sur 50 élèves, soit 68 %. La moyenne simple des deux taux, 65 %, est barrée : la classe B, plus nombreuse, pèse plus. Moyen mnémotechnique : des personnes, pas des pourcentages.',
+      title: 'Deux classes, un taux : 34 reçus sur 50',
+      groups: [
+        {
+          label: 'Classe A',
+          size: 20,
+          marked: { label: 'Reçus (50 %)', size: 10 },
+        },
+        {
+          label: 'Classe B',
+          size: 30,
+          marked: { label: 'Reçus (80 %)', size: 24 },
+        },
+      ],
+      total: 50,
+      reading:
+        '34 reçus sur 50 élèves, soit 68 %. La moyenne des deux taux, 65 %, oublie que la classe B est plus nombreuse.',
+      description:
+        'Cinquante points, un par élève, en deux classes : vingt dans la classe A, dont dix reçus ; trente dans la classe B, dont vingt-quatre reçus.',
     },
-    [
-      'Question : « Pourquoi pas 65 % ? » La classe B, plus nombreuse, pèse plus.',
-    ],
+
+    'Question : « Pourquoi pas 65 % ? » La classe B, plus nombreuse, pèse plus.',
   ),
   moteur.ecranV2(
     {
@@ -888,7 +923,7 @@ const ACTE_2: moteur.Acte = [
         renvoi: RENVOI_AU_DOSSIER,
         intitule: 'Exercice 4 — Fidélité et réservations',
         consigne:
-          'Réseau : 3 000 clients, dont 54 % avec la carte. Parmi les porteurs de la carte, 40 % réservent leur table en ligne.',
+          'En novembre, le réseau compte 3 000 clients, dont 52 % avec la carte. Parmi les porteurs de la carte, 40 % réservent leur table en ligne.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -896,7 +931,7 @@ const ACTE_2: moteur.Acte = [
             'b1-01-a2-poids',
             'moyenne-ponderee',
             true,
-            'Le taux global, 54 %, est plus bas que la moyenne des quatre taux, 57,5 %. Pourquoi ?',
+            'Revenez au tableau de septembre. Le taux global est plus bas que la moyenne des quatre taux. Pourquoi ?',
             'Nantes, la boutique qui a le plus de clients, a le taux le plus bas',
             [['La moyenne des quatre taux est le bon calcul', MOYENNE_SIMPLE]],
           ),
@@ -906,15 +941,15 @@ const ACTE_2: moteur.Acte = [
             'Quelle part des clients du réseau a la carte et réserve en ligne ?',
             '%',
             enPourcentage(
-              TOTAL_DES_PORTEURS * RESERVATION_EN_LIGNE,
+              PORTEURS_DE_NOVEMBRE * RESERVATION_EN_LIGNE,
               TOTAL_DES_CLIENTS,
             ),
             moteur.UNE_DECIMALE,
-            '21,6 %',
+            '20,8 %',
             [
               [RESERVATION_EN_LIGNE * 100, MAUVAIS_TOUT],
               [
-                enPourcentage(TOTAL_DES_PORTEURS, TOTAL_DES_CLIENTS) +
+                enPourcentage(PORTEURS_DE_NOVEMBRE, TOTAL_DES_CLIENTS) +
                   RESERVATION_EN_LIGNE * 100,
                 ADDITIF,
               ],
@@ -925,12 +960,12 @@ const ACTE_2: moteur.Acte = [
             'proportion',
             'Combien de clients du réseau ont la carte et réservent en ligne ?',
             'clients',
-            TOTAL_DES_PORTEURS * RESERVATION_EN_LIGNE,
+            PORTEURS_DE_NOVEMBRE * RESERVATION_EN_LIGNE,
             moteur.TOLERANCE_NULLE,
-            '648 clients',
+            '624 clients',
             [
               [TOTAL_DES_CLIENTS * RESERVATION_EN_LIGNE, MAUVAIS_TOUT],
-              [TOTAL_DES_PORTEURS, MAUVAIS_TOUT],
+              [PORTEURS_DE_NOVEMBRE, MAUVAIS_TOUT],
             ],
           ),
           moteur.numerique(
@@ -967,11 +1002,11 @@ const ACTE_2: moteur.Acte = [
       ],
       [
         'b1-01-a2-part-reservation',
-        '0,54 × 0,40 = 0,216, soit 21,6 %. 40 % porte sur les porteurs, pas sur tous les clients ; 54 + 40 = 94 % additionne les parts.',
+        '0,52 × 0,40 = 0,208, soit 20,8 %. 40 % porte sur les porteurs, pas sur tous les clients ; 52 + 40 = 92 % additionne les parts.',
       ],
       [
         'b1-01-a2-clients-reservation',
-        '0,216 × 3 000 = 648 clients, soit 40 % des 1 620 porteurs. 40 % des 3 000 clients donnerait 1 200 : le mauvais tout.',
+        '0,208 × 3 000 = 624 clients, soit 40 % des 1 560 porteurs. 40 % des 3 000 clients donnerait 1 200 : le mauvais tout.',
       ],
       [
         'b1-01-a2-octobre',
@@ -1359,10 +1394,7 @@ const REMEDIATIONS: ContenuDeCours['remediations'] = {
 };
 
 const ILLUSTRATIONS = [
-  ['M1', 'classe-alternants.webp', 'Pour débuter : la classe de 25'],
   ['M2', 'parmi-qui.webp', 'Parmi qui ?'],
-  ['M3', 'salle-de-spectacle.webp', 'La part d’une part'],
-  ['M4', 'deux-classes.webp', 'Deux classes, un taux'],
   ['M5', 'code-de-la-route.webp', 'Points ou pourcentage ?'],
   ['M6', 'etiquette-marge-marque.webp', 'Une marge, deux taux'],
 ] as const;

@@ -9,6 +9,13 @@ import {
 } from '../../../config/environnement/env-readers.util';
 import { messageDErreur } from '../../domain/errors/message-d-erreur';
 
+const DELAIS_SMTP = {
+  dnsTimeout: 30_000,
+  connectionTimeout: 30_000,
+  greetingTimeout: 30_000,
+  socketTimeout: 120_000,
+};
+
 export function createOptionalSmtpTransporter(
   logger: Logger,
   context: string,
@@ -32,6 +39,7 @@ export function createOptionalSmtpTransporter(
     port,
     secure,
     auth: { user, pass },
+    ...DELAIS_SMTP,
     ...buildDkimOptions(logger, context),
   }) as Transporter;
 }

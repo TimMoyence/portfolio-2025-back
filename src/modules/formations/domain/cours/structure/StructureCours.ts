@@ -26,9 +26,11 @@ import { slugOption } from '../stockage/QuestionStockee';
 import {
   controlerBudget,
   controlerCycle,
+  controlerEpreuve,
   controlerMiniSituation,
   controlerTempsDesExercices,
 } from './gabarit/StructureGabarit';
+import { controlerEssayerComprendreRefaire } from './gabarit/EssayerComprendreRefaire';
 import { tirer } from '../tirage/Tirage';
 
 export const REGLES_STRUCTURE = [
@@ -55,6 +57,8 @@ export const REGLES_STRUCTURE = [
   'gabarit-cycle',
   'gabarit-temps-exercice',
   'gabarit-mini-situation',
+  'gabarit-notions',
+  'gabarit-epreuve',
 ] as const;
 
 type RegleStructure = (typeof REGLES_STRUCTURE)[number];
@@ -92,23 +96,6 @@ const DEROGATIONS_DES_COURS: ReadonlyMap<string, readonly Derogation[]> =
           ecran: 'B1-04-A3-05-NUAGE-ANNALE',
           raison:
             'Le nuage de l’annale sert 85,4, observé en 2014 et 2016, égal par hasard à la prévision 2018 par D (b1-04-a3-annale-2018) : points gardés tels quels, décidé par Tim le 13 novembre 2026.',
-        },
-      ],
-    ],
-    [
-      'b3-02-formules-et-ia-analyste',
-      [
-        {
-          regle: 'exposition-continue',
-          ecran: 'B3-02-A3-02-COURS-IA-ANALYSTE',
-          raison:
-            'Les deux pages de l’IA, l’écran « L’IA analyste, tous ensemble » où le formateur lance le prompt devant la classe, puis la fiche mémo : 39 min sans saisie, décidé par Tim le 16 novembre 2026.',
-        },
-        {
-          regle: 'gabarit-cycle',
-          ecran: 'B3-02-A3-02-COURS-IA-ANALYSTE',
-          raison:
-            'Les leçons de l’IA mènent à l’écran « L’IA analyste, tous ensemble », un prompt lancé par le formateur, sans exercice noté : décidé par Tim le 16 novembre 2026.',
         },
       ],
     ],
@@ -883,7 +870,8 @@ function auxGabarits(
       : [];
 }
 
-const GABARITS_A_CYCLE: readonly Gabarit[] = ['v3', 'b3'];
+const GABARITS_A_CYCLE: readonly Gabarit[] = ['v3', 'b3', 'v4'];
+const GABARITS_A_BUDGET: readonly Gabarit[] = [...GABARITS_A_CYCLE, 'epreuve'];
 
 const REGLES: readonly Regle[] = [
   { id: 'exposition-continue', controler: controlerExposition },
@@ -910,7 +898,7 @@ const REGLES: readonly Regle[] = [
   { id: 'options-neutres', controler: controlerOptions },
   {
     id: 'gabarit-budget',
-    controler: auxGabarits(GABARITS_A_CYCLE, controlerBudget),
+    controler: auxGabarits(GABARITS_A_BUDGET, controlerBudget),
   },
   {
     id: 'gabarit-cycle',
@@ -918,11 +906,19 @@ const REGLES: readonly Regle[] = [
   },
   {
     id: 'gabarit-temps-exercice',
-    controler: auxGabarits(GABARITS_A_CYCLE, controlerTempsDesExercices),
+    controler: auxGabarits(GABARITS_A_BUDGET, controlerTempsDesExercices),
   },
   {
     id: 'gabarit-mini-situation',
     controler: auxGabarits(['v3'], controlerMiniSituation),
+  },
+  {
+    id: 'gabarit-notions',
+    controler: auxGabarits(['v4'], controlerEssayerComprendreRefaire),
+  },
+  {
+    id: 'gabarit-epreuve',
+    controler: auxGabarits(['epreuve'], controlerEpreuve),
   },
 ];
 

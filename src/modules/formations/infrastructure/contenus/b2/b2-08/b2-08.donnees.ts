@@ -43,7 +43,7 @@ export const SANS_VARIATIONS = 'nombre-de-solutions-sans-variations';
 export const MAL_ENCADRE = 'balayage-mal-encadre';
 export const MAUVAISE_MOITIE = 'dichotomie-mauvaise-moitie';
 
-export const RENVOI_AU_DOSSIER = 'B2-08-A2-01-DOSSIER';
+export const RENVOI_AU_DOSSIER = 'B2-08-A1-02-DOSSIER';
 
 interface Numerique {
   readonly solution: number;
@@ -95,6 +95,15 @@ const abonnesSansSigne = (t: number): number =>
 const SEUIL_D_ABONNES = 2500;
 const SOLUTION_EXACTE = -2 * Math.log((3000 / SEUIL_D_ABONNES - 1) / 29);
 const DIXIEMES = 10;
+const RAPPORT_DES_ABONNES = 29;
+const K_DES_ABONNES = 0.5;
+
+const VALEUR_VISEE = 2000;
+const VALEUR_DE_REPRISE = 500;
+const PERTE_TOTALE = 8000;
+const K_DE_LA_MACHINE = 0.2;
+const ANNEES_EXACTES =
+  Math.log(PERTE_TOTALE / (VALEUR_VISEE - VALEUR_DE_REPRISE)) / K_DE_LA_MACHINE;
 
 function milieux(
   [depart, arrivee]: readonly [number, number],
@@ -149,6 +158,11 @@ export const CALCUL_FORMEL_EN_2: Numerique = {
   pieges: [[auCentime(formel(POINT_DU_CALCUL_FORMEL)), VALEUR_POUR_PENTE]],
 };
 
+export const CALCUL_FORMEL_EN_0: Numerique = {
+  solution: deriveeFormelle(0),
+  pieges: [[formel(0), VALEUR_POUR_PENTE]],
+};
+
 export const COUT_MARGINAL_EN_3: Numerique = {
   solution: coutMarginal(PRODUCTION_DU_MARGINAL),
   pieges: [[auCentime(coutMoyen(PRODUCTION_DU_MARGINAL)), MOYEN_POUR_MARGINAL]],
@@ -175,9 +189,17 @@ export const RECETTE_MAXIMALE: Numerique = {
   ],
 };
 
-export const VALEUR_APPROCHEE: Numerique = {
-  solution: Math.floor(SOLUTION_EXACTE * DIXIEMES) / DIXIEMES,
-  pieges: [[Math.ceil(SOLUTION_EXACTE * DIXIEMES) / DIXIEMES, MAL_ENCADRE]],
+const parDefautAuDixieme = (exacte: number): Numerique => ({
+  solution: Math.floor(exacte * DIXIEMES) / DIXIEMES,
+  pieges: [[Math.ceil(exacte * DIXIEMES) / DIXIEMES, MAL_ENCADRE]],
+});
+
+export const VALEUR_APPROCHEE = parDefautAuDixieme(SOLUTION_EXACTE);
+export const AGE_DE_LA_MACHINE = parDefautAuDixieme(ANNEES_EXACTES);
+
+export const CROISSANCE_MAXIMALE: Numerique = {
+  solution: arrondi(Math.log(RAPPORT_DES_ABONNES) / K_DES_ABONNES, 1),
+  pieges: [[RAPPORT_DES_ABONNES / K_DES_ABONNES, SEUIL_PAR_DIVISION]],
 };
 
 export const MILIEU_DE_LA_DICHOTOMIE: Numerique = {
@@ -187,7 +209,7 @@ export const MILIEU_DE_LA_DICHOTOMIE: Numerique = {
 
 const MOIS_DE_LA_FEUILLE = Array.from(
   { length: 11 },
-  (_, rang) => (90 + rang) / DIXIEMES,
+  (_, rang) => (115 + rang) / DIXIEMES,
 );
 const DERNIERE_LIGNE = MOIS_DE_LA_FEUILLE.length + 1;
 
@@ -204,14 +226,14 @@ const CELLULES_DU_BALAYAGE = {
 
 export const PLAN_DU_BALAYAGE = {
   id: 'b2-08-a4-tableur-balayage',
-  intitule: 'Exercice 6 — Le balayage au tableur',
+  intitule: 'Exercice 4 — Le balayage au tableur',
   lignes: DERNIERE_LIGNE,
   colonnes: 2,
   cellules: CELLULES_DU_BALAYAGE,
   verrouillees: Object.keys(CELLULES_DU_BALAYAGE),
   consignes: [
-    `En B2, écrivez N(t) = 3 000 / (1 + 29e^(−0,5t)) pour le mois de la ligne, avec EXP et des parenthèses autour du dénominateur. Recopiez-la jusqu’en B${DERNIERE_LIGNE} : ${gesteDeRecopie(['B2'], DERNIERE_LIGNE)}.`,
-    'Repérez les deux lignes entre lesquelles N(t) passe 2 500 : la solution de N(t) = 2 500 est entre leurs deux mois.',
+    `En B2, écrivez N(t) = 3 000 / (1 + 29e^(−0,5t)) avec EXP et des parenthèses autour du dénominateur. Recopiez jusqu’en B${DERNIERE_LIGNE} : ${gesteDeRecopie(['B2'], DERNIERE_LIGNE)}.`,
+    'Repérez les deux mois entre lesquels N(t) passe 2 800.',
   ],
 };
 

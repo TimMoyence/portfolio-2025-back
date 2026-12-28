@@ -1,6 +1,6 @@
+import { nombreAffiche } from '../../../../../common/domain/nombres/ecriture-francaise';
 import type { AuMoinsUn } from '../../../../../common/domain/objets/au-moins-un';
 import { sansLesCles } from '../../../../../common/domain/objets/sans-les-cles';
-import { auMillionieme } from '../../../../../common/domain/nombres/arrondi';
 import { valeursAmbigues } from '../../notation/GradingCore';
 import type { AnswerValue, Solution } from '../../notation/GradingCore';
 import type { Cours, Ecran } from '../../contrats/cours';
@@ -31,6 +31,8 @@ import type {
   QuestionVote,
   QuestionVoteTiree,
 } from '../structure/Cours';
+
+const DECIMALES_DU_CORRIGE = 6;
 
 export type { TirageDuCours } from '../../contrats/tirage';
 
@@ -108,11 +110,13 @@ interface Contexte {
   readonly libellesOptions: [string, Readonly<Record<string, string>>][];
   readonly banque: [string, VotePublic][];
   readonly enonces: [string, string][];
+  readonly indices: [string, readonly (string | undefined)[]][];
 }
 
 export interface TirageDetaille {
   readonly tirage: TirageDuCours;
   readonly enonces: Readonly<Record<string, string>>;
+  readonly indices: Readonly<Record<string, readonly (string | undefined)[]>>;
 }
 
 function contexteDe(graine: number): Contexte {
@@ -130,14 +134,17 @@ function contexteDe(graine: number): Contexte {
     libellesOptions: [],
     banque: [],
     enonces: [],
+    indices: [],
   };
 }
 
-export function tirerEnDetail(cours: Cours, graine: number): TirageDetaille {
+function calculerLeTirage(cours: Cours, graine: number): TirageDetaille {
   const contexte = contexteDe(graine);
-  const ecrans = cours.ecrans.map((ecran) =>
-    projeterEcran(ecran, ecransCorrigeantDe(cours, ecran.id), contexte),
-  );
+  const partieDe = partiesDuCours(cours);
+  const ecrans = cours.ecrans.map((ecran) => ({
+    ...projeterEcran(ecran, ecransCorrigeantDe(cours, ecran.id), contexte),
+    ...partieDe(ecran.id),
+  }));
   const sujet: CoursPublic = {
     id: cours.slug,
     titre: cours.titre,
@@ -155,6 +162,28 @@ export function tirerEnDetail(cours: Cours, graine: number): TirageDetaille {
       banque: Object.fromEntries(contexte.banque),
     },
     enonces: Object.fromEntries(contexte.enonces),
+    indices: Object.fromEntries(contexte.indices),
+  };
+}
+
+const ACTE_DE_L_ECRAN = /-A(\d+)-/;
+
+function partiesDuCours(
+  cours: Cours,
+): (ecranId: string) => Pick<EcranPublic, 'partie'> {
+  const acteDe = (ecranId: string) => ACTE_DE_L_ECRAN.exec(ecranId)?.[1];
+  const actes = [
+    ...new Set(
+      cours.ecrans
+        .map(({ id }) => acteDe(id))
+        .filter((acte) => acte !== undefined),
+    ),
+  ];
+  return (ecranId) => {
+    const acte = acteDe(ecranId);
+    return acte === undefined
+      ? {}
+      : { partie: { rang: actes.indexOf(acte) + 1, total: actes.length } };
   };
 }
 
@@ -162,20 +191,24 @@ export const TAILLE_MEMO_TIRAGES = 64;
 
 interface TirageMemorise {
   readonly cours: Cours;
-  readonly tirage: TirageDuCours;
+  readonly detail: TirageDetaille;
 }
 
 const memoDesTirages = creerCacheLRU<TirageMemorise>(TAILLE_MEMO_TIRAGES);
 
 export function tirer(cours: Cours, graine: number): TirageDuCours {
+  return tirerEnDetail(cours, graine).tirage;
+}
+
+export function tirerEnDetail(cours: Cours, graine: number): TirageDetaille {
   const cle = `${cours.slug}#${String(graine)}`;
   const memorise = memoDesTirages.lire(cle);
   if (memorise !== undefined && memorise.cours === cours) {
-    return memorise.tirage;
+    return memorise.detail;
   }
-  const { tirage } = tirerEnDetail(cours, graine);
-  memoDesTirages.ecrire(cle, { cours, tirage });
-  return tirage;
+  const detail = calculerLeTirage(cours, graine);
+  memoDesTirages.ecrire(cle, { cours, detail });
+  return detail;
 }
 
 function projeterEcran(
@@ -237,12 +270,25 @@ function enregistrerNumerique(
   contexte.corriges.push([
     question.id,
     corrige(
-      question.formePubliee ?? String(auMillionieme(tiree.solution)),
+      question.formePubliee ??
+        nombreAffiche(tiree.solution, DECIMALES_DU_CORRIGE),
       tiree.pieges,
     ),
   ]);
-  contexte.enonces.push([question.id, tiree.enonce]);
+  retenirLesTextes(question.id, tiree, contexte);
   return { enonce: tiree.enonce, unite: tiree.unite };
+}
+
+function retenirLesTextes(
+  questionId: string,
+  tiree: {
+    readonly enonce: string;
+    readonly pieges: readonly { readonly indice?: string }[];
+  },
+  contexte: Contexte,
+): void {
+  contexte.enonces.push([questionId, tiree.enonce]);
+  contexte.indices.push([questionId, tiree.pieges.map(({ indice }) => indice)]);
 }
 
 function metadonnees(ecran: Ecran): MetadonneesBrique {
@@ -458,7 +504,7 @@ function tirerVote(
     question.id,
     Object.fromEntries(options.map((option) => [option.id, option.libelle])),
   ]);
-  contexte.enonces.push([question.id, tiree.enonce]);
+  retenirLesTextes(question.id, tiree, contexte);
   return { id: question.id, enonce: tiree.enonce, options };
 }
 

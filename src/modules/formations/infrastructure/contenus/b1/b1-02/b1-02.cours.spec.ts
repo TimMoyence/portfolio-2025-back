@@ -161,15 +161,30 @@ describe('B1-02 — textes relus contre les données', () => {
   });
 
   it.each([
-    ['COEFFICIENT', 'CINEMA', 'A1-06', 'cinema-coefficient'],
-    ['HT-TTC', 'CASQUE', 'A1-07', 'casque-ht-ttc'],
-    ['SUCCESSIVES', 'LOYER', 'A2-02', 'loyer-successives'],
-    ['RECIPROQUE', 'VELO', 'A2-03', 'velo-reciproque'],
-    ['INDICE', 'TICKET', 'A3-02', 'ticket-indice'],
-    ['TAUX-MOYEN', 'EPARGNE', 'A3-03', 'epargne-taux-moyen'],
+    [
+      'COEFFICIENT',
+      'CINEMA',
+      'A1-06',
+      '/assets/cours/b1-02/v1/cinema-coefficient.webp',
+    ],
+    ['HT-TTC', 'CASQUE', 'A1-07', '/assets/cours/b1-02/v1/casque-ht-ttc.webp'],
+    ['SUCCESSIVES', 'LOYER', 'A2-02', '"renderer":"chart"'],
+    [
+      'RECIPROQUE',
+      'VELO',
+      'A2-03',
+      '/assets/cours/b1-02/v1/velo-reciproque.webp',
+    ],
+    ['INDICE', 'TICKET', 'A3-02', '/assets/cours/b1-02/v1/ticket-indice.webp'],
+    [
+      'TAUX-MOYEN',
+      'EPARGNE',
+      'A3-03',
+      '/assets/cours/b1-02/v1/epargne-taux-moyen.webp',
+    ],
   ])(
-    'B102-M14 · projette 1 min l’infographie avant la page %s de 2 min',
-    (page, sujet, rang, fichier) => {
+    'B102-M14 · projette 1 min l’infographie ou le schéma avant la page %s de 2 min',
+    (page, sujet, rang, dessin) => {
       const ecrans = COURS_B1_02.ecrans;
       const position = rangDuContenu(
         COURS_B1_02,
@@ -184,7 +199,7 @@ describe('B1-02 — textes relus contre les données', () => {
       expect(ecrans[position]?.dureeMinutes).toBe(2);
       expect(
         texteDe(COURS_B1_02, `B1-02-${rang}-ILLUSTRATION-${sujet}`),
-      ).toContain(`/assets/cours/b1-02/v1/${fichier}.webp`);
+      ).toContain(dessin);
     },
   );
 

@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import type { Cours } from '../../../../src/modules/formations/domain/contrats/cours';
 import type { DerouleCours } from '../../../../src/modules/formations/domain/contrats/deroule';
 import type { CoursPublic } from '../../../../src/modules/formations/domain/contrats/tirage';
@@ -22,14 +22,24 @@ export interface Instantane {
 }
 
 const GRAINE_DE_REFERENCE = 0;
+const DOSSIER_DES_INSTANTANES = join(__dirname, '../../../fixtures/formations');
+const EXTENSION = '.instantane.json';
+
+export function instantanesLivres(): string[] {
+  return readdirSync(DOSSIER_DES_INSTANTANES, {
+    recursive: true,
+    encoding: 'utf8',
+  })
+    .filter((chemin) => chemin.endsWith(EXTENSION))
+    .map((chemin) => basename(chemin, EXTENSION));
+}
 
 export function cheminDeLInstantane(contenu: ContenuDeCours): string {
   const cours = prefixeDuCours(contenu).toLowerCase();
   return join(
-    __dirname,
-    '../../../fixtures/formations',
+    DOSSIER_DES_INSTANTANES,
     contenu.niveau.toLowerCase(),
-    `${cours}.instantane.json`,
+    `${cours}${EXTENSION}`,
   );
 }
 

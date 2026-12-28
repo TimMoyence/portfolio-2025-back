@@ -1,7 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { VerdictDeReponse } from '../verdict-de-reponse.decorator';
+import { RetourEtudiantResponseDto } from './retour-etudiant.response.dto';
 
-export class SubmitAnswerResponseDto {
+export class SubmitAnswerResponseDto extends RetourEtudiantResponseDto {
   @VerdictDeReponse()
   correcte: boolean | null;
 
@@ -16,8 +17,9 @@ export class SubmitAnswerResponseDto {
 
   @ApiProperty({
     type: String,
-    description: 'Libelle humain de la confusion detectee',
-    example: 'Confondre le taux et la valeur en pourcentage',
+    description: 'Phrase ecrite pour l etudiant sur la confusion detectee',
+    example:
+      'Vous avez l’écart en valeur. Que représente-t-il par rapport à la valeur de départ ?',
     nullable: true,
   })
   libelleConfusion: string | null;

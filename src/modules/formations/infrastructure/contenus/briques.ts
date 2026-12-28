@@ -1,3 +1,4 @@
+import { auCentime } from '../../../../common/domain/nombres/arrondi';
 import type { z } from 'zod';
 import {
   mapperAuMoinsUn,
@@ -8,7 +9,6 @@ import { somme } from '../../../../common/domain/nombres/statistiques';
 import type { ConceptId } from '../../domain/cours/banque/concepts';
 import type { ConfusionId } from '../../domain/cours/banque/confusions';
 import type { ContenuDeCours } from '../../domain/cours/stockage/CoursStocke';
-import type { VisualPresentation } from '../../domain/cours/structure/VisualPresentation';
 import {
   slugOption,
   type numeriqueStockee,
@@ -36,12 +36,16 @@ type EcranDExemple = Extract<EcranDuCours, { readonly brique: 'fp-worked' }>;
 type EcranDePulsation = Extract<EcranDuCours, { readonly brique: 'fp-pulse' }>;
 export type VoteDuCours = z.input<typeof voteStocke>;
 type NumeriqueDuCours = z.input<typeof numeriqueStockee>;
-export type Piege = readonly [string, ConfusionId];
-export type PiegeChiffre = readonly [number, ConfusionId];
+export type Piege = readonly [string, ConfusionId, string?];
+export type PiegeChiffre = readonly [number, ConfusionId, string?];
 
-export const enPiege = ([valeur, confusion]: PiegeChiffre) => ({
+const avecIndice = (indice?: string) =>
+  indice === undefined ? {} : { indice };
+
+export const enPiege = ([valeur, confusion, indice]: PiegeChiffre) => ({
   valeur,
   confusion,
+  ...avecIndice(indice),
 });
 type EcranDeTableau = Extract<
   EcranDuCours,
@@ -119,8 +123,17 @@ export function pulsation(
   };
 }
 
-function option(libelle: string, confusion: ConfusionId | null) {
-  return { id: slugOption(libelle), libelle, confusion };
+function option(
+  libelle: string,
+  confusion: ConfusionId | null,
+  indice?: string,
+) {
+  return {
+    id: slugOption(libelle),
+    libelle,
+    confusion,
+    ...avecIndice(indice),
+  };
 }
 
 export function vote(
@@ -307,6 +320,31 @@ export function corrigeEtapeParEtape(
   };
 }
 
+export function exempleGuide(
+  {
+    screenId,
+    titre,
+    concepts,
+    dureeMinutes,
+  }: SocleNomme & Pick<EcranDExemple, 'dureeMinutes'>,
+  exemple: EcranDExemple['proprietes']['exemple'],
+  ...notes: string[]
+): EcranDExemple {
+  return corrigeEtapeParEtape(
+    {
+      screenId,
+      titre,
+      diffusion: 'seance',
+      brique: 'fp-worked',
+      dureeMinutes,
+      concepts,
+      notes: '',
+      proprietes: { modalite: 'solo', exemple, etayage: 0 },
+    },
+    { minutes: CORRECTION_DE_DEUX_MINUTES.minutes, notes },
+  );
+}
+
 export function corrigeSurPlace<E extends EcranDuCours>(
   exercice: E,
   { minutes, notes }: TempsDeCorrection,
@@ -330,61 +368,6 @@ export function corrigeSurPlace<E extends EcranDuCours>(
 
 export function strategie(id: string, libelle: string, fausse = false) {
   return { id, libelle, fausse };
-}
-
-type EcranDeDefi = Extract<EcranDuCours, { readonly brique: 'fp-challenge' }>;
-
-export interface DefiDeConsigne {
-  readonly screenId: string;
-  readonly titre: string;
-  readonly aRelire: string;
-  readonly probleme: EcranDeDefi['proprietes']['probleme'];
-  readonly strategies: readonly ReturnType<typeof strategie>[];
-  readonly pourquoiLaFausse: string;
-  readonly explication: string;
-}
-
-export function defiDeConsigne({
-  screenId,
-  titre,
-  aRelire,
-  probleme,
-  strategies,
-  pourquoiLaFausse,
-  explication,
-}: DefiDeConsigne): EcranDeDefi {
-  return corrigeSurPlace<EcranDeDefi>(
-    {
-      screenId,
-      titre,
-      diffusion: 'seance',
-      brique: 'fp-challenge',
-      dureeMinutes: 5,
-      concepts: ['ia-redactrice'],
-      notes: puces(`Réflexion : faire relire ${aRelire}.`),
-      proprietes: {
-        modalite: 'solo',
-        probleme,
-        corrige: {
-          type: 'defi',
-          strategies: [
-            strategie(
-              'role',
-              'Rôle : « Tu es assistant de la directrice commerciale de Norvane Équipement. »',
-            ),
-            ...strategies,
-          ],
-        },
-      },
-    },
-    {
-      minutes: 2,
-      notes: [
-        `Révéler les stratégies ; demander pourquoi la dernière est fausse : ${pourquoiLaFausse}`,
-      ],
-    },
-    [['consigne', explication]],
-  );
 }
 
 export function attendu(
@@ -504,8 +487,6 @@ export function ficheMemo(
     'grid',
     {
       title: titre,
-      subtitle:
-        'Chaque carte part d’une question et donne la méthode et son piège.',
       imprimable: true,
       items,
     },
@@ -517,42 +498,24 @@ export interface ImageDIllustration {
   readonly imageAlt: string;
 }
 
-type Correspondance = readonly [dansLImage: string, dansLeCours: string];
-
-type Correspondances = readonly [
-  Correspondance,
-  Correspondance,
-  Correspondance,
-  Correspondance?,
-];
-
-function enListe(correspondances: Correspondances): string[] {
-  return correspondances.flatMap((correspondance) =>
-    correspondance === undefined
-      ? []
-      : [`${correspondance[0]} → ${correspondance[1]}`],
-  );
-}
-
 export interface ScenePourComprendre extends ImageDIllustration {
   readonly regle: string;
 }
 
 const REGLE_DE_LA_NOTION = 'En maths, on écrit : ';
 
-function ecranDImage(
+export function ecranDeSchema(
   { screenId, titre, concepts }: SocleNomme,
-  notes: readonly string[],
-  renderer: 'illustration' | 'image-left' | 'page',
+  renderer: string,
   props: Readonly<Record<string, unknown>>,
-  dureeMinutes = 1,
+  ...notes: readonly string[]
 ): EcranDeRecit {
   return ecranV2(
     {
       screenId,
       titre,
       diffusion: 'catalogue',
-      dureeMinutes,
+      dureeMinutes: 1,
       concepts,
       notes: puces(...notes),
     },
@@ -561,96 +524,18 @@ function ecranDImage(
   );
 }
 
-export interface PageDeSerie {
-  readonly syntaxe: string;
-  readonly piege: string;
-  readonly exemple: string;
-  readonly correspondances: Correspondances;
-}
-
-export type SocleDeLaPage = SocleNomme & {
-  readonly notes: readonly string[];
-};
-
-const DUREE_D_UNE_PAGE_DE_SERIE = 2;
-
-function ecranCommente(
-  { notes, ...socle }: SocleDeLaPage,
-  renderer: 'image-left' | 'page',
-  visuel: Readonly<Record<string, unknown>>,
-  { syntaxe, piege, exemple, correspondances }: PageDeSerie,
-): EcranDeRecit {
-  return ecranDImage(
-    socle,
-    notes,
-    renderer,
-    {
-      title: socle.titre,
-      ...visuel,
-      paragraphs: [
-        `Syntaxe : ${syntaxe}`,
-        `Le piège : ${piege}`,
-        `Exemple : ${exemple}`,
-      ],
-      items: enListe(correspondances),
-    },
-    DUREE_D_UNE_PAGE_DE_SERIE,
-  );
-}
-
-export function ecranDImageCommentee(
-  socle: SocleDeLaPage,
-  dossier: string,
-  { fichier, imageAlt }: ImageDIllustration,
-  page: PageDeSerie,
-): EcranDeRecit {
-  return ecranCommente(
-    socle,
-    'image-left',
-    { image: `${dossier}/${fichier}`, imageAlt },
-    page,
-  );
-}
-
-export type PageDeWord = Extract<
-  VisualPresentation,
-  { readonly renderer: 'page' }
->['props']['page'];
-
-type ParagrapheDePage = Extract<
-  PageDeWord['blocks'][number],
-  { readonly runs: unknown }
->;
-
-export const paragraphe = (
-  runs: ParagrapheDePage['runs'],
-  marker?: ParagrapheDePage['marker'],
-): ParagrapheDePage => ({
-  style: 'normal',
-  runs,
-  ...(marker === undefined ? {} : { marker }),
-});
-
-export interface PageDessinee {
-  readonly page: PageDeWord;
-  readonly pageAlt: string;
-}
-
-export const pageDessinee = (
-  socle: SocleDeLaPage,
-  { page, pageAlt, ...texte }: PageDessinee & PageDeSerie,
-): EcranDeRecit => ecranCommente(socle, 'page', { page, pageAlt }, texte);
-
 export function ecranDIllustration(
   socle: SocleNomme,
   dossier: string,
   { fichier, imageAlt }: ImageDIllustration,
   notes: readonly string[],
 ): EcranDeRecit {
-  return ecranDImage(socle, notes, 'illustration', {
-    image: `${dossier}/${fichier}`,
-    imageAlt,
-  });
+  return ecranDeSchema(
+    socle,
+    'illustration',
+    { image: `${dossier}/${fichier}`, imageAlt },
+    ...notes,
+  );
 }
 
 export const pourComprendreDans =
@@ -660,12 +545,17 @@ export const pourComprendreDans =
     { fichier, imageAlt, regle }: ScenePourComprendre,
     ...relance: readonly string[]
   ): EcranDeRecit =>
-    ecranDImage(socle, relance, 'image-left', {
-      title: socle.titre,
-      image: `${dossier}/${fichier}`,
-      imageAlt,
-      paragraphs: [`${REGLE_DE_LA_NOTION}${regle}`],
-    });
+    ecranDeSchema(
+      socle,
+      'image-left',
+      {
+        title: socle.titre,
+        image: `${dossier}/${fichier}`,
+        imageAlt,
+        paragraphs: [`${REGLE_DE_LA_NOTION}${regle}`],
+      },
+      ...relance,
+    );
 
 export function mediasDesIllustrations(
   dossier: string,
@@ -681,6 +571,20 @@ export function mediasDesIllustrations(
       date: '2026',
       licence: 'CC BY-SA 4.0',
       attribution: `${titre} · Asili Design, 2026 · CC BY-SA 4.0`,
+    })),
+    ...gravures,
+  ];
+}
+
+export function mediasSansNombre(
+  dossier: string,
+  illustrations: Parameters<typeof mediasDesIllustrations>[1],
+  ...gravures: MediasDuCours
+): MediasDuCours {
+  return [
+    ...mediasDesIllustrations(dossier, illustrations).map((media) => ({
+      ...media,
+      nombres: [],
     })),
     ...gravures,
   ];
@@ -791,5 +695,21 @@ function coursDuNiveau(niveau: string) {
 export const coursB2 = coursDuNiveau('B2');
 export const DONNEES_FICTIVES_DU_B2 =
   'Données fictives Atelier Rivage, créées pour ce cours.';
-export const coursB3 = coursDuNiveau('B3');
 export const coursB1 = coursDuNiveau('B1');
+
+export const figureDeLaColline = (
+  racine: number,
+  hauteurDuCadre: number,
+  description: string,
+) => ({
+  formula: `f(x) = −x² + ${racine}x`,
+  xLabel: 'x',
+  yLabel: 'f(x)',
+  xRange: [0, racine],
+  yRange: [0, hauteurDuCadre],
+  points: Array.from({ length: (5 * racine) / 2 + 1 }, (_, rang) => {
+    const x = (2 * rang) / 5;
+    return { x, y: auCentime(x * (racine - x)) };
+  }),
+  description,
+});

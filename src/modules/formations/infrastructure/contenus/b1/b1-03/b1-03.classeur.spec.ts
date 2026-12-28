@@ -1,17 +1,15 @@
 import { readdirSync } from 'node:fs';
 import {
+  type Classeur,
+  dateExcel,
   empreinteDuFichier,
-  octetsDUnClasseur,
-  ongletCanonique,
-  relireClasseur,
   type ExportDuClasseur,
+  octetsDUnClasseur,
+  type Onglet,
+  ongletCanonique,
   type OngletCanonique,
-} from '../../../../../../../test/helpers/formations/b3/b3-01/classeurs';
-import { dateExcel } from '../../../../../../../test/helpers/formations/b3/b3-01/excel';
-import type {
-  Classeur,
-  Onglet,
-} from '../../../../../../../test/helpers/formations/b3/b3-01/modele';
+  relireClasseur,
+} from '../../../../../../../test/helpers/formations/classeurs/classeur-excel';
 import {
   cheminDuClasseur,
   ecrireLeFichierServi,

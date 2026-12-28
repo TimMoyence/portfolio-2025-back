@@ -1,17 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import type { ValeurProduction } from '../../domain/contrats/resultats';
-import {
-  detailsLisibles,
-  libelleLisible,
-} from '../../domain/cours/banque/confusions';
 import type { DetailLisible } from '../../domain/cours/banque/confusions';
+import { questionDuBareme } from '../../domain/notation/Bareme';
 import {
   confusionDominante,
   corrigerProduction,
   ecranDeProduction,
   normaliserProduction,
+  SOUMISSIONS_MAX_PAR_PRODUCTION,
 } from '../../domain/cours/evaluation/ProductionSoumise';
-import { absenteDuCours } from '../../domain/cours/diffusion/EcranServi';
+import {
+  correctionServieAuPoste,
+  type CorrectionDuPoste,
+} from '../../domain/cours/correction/RetourEtudiant';
+import {
+  absenteDuCours,
+  notationServieDe,
+} from '../../domain/cours/diffusion/EcranServi';
 import {
   AnswerAlreadySubmittedError,
   ReprisesEpuiseesError,
@@ -27,10 +32,10 @@ export interface SubmitProductionCommand {
   readonly dureeMs: number;
 }
 
-export interface SubmitProductionResult {
-  correcte: boolean;
-  score: number;
-  details: DetailLisible[];
+export interface SubmitProductionResult extends CorrectionDuPoste {
+  correcte: boolean | null;
+  score: number | null;
+  details: readonly DetailLisible[] | null;
   libelleConfusion: string | null;
 }
 
@@ -39,7 +44,7 @@ export class SubmitProductionUseCase extends EnregistrementDeReponse {
   async execute(
     command: SubmitProductionCommand,
   ): Promise<SubmitProductionResult> {
-    const { session, cible } =
+    const { session, cours, cible } =
       await this.participation.cibleOuverteAuxProductions(
         command.sessionId,
         { id: command.questionId, trouver: ecranDeProduction },
@@ -72,16 +77,30 @@ export class SubmitProductionUseCase extends EnregistrementDeReponse {
       details: verdict.details,
       dureeMs: command.dureeMs,
     };
+    const precedente = reprise ? await this.reponseGardee(command) : undefined;
     await (reprise
       ? this.remplacer(reponse)
       : this.enregistrerPremiereReponse(reponse, participant.studentKey));
     this.participation.signalerActivite(command.sessionId);
 
+    const { correcte, score, details, libelleConfusion } = notationServieDe(
+      session,
+      cours,
+      questionDuBareme(session.bareme, command.questionId, cours),
+      { ...verdict, misconception: confusion },
+    );
     return {
-      correcte: verdict.correcte,
-      score: verdict.score,
-      details: detailsLisibles(verdict.details),
-      libelleConfusion: libelleLisible(confusion),
+      correcte,
+      score,
+      details,
+      libelleConfusion,
+      ...correctionServieAuPoste(session, cours, {
+        ...reponse,
+        secondEssai: null,
+        soumissions: (precedente?.soumissions ?? 0) + 1,
+        confusionReprise:
+          precedente?.misconception ?? precedente?.confusionReprise ?? null,
+      }),
     };
   }
 
@@ -98,8 +117,6 @@ export class SubmitProductionUseCase extends EnregistrementDeReponse {
     }
   }
 }
-
-export const SOUMISSIONS_MAX_PAR_PRODUCTION = 3;
 
 const PRODUCTIONS_REPRENABLES: readonly string[] = [
   'fp-sheet',

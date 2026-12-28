@@ -1,13 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { findQuestion } from '../../domain/notation/Bareme';
-import { detailsLisibles } from '../../domain/cours/banque/confusions';
+import {
+  avecLaRelanceDuPiege,
+  retourEtudiant,
+} from '../../domain/cours/correction/RetourEtudiant';
 import type { Cours } from '../../domain/contrats/cours';
 import type { EtatParticipant } from '../../domain/contrats/pilotage';
 import { cleDeJalon } from '../../domain/cours/diffusion/CleDeJalon';
 import { ecranDeDefi } from '../../domain/cours/defis/Defis';
 import {
   ecranServi,
-  verdictServiDe,
+  notationServieDe,
 } from '../../domain/cours/diffusion/EcranServi';
 import {
   ecranDEnigmes,
@@ -75,7 +78,9 @@ export class LireEtatParticipantUseCase {
       sessionId,
       participantId,
       revision: session.revision,
-      reponses: reponses.map((reponse) => this.reponseLue(session, reponse)),
+      reponses: reponses.map((reponse) =>
+        this.reponseLue(session, cours, reponse, progressions),
+      ),
       reponsesLibres: libres
         .filter((libre) => ecranDeDefi(cours, libre.activityId) === null)
         .map((libre) => ({
@@ -98,21 +103,41 @@ export class LireEtatParticipantUseCase {
 
   private reponseLue(
     session: SessionRecord,
+    cours: Cours,
     reponse: AnswerRecord,
+    progressions: readonly ProgressionEnigmeRecord[],
   ): EtatParticipant['reponses'][number] {
-    const { correcte, libelleConfusion } = verdictServiDe(
+    const { correcte, score, details, libelleConfusion } = avecLaRelanceDuPiege(
       session,
-      findQuestion(session.bareme, reponse.questionId),
+      cours,
       reponse,
+      notationServieDe(
+        session,
+        cours,
+        findQuestion(session.bareme, reponse.questionId),
+        reponse,
+      ),
     );
     return {
       questionId: reponse.questionId,
       valeur: reponse.valeur,
       correcte,
-      score: reponse.score,
-      details:
-        reponse.details === null ? null : detailsLisibles(reponse.details),
+      score,
+      details,
       libelleConfusion,
+      secondEssai:
+        reponse.secondEssai === null
+          ? null
+          : {
+              valeur: reponse.secondEssai.valeur,
+              correcte: reponse.secondEssai.correcte,
+            },
+      ...retourEtudiant(session, cours, {
+        ...reponse,
+        enigme: progressionDesLignes(progressions).find(
+          ({ enigmeId }) => enigmeId === reponse.questionId,
+        ),
+      }),
     };
   }
 

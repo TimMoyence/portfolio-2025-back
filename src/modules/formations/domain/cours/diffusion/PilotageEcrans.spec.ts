@@ -9,6 +9,7 @@ import {
   buildCoursDeBriques,
   buildEcranDeBrique,
 } from '../../../../../../test/factories/formations/cours/ecrans-stockes.factory';
+import { buildContenuB3Retire } from '../../../../../../test/factories/formations/cours-temoins/cours-b3-retire.factory';
 import { ecranDuCours } from '../../../../../../test/helpers/formations/cours/lecture-de-cours';
 import type { Ecran } from '../../contrats/cours';
 import { lireCoursStocke } from '../stockage/CoursStocke';
@@ -315,14 +316,19 @@ describe('étayage atteint (SEC-2)', () => {
   });
 });
 
-describe('Q1 · un seul chemin de révélation d un vote des cours servis', () => {
+describe('Q1 · un seul chemin de révélation d un vote', () => {
   const VOTES = CONTENUS.flatMap(
     (contenu) => buildCoursDuContenu(contenu).ecrans,
   ).filter((ecran) => ecran.brique === 'fp-vote');
   const JUMELES = VOTES.filter(estVoteJumele);
-  const SIMPLES = VOTES.filter((vote) => !estVoteJumele(vote));
+  const SIMPLES = lireCoursStocke({
+    version: 1,
+    ...buildContenuB3Retire(),
+  }).ecrans.filter(
+    (ecran) => ecran.brique === 'fp-vote' && !estVoteJumele(ecran),
+  );
 
-  it('trouve des votes jumelés et des votes simples dans les cours servis', () => {
+  it('trouve des votes jumelés dans les cours servis, et un vote simple dans un cours retiré', () => {
     expect([JUMELES.length > 0, SIMPLES.length > 0]).toEqual([true, true]);
   });
 

@@ -1,0 +1,5268 @@
+{
+  "graine": 0,
+  "empreinte": "67029d78910adadf33cd2692cccd2b2024633bfeafaedcbad909d5d7929dd818",
+  "sujet": {
+    "id": "b1-07-seuils-cumuls-algorithmes",
+    "titre": "Seuils, cumuls et algorithmes",
+    "niveau": "B1",
+    "duree": 120,
+    "concepts": [
+      "algorithme-de-seuil",
+      "somme-de-termes",
+      "suite-arithmetique",
+      "suite-geometrique",
+      "tableur"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-07-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Seuils, cumuls et algorithmes",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Seuils, cumuls et algorithmes",
+                "subtitle": "Quand la salle sera-t-elle trop petite ? Quand le budget sera-t-il dépensé ?",
+                "bgImage": "/assets/cours/gravures/v1/hollerith-recensement-1890.jpg",
+                "bgImageAlt": "Gravure de 1890 : des employés devant les machines électriques de Hollerith qui comptent les fiches du recensement"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A1-02-MISSION",
+        "type": "fp-pro",
+        "titre": "Votre mission : prévenir Inès à temps",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B1-07-A1-02-MISSION",
+            "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
+            "situation": "Inès Marchal, la gérante, veut être prévenue avant les ennuis.\nClub de Nantes : 240 adhérents en 2025, 35 de plus chaque année. La salle en accueille 600 au plus.\nBoutique d’Angers : 9 000 € de loyer la première année, 4 % de plus chaque année. Inès a 50 000 € de côté pour payer.\nDonnées fictives Partie Libre, créées pour ce cours.",
+            "geste": null,
+            "consequence": null,
+            "questionsLibres": [
+              {
+                "id": "b1-07-a1-mission:salle",
+                "question": "Comment trouver l’année où la salle devient trop petite ?",
+                "placeholder": "Je calculerais…"
+              },
+              {
+                "id": "b1-07-a1-mission:loyers",
+                "question": "Que calculer pour savoir quand les 50 000 € seront dépensés ?",
+                "placeholder": "Il faut…"
+              },
+              {
+                "id": "b1-07-a1-mission:machine",
+                "question": "Une machine calcule ligne après ligne. Comment lui dire de s’arrêter ?",
+                "placeholder": "Continue tant que…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : quand y arrive-t-on ?",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-07-a2-vote-cagnotte",
+            "enonce": "Une cagnotte contient 40 € et reçoit 15 € par semaine. Après combien de semaines a-t-elle au moins 110 € ?",
+            "options": [
+              {
+                "id": "4-semaines-cd6da857",
+                "libelle": "4 semaines"
+              },
+              {
+                "id": "4-67-semaines-adb5a743",
+                "libelle": "4,67 semaines"
+              },
+              {
+                "id": "5-semaines-e4139c7f",
+                "libelle": "5 semaines"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-07-a2-vote-double",
+            "enonce": "u₀ = 3 et on double à chaque rang. À quel rang dépasse-t-on 40 pour la première fois ?",
+            "options": [
+              {
+                "id": "le-rang-3-3cdc9b76",
+                "libelle": "Le rang 3"
+              },
+              {
+                "id": "le-rang-5-c05ff0e6",
+                "libelle": "Le rang 5"
+              },
+              {
+                "id": "le-rang-4-aab6e0d7",
+                "libelle": "Le rang 4"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-02-GRAPHE-SEUIL",
+        "type": "fp-story",
+        "titre": "Le premier point au-dessus de la ligne",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A2-02-GRAPHE-SEUIL",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A2-02-GRAPHE-SEUIL",
+              "renderer": "chart",
+              "props": {
+                "title": "Le premier point au-dessus de la ligne",
+                "caption": "Visiteurs de la soirée jeux, du rang 0 au rang 5",
+                "labels": ["0", "1", "2", "3", "4", "5"],
+                "series": [
+                  {
+                    "label": "Visiteurs",
+                    "values": [70, 95, 120, 145, 170, 195],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Places assises",
+                    "values": [160, 160, 160, 160, 160, 160],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "visiteurs",
+                "reading": "Le rang 4 est le premier au-dessus de la ligne.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Des points alignés qui montent : 70, 95, 120, 145, 170 et 195 visiteurs, du rang 0 au rang 5. Une ligne horizontale à 160 places. Le point du rang 4 est le premier au-dessus."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : chercher un seuil",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A2-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A2-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Chercher un seuil",
+                "blocks": [
+                  {
+                    "kind": "method",
+                    "title": "Essayer des rangs",
+                    "text": "On essaie des rangs, on garde le premier qui convient.",
+                    "formula": "on ajoute r : uₙ = u₀ + n × r\ntaux t, négatif si baisse : uₙ = u₀ × (1 + t)ⁿ"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "La preuve",
+                    "text": "Si la suite monte toujours, ou descend toujours : le rang d’avant ne convient pas, celui-ci convient.",
+                    "formula": "année = année du rang 0 + rang"
+                  },
+                  {
+                    "kind": "definition",
+                    "title": "Les mots",
+                    "text": "« Atteindre » compte la limite, « dépasser » ne la compte pas.",
+                    "formula": "en montant, atteindre s : uₙ ≥ s\ndépasser s : uₙ > s\npasser sous s : uₙ < s"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : la chaîne vidéo de Tours",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-07-a2-exemple-chaine",
+            "enonce": "La chaîne de Tours a 900 abonnés en 2025, puis 12 % de plus chaque année. En quelle année dépasse-t-elle 1 500 ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "formule",
+                "intitule": "La formule",
+                "raisonnement": "Rang 0 en 2025, coefficient 1,12 : uₙ = 900 × 1,12ⁿ.",
+                "invite": "Comment s’écrit uₙ ?"
+              },
+              {
+                "id": "essais",
+                "intitule": "Les essais",
+                "raisonnement": "900 × 1,12⁴ ≈ 1 416 ; 900 × 1,12⁵ ≈ 1 586.",
+                "invite": "Quels rangs encadrent 1 500 ?"
+              },
+              {
+                "id": "preuve",
+                "intitule": "La preuve",
+                "raisonnement": "1 416 ne dépasse pas 1 500, 1 586 le dépasse : rang 5.",
+                "invite": "Quel rang garder ?"
+              },
+              {
+                "id": "annee",
+                "intitule": "L’année",
+                "raisonnement": "2025 + 5 = 2030.",
+                "invite": "Quelle année écrire dans la réponse ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 1 — La salle du club et le logiciel",
+        "duree": 10,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 1 — La salle du club et le logiciel",
+          "consigne": "Club : 240 adhérents en 2025, puis 35 de plus chaque année. uₙ est l’effectif de l’année 2025 + n. Logiciel : 1 200 € en 2025, puis 5 % de plus chaque année. pₙ est son prix de l’année 2025 + n. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-rang-club",
+                  "enonce": "Quel est le premier rang où l’effectif dépasse 600 ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "algorithme-de-seuil",
+                      "suite-arithmetique",
+                      "suite-geometrique"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-annee-club",
+                  "enonce": "En quelle année l’effectif dépasse-t-il 600 pour la première fois ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "algorithme-de-seuil",
+                      "suite-arithmetique",
+                      "suite-geometrique"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-rang-logiciel",
+                  "enonce": "Quel est le premier rang où le prix dépasse 2 500 € ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "algorithme-de-seuil",
+                      "suite-arithmetique",
+                      "suite-geometrique"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-preuve",
+                  "enonce": "(vₙ) est croissante. Quels calculs prouvent que 9 est le premier rang où elle dépasse 300 ?",
+                  "options": [
+                    {
+                      "id": "v-290-et-v-320-07af1a90",
+                      "libelle": "v₈ = 290 et v₉ = 320"
+                    },
+                    {
+                      "id": "v-320-et-v-350-3bc23bb8",
+                      "libelle": "v₉ = 320 et v₁₀ = 350"
+                    },
+                    {
+                      "id": "v-320-e624e812",
+                      "libelle": "v₉ = 320"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : revendre la machine à cartes",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : revendre la machine à cartes",
+          "consigne": "Une machine achetée 6 000 € en 2023 perd 18 % de sa valeur chaque année. Inès la revend dès que sa valeur passe sous 2 500 €. wₙ est la valeur de l’année 2023 + n. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-neuf-inegalite",
+                  "enonce": "Quelle inégalité traduit « la valeur passe sous 2 500 € » ?",
+                  "options": [
+                    {
+                      "id": "w-2-500-924a6521",
+                      "libelle": "wₙ < 2 500"
+                    },
+                    {
+                      "id": "w-2-500-c6d94099",
+                      "libelle": "wₙ > 2 500"
+                    },
+                    {
+                      "id": "w-2-500-ad7385b1",
+                      "libelle": "wₙ ≤ 2 500"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-neuf-formule",
+                  "enonce": "Quelle formule donne wₙ ?",
+                  "options": [
+                    {
+                      "id": "w-6-000-0-82-d7687ba1",
+                      "libelle": "wₙ = 6 000 × 0,82ⁿ"
+                    },
+                    {
+                      "id": "w-6-000-1-18-072a39b3",
+                      "libelle": "wₙ = 6 000 × 1,18ⁿ"
+                    },
+                    {
+                      "id": "w-6-000-0-18-8e5df92b",
+                      "libelle": "wₙ = 6 000 × 0,18ⁿ"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-neuf-annee",
+                  "enonce": "En quelle année Inès revend-elle la machine ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : ce mois-ci ou en tout ?",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-07-a3-vote-abonnement",
+            "enonce": "Un abonnement coûte 10 € le premier mois, puis 2 € de plus chaque mois. Combien en tout après 3 mois ?",
+            "options": [
+              {
+                "id": "14-eur-a47eb6d6",
+                "libelle": "14 €"
+              },
+              {
+                "id": "22-eur-ff4863ce",
+                "libelle": "22 €"
+              },
+              {
+                "id": "36-eur-b079d29d",
+                "libelle": "36 €"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-07-a3-vote-dons",
+            "enonce": "Quatre collectes : 50 €, 60 €, 70 €, puis 80 €. À laquelle le total atteint-il 150 € ?",
+            "options": [
+              {
+                "id": "la-deuxieme-ba29407d",
+                "libelle": "La deuxième"
+              },
+              {
+                "id": "la-troisieme-6420f3a4",
+                "libelle": "La troisième"
+              },
+              {
+                "id": "aucune-des-quatre-feda26fc",
+                "libelle": "Aucune des quatre"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-02-GRAPHE-CUMUL",
+        "type": "fp-story",
+        "titre": "La recette du mois et le total",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A3-02-GRAPHE-CUMUL",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A3-02-GRAPHE-CUMUL",
+              "renderer": "chart",
+              "props": {
+                "title": "La recette du mois et le total",
+                "caption": "Cinq mois de tombola, 10 € de plus chaque mois",
+                "labels": ["Mois 1", "Mois 2", "Mois 3", "Mois 4", "Mois 5"],
+                "series": [
+                  {
+                    "label": "Recette du mois",
+                    "values": [20, 30, 40, 50, 60],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Total depuis le début",
+                    "values": [20, 50, 90, 140, 200],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "€",
+                "reading": "Le total dépasse 120 € au quatrième mois.",
+                "source": "Données fictives.",
+                "kind": "bars",
+                "description": "Deux séries de barres sur cinq mois. Recette du mois : 20, 30, 40, 50 et 60 €. Total depuis le début : 20, 50, 90, 140 et 200 €."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : cumuler jusqu’à un seuil",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A3-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A3-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Cumuler jusqu’à un seuil",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Le cumul",
+                    "text": "Le cumul additionne tous les termes depuis le premier.",
+                    "formula": "Sₙ = u₁ + u₂ + … + uₙ"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Ligne après ligne",
+                    "text": "Le premier cumul est le premier terme.",
+                    "formula": "S₁ = u₁\nSₙ₊₁ = Sₙ + uₙ₊₁"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Budget total",
+                    "text": "« En tout » : on compare le cumul à la limite.",
+                    "formula": "premier n où Sₙ > budget"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["somme-de-termes", "tableur"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : le projecteur de Théo",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-07-a3-exemple-projecteur",
+            "enonce": "Théo met 80 € de côté en janvier, puis chaque mois 10 € de plus que le mois d’avant. En quel mois peut-il payer un projecteur à 450 € ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "question",
+                "intitule": "Terme ou cumul ?",
+                "raisonnement": "On compare le cumul à 450 €.",
+                "invite": "Que compare-t-on à 450 € ?"
+              },
+              {
+                "id": "termes",
+                "intitule": "Les versements",
+                "raisonnement": "80 €, 90 €, 100 €, 110 €, 120 €.",
+                "invite": "Combien verse-t-il chaque mois ?"
+              },
+              {
+                "id": "cumuls",
+                "intitule": "Les cumuls",
+                "raisonnement": "80 ; 80 + 90 = 170 ; 170 + 100 = 270 ; 270 + 110 = 380 ; 380 + 120 = 500.",
+                "invite": "Combien a-t-il en tout après chaque mois ?"
+              },
+              {
+                "id": "conclure",
+                "intitule": "La preuve",
+                "raisonnement": "Avril : 380 € ne suffisent pas. Mai : 500 € suffisent.",
+                "invite": "Quel mois garder ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-05-EXERCICE",
+        "type": "fp-sheet",
+        "titre": "Exercice 2 — Les loyers d’Angers au tableur",
+        "duree": 11,
+        "interactif": true,
+        "donnees": {
+          "plan": {
+            "id": "b1-07-a3-tableur-bail",
+            "intitule": "Exercice 2 — Les loyers d’Angers au tableur",
+            "lignes": 9,
+            "colonnes": 6,
+            "cellules": {
+              "A1": "Année du bail",
+              "B1": "Loyer (€)",
+              "B2": "9000",
+              "C1": "Cumul (€)",
+              "E1": "Taux annuel",
+              "F1": "0,04",
+              "A2": "1",
+              "A3": "2",
+              "A4": "3",
+              "A5": "4",
+              "A6": "5",
+              "A7": "6",
+              "A8": "7",
+              "A9": "8"
+            },
+            "verrouillees": [
+              "A1",
+              "B1",
+              "B2",
+              "C1",
+              "E1",
+              "F1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9"
+            ],
+            "consignes": [
+              "Loyer : 9 000 € la première année, puis 4 % de plus par an. Données fictives Partie Libre, créées pour ce cours.",
+              "En B3, le loyer de l’année 2, avec le taux en F1. Recopiez jusqu’en B9 : sélectionnez B3 et cliquez six fois sur « Recopier vers le bas », une ligne par clic.",
+              "En C2, le premier cumul, par une formule.",
+              "En C3, le total payé en deux ans. Recopiez jusqu’en C9 : sélectionnez C3 et cliquez six fois sur « Recopier vers le bas », une ligne par clic."
+            ],
+            "lettres": ["A", "B", "C", "D", "E", "F"],
+            "grille": [
+              ["A1", "B1", "C1", "D1", "E1", "F1"],
+              ["A2", "B2", "C2", "D2", "E2", "F2"],
+              ["A3", "B3", "C3", "D3", "E3", "F3"],
+              ["A4", "B4", "C4", "D4", "E4", "F4"],
+              ["A5", "B5", "C5", "D5", "E5", "F5"],
+              ["A6", "B6", "C6", "D6", "E6", "F6"],
+              ["A7", "B7", "C7", "D7", "E7", "F7"],
+              ["A8", "B8", "C8", "D8", "E8", "F8"],
+              ["A9", "B9", "C9", "D9", "E9", "F9"]
+            ],
+            "longueurMaxSaisie": 200,
+            "initiale": {
+              "saisies": {},
+              "affichages": {
+                "A1": "Année du bail",
+                "B1": "Loyer (€)",
+                "B2": "9000",
+                "C1": "Cumul (€)",
+                "E1": "Taux annuel",
+                "F1": "0,04",
+                "A2": "1",
+                "A3": "2",
+                "A4": "3",
+                "A5": "4",
+                "A6": "5",
+                "A7": "6",
+                "A8": "7",
+                "A9": "8"
+              },
+              "natures": {
+                "A1": "texte",
+                "B1": "texte",
+                "B2": "nombre",
+                "C1": "texte",
+                "E1": "texte",
+                "F1": "nombre",
+                "A2": "nombre",
+                "A3": "nombre",
+                "A4": "nombre",
+                "A5": "nombre",
+                "A6": "nombre",
+                "A7": "nombre",
+                "A8": "nombre",
+                "A9": "nombre"
+              },
+              "formules": []
+            },
+            "metadonnees": {
+              "concepts": ["tableur", "somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 11,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : le budget de la campagne",
+        "duree": 9,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : le budget de la campagne",
+          "consigne": "Une agence facture 300 € le premier mois, puis 25 € de plus chaque mois. Budget : 2 000 € en tout. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a3-neuf-quatre-mois",
+                  "enonce": "Combien a-t-on payé en tout après 4 mois ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["somme-de-termes", "tableur"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 9,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a3-neuf-depasse",
+                  "enonce": "Combien a-t-on payé en tout à la fin du mois où le budget est dépassé ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["somme-de-termes", "tableur"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 9,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a3-neuf-formule",
+                  "enonce": "Factures en D, cumuls en E, un mois par ligne. Quelle formule écrire en E7 ?",
+                  "options": [
+                    {
+                      "id": "e6-plus-d7-d54a79a1",
+                      "libelle": "=E6+D7"
+                    },
+                    {
+                      "id": "d6-plus-d7-45f6e7d5",
+                      "libelle": "=D6+D7"
+                    },
+                    {
+                      "id": "e6-plus-d6-e1b7a11f",
+                      "libelle": "=E6+D6"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : quand s’arrêter ?",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-07-a4-vote-seau",
+            "enonce": "On remplit un seau verre par verre. Quelle consigne donner ?",
+            "options": [
+              {
+                "id": "verse-un-verre-tant-que-le-seau-n-est-pa-628c8b3a",
+                "libelle": "Verse un verre tant que le seau n’est pas plein"
+              },
+              {
+                "id": "verse-un-verre-tant-que-le-seau-est-plei-49d0f682",
+                "libelle": "Verse un verre tant que le seau est plein"
+              },
+              {
+                "id": "verse-un-verre-des-que-le-seau-est-plein-91a2b81d",
+                "libelle": "Verse un verre dès que le seau est plein"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-07-a4-vote-sortie",
+            "enonce": "On part de 50. On ajoute 20 tant que le nombre est inférieur à 100. Où s’arrête-t-on ?",
+            "options": [
+              {
+                "id": "50-1a656259",
+                "libelle": "50"
+              },
+              {
+                "id": "110-9bdb2af6",
+                "libelle": "110"
+              },
+              {
+                "id": "90-69f59c27",
+                "libelle": "90"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-02-GRAPHE-PASSAGES",
+        "type": "fp-story",
+        "titre": "Un passage, un pas",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A4-02-GRAPHE-PASSAGES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A4-02-GRAPHE-PASSAGES",
+              "renderer": "chart",
+              "props": {
+                "title": "Un passage, un pas",
+                "caption": "Points gagnés, tant que le total est inférieur à 130",
+                "labels": [
+                  "Départ",
+                  "Passage 1",
+                  "Passage 2",
+                  "Passage 3",
+                  "Passage 4"
+                ],
+                "series": [
+                  {
+                    "label": "Points",
+                    "values": [44, 68, 92, 116, 140],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Limite",
+                    "values": [130, 130, 130, 130, 130],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "points",
+                "reading": "Sous la limite, on continue. À 140, on s’arrête.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Des points alignés qui montent : 44 au départ, puis 68, 92, 116 et 140. Une ligne horizontale à 130. Le quatrième passage est le premier au-dessus."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la boucle « Tant que »",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A4-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A4-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La boucle « Tant que »",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Répéter",
+                    "text": "← se lit « reçoit ». On répète tant que la condition est vraie.",
+                    "formula": "N ← 0\nU ← 40\nTant que U ≤ 90\nN ← N + 1\nU ← U + 15\nFin Tant que"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "La condition",
+                    "text": "C’est le contraire de l’objectif.",
+                    "formula": "objectif : U > 90\ncondition : U ≤ 90"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "À la fin",
+                    "text": "N compte les passages.",
+                    "formula": "année = année du rang 0 + N"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : dérouler la boucle du Mans",
+        "duree": 7,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-07-a4-exemple-locations",
+            "enonce": "500 jeux loués en 2026, puis 15 % de plus chaque année. N ← 0 ; U ← 500. Tant que U ≤ 800 : N ← N + 1 ; U ← U × 1,15. Fin Tant que. N ← N + 2026. Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "objectif",
+                "intitule": "L’objectif",
+                "raisonnement": "Quand les locations dépassent 800.",
+                "invite": "Que cherche cette boucle ?"
+              },
+              {
+                "id": "passages",
+                "intitule": "Les passages",
+                "raisonnement": "N = 1, U = 575. N = 2, U = 661,25. N = 3, U ≈ 760,44. N = 4, U ≈ 874,50.",
+                "invite": "Que valent N et U après chaque passage ?"
+              },
+              {
+                "id": "arret",
+                "intitule": "L’arrêt",
+                "raisonnement": "760,44 ≤ 800 : on continue. 874,50 ≤ 800 est faux : on s’arrête, N vaut 4.",
+                "invite": "Quand la condition devient-elle fausse ?"
+              },
+              {
+                "id": "annee",
+                "intitule": "La dernière ligne",
+                "raisonnement": "4 + 2026 = 2030 : l’année où l’on dépasse 800.",
+                "invite": "Que contient N à la fin, et que veut dire ce nombre ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 7,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 3 — Commander avant la rupture",
+        "duree": 10,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 3 — Commander avant la rupture",
+          "consigne": "La boutique a 920 protège-cartes à la fin de la semaine 24, puis en vend 65 par semaine. On cherche la première semaine où le stock S passe sous 400. Données fictives Partie Libre, créées pour ce cours.\nN ← 0\nS ← 920\nTant que …\nN ← N + 1\nS ← …\nFin Tant que\nN ← N + 24",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-condition",
+                  "enonce": "Quelle condition écrire après « Tant que » ?",
+                  "options": [
+                    {
+                      "id": "s-400-7888ffc0",
+                      "libelle": "S > 400"
+                    },
+                    {
+                      "id": "s-400-f6033c1e",
+                      "libelle": "S < 400"
+                    },
+                    {
+                      "id": "s-400-6fd3c1ad",
+                      "libelle": "S ≥ 400"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-ligne",
+                  "enonce": "Quelle ligne écrire pour S ?",
+                  "options": [
+                    {
+                      "id": "s-s-plus-65-a0a473b9",
+                      "libelle": "S ← S + 65"
+                    },
+                    {
+                      "id": "s-s-moins-65-93842e19",
+                      "libelle": "S ← S × (−65)"
+                    },
+                    {
+                      "id": "s-s-moins-65-54903fdb",
+                      "libelle": "S ← S − 65"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-passages",
+                  "enonce": "Que contient N à la fin ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-arithmetique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-stock",
+                  "enonce": "Que contient S à la fin ?",
+                  "unite": "protège-cartes",
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-arithmetique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-06-SUJET",
+        "type": "fp-story",
+        "titre": "Annale : les sanctions de la CNIL, Polynésie 2026 — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A4-06-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A4-06-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "Annale : les sanctions de la CNIL, Polynésie 2026",
+                "subtitle": "BTS Comptabilité et gestion, Polynésie, mai 2026, exercice 1 : introduction, puis partie C. Énoncé officiel. Le titre de l’algorithme est ajouté par le cours. Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.",
+                "columns": [
+                  {
+                    "key": "c1",
+                    "label": "Le sujet"
+                  },
+                  {
+                    "key": "c2",
+                    "label": "Énoncé"
+                  }
+                ],
+                "rows": [
+                  {
+                    "c1": "La CNIL",
+                    "c2": "La Commission Nationale de l’Informatique et des Libertés (CNIL) est un organisme chargé de veiller à la protection des données personnelles contenues dans les fichiers numériques ou papiers. Pour cela, elle effectue des contrôles et a un pouvoir de mise en demeure et de sanction. Le but de cet exercice est de s’intéresser à certaines des activités de la CNIL sur les dernières années."
+                  },
+                  {
+                    "c1": "La hausse",
+                    "c2": "On suppose dans cette question qu’à partir de l’année 2024, le nombre de sanctions va augmenter tous les ans de 69 %."
+                  },
+                  {
+                    "c1": "La suite",
+                    "c2": "On décide de modéliser ce nombre par une suite (uₙ) où uₙ désigne le nombre de sanctions prises pour l’année (2024 + n). On a ainsi : u₀ = 87."
+                  },
+                  {
+                    "c1": "Algorithme de la question 4",
+                    "c2": "1. N ← 0\n2. U ← 87\n3. Tant que U ≤ 5 000\n4. N ← …\n5. U ← …\n6. Fin Tant que\n7. N ← N + 2024"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-07-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Annale : les sanctions de la CNIL, Polynésie 2026 — la suite",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : les sanctions de la CNIL, Polynésie 2026 — la suite",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-u2",
+                  "enonce": "1. « Calculer la valeur arrondie à l’unité de u₁, puis de u₂. » Saisir u₂.",
+                  "unite": "sanctions",
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 6,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-nature",
+                  "enonce": "2. « Quelle est la nature de la suite (uₙ) ? Donner sa raison. »",
+                  "options": [
+                    {
+                      "id": "geometrique-de-raison-1-69-91157d72",
+                      "libelle": "Géométrique de raison 1,69"
+                    },
+                    {
+                      "id": "geometrique-de-raison-0-69-23716faf",
+                      "libelle": "Géométrique de raison 0,69"
+                    },
+                    {
+                      "id": "arithmetique-de-raison-69-cec50c83",
+                      "libelle": "Arithmétique de raison 69"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-formule",
+                  "enonce": "3. « Pour tout entier naturel n, exprimer uₙ en fonction de n. »",
+                  "options": [
+                    {
+                      "id": "u-87-plus-69-n-cb0a6e90",
+                      "libelle": "uₙ = 87 + 69 × n"
+                    },
+                    {
+                      "id": "u-87-1-69-20ee659f",
+                      "libelle": "uₙ = 87 × 1,69ⁿ"
+                    },
+                    {
+                      "id": "u-87-0-69-3c0359ae",
+                      "libelle": "uₙ = 87 × 0,69ⁿ"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-07-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-08-PARTIE-2",
+        "type": "questionnaire",
+        "titre": "Annale : les sanctions de la CNIL, Polynésie 2026 — l’algorithme",
+        "duree": 7,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : les sanctions de la CNIL, Polynésie 2026 — l’algorithme",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-ligne-4",
+                  "enonce": "4. a. « Recopier et compléter sur votre copie les lignes 4 et 5 de l’algorithme ci-après afin qu’après son exécution, la variable N contienne l’année à partir de laquelle, selon ce modèle, le nombre de sanctions prononcées par la CNIL dépassera 5 000 pour la première fois. » Choisir la ligne 4.",
+                  "options": [
+                    {
+                      "id": "n-n-moins-1-a1dc41e5",
+                      "libelle": "N ← N − 1"
+                    },
+                    {
+                      "id": "n-n-plus-1-1a961709",
+                      "libelle": "N ← N + 1"
+                    },
+                    {
+                      "id": "n-n-plus-2024-e0c21428",
+                      "libelle": "N ← N + 2024"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-ligne-5",
+                  "enonce": "Même question 4. a. : choisir la ligne 5.",
+                  "options": [
+                    {
+                      "id": "u-u-1-69-cf2afbec",
+                      "libelle": "U ← U × 1,69"
+                    },
+                    {
+                      "id": "u-u-plus-69-86504e36",
+                      "libelle": "U ← U + 69"
+                    },
+                    {
+                      "id": "u-u-0-69-06058eb5",
+                      "libelle": "U ← U × 0,69"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-sortie",
+                  "enonce": "4. b. « Déterminer la valeur contenue dans la variable N à la fin de l’exécution de l’algorithme précédent. »",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-07-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A5-01-RAPPEL",
+        "type": "fp-spaced",
+        "titre": "Rappel : de mémoire, sans vos notes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "rappel": {
+            "id": "b1-07-a5-rappel",
+            "intitule": "Rappel : de mémoire, sans vos notes",
+            "metadonnees": {
+              "concepts": [
+                "algorithme-de-seuil",
+                "somme-de-termes",
+                "suite-arithmetique",
+                "suite-geometrique",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A5-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : seuils, cumuls et algorithmes",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A5-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A5-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : seuils, cumuls et algorithmes",
+                "items": [
+                  {
+                    "title": "Chercher un seuil",
+                    "description": "Quel rang garder ?",
+                    "back": "Si la suite monte toujours, ou descend toujours : le rang d’avant ne convient pas, celui-ci convient."
+                  },
+                  {
+                    "title": "Écrire uₙ",
+                    "description": "Avec quelle formule essayer ?",
+                    "back": "uₙ = u₀ + n × r\nuₙ = u₀ × (1 + t)ⁿ"
+                  },
+                  {
+                    "title": "Atteindre, dépasser",
+                    "description": "Avec ou sans le signe égal ?",
+                    "back": "Atteindre s : uₙ ≥ s\nDépasser s : uₙ > s\nPasser sous s : uₙ < s"
+                  },
+                  {
+                    "title": "Rang ou année ?",
+                    "description": "Que demande la question ?",
+                    "back": "Année = année du rang 0 + rang."
+                  },
+                  {
+                    "title": "Cumul",
+                    "description": "Comment le calculer ligne après ligne ?",
+                    "back": "S₁ = u₁\nSₙ₊₁ = Sₙ + uₙ₊₁"
+                  },
+                  {
+                    "title": "Terme ou cumul ?",
+                    "description": "Que compare-t-on au budget ?",
+                    "back": "« Ce mois-ci » : le terme uₙ. « En tout » : Sₙ = u₁ + u₂ + … + uₙ.\nBudget dépassé : premier n où Sₙ > budget."
+                  },
+                  {
+                    "title": "« Tant que »",
+                    "description": "Quelle condition écrire ?",
+                    "back": "Le contraire de l’objectif. Objectif U > 90 : Tant que U ≤ 90."
+                  },
+                  {
+                    "title": "Dans la boucle",
+                    "description": "Quelles lignes répéter ?",
+                    "back": "N ← N + 1 compte les passages. La ligne de U calcule le terme suivant."
+                  },
+                  {
+                    "title": "À la fin",
+                    "description": "Que contient N ?",
+                    "back": "Le premier rang qui convient.\nannée = année du rang 0 + N"
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "algorithme-de-seuil",
+                "somme-de-termes",
+                "suite-arithmetique",
+                "suite-geometrique",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      }
+    ]
+  },
+  "deroule": {
+    "id": "b1-07-seuils-cumuls-algorithmes",
+    "titre": "Seuils, cumuls et algorithmes",
+    "niveau": "B1",
+    "duree": 120,
+    "concepts": [
+      "algorithme-de-seuil",
+      "somme-de-termes",
+      "suite-arithmetique",
+      "suite-geometrique",
+      "tableur"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-07-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Seuils, cumuls et algorithmes",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Seuils, cumuls et algorithmes",
+                "subtitle": "Quand la salle sera-t-elle trop petite ? Quand le budget sera-t-il dépensé ?",
+                "bgImage": "/assets/cours/gravures/v1/hollerith-recensement-1890.jpg",
+                "bgImageAlt": "Gravure de 1890 : des employés devant les machines électriques de Hollerith qui comptent les fiches du recensement"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
+        "notes": "• Écrire au tableau l’adresse et le code de séance.\n• Deux pauses de 15 minutes : après les actes 2 et 3.\n• Raconter : en 1890, les machines de Hollerith comptent le recensement américain. Encore faut-il savoir quand s’arrêter.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A1-02-MISSION",
+        "type": "fp-pro",
+        "titre": "Votre mission : prévenir Inès à temps",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "cas": {
+            "id": "B1-07-A1-02-MISSION",
+            "metier": "Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)",
+            "situation": "Inès Marchal, la gérante, veut être prévenue avant les ennuis.\nClub de Nantes : 240 adhérents en 2025, 35 de plus chaque année. La salle en accueille 600 au plus.\nBoutique d’Angers : 9 000 € de loyer la première année, 4 % de plus chaque année. Inès a 50 000 € de côté pour payer.\nDonnées fictives Partie Libre, créées pour ce cours.",
+            "geste": null,
+            "consequence": null,
+            "questionsLibres": [
+              {
+                "id": "b1-07-a1-mission:salle",
+                "question": "Comment trouver l’année où la salle devient trop petite ?",
+                "placeholder": "Je calculerais…"
+              },
+              {
+                "id": "b1-07-a1-mission:loyers",
+                "question": "Que calculer pour savoir quand les 50 000 € seront dépensés ?",
+                "placeholder": "Il faut…"
+              },
+              {
+                "id": "b1-07-a1-mission:machine",
+                "question": "Une machine calcule ligne après ligne. Comment lui dire de s’arrêter ?",
+                "placeholder": "Continue tant que…"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
+        "notes": "• 1 min de lecture, 4 min d’écriture, 1 min de mise en commun.\n• Faire souligner « en tout ».\n• Question 3 : ne pas trancher.\n• Papier : trois lignes d’écriture dans le livret.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A2-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : quand y arrive-t-on ?",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-07-a2-vote-cagnotte",
+            "enonce": "Une cagnotte contient 40 € et reçoit 15 € par semaine. Après combien de semaines a-t-elle au moins 110 € ?",
+            "options": [
+              {
+                "id": "4-semaines-cd6da857",
+                "libelle": "4 semaines"
+              },
+              {
+                "id": "4-67-semaines-adb5a743",
+                "libelle": "4,67 semaines"
+              },
+              {
+                "id": "5-semaines-e4139c7f",
+                "libelle": "5 semaines"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-07-a2-vote-double",
+            "enonce": "u₀ = 3 et on double à chaque rang. À quel rang dépasse-t-on 40 pour la première fois ?",
+            "options": [
+              {
+                "id": "le-rang-3-3cdc9b76",
+                "libelle": "Le rang 3"
+              },
+              {
+                "id": "le-rang-5-c05ff0e6",
+                "libelle": "Le rang 5"
+              },
+              {
+                "id": "le-rang-4-aab6e0d7",
+                "libelle": "Le rang 4"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• « 5 semaines » : 100 € après 4 semaines, 115 € après 5.\n• « Le rang 4 » : 3, 6, 12, 24, 48. Le premier nombre porte le rang 0.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-a2-vote-cagnotte",
+            "bonneReponse": "5 semaines",
+            "optionId": "5-semaines-e4139c7f",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a2-vote-double",
+            "bonneReponse": "Le rang 4",
+            "optionId": "le-rang-4-aab6e0d7",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-a2-vote-cagnotte",
+            "enonce": "Une cagnotte contient 40 € et reçoit 15 € par semaine. Après combien de semaines a-t-elle au moins 110 € ?",
+            "options": [
+              {
+                "id": "4-semaines-cd6da857",
+                "libelle": "4 semaines"
+              },
+              {
+                "id": "4-67-semaines-adb5a743",
+                "libelle": "4,67 semaines"
+              },
+              {
+                "id": "5-semaines-e4139c7f",
+                "libelle": "5 semaines"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a2-vote-double",
+            "enonce": "u₀ = 3 et on double à chaque rang. À quel rang dépasse-t-on 40 pour la première fois ?",
+            "options": [
+              {
+                "id": "le-rang-3-3cdc9b76",
+                "libelle": "Le rang 3"
+              },
+              {
+                "id": "le-rang-5-c05ff0e6",
+                "libelle": "Le rang 5"
+              },
+              {
+                "id": "le-rang-4-aab6e0d7",
+                "libelle": "Le rang 4"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A2-02-GRAPHE-SEUIL",
+        "type": "fp-story",
+        "titre": "Le premier point au-dessus de la ligne",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A2-02-GRAPHE-SEUIL",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A2-02-GRAPHE-SEUIL",
+              "renderer": "chart",
+              "props": {
+                "title": "Le premier point au-dessus de la ligne",
+                "caption": "Visiteurs de la soirée jeux, du rang 0 au rang 5",
+                "labels": ["0", "1", "2", "3", "4", "5"],
+                "series": [
+                  {
+                    "label": "Visiteurs",
+                    "values": [70, 95, 120, 145, 170, 195],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Places assises",
+                    "values": [160, 160, 160, 160, 160, 160],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "visiteurs",
+                "reading": "Le rang 4 est le premier au-dessus de la ligne.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Des points alignés qui montent : 70, 95, 120, 145, 170 et 195 visiteurs, du rang 0 au rang 5. Une ligne horizontale à 160 places. Le point du rang 4 est le premier au-dessus."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• Question : « La droite coupe la ligne entre deux rangs. Lequel garder ? » Le second.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A2-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : chercher un seuil",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A2-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A2-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Chercher un seuil",
+                "blocks": [
+                  {
+                    "kind": "method",
+                    "title": "Essayer des rangs",
+                    "text": "On essaie des rangs, on garde le premier qui convient.",
+                    "formula": "on ajoute r : uₙ = u₀ + n × r\ntaux t, négatif si baisse : uₙ = u₀ × (1 + t)ⁿ"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "La preuve",
+                    "text": "Si la suite monte toujours, ou descend toujours : le rang d’avant ne convient pas, celui-ci convient.",
+                    "formula": "année = année du rang 0 + rang"
+                  },
+                  {
+                    "kind": "definition",
+                    "title": "Les mots",
+                    "text": "« Atteindre » compte la limite, « dépasser » ne la compte pas.",
+                    "formula": "en montant, atteindre s : uₙ ≥ s\ndépasser s : uₙ > s\npasser sous s : uₙ < s"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• Faire dire la preuve : « avant, non ; maintenant, oui ».\n• Rappeler : donner le rang à la place de l’année perd le point.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A2-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : la chaîne vidéo de Tours",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-07-a2-exemple-chaine",
+            "enonce": "La chaîne de Tours a 900 abonnés en 2025, puis 12 % de plus chaque année. En quelle année dépasse-t-elle 1 500 ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "formule",
+                "intitule": "La formule",
+                "raisonnement": "Rang 0 en 2025, coefficient 1,12 : uₙ = 900 × 1,12ⁿ.",
+                "invite": "Comment s’écrit uₙ ?"
+              },
+              {
+                "id": "essais",
+                "intitule": "Les essais",
+                "raisonnement": "900 × 1,12⁴ ≈ 1 416 ; 900 × 1,12⁵ ≈ 1 586.",
+                "invite": "Quels rangs encadrent 1 500 ?"
+              },
+              {
+                "id": "preuve",
+                "intitule": "La preuve",
+                "raisonnement": "1 416 ne dépasse pas 1 500, 1 586 le dépasse : rang 5.",
+                "invite": "Quel rang garder ?"
+              },
+              {
+                "id": "annee",
+                "intitule": "L’année",
+                "raisonnement": "2025 + 5 = 2030.",
+                "invite": "Quelle année écrire dans la réponse ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur l’étape 2 : à la calculatrice, changer seulement l’exposant.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A2-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 1 — La salle du club et le logiciel",
+        "duree": 10,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 1 — La salle du club et le logiciel",
+          "consigne": "Club : 240 adhérents en 2025, puis 35 de plus chaque année. uₙ est l’effectif de l’année 2025 + n. Logiciel : 1 200 € en 2025, puis 5 % de plus chaque année. pₙ est son prix de l’année 2025 + n. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-rang-club",
+                  "enonce": "Quel est le premier rang où l’effectif dépasse 600 ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "algorithme-de-seuil",
+                      "suite-arithmetique",
+                      "suite-geometrique"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-annee-club",
+                  "enonce": "En quelle année l’effectif dépasse-t-il 600 pour la première fois ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "algorithme-de-seuil",
+                      "suite-arithmetique",
+                      "suite-geometrique"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-rang-logiciel",
+                  "enonce": "Quel est le premier rang où le prix dépasse 2 500 € ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": [
+                      "algorithme-de-seuil",
+                      "suite-arithmetique",
+                      "suite-geometrique"
+                    ],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-preuve",
+                  "enonce": "(vₙ) est croissante. Quels calculs prouvent que 9 est le premier rang où elle dépasse 300 ?",
+                  "options": [
+                    {
+                      "id": "v-290-et-v-320-07af1a90",
+                      "libelle": "v₈ = 290 et v₉ = 320"
+                    },
+                    {
+                      "id": "v-320-et-v-350-3bc23bb8",
+                      "libelle": "v₉ = 320 et v₁₀ = 350"
+                    },
+                    {
+                      "id": "v-320-e624e812",
+                      "libelle": "v₉ = 320"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• Faire écrire uₙ et pₙ avant tout essai.\n• Papier : exercice 1 du livret.\n• Revenir à la mission : la salle devient trop petite en 2036.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-a2-rang-club",
+            "bonneReponse": "11",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a2-annee-club",
+            "bonneReponse": "2036",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "rang-confondu-avec-annee",
+                "libelle": "Répondre par l’année alors que la question porte sur le rang, ou l’inverse : l’année est l’année de départ plus le rang."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a2-rang-logiciel",
+            "bonneReponse": "16",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "taux-successifs-additionnes",
+                "libelle": "Additionner des taux successifs au lieu de multiplier les coefficients."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a2-preuve",
+            "bonneReponse": "v₈ = 290 et v₉ = 320",
+            "optionId": "v-290-et-v-320-07af1a90",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-a2-rang-club",
+            "enonce": "Quel est le premier rang où l’effectif dépasse 600 ?",
+            "options": null
+          },
+          {
+            "id": "b1-07-a2-annee-club",
+            "enonce": "En quelle année l’effectif dépasse-t-il 600 pour la première fois ?",
+            "options": null
+          },
+          {
+            "id": "b1-07-a2-rang-logiciel",
+            "enonce": "Quel est le premier rang où le prix dépasse 2 500 € ?",
+            "options": null
+          },
+          {
+            "id": "b1-07-a2-preuve",
+            "enonce": "(vₙ) est croissante. Quels calculs prouvent que 9 est le premier rang où elle dépasse 300 ?",
+            "options": [
+              {
+                "id": "v-290-et-v-320-07af1a90",
+                "libelle": "v₈ = 290 et v₉ = 320"
+              },
+              {
+                "id": "v-320-et-v-350-3bc23bb8",
+                "libelle": "v₉ = 320 et v₁₀ = 350"
+              },
+              {
+                "id": "v-320-e624e812",
+                "libelle": "v₉ = 320"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-07-a2-rang-club",
+            "texte": "240 + 10 × 35 = 590 ne suffit pas ; 240 + 11 × 35 = 625 dépasse."
+          },
+          {
+            "reference": "b1-07-a2-annee-club",
+            "texte": "2025 + 11 = 2036."
+          },
+          {
+            "reference": "b1-07-a2-rang-logiciel",
+            "texte": "1 200 × 1,05¹⁵ ≈ 2 494,71 ; 1 200 × 1,05¹⁶ ≈ 2 619,45."
+          },
+          {
+            "reference": "b1-07-a2-preuve",
+            "texte": "Il faut les deux rangs : 290 ne dépasse pas 300, 320 le dépasse."
+          }
+        ]
+      },
+      {
+        "id": "B1-07-A2-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : revendre la machine à cartes",
+        "duree": 8,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : revendre la machine à cartes",
+          "consigne": "Une machine achetée 6 000 € en 2023 perd 18 % de sa valeur chaque année. Inès la revend dès que sa valeur passe sous 2 500 €. wₙ est la valeur de l’année 2023 + n. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-neuf-inegalite",
+                  "enonce": "Quelle inégalité traduit « la valeur passe sous 2 500 € » ?",
+                  "options": [
+                    {
+                      "id": "w-2-500-924a6521",
+                      "libelle": "wₙ < 2 500"
+                    },
+                    {
+                      "id": "w-2-500-c6d94099",
+                      "libelle": "wₙ > 2 500"
+                    },
+                    {
+                      "id": "w-2-500-ad7385b1",
+                      "libelle": "wₙ ≤ 2 500"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-neuf-formule",
+                  "enonce": "Quelle formule donne wₙ ?",
+                  "options": [
+                    {
+                      "id": "w-6-000-0-82-d7687ba1",
+                      "libelle": "wₙ = 6 000 × 0,82ⁿ"
+                    },
+                    {
+                      "id": "w-6-000-1-18-072a39b3",
+                      "libelle": "wₙ = 6 000 × 1,18ⁿ"
+                    },
+                    {
+                      "id": "w-6-000-0-18-8e5df92b",
+                      "libelle": "wₙ = 6 000 × 0,18ⁿ"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a2-neuf-annee",
+                  "enonce": "En quelle année Inès revend-elle la machine ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 8,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
+        "notes": "• La suite descend, la preuve ne change pas.\n• Papier : cas neuf 1 du livret.\n• Transition : « Et si la limite porte sur tout ce qu’on a payé ? »",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-a2-neuf-inegalite",
+            "bonneReponse": "wₙ < 2 500",
+            "optionId": "w-2-500-924a6521",
+            "confusions": [
+              {
+                "id": "borne-stricte-large",
+                "libelle": "Confondre une inégalité stricte et une inégalité large (> et ≥) : la valeur à la borne change de camp."
+              },
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a2-neuf-formule",
+            "bonneReponse": "wₙ = 6 000 × 0,82ⁿ",
+            "optionId": "w-6-000-0-82-d7687ba1",
+            "confusions": [
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              },
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a2-neuf-annee",
+            "bonneReponse": "2028",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "rang-confondu-avec-annee",
+                "libelle": "Répondre par l’année alors que la question porte sur le rang, ou l’inverse : l’année est l’année de départ plus le rang."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-a2-neuf-inegalite",
+            "enonce": "Quelle inégalité traduit « la valeur passe sous 2 500 € » ?",
+            "options": [
+              {
+                "id": "w-2-500-924a6521",
+                "libelle": "wₙ < 2 500"
+              },
+              {
+                "id": "w-2-500-c6d94099",
+                "libelle": "wₙ > 2 500"
+              },
+              {
+                "id": "w-2-500-ad7385b1",
+                "libelle": "wₙ ≤ 2 500"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a2-neuf-formule",
+            "enonce": "Quelle formule donne wₙ ?",
+            "options": [
+              {
+                "id": "w-6-000-0-82-d7687ba1",
+                "libelle": "wₙ = 6 000 × 0,82ⁿ"
+              },
+              {
+                "id": "w-6-000-1-18-072a39b3",
+                "libelle": "wₙ = 6 000 × 1,18ⁿ"
+              },
+              {
+                "id": "w-6-000-0-18-8e5df92b",
+                "libelle": "wₙ = 6 000 × 0,18ⁿ"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a2-neuf-annee",
+            "enonce": "En quelle année Inès revend-elle la machine ?",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-07-a2-neuf-inegalite",
+            "texte": "À 2 500 € pile, la valeur n’est pas encore sous 2 500 €."
+          },
+          {
+            "reference": "b1-07-a2-neuf-formule",
+            "texte": "Perdre 18 %, c’est garder 82 % : 1 − 0,18 = 0,82."
+          },
+          {
+            "reference": "b1-07-a2-neuf-annee",
+            "texte": "6 000 × 0,82⁴ ≈ 2 712,73 ; 6 000 × 0,82⁵ ≈ 2 224,44. Rang 5 : 2023 + 5 = 2028."
+          }
+        ]
+      },
+      {
+        "id": "B1-07-A3-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : ce mois-ci ou en tout ?",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-07-a3-vote-abonnement",
+            "enonce": "Un abonnement coûte 10 € le premier mois, puis 2 € de plus chaque mois. Combien en tout après 3 mois ?",
+            "options": [
+              {
+                "id": "14-eur-a47eb6d6",
+                "libelle": "14 €"
+              },
+              {
+                "id": "22-eur-ff4863ce",
+                "libelle": "22 €"
+              },
+              {
+                "id": "36-eur-b079d29d",
+                "libelle": "36 €"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-07-a3-vote-dons",
+            "enonce": "Quatre collectes : 50 €, 60 €, 70 €, puis 80 €. À laquelle le total atteint-il 150 € ?",
+            "options": [
+              {
+                "id": "la-deuxieme-ba29407d",
+                "libelle": "La deuxième"
+              },
+              {
+                "id": "la-troisieme-6420f3a4",
+                "libelle": "La troisième"
+              },
+              {
+                "id": "aucune-des-quatre-feda26fc",
+                "libelle": "Aucune des quatre"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• « 36 € » : 10, 12 et 14 €, additionnés.\n• « La troisième » : 50, puis 110, puis 180 €.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-a3-vote-abonnement",
+            "bonneReponse": "36 €",
+            "optionId": "36-eur-b079d29d",
+            "confusions": [
+              {
+                "id": "terme-pris-pour-somme",
+                "libelle": "Donner le dernier terme à la place du cumul : la somme additionne tous les termes de la période."
+              },
+              {
+                "id": "nombre-de-termes-decale",
+                "libelle": "Compter un terme de trop ou de moins dans une somme : du rang p au rang n, il y a n − p + 1 termes."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a3-vote-dons",
+            "bonneReponse": "La troisième",
+            "optionId": "la-troisieme-6420f3a4",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "terme-pris-pour-somme",
+                "libelle": "Donner le dernier terme à la place du cumul : la somme additionne tous les termes de la période."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-a3-vote-abonnement",
+            "enonce": "Un abonnement coûte 10 € le premier mois, puis 2 € de plus chaque mois. Combien en tout après 3 mois ?",
+            "options": [
+              {
+                "id": "14-eur-a47eb6d6",
+                "libelle": "14 €"
+              },
+              {
+                "id": "22-eur-ff4863ce",
+                "libelle": "22 €"
+              },
+              {
+                "id": "36-eur-b079d29d",
+                "libelle": "36 €"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a3-vote-dons",
+            "enonce": "Quatre collectes : 50 €, 60 €, 70 €, puis 80 €. À laquelle le total atteint-il 150 € ?",
+            "options": [
+              {
+                "id": "la-deuxieme-ba29407d",
+                "libelle": "La deuxième"
+              },
+              {
+                "id": "la-troisieme-6420f3a4",
+                "libelle": "La troisième"
+              },
+              {
+                "id": "aucune-des-quatre-feda26fc",
+                "libelle": "Aucune des quatre"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A3-02-GRAPHE-CUMUL",
+        "type": "fp-story",
+        "titre": "La recette du mois et le total",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A3-02-GRAPHE-CUMUL",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A3-02-GRAPHE-CUMUL",
+              "renderer": "chart",
+              "props": {
+                "title": "La recette du mois et le total",
+                "caption": "Cinq mois de tombola, 10 € de plus chaque mois",
+                "labels": ["Mois 1", "Mois 2", "Mois 3", "Mois 4", "Mois 5"],
+                "series": [
+                  {
+                    "label": "Recette du mois",
+                    "values": [20, 30, 40, 50, 60],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Total depuis le début",
+                    "values": [20, 50, 90, 140, 200],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "€",
+                "reading": "Le total dépasse 120 € au quatrième mois.",
+                "source": "Données fictives.",
+                "kind": "bars",
+                "description": "Deux séries de barres sur cinq mois. Recette du mois : 20, 30, 40, 50 et 60 €. Total depuis le début : 20, 50, 90, 140 et 200 €."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Question : « Comment passe-t-on d’un total au suivant ? » On ajoute le nouveau mois.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A3-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : cumuler jusqu’à un seuil",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A3-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A3-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Cumuler jusqu’à un seuil",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Le cumul",
+                    "text": "Le cumul additionne tous les termes depuis le premier.",
+                    "formula": "Sₙ = u₁ + u₂ + … + uₙ"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Ligne après ligne",
+                    "text": "Le premier cumul est le premier terme.",
+                    "formula": "S₁ = u₁\nSₙ₊₁ = Sₙ + uₙ₊₁"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Budget total",
+                    "text": "« En tout » : on compare le cumul à la limite.",
+                    "formula": "premier n où Sₙ > budget"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["somme-de-termes", "tableur"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Sur le graphique : un total, plus la barre d’après, donne le total suivant.\n• Rappeler les $ : une référence qui ne doit pas descendre se fige.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A3-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : le projecteur de Théo",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-07-a3-exemple-projecteur",
+            "enonce": "Théo met 80 € de côté en janvier, puis chaque mois 10 € de plus que le mois d’avant. En quel mois peut-il payer un projecteur à 450 € ? Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "question",
+                "intitule": "Terme ou cumul ?",
+                "raisonnement": "On compare le cumul à 450 €.",
+                "invite": "Que compare-t-on à 450 € ?"
+              },
+              {
+                "id": "termes",
+                "intitule": "Les versements",
+                "raisonnement": "80 €, 90 €, 100 €, 110 €, 120 €.",
+                "invite": "Combien verse-t-il chaque mois ?"
+              },
+              {
+                "id": "cumuls",
+                "intitule": "Les cumuls",
+                "raisonnement": "80 ; 80 + 90 = 170 ; 170 + 100 = 270 ; 270 + 110 = 380 ; 380 + 120 = 500.",
+                "invite": "Combien a-t-il en tout après chaque mois ?"
+              },
+              {
+                "id": "conclure",
+                "intitule": "La preuve",
+                "raisonnement": "Avril : 380 € ne suffisent pas. Mai : 500 € suffisent.",
+                "invite": "Quel mois garder ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur l’étape 3 : chaque cumul repart du précédent.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A3-05-EXERCICE",
+        "type": "fp-sheet",
+        "titre": "Exercice 2 — Les loyers d’Angers au tableur",
+        "duree": 11,
+        "interactif": true,
+        "donnees": {
+          "plan": {
+            "id": "b1-07-a3-tableur-bail",
+            "intitule": "Exercice 2 — Les loyers d’Angers au tableur",
+            "lignes": 9,
+            "colonnes": 6,
+            "cellules": {
+              "A1": "Année du bail",
+              "B1": "Loyer (€)",
+              "B2": "9000",
+              "C1": "Cumul (€)",
+              "E1": "Taux annuel",
+              "F1": "0,04",
+              "A2": "1",
+              "A3": "2",
+              "A4": "3",
+              "A5": "4",
+              "A6": "5",
+              "A7": "6",
+              "A8": "7",
+              "A9": "8"
+            },
+            "verrouillees": [
+              "A1",
+              "B1",
+              "B2",
+              "C1",
+              "E1",
+              "F1",
+              "A2",
+              "A3",
+              "A4",
+              "A5",
+              "A6",
+              "A7",
+              "A8",
+              "A9"
+            ],
+            "consignes": [
+              "Loyer : 9 000 € la première année, puis 4 % de plus par an. Données fictives Partie Libre, créées pour ce cours.",
+              "En B3, le loyer de l’année 2, avec le taux en F1. Recopiez jusqu’en B9 : sélectionnez B3 et cliquez six fois sur « Recopier vers le bas », une ligne par clic.",
+              "En C2, le premier cumul, par une formule.",
+              "En C3, le total payé en deux ans. Recopiez jusqu’en C9 : sélectionnez C3 et cliquez six fois sur « Recopier vers le bas », une ligne par clic."
+            ],
+            "lettres": ["A", "B", "C", "D", "E", "F"],
+            "grille": [
+              ["A1", "B1", "C1", "D1", "E1", "F1"],
+              ["A2", "B2", "C2", "D2", "E2", "F2"],
+              ["A3", "B3", "C3", "D3", "E3", "F3"],
+              ["A4", "B4", "C4", "D4", "E4", "F4"],
+              ["A5", "B5", "C5", "D5", "E5", "F5"],
+              ["A6", "B6", "C6", "D6", "E6", "F6"],
+              ["A7", "B7", "C7", "D7", "E7", "F7"],
+              ["A8", "B8", "C8", "D8", "E8", "F8"],
+              ["A9", "B9", "C9", "D9", "E9", "F9"]
+            ],
+            "longueurMaxSaisie": 200,
+            "initiale": {
+              "saisies": {},
+              "affichages": {
+                "A1": "Année du bail",
+                "B1": "Loyer (€)",
+                "B2": "9000",
+                "C1": "Cumul (€)",
+                "E1": "Taux annuel",
+                "F1": "0,04",
+                "A2": "1",
+                "A3": "2",
+                "A4": "3",
+                "A5": "4",
+                "A6": "5",
+                "A7": "6",
+                "A8": "7",
+                "A9": "8"
+              },
+              "natures": {
+                "A1": "texte",
+                "B1": "texte",
+                "B2": "nombre",
+                "C1": "texte",
+                "E1": "texte",
+                "F1": "nombre",
+                "A2": "nombre",
+                "A3": "nombre",
+                "A4": "nombre",
+                "A5": "nombre",
+                "A6": "nombre",
+                "A7": "nombre",
+                "A8": "nombre",
+                "A9": "nombre"
+              },
+              "formules": []
+            },
+            "metadonnees": {
+              "concepts": ["tableur", "somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 11,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Faire écrire C2 et C3 sur papier : la première ligne n’a pas de cumul au-dessus.\n• Erreurs à chercher : taux non figé ; loyer à la place du cumul.\n• Papier : formules écrites dans la grille.\n• Revenir à la mission : 48 746,90 € la cinquième année, 59 696,78 € la sixième. Les 50 000 € sont dépensés pendant la sixième.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [],
+        "questions": [
+          {
+            "id": "b1-07-a3-tableur-bail",
+            "enonce": "Exercice 2 — Les loyers d’Angers au tableur",
+            "options": null
+          }
+        ],
+        "corrigeEcran": {
+          "type": "feuille",
+          "attendus": [
+            {
+              "reference": "B3",
+              "formuleReference": "=B2*(1+$F$1)",
+              "valeur": 9360,
+              "affichage": "9 360",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": "references"
+            },
+            {
+              "reference": "B4",
+              "formuleReference": "=B3*(1+$F$1)",
+              "valeur": 9734.4,
+              "affichage": "9 734,4",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "B3"
+              }
+            },
+            {
+              "reference": "B5",
+              "formuleReference": "=B4*(1+$F$1)",
+              "valeur": 10123.776,
+              "affichage": "10 123,78",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "B3"
+              }
+            },
+            {
+              "reference": "B6",
+              "formuleReference": "=B5*(1+$F$1)",
+              "valeur": 10528.72704,
+              "affichage": "10 528,73",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "B3"
+              }
+            },
+            {
+              "reference": "B7",
+              "formuleReference": "=B6*(1+$F$1)",
+              "valeur": 10949.876122,
+              "affichage": "10 949,88",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "B3"
+              }
+            },
+            {
+              "reference": "B8",
+              "formuleReference": "=B7*(1+$F$1)",
+              "valeur": 11387.871166,
+              "affichage": "11 387,87",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "B3"
+              }
+            },
+            {
+              "reference": "B9",
+              "formuleReference": "=B8*(1+$F$1)",
+              "valeur": 11843.386013,
+              "affichage": "11 843,39",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "B3"
+              }
+            },
+            {
+              "reference": "C2",
+              "formuleReference": "=B2",
+              "valeur": 9000,
+              "affichage": "9 000",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": "references"
+            },
+            {
+              "reference": "C3",
+              "formuleReference": "=C2+B3",
+              "valeur": 18360,
+              "affichage": "18 360",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": "references"
+            },
+            {
+              "reference": "C4",
+              "formuleReference": "=C3+B4",
+              "valeur": 28094.4,
+              "affichage": "28 094,4",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            },
+            {
+              "reference": "C5",
+              "formuleReference": "=C4+B5",
+              "valeur": 38218.176,
+              "affichage": "38 218,18",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            },
+            {
+              "reference": "C6",
+              "formuleReference": "=C5+B6",
+              "valeur": 48746.90304,
+              "affichage": "48 746,9",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            },
+            {
+              "reference": "C7",
+              "formuleReference": "=C6+B7",
+              "valeur": 59696.779162,
+              "affichage": "59 696,78",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            },
+            {
+              "reference": "C8",
+              "formuleReference": "=C7+B8",
+              "valeur": 71084.650328,
+              "affichage": "71 084,65",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            },
+            {
+              "reference": "C9",
+              "formuleReference": "=C8+B9",
+              "valeur": 82928.036341,
+              "affichage": "82 928,04",
+              "tolerance": {
+                "type": "relative",
+                "valeur": 0.0001
+              },
+              "forme": {
+                "memeQue": "C3"
+              }
+            }
+          ]
+        },
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "B3 à B9",
+            "texte": "=B2*(1+$F$1), recopiée vers le bas : le taux reste en F1 grâce aux $."
+          },
+          {
+            "reference": "C2",
+            "texte": "=B2 : le premier cumul est le premier loyer."
+          },
+          {
+            "reference": "C3 à C9",
+            "texte": "=C2+B3, recopiée vers le bas : cumul du dessus, plus loyer de la ligne."
+          }
+        ]
+      },
+      {
+        "id": "B1-07-A3-06-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Cas neuf : le budget de la campagne",
+        "duree": 9,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Cas neuf : le budget de la campagne",
+          "consigne": "Une agence facture 300 € le premier mois, puis 25 € de plus chaque mois. Budget : 2 000 € en tout. Données fictives Partie Libre, créées pour ce cours.",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a3-neuf-quatre-mois",
+                  "enonce": "Combien a-t-on payé en tout après 4 mois ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["somme-de-termes", "tableur"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 9,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a3-neuf-depasse",
+                  "enonce": "Combien a-t-on payé en tout à la fin du mois où le budget est dépassé ?",
+                  "unite": "€",
+                  "metadonnees": {
+                    "concepts": ["somme-de-termes", "tableur"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 9,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a3-neuf-formule",
+                  "enonce": "Factures en D, cumuls en E, un mois par ligne. Quelle formule écrire en E7 ?",
+                  "options": [
+                    {
+                      "id": "e6-plus-d7-d54a79a1",
+                      "libelle": "=E6+D7"
+                    },
+                    {
+                      "id": "d6-plus-d7-45f6e7d5",
+                      "libelle": "=D6+D7"
+                    },
+                    {
+                      "id": "e6-plus-d6-e1b7a11f",
+                      "libelle": "=E6+D6"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
+        "notes": "• Au brouillon, deux colonnes : facture, cumul.\n• Papier : cas neuf 2 du livret.\n• Transition : « Une machine peut-elle le faire à votre place ? »",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-a3-neuf-quatre-mois",
+            "bonneReponse": "1 350",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "terme-pris-pour-somme",
+                "libelle": "Donner le dernier terme à la place du cumul : la somme additionne tous les termes de la période."
+              },
+              {
+                "id": "nombre-de-termes-decale",
+                "libelle": "Compter un terme de trop ou de moins dans une somme : du rang p au rang n, il y a n − p + 1 termes."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a3-neuf-depasse",
+            "bonneReponse": "2 175",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "terme-pris-pour-somme",
+                "libelle": "Donner le dernier terme à la place du cumul : la somme additionne tous les termes de la période."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a3-neuf-formule",
+            "bonneReponse": "=E6+D7",
+            "optionId": "e6-plus-d7-d54a79a1",
+            "confusions": [
+              {
+                "id": "terme-pris-pour-somme",
+                "libelle": "Donner le dernier terme à la place du cumul : la somme additionne tous les termes de la période."
+              },
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-a3-neuf-quatre-mois",
+            "enonce": "Combien a-t-on payé en tout après 4 mois ?",
+            "options": null
+          },
+          {
+            "id": "b1-07-a3-neuf-depasse",
+            "enonce": "Combien a-t-on payé en tout à la fin du mois où le budget est dépassé ?",
+            "options": null
+          },
+          {
+            "id": "b1-07-a3-neuf-formule",
+            "enonce": "Factures en D, cumuls en E, un mois par ligne. Quelle formule écrire en E7 ?",
+            "options": [
+              {
+                "id": "e6-plus-d7-d54a79a1",
+                "libelle": "=E6+D7"
+              },
+              {
+                "id": "d6-plus-d7-45f6e7d5",
+                "libelle": "=D6+D7"
+              },
+              {
+                "id": "e6-plus-d6-e1b7a11f",
+                "libelle": "=E6+D6"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-07-a3-neuf-quatre-mois",
+            "texte": "300 + 325 = 625 ; 625 + 350 = 975 ; 975 + 375 = 1 350."
+          },
+          {
+            "reference": "b1-07-a3-neuf-depasse",
+            "texte": "1 350 + 400 = 1 750, le budget suffit. 1 750 + 425 = 2 175, il est dépassé."
+          },
+          {
+            "reference": "b1-07-a3-neuf-formule",
+            "texte": "Cumul du dessus en E6, facture de la ligne en D7."
+          }
+        ]
+      },
+      {
+        "id": "B1-07-A4-01-QUESTION",
+        "type": "fp-vote",
+        "titre": "Vote : quand s’arrêter ?",
+        "duree": 4,
+        "interactif": true,
+        "donnees": {
+          "question": {
+            "id": "b1-07-a4-vote-seau",
+            "enonce": "On remplit un seau verre par verre. Quelle consigne donner ?",
+            "options": [
+              {
+                "id": "verse-un-verre-tant-que-le-seau-n-est-pa-628c8b3a",
+                "libelle": "Verse un verre tant que le seau n’est pas plein"
+              },
+              {
+                "id": "verse-un-verre-tant-que-le-seau-est-plei-49d0f682",
+                "libelle": "Verse un verre tant que le seau est plein"
+              },
+              {
+                "id": "verse-un-verre-des-que-le-seau-est-plein-91a2b81d",
+                "libelle": "Verse un verre dès que le seau est plein"
+              }
+            ]
+          },
+          "questionJumelle": {
+            "id": "b1-07-a4-vote-sortie",
+            "enonce": "On part de 50. On ajoute 20 tant que le nombre est inférieur à 100. Où s’arrête-t-on ?",
+            "options": [
+              {
+                "id": "50-1a656259",
+                "libelle": "50"
+              },
+              {
+                "id": "110-9bdb2af6",
+                "libelle": "110"
+              },
+              {
+                "id": "90-69f59c27",
+                "libelle": "90"
+              }
+            ]
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• « Tant que le seau n’est pas plein » : on dit quand continuer.\n• « 110 » : 50, 70, 90, 110. À 90, on continue.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-a4-vote-seau",
+            "bonneReponse": "Verse un verre tant que le seau n’est pas plein",
+            "optionId": "verse-un-verre-tant-que-le-seau-n-est-pa-628c8b3a",
+            "confusions": [
+              {
+                "id": "condition-tant-que-inversee",
+                "libelle": "Écrire dans « Tant que » la condition d’arrêt au lieu de la condition pour continuer : la boucle tourne tant que le seuil n’est pas atteint."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a4-vote-sortie",
+            "bonneReponse": "110",
+            "optionId": "110-9bdb2af6",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "condition-tant-que-inversee",
+                "libelle": "Écrire dans « Tant que » la condition d’arrêt au lieu de la condition pour continuer : la boucle tourne tant que le seuil n’est pas atteint."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-a4-vote-seau",
+            "enonce": "On remplit un seau verre par verre. Quelle consigne donner ?",
+            "options": [
+              {
+                "id": "verse-un-verre-tant-que-le-seau-n-est-pa-628c8b3a",
+                "libelle": "Verse un verre tant que le seau n’est pas plein"
+              },
+              {
+                "id": "verse-un-verre-tant-que-le-seau-est-plei-49d0f682",
+                "libelle": "Verse un verre tant que le seau est plein"
+              },
+              {
+                "id": "verse-un-verre-des-que-le-seau-est-plein-91a2b81d",
+                "libelle": "Verse un verre dès que le seau est plein"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a4-vote-sortie",
+            "enonce": "On part de 50. On ajoute 20 tant que le nombre est inférieur à 100. Où s’arrête-t-on ?",
+            "options": [
+              {
+                "id": "50-1a656259",
+                "libelle": "50"
+              },
+              {
+                "id": "110-9bdb2af6",
+                "libelle": "110"
+              },
+              {
+                "id": "90-69f59c27",
+                "libelle": "90"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A4-02-GRAPHE-PASSAGES",
+        "type": "fp-story",
+        "titre": "Un passage, un pas",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A4-02-GRAPHE-PASSAGES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A4-02-GRAPHE-PASSAGES",
+              "renderer": "chart",
+              "props": {
+                "title": "Un passage, un pas",
+                "caption": "Points gagnés, tant que le total est inférieur à 130",
+                "labels": [
+                  "Départ",
+                  "Passage 1",
+                  "Passage 2",
+                  "Passage 3",
+                  "Passage 4"
+                ],
+                "series": [
+                  {
+                    "label": "Points",
+                    "values": [44, 68, 92, 116, 140],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Limite",
+                    "values": [130, 130, 130, 130, 130],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "points",
+                "reading": "Sous la limite, on continue. À 140, on s’arrête.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Des points alignés qui montent : 44 au départ, puis 68, 92, 116 et 140. Une ligne horizontale à 130. Le quatrième passage est le premier au-dessus."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Question : « Pourquoi un quatrième passage, à 116 ? » 116 est encore sous la limite.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A4-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la boucle « Tant que »",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A4-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A4-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La boucle « Tant que »",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Répéter",
+                    "text": "← se lit « reçoit ». On répète tant que la condition est vraie.",
+                    "formula": "N ← 0\nU ← 40\nTant que U ≤ 90\nN ← N + 1\nU ← U + 15\nFin Tant que"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "La condition",
+                    "text": "C’est le contraire de l’objectif.",
+                    "formula": "objectif : U > 90\ncondition : U ≤ 90"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "À la fin",
+                    "text": "N compte les passages.",
+                    "formula": "année = année du rang 0 + N"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Faire lire U ← U + 15 : « U reçoit U plus 15 ».\n• Dérouler : 40, 55, 70, 85, puis 100. Quatre passages.",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A4-04-EXEMPLE",
+        "type": "fp-worked",
+        "titre": "Exemple guidé : dérouler la boucle du Mans",
+        "duree": 7,
+        "interactif": true,
+        "donnees": {
+          "exemple": {
+            "id": "b1-07-a4-exemple-locations",
+            "enonce": "500 jeux loués en 2026, puis 15 % de plus chaque année. N ← 0 ; U ← 500. Tant que U ≤ 800 : N ← N + 1 ; U ← U × 1,15. Fin Tant que. N ← N + 2026. Données fictives Partie Libre, créées pour ce cours.",
+            "etapes": [
+              {
+                "id": "objectif",
+                "intitule": "L’objectif",
+                "raisonnement": "Quand les locations dépassent 800.",
+                "invite": "Que cherche cette boucle ?"
+              },
+              {
+                "id": "passages",
+                "intitule": "Les passages",
+                "raisonnement": "N = 1, U = 575. N = 2, U = 661,25. N = 3, U ≈ 760,44. N = 4, U ≈ 874,50.",
+                "invite": "Que valent N et U après chaque passage ?"
+              },
+              {
+                "id": "arret",
+                "intitule": "L’arrêt",
+                "raisonnement": "760,44 ≤ 800 : on continue. 874,50 ≤ 800 est faux : on s’arrête, N vaut 4.",
+                "invite": "Quand la condition devient-elle fausse ?"
+              },
+              {
+                "id": "annee",
+                "intitule": "La dernière ligne",
+                "raisonnement": "4 + 2026 = 2030 : l’année où l’on dépasse 800.",
+                "invite": "Que contient N à la fin, et que veut dire ce nombre ?"
+              }
+            ],
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 7,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          },
+          "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur l’étape 2 : tableau N, U, condition au brouillon.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A4-05-EXERCICE",
+        "type": "questionnaire",
+        "titre": "Exercice 3 — Commander avant la rupture",
+        "duree": 10,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Exercice 3 — Commander avant la rupture",
+          "consigne": "La boutique a 920 protège-cartes à la fin de la semaine 24, puis en vend 65 par semaine. On cherche la première semaine où le stock S passe sous 400. Données fictives Partie Libre, créées pour ce cours.\nN ← 0\nS ← 920\nTant que …\nN ← N + 1\nS ← …\nFin Tant que\nN ← N + 24",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-condition",
+                  "enonce": "Quelle condition écrire après « Tant que » ?",
+                  "options": [
+                    {
+                      "id": "s-400-7888ffc0",
+                      "libelle": "S > 400"
+                    },
+                    {
+                      "id": "s-400-f6033c1e",
+                      "libelle": "S < 400"
+                    },
+                    {
+                      "id": "s-400-6fd3c1ad",
+                      "libelle": "S ≥ 400"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-ligne",
+                  "enonce": "Quelle ligne écrire pour S ?",
+                  "options": [
+                    {
+                      "id": "s-s-plus-65-a0a473b9",
+                      "libelle": "S ← S + 65"
+                    },
+                    {
+                      "id": "s-s-moins-65-93842e19",
+                      "libelle": "S ← S × (−65)"
+                    },
+                    {
+                      "id": "s-s-moins-65-54903fdb",
+                      "libelle": "S ← S − 65"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-passages",
+                  "enonce": "Que contient N à la fin ?",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-arithmetique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-stock",
+                  "enonce": "Que contient S à la fin ?",
+                  "unite": "protège-cartes",
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-arithmetique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 10,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• La suite descend, la règle ne change pas.\n• Papier : un tableau N, S, condition.\n• Revenir à la mission : « continue tant que ce n’est pas atteint ».",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-a4-condition",
+            "bonneReponse": "S ≥ 400",
+            "optionId": "s-400-6fd3c1ad",
+            "confusions": [
+              {
+                "id": "condition-tant-que-inversee",
+                "libelle": "Écrire dans « Tant que » la condition d’arrêt au lieu de la condition pour continuer : la boucle tourne tant que le seuil n’est pas atteint."
+              },
+              {
+                "id": "borne-stricte-large",
+                "libelle": "Confondre une inégalité stricte et une inégalité large (> et ≥) : la valeur à la borne change de camp."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a4-ligne",
+            "bonneReponse": "S ← S − 65",
+            "optionId": "s-s-moins-65-54903fdb",
+            "confusions": [
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              },
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a4-passages",
+            "bonneReponse": "33",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "borne-stricte-large",
+                "libelle": "Confondre une inégalité stricte et une inégalité large (> et ≥) : la valeur à la borne change de camp."
+              },
+              {
+                "id": "rang-confondu-avec-annee",
+                "libelle": "Répondre par l’année alors que la question porte sur le rang, ou l’inverse : l’année est l’année de départ plus le rang."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a4-stock",
+            "bonneReponse": "335",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "borne-stricte-large",
+                "libelle": "Confondre une inégalité stricte et une inégalité large (> et ≥) : la valeur à la borne change de camp."
+              },
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-a4-condition",
+            "enonce": "Quelle condition écrire après « Tant que » ?",
+            "options": [
+              {
+                "id": "s-400-7888ffc0",
+                "libelle": "S > 400"
+              },
+              {
+                "id": "s-400-f6033c1e",
+                "libelle": "S < 400"
+              },
+              {
+                "id": "s-400-6fd3c1ad",
+                "libelle": "S ≥ 400"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a4-ligne",
+            "enonce": "Quelle ligne écrire pour S ?",
+            "options": [
+              {
+                "id": "s-s-plus-65-a0a473b9",
+                "libelle": "S ← S + 65"
+              },
+              {
+                "id": "s-s-moins-65-93842e19",
+                "libelle": "S ← S × (−65)"
+              },
+              {
+                "id": "s-s-moins-65-54903fdb",
+                "libelle": "S ← S − 65"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a4-passages",
+            "enonce": "Que contient N à la fin ?",
+            "options": null
+          },
+          {
+            "id": "b1-07-a4-stock",
+            "enonce": "Que contient S à la fin ?",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-07-a4-condition",
+            "texte": "Objectif S < 400 : on continue tant que S ≥ 400."
+          },
+          {
+            "reference": "b1-07-a4-ligne",
+            "texte": "Le stock perd 65 par semaine."
+          },
+          {
+            "reference": "b1-07-a4-passages",
+            "texte": "920 − 8 × 65 = 400 : on continue. 920 − 9 × 65 = 335 : on s’arrête. 9 + 24 = 33."
+          },
+          {
+            "reference": "b1-07-a4-stock",
+            "texte": "S garde la valeur du dernier passage."
+          }
+        ]
+      },
+      {
+        "id": "B1-07-A4-06-SUJET",
+        "type": "fp-story",
+        "titre": "Annale : les sanctions de la CNIL, Polynésie 2026 — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A4-06-SUJET",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A4-06-SUJET",
+              "renderer": "table",
+              "props": {
+                "title": "Annale : les sanctions de la CNIL, Polynésie 2026",
+                "subtitle": "BTS Comptabilité et gestion, Polynésie, mai 2026, exercice 1 : introduction, puis partie C. Énoncé officiel. Le titre de l’algorithme est ajouté par le cours. Dans les questions, les phrases entre guillemets sont celles du sujet ; le reste est ajouté par le cours.",
+                "columns": [
+                  {
+                    "key": "c1",
+                    "label": "Le sujet"
+                  },
+                  {
+                    "key": "c2",
+                    "label": "Énoncé"
+                  }
+                ],
+                "rows": [
+                  {
+                    "c1": "La CNIL",
+                    "c2": "La Commission Nationale de l’Informatique et des Libertés (CNIL) est un organisme chargé de veiller à la protection des données personnelles contenues dans les fichiers numériques ou papiers. Pour cela, elle effectue des contrôles et a un pouvoir de mise en demeure et de sanction. Le but de cet exercice est de s’intéresser à certaines des activités de la CNIL sur les dernières années."
+                  },
+                  {
+                    "c1": "La hausse",
+                    "c2": "On suppose dans cette question qu’à partir de l’année 2024, le nombre de sanctions va augmenter tous les ans de 69 %."
+                  },
+                  {
+                    "c1": "La suite",
+                    "c2": "On décide de modéliser ce nombre par une suite (uₙ) où uₙ désigne le nombre de sanctions prises pour l’année (2024 + n). On a ainsi : u₀ = 87."
+                  },
+                  {
+                    "c1": "Algorithme de la question 4",
+                    "c2": "1. N ← 0\n2. U ← 87\n3. Tant que U ≤ 5 000\n4. N ← …\n5. U ← …\n6. Fin Tant que\n7. N ← N + 2024"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• Conditions d’examen : seul, en silence, calculatrice permise.\n• Faire écrire les lignes 4 et 5 sur la copie avant de répondre.\n• Les 87 sanctions de 2024 sont réelles (CNIL). La hausse de 69 % par an est une hypothèse du sujet.\n• Papier : annale du livret.",
+        "diffusion": "seance",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A4-07-CAS-NEUF",
+        "type": "questionnaire",
+        "titre": "Annale : les sanctions de la CNIL, Polynésie 2026 — la suite",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : les sanctions de la CNIL, Polynésie 2026 — la suite",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-u2",
+                  "enonce": "1. « Calculer la valeur arrondie à l’unité de u₁, puis de u₂. » Saisir u₂.",
+                  "unite": "sanctions",
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 6,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-nature",
+                  "enonce": "2. « Quelle est la nature de la suite (uₙ) ? Donner sa raison. »",
+                  "options": [
+                    {
+                      "id": "geometrique-de-raison-1-69-91157d72",
+                      "libelle": "Géométrique de raison 1,69"
+                    },
+                    {
+                      "id": "geometrique-de-raison-0-69-23716faf",
+                      "libelle": "Géométrique de raison 0,69"
+                    },
+                    {
+                      "id": "arithmetique-de-raison-69-cec50c83",
+                      "libelle": "Arithmétique de raison 69"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-formule",
+                  "enonce": "3. « Pour tout entier naturel n, exprimer uₙ en fonction de n. »",
+                  "options": [
+                    {
+                      "id": "u-87-plus-69-n-cb0a6e90",
+                      "libelle": "uₙ = 87 + 69 × n"
+                    },
+                    {
+                      "id": "u-87-1-69-20ee659f",
+                      "libelle": "uₙ = 87 × 1,69ⁿ"
+                    },
+                    {
+                      "id": "u-87-0-69-3c0359ae",
+                      "libelle": "uₙ = 87 × 0,69ⁿ"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-07-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-a4-annale-u2",
+            "bonneReponse": "248",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              },
+              {
+                "id": "taux-successifs-additionnes",
+                "libelle": "Additionner des taux successifs au lieu de multiplier les coefficients."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a4-annale-nature",
+            "bonneReponse": "Géométrique de raison 1,69",
+            "optionId": "geometrique-de-raison-1-69-91157d72",
+            "confusions": [
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              },
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a4-annale-formule",
+            "bonneReponse": "uₙ = 87 × 1,69ⁿ",
+            "optionId": "u-87-1-69-20ee659f",
+            "confusions": [
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              },
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-a4-annale-u2",
+            "enonce": "1. « Calculer la valeur arrondie à l’unité de u₁, puis de u₂. » Saisir u₂.",
+            "options": null
+          },
+          {
+            "id": "b1-07-a4-annale-nature",
+            "enonce": "2. « Quelle est la nature de la suite (uₙ) ? Donner sa raison. »",
+            "options": [
+              {
+                "id": "geometrique-de-raison-1-69-91157d72",
+                "libelle": "Géométrique de raison 1,69"
+              },
+              {
+                "id": "geometrique-de-raison-0-69-23716faf",
+                "libelle": "Géométrique de raison 0,69"
+              },
+              {
+                "id": "arithmetique-de-raison-69-cec50c83",
+                "libelle": "Arithmétique de raison 69"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a4-annale-formule",
+            "enonce": "3. « Pour tout entier naturel n, exprimer uₙ en fonction de n. »",
+            "options": [
+              {
+                "id": "u-87-plus-69-n-cb0a6e90",
+                "libelle": "uₙ = 87 + 69 × n"
+              },
+              {
+                "id": "u-87-1-69-20ee659f",
+                "libelle": "uₙ = 87 × 1,69ⁿ"
+              },
+              {
+                "id": "u-87-0-69-3c0359ae",
+                "libelle": "uₙ = 87 × 0,69ⁿ"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-07-a4-annale-u2",
+            "texte": "u₁ = 87 × 1,69 ≈ 147, puis u₂ = 87 × 1,69² ≈ 248."
+          },
+          {
+            "reference": "b1-07-a4-annale-nature",
+            "texte": "1 + 0,69 = 1,69."
+          },
+          {
+            "reference": "b1-07-a4-annale-formule",
+            "texte": "On part de u₀ : au rang n, on a multiplié n fois par 1,69."
+          }
+        ]
+      },
+      {
+        "id": "B1-07-A4-08-PARTIE-2",
+        "type": "questionnaire",
+        "titre": "Annale : les sanctions de la CNIL, Polynésie 2026 — l’algorithme",
+        "duree": 7,
+        "interactif": true,
+        "donnees": {
+          "intitule": "Annale : les sanctions de la CNIL, Polynésie 2026 — l’algorithme",
+          "regime": "focus",
+          "ordre": "fixe",
+          "questions": [
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-ligne-4",
+                  "enonce": "4. a. « Recopier et compléter sur votre copie les lignes 4 et 5 de l’algorithme ci-après afin qu’après son exécution, la variable N contienne l’année à partir de laquelle, selon ce modèle, le nombre de sanctions prononcées par la CNIL dépassera 5 000 pour la première fois. » Choisir la ligne 4.",
+                  "options": [
+                    {
+                      "id": "n-n-moins-1-a1dc41e5",
+                      "libelle": "N ← N − 1"
+                    },
+                    {
+                      "id": "n-n-plus-1-1a961709",
+                      "libelle": "N ← N + 1"
+                    },
+                    {
+                      "id": "n-n-plus-2024-e0c21428",
+                      "libelle": "N ← N + 2024"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-vote",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-ligne-5",
+                  "enonce": "Même question 4. a. : choisir la ligne 5.",
+                  "options": [
+                    {
+                      "id": "u-u-1-69-cf2afbec",
+                      "libelle": "U ← U × 1,69"
+                    },
+                    {
+                      "id": "u-u-plus-69-86504e36",
+                      "libelle": "U ← U + 69"
+                    },
+                    {
+                      "id": "u-u-0-69-06058eb5",
+                      "libelle": "U ← U × 0,69"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "brique": "fp-numeric",
+              "donnees": {
+                "question": {
+                  "id": "b1-07-a4-annale-sortie",
+                  "enonce": "4. b. « Déterminer la valeur contenue dans la variable N à la fin de l’exécution de l’algorithme précédent. »",
+                  "unite": null,
+                  "metadonnees": {
+                    "concepts": ["algorithme-de-seuil", "suite-geometrique"],
+                    "misconceptionsCiblees": [],
+                    "dureeMinutes": 7,
+                    "modalite": "solo",
+                    "regime": "focus"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "renvoi": "B1-07-A4-06-SUJET",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
+        "notes": "• S’arrêter sur la question 4. b. : la dernière ligne change un rang en année.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-a4-annale-ligne-4",
+            "bonneReponse": "N ← N + 1",
+            "optionId": "n-n-plus-1-1a961709",
+            "confusions": [
+              {
+                "id": "rang-confondu-avec-annee",
+                "libelle": "Répondre par l’année alors que la question porte sur le rang, ou l’inverse : l’année est l’année de départ plus le rang."
+              },
+              {
+                "id": "sens-de-variation",
+                "libelle": "Se tromper sur le sens d’une variation : oublier le signe moins d’une baisse, traduire une baisse par le coefficient 1 + t au lieu de 1 − t, ou juger croissante une suite géométrique de raison positive, qui ne croît que si sa raison dépasse 1."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a4-annale-ligne-5",
+            "bonneReponse": "U ← U × 1,69",
+            "optionId": "u-u-1-69-cf2afbec",
+            "confusions": [
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              },
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-a4-annale-sortie",
+            "bonneReponse": "2032",
+            "optionId": null,
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "rang-confondu-avec-annee",
+                "libelle": "Répondre par l’année alors que la question porte sur le rang, ou l’inverse : l’année est l’année de départ plus le rang."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-a4-annale-ligne-4",
+            "enonce": "4. a. « Recopier et compléter sur votre copie les lignes 4 et 5 de l’algorithme ci-après afin qu’après son exécution, la variable N contienne l’année à partir de laquelle, selon ce modèle, le nombre de sanctions prononcées par la CNIL dépassera 5 000 pour la première fois. » Choisir la ligne 4.",
+            "options": [
+              {
+                "id": "n-n-moins-1-a1dc41e5",
+                "libelle": "N ← N − 1"
+              },
+              {
+                "id": "n-n-plus-1-1a961709",
+                "libelle": "N ← N + 1"
+              },
+              {
+                "id": "n-n-plus-2024-e0c21428",
+                "libelle": "N ← N + 2024"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a4-annale-ligne-5",
+            "enonce": "Même question 4. a. : choisir la ligne 5.",
+            "options": [
+              {
+                "id": "u-u-1-69-cf2afbec",
+                "libelle": "U ← U × 1,69"
+              },
+              {
+                "id": "u-u-plus-69-86504e36",
+                "libelle": "U ← U + 69"
+              },
+              {
+                "id": "u-u-0-69-06058eb5",
+                "libelle": "U ← U × 0,69"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-a4-annale-sortie",
+            "enonce": "4. b. « Déterminer la valeur contenue dans la variable N à la fin de l’exécution de l’algorithme précédent. »",
+            "options": null
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null,
+        "explications": [
+          {
+            "reference": "b1-07-a4-annale-ligne-4",
+            "texte": "N augmente de 1 à chaque passage. L’année s’ajoute une seule fois, après la boucle."
+          },
+          {
+            "reference": "b1-07-a4-annale-ligne-5",
+            "texte": "Le terme d’avant, multiplié par 1,69."
+          },
+          {
+            "reference": "b1-07-a4-annale-sortie",
+            "texte": "87 × 1,69⁷ ≈ 3 426 : on continue. 87 × 1,69⁸ ≈ 5 789 : on s’arrête. 8 + 2024 = 2032."
+          }
+        ]
+      },
+      {
+        "id": "B1-07-A5-01-RAPPEL",
+        "type": "fp-spaced",
+        "titre": "Rappel : de mémoire, sans vos notes",
+        "duree": 6,
+        "interactif": true,
+        "donnees": {
+          "rappel": {
+            "id": "b1-07-a5-rappel",
+            "intitule": "Rappel : de mémoire, sans vos notes",
+            "metadonnees": {
+              "concepts": [
+                "algorithme-de-seuil",
+                "somme-de-termes",
+                "suite-arithmetique",
+                "suite-geometrique",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 6,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        },
+        "notes": "• « 21 » : 480 ne suffit pas, 510 suffit.\n• « 68 » : 17, 34, 68. À 68, la boucle s’arrête.\n• « 14 » : treize passages donnent 196, il en faut un de plus.\n• « Aucun » : la condition se teste avant chaque passage.",
+        "diffusion": "seance",
+        "seuil": 0.7,
+        "corriges": [
+          {
+            "questionId": "b1-07-r-premier-rang",
+            "bonneReponse": "21",
+            "optionId": "21-6f4b6612",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-arrondir",
+            "bonneReponse": "27",
+            "optionId": "27-670671cd",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-annee",
+            "bonneReponse": "2019",
+            "optionId": "2019-023e3350",
+            "confusions": [
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              },
+              {
+                "id": "rang-confondu-avec-annee",
+                "libelle": "Répondre par l’année alors que la question porte sur le rang, ou l’inverse : l’année est l’année de départ plus le rang."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-atteindre",
+            "bonneReponse": "uₙ ≥ 200",
+            "optionId": "u-200-43b796f4",
+            "confusions": [
+              {
+                "id": "borne-stricte-large",
+                "libelle": "Confondre une inégalité stricte et une inégalité large (> et ≥) : la valeur à la borne change de camp."
+              },
+              {
+                "id": "condition-tant-que-inversee",
+                "libelle": "Écrire dans « Tant que » la condition d’arrêt au lieu de la condition pour continuer : la boucle tourne tant que le seuil n’est pas atteint."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-cumul",
+            "bonneReponse": "135 €",
+            "optionId": "135-eur-f3e1f4aa",
+            "confusions": [
+              {
+                "id": "terme-pris-pour-somme",
+                "libelle": "Donner le dernier terme à la place du cumul : la somme additionne tous les termes de la période."
+              },
+              {
+                "id": "nombre-de-termes-decale",
+                "libelle": "Compter un terme de trop ou de moins dans une somme : du rang p au rang n, il y a n − p + 1 termes."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-cumul-suivant",
+            "bonneReponse": "795 €",
+            "optionId": "795-eur-a4019035",
+            "confusions": [
+              {
+                "id": "terme-pris-pour-somme",
+                "libelle": "Donner le dernier terme à la place du cumul : la somme additionne tous les termes de la période."
+              },
+              {
+                "id": "nombre-de-termes-decale",
+                "libelle": "Compter un terme de trop ou de moins dans une somme : du rang p au rang n, il y a n − p + 1 termes."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-comparer",
+            "bonneReponse": "Le cumul",
+            "optionId": "le-cumul-b3a7b78b",
+            "confusions": [
+              {
+                "id": "terme-pris-pour-somme",
+                "libelle": "Donner le dernier terme à la place du cumul : la somme additionne tous les termes de la période."
+              },
+              {
+                "id": "nombre-de-termes-decale",
+                "libelle": "Compter un terme de trop ou de moins dans une somme : du rang p au rang n, il y a n − p + 1 termes."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-condition",
+            "bonneReponse": "U ≤ 650",
+            "optionId": "u-650-2b306b13",
+            "confusions": [
+              {
+                "id": "condition-tant-que-inversee",
+                "libelle": "Écrire dans « Tant que » la condition d’arrêt au lieu de la condition pour continuer : la boucle tourne tant que le seuil n’est pas atteint."
+              },
+              {
+                "id": "borne-stricte-large",
+                "libelle": "Confondre une inégalité stricte et une inégalité large (> et ≥) : la valeur à la borne change de camp."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-sortie",
+            "bonneReponse": "68",
+            "optionId": "68-a21855da",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "borne-stricte-large",
+                "libelle": "Confondre une inégalité stricte et une inégalité large (> et ≥) : la valeur à la borne change de camp."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-passages",
+            "bonneReponse": "14",
+            "optionId": "14-8527a891",
+            "confusions": [
+              {
+                "id": "seuil-mal-arrondi",
+                "libelle": "Mal conclure une recherche de seuil, en gardant la solution non entière d’une inéquation, en l’arrondissant à l’entier inférieur ou en arrêtant une boucle un passage trop tôt, au lieu de retenir le premier rang entier qui atteint le seuil."
+              },
+              {
+                "id": "rang-decale",
+                "libelle": "Se décaler d’un rang : prendre le terme d’avant ou d’après, ou compter le premier terme comme le rang 1 alors qu’il porte le rang 0."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-ligne",
+            "bonneReponse": "U ← U × 1,23",
+            "optionId": "u-u-1-23-c86fc9bc",
+            "confusions": [
+              {
+                "id": "nature-de-suite-confondue",
+                "libelle": "Confondre « ajouter toujours le même nombre » (suite arithmétique) et « multiplier toujours par le même nombre » (suite géométrique), dans un sens ou dans l’autre, ou ajouter un taux au lieu de multiplier par lui."
+              },
+              {
+                "id": "coefficient-confondu-avec-taux",
+                "libelle": "Confondre le taux d’évolution t et le coefficient multiplicateur 1 + t (pour + 15 % : 0,15 et 1,15)."
+              }
+            ]
+          },
+          {
+            "questionId": "b1-07-r-jamais",
+            "bonneReponse": "Aucun",
+            "optionId": "aucun-4679b3b1",
+            "confusions": [
+              {
+                "id": "condition-tant-que-inversee",
+                "libelle": "Écrire dans « Tant que » la condition d’arrêt au lieu de la condition pour continuer : la boucle tourne tant que le seuil n’est pas atteint."
+              }
+            ]
+          }
+        ],
+        "questions": [
+          {
+            "id": "b1-07-r-premier-rang",
+            "enonce": "Une suite croissante donne u₂₀ = 480 et u₂₁ = 510. Quel est le premier rang où elle dépasse 500 ?",
+            "options": [
+              {
+                "id": "21-6f4b6612",
+                "libelle": "21"
+              },
+              {
+                "id": "20-f5ca38f7",
+                "libelle": "20"
+              },
+              {
+                "id": "22-785f3ec7",
+                "libelle": "22"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-arrondir",
+            "enonce": "On trouve n > 26,3. Quel est le premier rang qui convient ?",
+            "options": [
+              {
+                "id": "26-3-8de0c657",
+                "libelle": "26,3"
+              },
+              {
+                "id": "27-670671cd",
+                "libelle": "27"
+              },
+              {
+                "id": "26-5f9c4ab0",
+                "libelle": "26"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-annee",
+            "enonce": "Le rang 0 est l’année 2010. À quelle année correspond le rang 9 ?",
+            "options": [
+              {
+                "id": "2019-023e3350",
+                "libelle": "2019"
+              },
+              {
+                "id": "9-19581e27",
+                "libelle": "9"
+              },
+              {
+                "id": "2018-152e69cf",
+                "libelle": "2018"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-atteindre",
+            "enonce": "Quelle inégalité traduit « uₙ atteint 200 », pour une suite croissante ?",
+            "options": [
+              {
+                "id": "u-200-43b796f4",
+                "libelle": "uₙ ≥ 200"
+              },
+              {
+                "id": "u-200-49f46897",
+                "libelle": "uₙ > 200"
+              },
+              {
+                "id": "u-200-cf8d8891",
+                "libelle": "uₙ ≤ 200"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-cumul",
+            "enonce": "On verse 35 €, puis 45 €, puis 55 €. Quel est le cumul ?",
+            "options": [
+              {
+                "id": "135-eur-f3e1f4aa",
+                "libelle": "135 €"
+              },
+              {
+                "id": "55-eur-9500041a",
+                "libelle": "55 €"
+              },
+              {
+                "id": "100-eur-1cdbc1b7",
+                "libelle": "100 €"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-cumul-suivant",
+            "enonce": "Le cumul vaut 700 € au 5ᵉ mois. Le 6ᵉ versement est de 95 €. Quel est le nouveau cumul ?",
+            "options": [
+              {
+                "id": "700-eur-8d822995",
+                "libelle": "700 €"
+              },
+              {
+                "id": "795-eur-a4019035",
+                "libelle": "795 €"
+              },
+              {
+                "id": "95-eur-a0ae0638",
+                "libelle": "95 €"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-comparer",
+            "enonce": "« Aura-t-on dépensé plus de 1 000 € en tout ? » Que compare-t-on à 1 000 € ?",
+            "options": [
+              {
+                "id": "le-cumul-b3a7b78b",
+                "libelle": "Le cumul"
+              },
+              {
+                "id": "le-dernier-terme-f4b080ac",
+                "libelle": "Le dernier terme"
+              },
+              {
+                "id": "le-cumul-sans-le-dernier-terme-d5292c46",
+                "libelle": "Le cumul sans le dernier terme"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-condition",
+            "enonce": "On cherche quand U dépasse 650. Quelle condition écrire après « Tant que » ?",
+            "options": [
+              {
+                "id": "u-650-2b306b13",
+                "libelle": "U ≤ 650"
+              },
+              {
+                "id": "u-650-748ac50b",
+                "libelle": "U > 650"
+              },
+              {
+                "id": "u-650-5eba025b",
+                "libelle": "U < 650"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-sortie",
+            "enonce": "U ← 17. Tant que U < 68 : U ← U × 2. Fin Tant que. Que vaut U à la fin ?",
+            "options": [
+              {
+                "id": "34-86e50149",
+                "libelle": "34"
+              },
+              {
+                "id": "136-36ebe205",
+                "libelle": "136"
+              },
+              {
+                "id": "68-a21855da",
+                "libelle": "68"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-passages",
+            "enonce": "N ← 0 ; U ← 14. Tant que U < 200 : N ← N + 1 ; U ← U + 14. Fin Tant que. Que vaut N à la fin ?",
+            "options": [
+              {
+                "id": "14-8527a891",
+                "libelle": "14"
+              },
+              {
+                "id": "13-3fdba35f",
+                "libelle": "13"
+              },
+              {
+                "id": "15-e629fa65",
+                "libelle": "15"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-ligne",
+            "enonce": "U augmente de 23 % à chaque passage. Quelle ligne écrire dans la boucle ?",
+            "options": [
+              {
+                "id": "u-u-0-23-9b604354",
+                "libelle": "U ← U × 0,23"
+              },
+              {
+                "id": "u-u-1-23-c86fc9bc",
+                "libelle": "U ← U × 1,23"
+              },
+              {
+                "id": "u-u-plus-23-311f2256",
+                "libelle": "U ← U + 23"
+              }
+            ]
+          },
+          {
+            "id": "b1-07-r-jamais",
+            "enonce": "La condition après « Tant que » est fausse dès le départ. Combien de passages ?",
+            "options": [
+              {
+                "id": "une-infinite-702e0fb1",
+                "libelle": "Une infinité"
+              },
+              {
+                "id": "un-seul-743937dd",
+                "libelle": "Un seul"
+              },
+              {
+                "id": "aucun-4679b3b1",
+                "libelle": "Aucun"
+              }
+            ]
+          }
+        ],
+        "corrigeEcran": null,
+        "reflexion": null
+      },
+      {
+        "id": "B1-07-A5-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : seuils, cumuls et algorithmes",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A5-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A5-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : seuils, cumuls et algorithmes",
+                "items": [
+                  {
+                    "title": "Chercher un seuil",
+                    "description": "Quel rang garder ?",
+                    "back": "Si la suite monte toujours, ou descend toujours : le rang d’avant ne convient pas, celui-ci convient."
+                  },
+                  {
+                    "title": "Écrire uₙ",
+                    "description": "Avec quelle formule essayer ?",
+                    "back": "uₙ = u₀ + n × r\nuₙ = u₀ × (1 + t)ⁿ"
+                  },
+                  {
+                    "title": "Atteindre, dépasser",
+                    "description": "Avec ou sans le signe égal ?",
+                    "back": "Atteindre s : uₙ ≥ s\nDépasser s : uₙ > s\nPasser sous s : uₙ < s"
+                  },
+                  {
+                    "title": "Rang ou année ?",
+                    "description": "Que demande la question ?",
+                    "back": "Année = année du rang 0 + rang."
+                  },
+                  {
+                    "title": "Cumul",
+                    "description": "Comment le calculer ligne après ligne ?",
+                    "back": "S₁ = u₁\nSₙ₊₁ = Sₙ + uₙ₊₁"
+                  },
+                  {
+                    "title": "Terme ou cumul ?",
+                    "description": "Que compare-t-on au budget ?",
+                    "back": "« Ce mois-ci » : le terme uₙ. « En tout » : Sₙ = u₁ + u₂ + … + uₙ.\nBudget dépassé : premier n où Sₙ > budget."
+                  },
+                  {
+                    "title": "« Tant que »",
+                    "description": "Quelle condition écrire ?",
+                    "back": "Le contraire de l’objectif. Objectif U > 90 : Tant que U ≤ 90."
+                  },
+                  {
+                    "title": "Dans la boucle",
+                    "description": "Quelles lignes répéter ?",
+                    "back": "N ← N + 1 compte les passages. La ligne de U calcule le terme suivant."
+                  },
+                  {
+                    "title": "À la fin",
+                    "description": "Que contient N ?",
+                    "back": "Le premier rang qui convient.\nannée = année du rang 0 + N"
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "algorithme-de-seuil",
+                "somme-de-termes",
+                "suite-arithmetique",
+                "suite-geometrique",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        },
+        "notes": "",
+        "diffusion": "catalogue",
+        "seuil": null,
+        "corriges": [],
+        "questions": [],
+        "corrigeEcran": null,
+        "reflexion": null
+      }
+    ]
+  },
+  "catalogue": {
+    "id": "b1-07-seuils-cumuls-algorithmes",
+    "titre": "Seuils, cumuls et algorithmes",
+    "niveau": "B1",
+    "duree": 120,
+    "concepts": [
+      "algorithme-de-seuil",
+      "somme-de-termes",
+      "suite-arithmetique",
+      "suite-geometrique",
+      "tableur"
+    ],
+    "ecrans": [
+      {
+        "id": "B1-07-A1-01-ACCROCHE",
+        "type": "fp-story",
+        "titre": "Seuils, cumuls et algorithmes",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A1-01-ACCROCHE",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A1-01-ACCROCHE",
+              "renderer": "hero",
+              "props": {
+                "title": "Seuils, cumuls et algorithmes",
+                "subtitle": "Quand la salle sera-t-elle trop petite ? Quand le budget sera-t-il dépensé ?",
+                "bgImage": "/assets/cours/gravures/v1/hollerith-recensement-1890.jpg",
+                "bgImageAlt": "Gravure de 1890 : des employés devant les machines électriques de Hollerith qui comptent les fiches du recensement"
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil", "somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A1-02-MISSION",
+        "type": "ecran-verrouille",
+        "titre": "Votre mission : prévenir Inès à temps",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-01-QUESTION",
+        "type": "ecran-verrouille",
+        "titre": "Vote : quand y arrive-t-on ?",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-02-GRAPHE-SEUIL",
+        "type": "fp-story",
+        "titre": "Le premier point au-dessus de la ligne",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A2-02-GRAPHE-SEUIL",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A2-02-GRAPHE-SEUIL",
+              "renderer": "chart",
+              "props": {
+                "title": "Le premier point au-dessus de la ligne",
+                "caption": "Visiteurs de la soirée jeux, du rang 0 au rang 5",
+                "labels": ["0", "1", "2", "3", "4", "5"],
+                "series": [
+                  {
+                    "label": "Visiteurs",
+                    "values": [70, 95, 120, 145, 170, 195],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Places assises",
+                    "values": [160, 160, 160, 160, 160, 160],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "visiteurs",
+                "reading": "Le rang 4 est le premier au-dessus de la ligne.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Des points alignés qui montent : 70, 95, 120, 145, 170 et 195 visiteurs, du rang 0 au rang 5. Une ligne horizontale à 160 places. Le point du rang 4 est le premier au-dessus."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : chercher un seuil",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A2-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A2-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Chercher un seuil",
+                "blocks": [
+                  {
+                    "kind": "method",
+                    "title": "Essayer des rangs",
+                    "text": "On essaie des rangs, on garde le premier qui convient.",
+                    "formula": "on ajoute r : uₙ = u₀ + n × r\ntaux t, négatif si baisse : uₙ = u₀ × (1 + t)ⁿ"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "La preuve",
+                    "text": "Si la suite monte toujours, ou descend toujours : le rang d’avant ne convient pas, celui-ci convient.",
+                    "formula": "année = année du rang 0 + rang"
+                  },
+                  {
+                    "kind": "definition",
+                    "title": "Les mots",
+                    "text": "« Atteindre » compte la limite, « dépasser » ne la compte pas.",
+                    "formula": "en montant, atteindre s : uₙ ≥ s\ndépasser s : uₙ > s\npasser sous s : uₙ < s"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-04-EXEMPLE",
+        "type": "ecran-verrouille",
+        "titre": "Exemple guidé : la chaîne vidéo de Tours",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-05-EXERCICE",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 1 — La salle du club et le logiciel",
+        "duree": 10,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A2-06-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "Cas neuf : revendre la machine à cartes",
+        "duree": 8,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-01-QUESTION",
+        "type": "ecran-verrouille",
+        "titre": "Vote : ce mois-ci ou en tout ?",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-02-GRAPHE-CUMUL",
+        "type": "fp-story",
+        "titre": "La recette du mois et le total",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A3-02-GRAPHE-CUMUL",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A3-02-GRAPHE-CUMUL",
+              "renderer": "chart",
+              "props": {
+                "title": "La recette du mois et le total",
+                "caption": "Cinq mois de tombola, 10 € de plus chaque mois",
+                "labels": ["Mois 1", "Mois 2", "Mois 3", "Mois 4", "Mois 5"],
+                "series": [
+                  {
+                    "label": "Recette du mois",
+                    "values": [20, 30, 40, 50, 60],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Total depuis le début",
+                    "values": [20, 50, 90, 140, 200],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "€",
+                "reading": "Le total dépasse 120 € au quatrième mois.",
+                "source": "Données fictives.",
+                "kind": "bars",
+                "description": "Deux séries de barres sur cinq mois. Recette du mois : 20, 30, 40, 50 et 60 €. Total depuis le début : 20, 50, 90, 140 et 200 €."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["somme-de-termes"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : cumuler jusqu’à un seuil",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A3-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A3-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "Cumuler jusqu’à un seuil",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Le cumul",
+                    "text": "Le cumul additionne tous les termes depuis le premier.",
+                    "formula": "Sₙ = u₁ + u₂ + … + uₙ"
+                  },
+                  {
+                    "kind": "method",
+                    "title": "Ligne après ligne",
+                    "text": "Le premier cumul est le premier terme.",
+                    "formula": "S₁ = u₁\nSₙ₊₁ = Sₙ + uₙ₊₁"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "Budget total",
+                    "text": "« En tout » : on compare le cumul à la limite.",
+                    "formula": "premier n où Sₙ > budget"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["somme-de-termes", "tableur"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-04-EXEMPLE",
+        "type": "ecran-verrouille",
+        "titre": "Exemple guidé : le projecteur de Théo",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-05-EXERCICE",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 2 — Les loyers d’Angers au tableur",
+        "duree": 11,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A3-06-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "Cas neuf : le budget de la campagne",
+        "duree": 9,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-01-QUESTION",
+        "type": "ecran-verrouille",
+        "titre": "Vote : quand s’arrêter ?",
+        "duree": 4,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-02-GRAPHE-PASSAGES",
+        "type": "fp-story",
+        "titre": "Un passage, un pas",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A4-02-GRAPHE-PASSAGES",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A4-02-GRAPHE-PASSAGES",
+              "renderer": "chart",
+              "props": {
+                "title": "Un passage, un pas",
+                "caption": "Points gagnés, tant que le total est inférieur à 130",
+                "labels": [
+                  "Départ",
+                  "Passage 1",
+                  "Passage 2",
+                  "Passage 3",
+                  "Passage 4"
+                ],
+                "series": [
+                  {
+                    "label": "Points",
+                    "values": [44, 68, 92, 116, 140],
+                    "tone": "ink"
+                  },
+                  {
+                    "label": "Limite",
+                    "values": [130, 130, 130, 130, 130],
+                    "tone": "teal"
+                  }
+                ],
+                "unit": "points",
+                "reading": "Sous la limite, on continue. À 140, on s’arrête.",
+                "source": "Données fictives.",
+                "kind": "line",
+                "description": "Des points alignés qui montent : 44 au départ, puis 68, 92, 116 et 140. Une ligne horizontale à 130. Le quatrième passage est le premier au-dessus."
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 1,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-03-COURS",
+        "type": "fp-story",
+        "titre": "Cours : la boucle « Tant que »",
+        "duree": 3,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A4-03-COURS",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A4-03-COURS",
+              "renderer": "lesson",
+              "props": {
+                "title": "La boucle « Tant que »",
+                "blocks": [
+                  {
+                    "kind": "definition",
+                    "title": "Répéter",
+                    "text": "← se lit « reçoit ». On répète tant que la condition est vraie.",
+                    "formula": "N ← 0\nU ← 40\nTant que U ≤ 90\nN ← N + 1\nU ← U + 15\nFin Tant que"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "La condition",
+                    "text": "C’est le contraire de l’objectif.",
+                    "formula": "objectif : U > 90\ncondition : U ≤ 90"
+                  },
+                  {
+                    "kind": "property",
+                    "title": "À la fin",
+                    "text": "N compte les passages.",
+                    "formula": "année = année du rang 0 + N"
+                  }
+                ]
+              }
+            },
+            "metadonnees": {
+              "concepts": ["algorithme-de-seuil"],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 3,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-04-EXEMPLE",
+        "type": "ecran-verrouille",
+        "titre": "Exemple guidé : dérouler la boucle du Mans",
+        "duree": 7,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-05-EXERCICE",
+        "type": "ecran-verrouille",
+        "titre": "Exercice 3 — Commander avant la rupture",
+        "duree": 10,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-06-SUJET",
+        "type": "ecran-verrouille",
+        "titre": "Annale : les sanctions de la CNIL, Polynésie 2026 — le sujet",
+        "duree": 1,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-07-CAS-NEUF",
+        "type": "ecran-verrouille",
+        "titre": "Annale : les sanctions de la CNIL, Polynésie 2026 — la suite",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A4-08-PARTIE-2",
+        "type": "ecran-verrouille",
+        "titre": "Annale : les sanctions de la CNIL, Polynésie 2026 — l’algorithme",
+        "duree": 7,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A5-01-RAPPEL",
+        "type": "ecran-verrouille",
+        "titre": "Rappel : de mémoire, sans vos notes",
+        "duree": 6,
+        "interactif": false,
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      },
+      {
+        "id": "B1-07-A5-02-FICHE-MEMO",
+        "type": "fp-story",
+        "titre": "Fiche mémo : seuils, cumuls et algorithmes",
+        "duree": 2,
+        "interactif": false,
+        "donnees": {
+          "recit": {
+            "id": "B1-07-A5-02-FICHE-MEMO",
+            "presentation": {
+              "version": 2,
+              "screenId": "B1-07-A5-02-FICHE-MEMO",
+              "renderer": "grid",
+              "props": {
+                "title": "Fiche mémo : seuils, cumuls et algorithmes",
+                "items": [
+                  {
+                    "title": "Chercher un seuil",
+                    "description": "Quel rang garder ?",
+                    "back": "Si la suite monte toujours, ou descend toujours : le rang d’avant ne convient pas, celui-ci convient."
+                  },
+                  {
+                    "title": "Écrire uₙ",
+                    "description": "Avec quelle formule essayer ?",
+                    "back": "uₙ = u₀ + n × r\nuₙ = u₀ × (1 + t)ⁿ"
+                  },
+                  {
+                    "title": "Atteindre, dépasser",
+                    "description": "Avec ou sans le signe égal ?",
+                    "back": "Atteindre s : uₙ ≥ s\nDépasser s : uₙ > s\nPasser sous s : uₙ < s"
+                  },
+                  {
+                    "title": "Rang ou année ?",
+                    "description": "Que demande la question ?",
+                    "back": "Année = année du rang 0 + rang."
+                  },
+                  {
+                    "title": "Cumul",
+                    "description": "Comment le calculer ligne après ligne ?",
+                    "back": "S₁ = u₁\nSₙ₊₁ = Sₙ + uₙ₊₁"
+                  },
+                  {
+                    "title": "Terme ou cumul ?",
+                    "description": "Que compare-t-on au budget ?",
+                    "back": "« Ce mois-ci » : le terme uₙ. « En tout » : Sₙ = u₁ + u₂ + … + uₙ.\nBudget dépassé : premier n où Sₙ > budget."
+                  },
+                  {
+                    "title": "« Tant que »",
+                    "description": "Quelle condition écrire ?",
+                    "back": "Le contraire de l’objectif. Objectif U > 90 : Tant que U ≤ 90."
+                  },
+                  {
+                    "title": "Dans la boucle",
+                    "description": "Quelles lignes répéter ?",
+                    "back": "N ← N + 1 compte les passages. La ligne de U calcule le terme suivant."
+                  },
+                  {
+                    "title": "À la fin",
+                    "description": "Que contient N ?",
+                    "back": "Le premier rang qui convient.\nannée = année du rang 0 + N"
+                  }
+                ],
+                "imprimable": true
+              }
+            },
+            "metadonnees": {
+              "concepts": [
+                "algorithme-de-seuil",
+                "somme-de-termes",
+                "suite-arithmetique",
+                "suite-geometrique",
+                "tableur"
+              ],
+              "misconceptionsCiblees": [],
+              "dureeMinutes": 2,
+              "modalite": "solo",
+              "regime": "ouvert"
+            }
+          }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
+      }
+    ]
+  }
+}

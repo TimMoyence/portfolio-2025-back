@@ -13,7 +13,9 @@ import {
   ecranDuCours,
   rangDuCours,
 } from '../../../../../../test/helpers/formations/cours/lecture-de-cours';
-import { tirer } from '../tirage/Tirage';
+import { questionsDe } from '../structure/Cours';
+import { tirer, tirerEnDetail } from '../tirage/Tirage';
+import { enonceDe, enoncesDe, intitulesDe } from './Enonces';
 import {
   buildCasAQuestionsLibres,
   buildCorrectionDExemple,
@@ -54,7 +56,8 @@ import {
 } from '../../../../../../test/factories/formations/votes-des-cours-servis.factory';
 import { decrireLeVerdictDesVotesServis } from '../../../../../../test/helpers/formations/seance/verdict-des-votes-servis';
 import type { SessionState } from '../../seance/etat/SessionState';
-import { libelleLisible } from '../banque/confusions';
+import type { Gabarit } from '../structure/Cours';
+import { phraseEtudiante } from '../banque/confusions';
 
 const PILOTE: DiffusionDeSeance = {
   etat: 'en_cours',
@@ -492,6 +495,35 @@ describe('pieceJointeServieAuPoste', () => {
   });
 });
 
+describe('énoncés d un cours', () => {
+  const cours = lireCoursStocke(
+    buildCoursDeBriques([
+      buildEcranDeBrique('fp-numeric', { screenId: 'E-NUM' }),
+    ]),
+  );
+  const [ecran] = cours.ecrans;
+  const [{ id }] = questionsDe(ecran);
+
+  it('donne l énoncé tiré, et le titre de l écran sans tirage', () => {
+    const [, enonceTire] = Object.entries(tirerEnDetail(cours, 7).enonces).find(
+      ([question]) => question === id,
+    ) ?? ['', ''];
+
+    expect(enonceTire).not.toBe('');
+    expect(enonceDe(enoncesDe(cours, 7), id)).toBe(enonceTire);
+    expect(enonceDe(intitulesDe(cours), id)).toBe(ecran.titre);
+  });
+
+  it.each(['absente', 'toString'])(
+    'dit retirée la question %s, sans montrer son identifiant',
+    (question) => {
+      expect(enonceDe(enoncesDe(cours, 7), question)).toBe(
+        'Question retirée du cours',
+      );
+    },
+  );
+});
+
 describe('QA-12 · verdict servi d un vote des cours servis', () => {
   const CONFUSION = 'base-arrivee';
   const RETENU = {
@@ -502,13 +534,14 @@ describe('QA-12 · verdict servi d un vote des cours servis', () => {
   const SERVI = {
     correcte: false,
     misconception: CONFUSION,
-    libelleConfusion: libelleLisible(CONFUSION),
+    libelleConfusion: phraseEtudiante(CONFUSION),
   };
 
   const servi = (
     question: VoteDUnCoursServi['question'] | null,
     pilotage?: PilotageEcran,
     etat: SessionState = 'en_cours',
+    gabarit: Gabarit = 'v4',
   ) =>
     verdictServiDe(
       {
@@ -518,6 +551,7 @@ describe('QA-12 · verdict servi d un vote des cours servis', () => {
             ? {}
             : { [question.ecranId]: pilotage },
       },
+      { ...buildCoursDeTest(), gabarit },
       question,
       { correcte: false, misconception: CONFUSION },
     );
@@ -531,11 +565,28 @@ describe('QA-12 · verdict servi d un vote des cours servis', () => {
   });
 
   decrireLeVerdictDesVotesServis(
-    ({ question }, pilotage, etat) => servi(question, pilotage, etat),
+    ({ question, cours }, pilotage, etat) =>
+      servi(question, pilotage, etat, cours.gabarit),
     { retenu: RETENU, servi: SERVI },
   );
 
   it('sert le verdict d une question absente du barème, comme avant', () => {
     expect(servi(null)).toEqual(SERVI);
+  });
+
+  it('B112-1 · retient tout verdict d une épreuve jusqu à la révélation ou la fin', () => {
+    const { question } = VOTES_SIMPLES[0];
+    const enEpreuve = (
+      cible: typeof question | null,
+      pilotage?: PilotageEcran,
+      etat?: SessionState,
+    ) => servi(cible, pilotage, etat, 'epreuve');
+
+    expect(enEpreuve(question)).toEqual(RETENU);
+    expect(enEpreuve(question, { resultatsProjetes: true })).toEqual(RETENU);
+    expect(enEpreuve(question, { revele: true })).toEqual(SERVI);
+    expect(enEpreuve(question, undefined, 'terminee')).toEqual(SERVI);
+    expect(enEpreuve(null)).toEqual(RETENU);
+    expect(enEpreuve(null, undefined, 'terminee')).toEqual(SERVI);
   });
 });

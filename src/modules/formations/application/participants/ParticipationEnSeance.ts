@@ -69,10 +69,11 @@ export class ParticipationEnSeance {
       readonly trouver: (cours: Cours, id: string) => T | null;
     },
     absente: (id: string) => Error,
-  ): Promise<{ session: SessionRecord; cible: T }> {
+  ): Promise<{ session: SessionRecord; cours: Cours; cible: T }> {
     const { session, cours } = await this.ouverte({ sessionId });
     return {
       session,
+      cours,
       cible: ecranOuvertAuxProductions(
         session,
         cours,

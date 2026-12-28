@@ -12,6 +12,7 @@ import {
   buildParticipantRecord,
   buildSessionRecord,
   createMockAnswersRepo,
+  createMockEntretienDesSeances,
   createMockEscapeRepo,
   createMockFormationMailer,
   createMockFreeResponsesRepo,
@@ -33,6 +34,7 @@ import {
   SessionNotOwnedError,
 } from '../../../domain/errors/FormationErrors';
 import type { RapportQuestion } from '../../../domain/bilan/IFormationMailer.port';
+import { RemettreLaSyntheseUseCase } from '../effacement/RemettreLaSynthese.useCase';
 import { CloseSessionUseCase } from './CloseSession.useCase';
 import { GetSessionResultsUseCase } from './GetSessionResults.useCase';
 
@@ -68,17 +70,20 @@ describe('CloseSessionUseCase', () => {
     cache = createMockSessionStateCache();
     sut = new CloseSessionUseCase(
       sessions,
-      new GetSessionResultsUseCase(
-        sessions,
-        participants,
-        answers,
-        incidents,
-        creerCatalogueDeTest(COURS),
-        createMockPulsesRepo(),
-        createMockEscapeRepo(),
-        createMockFreeResponsesRepo(),
+      new RemettreLaSyntheseUseCase(
+        createMockEntretienDesSeances(),
+        new GetSessionResultsUseCase(
+          sessions,
+          participants,
+          answers,
+          incidents,
+          creerCatalogueDeTest(COURS),
+          createMockPulsesRepo(),
+          createMockEscapeRepo(),
+          createMockFreeResponsesRepo(),
+        ),
+        mailer,
       ),
-      mailer,
       cache,
     );
   });
@@ -111,14 +116,6 @@ describe('CloseSessionUseCase', () => {
     );
   });
 
-  it('envoie la synthese a l adresse fournie plutot qu au formateur', async () => {
-    await sut.execute('session-uuid', TEACHER_ID, 'admin@example.com');
-    expect(mailer.sendSyntheseFormateur).toHaveBeenCalledWith(
-      'admin@example.com',
-      expect.anything(),
-    );
-  });
-
   const deuxEtudiants = () =>
     participants.listBySession.mockResolvedValue([
       buildParticipantRecord({ id: 'p1', email: 'a@example.com' }),
@@ -132,47 +129,17 @@ describe('CloseSessionUseCase', () => {
     expect(sessions.update).toHaveBeenCalled();
   };
 
-  it('envoie une copie a chaque etudiant', async () => {
-    deuxEtudiants();
-    await sut.execute('session-uuid', TEACHER_ID);
-    expect(mailer.sendCopieEtudiant).toHaveBeenCalledTimes(2);
-  });
+  describe('ESS-5 · aucun mail aux étudiants', () => {
+    it('n envoie qu un mail, la synthèse du formateur, pour une séance de deux étudiants', async () => {
+      deuxEtudiants();
 
-  const copieDUnSeulEtudiant = async () => {
-    participants.listBySession.mockResolvedValue([
-      buildParticipantRecord({ id: 'p1', email: 'a@example.com' }),
-    ]);
-    await sut.execute('session-uuid', TEACHER_ID);
-    return mailer.sendCopieEtudiant.mock.calls[0][0];
-  };
+      await sut.execute('session-uuid', TEACHER_ID);
 
-  it('ne confie a la copie d un etudiant que ce que sa copie exige', async () => {
-    const copie = await copieDUnSeulEtudiant();
-    expect(Object.keys(copie).sort((a, b) => a.localeCompare(b))).toEqual([
-      'code',
-      'courseSlug',
-      'participant',
-    ]);
-  });
-
-  it('ne laisse pas la cohorte entrer dans la copie d un seul etudiant', async () => {
-    participants.listBySession.mockResolvedValue([
-      buildParticipantRecord({
-        id: 'p1',
-        prenom: 'Theo',
-        email: 'theo@example.com',
-      }),
-      buildParticipantRecord({
-        id: 'p2',
-        prenom: 'Lea',
-        email: 'lea@example.com',
-      }),
-    ]);
-    await sut.execute('session-uuid', TEACHER_ID);
-    const [copieDeTheo] = mailer.sendCopieEtudiant.mock.calls[0];
-    expect(JSON.stringify(copieDeTheo)).not.toContain('lea@example.com');
-    expect(JSON.stringify(copieDeTheo)).not.toContain('Lea');
-    expect(copieDeTheo.participant.email).toBe('theo@example.com');
+      const destinataires = Object.values(mailer).flatMap((envoi: jest.Mock) =>
+        envoi.mock.calls.map(([destinataire]: unknown[]) => destinataire),
+      );
+      expect(destinataires).toEqual([TEACHER_NOTIFICATION_EMAIL]);
+    });
   });
 
   it('calcule la completion sur les seules questions notees', async () => {
@@ -249,7 +216,6 @@ describe('CloseSessionUseCase', () => {
     expect(sessions.update).not.toHaveBeenCalled();
     expect(cache.drop).not.toHaveBeenCalled();
     expect(mailer.sendSyntheseFormateur).not.toHaveBeenCalled();
-    expect(mailer.sendCopieEtudiant).not.toHaveBeenCalled();
   });
 
   verifierSeanceIntrouvable(() => ({
@@ -261,11 +227,6 @@ describe('CloseSessionUseCase', () => {
       mailer.sendSyntheseFormateur,
     ],
   }));
-
-  it('n interrompt pas la cloture si un mail echoue', async () => {
-    mailer.sendCopieEtudiant.mockRejectedValue(new Error('smtp indisponible'));
-    await cloturerMalgreLaPanne();
-  });
 
   it('journalise la cause d un echec d envoi de la synthese', async () => {
     mailer.sendSyntheseFormateur.mockRejectedValue(
@@ -280,7 +241,7 @@ describe('CloseSessionUseCase', () => {
     );
   });
 
-  describe('libelles des copies', () => {
+  describe('libelles des reponses dans la synthese', () => {
     const cloturerSeanceRepondue = async (
       seance: SeanceRepondue,
     ): Promise<readonly RapportQuestion[]> => {
@@ -294,10 +255,11 @@ describe('CloseSessionUseCase', () => {
 
       await sut.execute(seance.session.id, TEACHER_ID);
 
-      return mailer.sendCopieEtudiant.mock.calls[0][0].participant.reponses;
+      return mailer.sendSyntheseFormateur.mock.calls[0][1].participants[0]
+        .reponses;
     };
 
-    it('envoie a l etudiant l option choisie lue dans le tirage du cours de la seance', async () => {
+    it('envoie au formateur l option choisie lue dans le tirage du cours de la seance', async () => {
       const seance = buildSeanceRepondueAuRappel({ teacherId: TEACHER_ID });
 
       await expect(cloturerSeanceRepondue(seance)).resolves.toEqual([
@@ -315,22 +277,25 @@ describe('CloseSessionUseCase', () => {
       });
       sut = new CloseSessionUseCase(
         sessions,
-        new GetSessionResultsUseCase(
-          sessions,
-          participants,
-          answers,
-          incidents,
-          creerCatalogueAVersions({
-            [COURS.slug]: {
-              2: COURS,
-              3: { ...buildCoursDeClasse(2), slug: COURS.slug },
-            },
-          }),
-          createMockPulsesRepo(),
-          createMockEscapeRepo(),
-          createMockFreeResponsesRepo(),
+        new RemettreLaSyntheseUseCase(
+          createMockEntretienDesSeances(),
+          new GetSessionResultsUseCase(
+            sessions,
+            participants,
+            answers,
+            incidents,
+            creerCatalogueAVersions({
+              [COURS.slug]: {
+                2: COURS,
+                3: { ...buildCoursDeClasse(2), slug: COURS.slug },
+              },
+            }),
+            createMockPulsesRepo(),
+            createMockEscapeRepo(),
+            createMockFreeResponsesRepo(),
+          ),
+          mailer,
         ),
-        mailer,
         cache,
       );
 

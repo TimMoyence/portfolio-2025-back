@@ -7,6 +7,13 @@ import { coursStocke } from '../../../domain/cours/stockage/CoursStocke';
 import { presentationVisuelle } from '../../../domain/cours/structure/VisualPresentation';
 import { CONTENUS } from '../index';
 
+const VOCABULAIRE_DES_COURS_RETIRES = JSON.parse(
+  readFileSync(
+    join(RACINE, 'test/fixtures/formations/vocabulaire-des-cours-retires.json'),
+    'utf8',
+  ),
+) as string[];
+
 const FORMATIONS = join(RACINE, 'src/modules/formations');
 const DEFINITIONS_DU_CONTRAT = [
   'domain/contrats',
@@ -141,7 +148,7 @@ const paresDuMoteur = (source: string): readonly string[] => [
 ];
 
 describe('Valeurs du contrat des cours', () => {
-  it('ECR-01 chaque valeur qu’un cours peut écrire est écrite, sous son champ, par un cours servi, son instantané ou le moteur', () => {
+  it('ECR-01 chaque valeur qu’un cours peut écrire est écrite, sous son champ, par un cours servi, son instantané ou le moteur, sauf le vocabulaire que la base garde des cours retirés', () => {
     const ecrites = new Set([
       ...CONTENUS.flatMap(paresEcrites),
       ...CONTENUS.flatMap((contenu) => paresEcrites(lireLInstantane(contenu))),
@@ -153,7 +160,7 @@ describe('Valeurs du contrat des cours', () => {
 
     expect(
       [...nonEcrites(publiees, ecrites)].sort(parOrdreAlphabetique),
-    ).toEqual([]);
+    ).toEqual(VOCABULAIRE_DES_COURS_RETIRES);
     expect(
       publiees.some(
         ({ champ, valeurs }) =>

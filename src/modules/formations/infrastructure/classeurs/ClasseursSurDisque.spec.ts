@@ -5,10 +5,7 @@ import {
   classeursReservesDe,
   octetsDuClasseur,
 } from '../../../../../test/helpers/formations/cours/classeurs-reserves';
-import { CLASSEURS_B3_01 } from '../contenus/b3/b3-01/b3-01.donnees';
 import { CLASSEUR_DES_VENTES } from '../contenus/b1/b1-03/b1-03.donnees';
-import { NOTE_B3_03 } from '../contenus/b3/b3-03/b3-03.donnees';
-import { PIECES_JOINTES_B3_04 } from '../contenus/b3/b3-04/b3-04.donnees';
 import { CONTENUS } from '../contenus';
 import { classeurATelecharger, ClasseursSurDisque } from './ClasseursSurDisque';
 
@@ -23,14 +20,12 @@ describe('ClasseursSurDisque', () => {
   const classeurs = new ClasseursSurDisque();
 
   it('lit, octet pour octet, le classeur réservé rangé sous le dossier de son cours, nommé sans son empreinte', async () => {
-    const { nom, type, contenu } = await classeurs.lire(
-      CLASSEURS_B3_01.repriseActe2,
-    );
+    const { nom, type, contenu } = await classeurs.lire(CLASSEUR_DES_VENTES);
 
     expect({ nom, type, contenu: Buffer.from(contenu) }).toEqual({
-      nom: 'B3-01_reprise_acte_2.xlsx',
+      nom: 'B1-03_ventes_octobre.xlsx',
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      contenu: octetsDuClasseur(CLASSEURS_B3_01.repriseActe2),
+      contenu: octetsDuClasseur(CLASSEUR_DES_VENTES),
     });
   });
 
@@ -56,17 +51,7 @@ describe('ClasseursSurDisque', () => {
   it('trouve sur le disque chaque classeur réservé d un cours publié', () => {
     const reserves = classeursReserves();
 
-    expect(reserves).toEqual([
-      CLASSEURS_B3_01.repriseActe2,
-      CLASSEURS_B3_01.repriseActe3,
-      CLASSEUR_DES_VENTES,
-      CLASSEURS_B3_01.repriseActe2,
-      CLASSEURS_B3_01.repriseActe3,
-      CLASSEURS_B3_01.repriseActe2,
-      NOTE_B3_03.reservee,
-      PIECES_JOINTES_B3_04.contacts.reservee,
-      PIECES_JOINTES_B3_04.envoi,
-    ]);
+    expect(reserves).toEqual([CLASSEUR_DES_VENTES]);
     expect(
       reserves.filter((classeur) => !existsSync(cheminDuClasseur(classeur))),
     ).toEqual([]);

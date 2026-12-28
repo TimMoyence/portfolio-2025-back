@@ -9,8 +9,8 @@ import { corrigerFeuille } from '../../../../domain/cours/correction/CorrectionP
 import { CLIENTS, COMMANDES_DU_SAMEDI } from './b1-05.donnees';
 
 const COURS = buildCoursDuContenu(COURS_B1_05);
-const TABLES_DE_VERITE = 'B1-05-A1-09-TABLES-DE-VERITE';
-const FICHIER_DES_CLIENTS = 'B1-05-A3-05-FICHIER-CLIENTS';
+const TABLES_DE_VERITE = 'B1-05-A2-04-TABLES-DE-VERITE';
+const FICHIER_DES_CLIENTS = 'B1-05-A4-05-FICHIER-CLIENTS';
 
 interface Client {
   readonly nom: string;
@@ -47,79 +47,75 @@ const LIVRAISONS_EXCLUSIVES = compter(
 );
 
 const REPONSES_PAR_EXERCICE = [
-  [
-    'A3-06-ATELIER-CLIENTS',
-    [`${CONTRE_EXEMPLES} clients`, `${LIVRAISONS} clients`],
-  ],
+  ['A4-06-EXERCICE', [`${CONTRE_EXEMPLES} clients`, `${LIVRAISONS} clients`]],
 ] as const;
 
 const MOTS_DU_COURS =
   /connecteur|vérité|vrai|faux|implication|équivalen|négation|contraire|prédicat|quantificateur|pour tout|il existe|morgan|condition|proposition|\d/i;
 
 fiche.decrireLaFicheDuCours('B1-05', COURS, {
-  ...fiche.FORME_DES_COURS_B1_DE_33_ECRANS,
-  noteesParType: [12, 2, 0, 1, 0],
+  gabarit: 'v4',
+  ecrans: 26,
+  dureeMinutes: 121,
+  minutesParActe: [7, 32, 41, 33, 8, 0],
+  rythme: { expositionContinueMax: 5, interactives: 103, exposition: 18 },
+  noteesParType: [17, 4, 0, 1, 0],
   enigmes: 0,
   rappels: 12,
-  options: 28,
-  catalogue: fiche.CATALOGUE_ILLUSTRE_JUSQU_A_LA_PAGE_A4_02,
-  ateliersNotes: ['A1-10 (14)', 'A2-05 (8)', 'A3-06 (13)'],
+  options: 35,
+  catalogue: [
+    'A1-01',
+    'A2-02',
+    'A2-03',
+    'A3-02',
+    'A3-03',
+    'A3-04',
+    'A4-02',
+    'A4-03',
+    'A5-02',
+  ],
+  ateliersNotes: [
+    'A2-06 (9)',
+    'A2-07 (8)',
+    'A3-06 (8)',
+    'A3-08 (8)',
+    'A4-06 (10)',
+    'A4-07 (8)',
+  ],
   remediations: 11,
   corrigesSurPlace: [
-    'B1-05-A1-10-ATELIER-CONNECTEURS',
-    'B1-05-A2-05-ATELIER-NEGATIONS',
-    'B1-05-A2-06-TABLEUR-CONTROLES',
-    'B1-05-A3-06-ATELIER-CLIENTS',
+    'B1-05-A2-06-EXERCICE',
+    'B1-05-A2-07-CAS-NEUF',
+    'B1-05-A3-06-EXERCICE',
+    'B1-05-A3-07-TABLEUR',
+    'B1-05-A3-08-CAS-NEUF',
+    'B1-05-A4-06-EXERCICE',
+    'B1-05-A4-07-CAS-NEUF',
   ],
 });
 
-const ECRANS_POUR_COMPRENDRE = [
-  [
-    'A1-06',
-    'SERRURES',
-    'CONNECTEURS',
-    'serrures-portes',
-    ['connecteurs', '« et »', '« ou »'],
-  ],
-  [
-    'A1-07',
-    'PLUIE',
-    'IMPLICATION',
-    'pluie-arrosoir',
-    ['implication', 'équivalence'],
-  ],
-  ['A2-02', 'PORTILLON', 'MORGAN', 'portillon-casque', ['lois de Morgan']],
-  ['A2-03', 'TOISE', 'PREDICATS', 'toise-manege', ['prédicat', 'négation']],
-  [
-    'A3-02',
-    'PANIER',
-    'QUANTIFICATEURS',
-    'panier-pommes',
-    ['pour tout', 'il existe'],
-  ],
-  ['A3-03', 'CLES', 'ORDRE', 'cles-cadenas', ['ordre des quantificateurs']],
-] as const;
+describe('B1-05 — l’image et les pages de cours', () => {
+  it('B105-M2 · nomme les lois de Morgan sous l’image du portillon, titrée sans un mot du cours', () => {
+    const image = 'B1-05-A3-02-ENFANT-PORTILLON';
+    const {
+      paragraphes: [regle],
+    } = feuilleDeCours.texteDeLImage(COURS_B1_05, image);
 
-describe('B1-05 — les écrans « pour comprendre »', () => {
-  feuilleDeCours.decrireLesEcransPourComprendre(
-    'B1-05',
-    COURS_B1_05,
-    ECRANS_POUR_COMPRENDRE,
-    MOTS_DU_COURS,
-  );
-
-  it('B105-M2 · garde une seule page par notion, chacune avec sa méthode et sans encadré « Les pièges »', () => {
-    expect(fiche.pagesDeCours(COURS_B1_05).map((id) => id.slice(12))).toEqual([
-      'COURS-CONNECTEURS',
-      'COURS-IMPLICATION',
-      'COURS-MORGAN',
-      'COURS-PREDICATS',
-      'COURS-QUANTIFICATEURS',
-      'COURS-ORDRE',
-    ]);
-    expect(fiche.pagesSansMethodeOuAvecEncadreDePieges(COURS_B1_05)).toEqual(
-      [],
+    expect(regle).toContain('lois de Morgan');
+    expect(feuilleDeCours.proprietesV2(COURS_B1_05, image).image).toBe(
+      '/assets/cours/b1-05/v1/portillon-casque.webp',
     );
+    expect(fiche.ecranDuContenu(COURS_B1_05, image).titre).not.toMatch(
+      MOTS_DU_COURS,
+    );
+  });
+
+  it('B105-M2 · garde une seule page de cours par notion', () => {
+    expect(fiche.pagesDeCours(COURS_B1_05)).toEqual([
+      'B1-05-A2-03-COURS',
+      'B1-05-A3-04-COURS',
+      'B1-05-A4-03-COURS',
+    ]);
   });
 });
 
@@ -180,21 +176,6 @@ function confusionsDuVote(id: string): string[] {
 }
 
 describe('B1-05 — les réponses recalculées depuis les données', () => {
-  it('B105-M4 · compte les contre-exemples de l’implication et les livraisons offertes, avec leurs pièges', () => {
-    fiche.attendreLesNumeriques(COURS, {
-      'b1-05-a3-contre-exemples': [
-        CONTRE_EXEMPLES,
-        NON_FIDELES,
-        HORS_EQUIVALENCE,
-      ],
-      'b1-05-a3-livraison': [
-        LIVRAISONS,
-        LIVRAISONS_ADDITIONNEES,
-        LIVRAISONS_EXCLUSIVES,
-      ],
-    });
-  });
-
   it('B105-M4 · distingue chaque piège compté de la bonne réponse', () => {
     expect(new Set([CONTRE_EXEMPLES, NON_FIDELES, HORS_EQUIVALENCE]).size).toBe(
       3,
@@ -205,18 +186,7 @@ describe('B1-05 — les réponses recalculées depuis les données', () => {
     ).toBe(3);
   });
 
-  it('B105-M4 · tient vraie « pour tout fidèle, il existe un panier plus grand » et fausse l’ordre inverse', () => {
-    const fideles = CLIENTS.filter((client) => client.fidele);
-    const pourToutIlExiste = fideles.every((fidele) =>
-      CLIENTS.some((client) => client.panier > fidele.panier),
-    );
-    const ilExistePourTout = fideles.some((fidele) =>
-      CLIENTS.every(
-        (client) => client === fidele || fidele.panier > client.panier,
-      ),
-    );
-
-    expect([pourToutIlExiste, ilExistePourTout]).toEqual([true, false]);
+  it('B105-M4 · garde dans le fichier un abonné non fidèle, qui contredit « tous les abonnés sont fidèles »', () => {
     expect(CLIENTS.some((client) => client.abonne && !client.fidele)).toBe(
       true,
     );
@@ -224,41 +194,47 @@ describe('B1-05 — les réponses recalculées depuis les données', () => {
 
   it('B105-M6 · nomme l’implication à prémisse fausse, la réciproque et le « ou » exclusif dans l’exercice 1', () => {
     expect({
-      ou: confusionsDuVote('b1-05-a1-livraison-farid'),
-      premisse: confusionsDuVote('b1-05-a1-implication-hugo'),
-      reciproque: confusionsDuVote('b1-05-a1-reciproque-ana'),
-      borne: confusionsDuVote('b1-05-a1-remise-chloe'),
+      livraison: confusionsDuVote('b1-05-a2-livraison'),
+      contredire: confusionsDuVote('b1-05-a2-contredire'),
+      equivalence: confusionsDuVote('b1-05-a2-equivalence'),
+      remise: confusionsDuVote('b1-05-a2-remise'),
     }).toEqual({
-      ou: ['ou-lu-exclusif'],
-      premisse: ['implication-fausse-si-premisse-fausse'],
-      reciproque: ['implication-lue-comme-equivalence'],
-      borne: ['borne-stricte-large'],
+      livraison: ['ou-lu-exclusif', 'borne-stricte-large'],
+      contredire: [
+        'implication-fausse-si-premisse-fausse',
+        'implication-lue-comme-equivalence',
+      ],
+      equivalence: [
+        'implication-lue-comme-equivalence',
+        'implication-fausse-si-premisse-fausse',
+      ],
+      remise: ['borne-stricte-large', 'et-traduit-par-ou'],
     });
   });
 
   it('B105-M4 · nomme Morgan et la borne dans les négations de l’exercice 2', () => {
     expect({
-      livraison: confusionsDuVote('b1-05-a2-contraire-livraison'),
-      remise: confusionsDuVote('b1-05-a2-contraire-remise'),
-      predicat: confusionsDuVote('b1-05-a2-predicat'),
-      tableur: confusionsDuVote('b1-05-a2-non-et-tableur'),
+      livraison: confusionsDuVote('b1-05-a3-contraire-livraison'),
+      remise: confusionsDuVote('b1-05-a3-contraire-remise'),
+      predicat: confusionsDuVote('b1-05-a3-predicat'),
+      tableur: confusionsDuVote('b1-05-a3-non-et-tableur'),
     }).toEqual({
-      livraison: ['negation-sans-morgan'],
+      livraison: ['negation-sans-morgan', 'negation-comparaison'],
       remise: ['negation-sans-morgan', 'negation-comparaison'],
-      predicat: ['negation-comparaison'],
-      tableur: ['negation-sans-morgan'],
+      predicat: ['negation-comparaison', 'negation-comparaison'],
+      tableur: ['negation-sans-morgan', 'negation-comparaison'],
     });
   });
 
   it('B105-M4 · nomme les quantificateurs niés ou échangés dans l’exercice 4', () => {
     expect({
-      tous: confusionsDuVote('b1-05-a3-negation-tous'),
-      existe: confusionsDuVote('b1-05-a3-negation-existe'),
-      ordre: confusionsDuVote('b1-05-a3-ordre'),
+      tous: confusionsDuVote('b1-05-a4-negation-tous'),
+      existe: confusionsDuVote('b1-05-a4-negation-existe'),
+      ordre: confusionsDuVote('b1-05-a4-ordre'),
     }).toEqual({
-      tous: ['negation-pour-tout-en-aucun'],
-      existe: ['negation-il-existe-gardee'],
-      ordre: ['ordre-quantificateurs-inverse'],
+      tous: ['negation-pour-tout-en-aucun', 'negation-pour-tout-en-aucun'],
+      existe: ['negation-il-existe-gardee', 'negation-comparaison'],
+      ordre: ['ordre-quantificateurs-inverse', 'ordre-quantificateurs-inverse'],
     });
   });
 });
@@ -281,7 +257,7 @@ const avecPieges = (juste: number, pieges: readonly number[]): number[] => [
 ];
 
 describe('B1-05 — la feuille des contrôles', () => {
-  const PLAN = 'b1-05-a2-tableur-controles';
+  const PLAN = 'b1-05-a3-tableur-controles';
   const lignes = COMMANDES_DU_SAMEDI.map((_, rang) => rang + 2);
   const formules = (
     remiseDe: (ligne: number) => string,
@@ -430,6 +406,25 @@ describe('B1-05 — confidentialité des réponses', () => {
       ).toEqual([]);
     },
   );
+
+  it('B105-M5 · n’écrit les conditions de l’exercice au tableur sur aucun écran antérieur ni au catalogue', () => {
+    const conditions = ['ET(B2="oui";C2>=50)', 'ET(C2<60;D2="non")'];
+    const tableur = fiche.rangDuContenu(COURS_B1_05, 'B1-05-A3-07-TABLEUR');
+
+    expect(
+      COURS_B1_05.ecrans
+        .filter(
+          ({ diffusion }, rang) => rang < tableur || diffusion === 'catalogue',
+        )
+        .filter(({ screenId }) => {
+          const texte = feuilleDeCours
+            .texteDeLEcran(COURS_B1_05, screenId)
+            .replaceAll('\\"', '"');
+          return conditions.some((condition) => texte.includes(condition));
+        })
+        .map(({ screenId }) => screenId),
+    ).toEqual([]);
+  });
 
   it('B105-M5 · ne lève aucune violation de structure, sans dérogation', () => {
     expect(verifierStructure(COURS, [])).toEqual([]);

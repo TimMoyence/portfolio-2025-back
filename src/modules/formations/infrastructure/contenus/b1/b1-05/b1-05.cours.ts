@@ -1,7 +1,7 @@
 import { implique } from '../../../../../../common/domain/logique/implique';
 import type { ContenuDeCours } from '../../../../domain/cours/stockage/CoursStocke';
 import { DONNEES_FICTIVES } from '../b1-01/b1-01.donnees';
-import { ACTE_4 } from './b1-05.acte-4';
+import { ACTE_5 } from './b1-05.acte-5';
 import {
   BORNE,
   CLIENTS,
@@ -22,6 +22,7 @@ import {
   ORDRE,
   OU_COMPTE_DEUX_FOIS,
   OU_EXCLUSIF,
+  PLANNING_DES_SOIREES,
   POUR_TOUT_EN_AUCUN,
   PREMISSE_FAUSSE,
   RECIPROQUE,
@@ -29,6 +30,9 @@ import {
   SANS_MORGAN,
   SEUIL_DE_LA_LIVRAISON,
   SEUIL_DE_LA_REMISE,
+  SOIREES_A_LA_BORNE,
+  SOIREES_A_UN_ANIMATEUR,
+  SOIREES_EN_DEFAUT,
   TAUX_DE_LA_REMISE,
   ouiNon,
 } from './b1-05.donnees';
@@ -36,8 +40,12 @@ import * as moteur from '../../briques';
 import { GRAVURE_DE_BOOLE as GRAVURE_DE_L_ACCROCHE } from '../../gravures';
 
 const DOSSIER_DES_IMAGES = '/assets/cours/b1-05/v1';
-
 const pourComprendre = moteur.pourComprendreDans(DOSSIER_DES_IMAGES);
+
+const MISSION = 'B1-05-A1-02-MISSION';
+const COURS_LIRE = 'B1-05-A2-03-COURS';
+const COURS_NIER = 'B1-05-A3-04-COURS';
+const COURS_CONTROLER = 'B1-05-A4-03-COURS';
 
 const lettre = (valeur: boolean): string => (valeur ? 'V' : 'F');
 const enClients = (nombre: number): string => `${nombre} clients`;
@@ -54,363 +62,210 @@ const REGLE_DE_LA_LIVRAISON = `Livraison offerte si le panier atteint ${SEUIL_DE
 const REGLE_DU_CONTROLE =
   '« Si un client est abonné au club, alors sa livraison est offerte. »';
 
+const RENVOI_AUX_REGLES = {
+  renvoi: MISSION,
+  cadrageDuRenvoi: { extrait: { champs: ['situation' as const] } },
+};
+
 const ACTE_1: moteur.Acte = [
-  {
-    screenId: 'B1-05-A1-01-DIAGNOSTIC-CONTRAIRE',
-    titre: 'Diagnostic : le contraire d’une condition',
-    diffusion: 'seance',
-    brique: 'fp-recall',
-    dureeMinutes: 4,
-    concepts: ['negation'],
-    notes: moteur.puces(
-      '4 min : écrire au tableau l’adresse et le code de séance.',
-      'Rappel du collège : ≥ se lit « supérieur ou égal ».',
-      'Annoncer « seule la participation compte ».',
-      'Papier : la question est en tête du livret ; vote à main levée.',
-    ),
-    proprietes: {
-      modalite: 'solo',
-      questions: [
-        moteur.vote(
-          'b1-05-a1-diagnostic-contraire',
-          'negation',
-          true,
-          `Quel est le contraire de « le panier atteint ${SEUIL_DE_LA_REMISE} € », c’est-à-dire « panier ≥ ${SEUIL_DE_LA_REMISE} € » ?`,
-          `« Panier < ${SEUIL_DE_LA_REMISE} € »`,
-          [[`« Panier ≤ ${SEUIL_DE_LA_REMISE} € »`, COMPARAISON]],
-        ),
-      ],
-      delaiMs: 0,
-    },
-  },
   moteur.ecranV2(
     {
-      screenId: 'B1-05-A1-02-ACCROCHE',
+      screenId: 'B1-05-A1-01-ACCROCHE',
       titre: 'Logique : conditions et contrôles',
       diffusion: 'catalogue',
       dureeMinutes: 1,
       concepts: ['proposition', 'connecteur'],
       notes: moteur.puces(
-        'Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.',
-        'Raconter : en 1854, George Boole écrit les lois de la pensée comme des calculs, avec des vrais et des faux. Chaque formule SI d’un tableur en descend.',
+        'Écrire au tableau l’adresse et le code de séance.',
+        'Deux pauses de 15 minutes : après les actes 2 et 3.',
+        'Raconter : en 1854, George Boole calcule avec des vrais et des faux. Chaque formule SI en descend.',
       ),
     },
     'hero',
     {
       title: 'Logique : conditions et contrôles',
-      subtitle:
-        'Partie Libre accorde des remises et offre des livraisons selon des règles. Votre dossier : écrire ces règles sans ambiguïté, les nier sans erreur, les contrôler sur le fichier des clients.',
+      subtitle: 'Qui a droit à la remise ? Qui paie sa livraison ?',
       bgImage: GRAVURE_DE_L_ACCROCHE.chemins[0],
       bgImageAlt:
         'Page de titre de l’ouvrage de George Boole, An Investigation of the Laws of Thought, 1854',
     },
   ),
-  moteur.voteQuiOuvre(
-    {
-      screenId: 'B1-05-A1-03-VOTE-DIAGNOSTIC',
-      titre: 'Vote : « ou » et « si… alors »',
-      dureeMinutes: 4,
-      concepts: ['connecteur'],
-      notes: moteur.puces(
-        'Correction de « Oui » : elle remplit les deux conditions, « ou » l’accepte.',
-        'Correction de « Non » : il peut être annulé pour une autre raison.',
-      ),
-    },
-    [
-      moteur.vote(
-        'b1-05-a1-vote-ou',
-        'connecteur',
-        false,
-        '« Le stage est ouvert aux étudiants de BTS ou aux alternants. » Inès est en BTS et en alternance. Peut-elle s’inscrire ?',
-        'Oui',
-        [['Non', OU_EXCLUSIF]],
-      ),
-      moteur.vote(
-        'b1-05-a1-vote-si-alors',
-        'connecteur',
-        false,
-        '« S’il pleut, le tournoi en plein air est annulé. » Le tournoi est annulé. Pleut-il forcément ?',
-        'Non',
-        [['Oui', RECIPROQUE]],
-      ),
-    ],
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B1-05-A1-04-DOSSIER',
-      titre: 'Les règles commerciales de Partie Libre',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['proposition', 'connecteur'],
-      notes: moteur.puces(
-        '1 min de lecture silencieuse ; ne rien calculer.',
-        'Faire souligner les mots « et », « ou », « si… alors » dans les règles.',
-      ),
-    },
-    'table',
-    {
-      title: 'Les règles commerciales de Partie Libre',
-      subtitle: 'Ce que la boutique en ligne doit appliquer à chaque commande.',
-      columns: [...moteur.COLONNES_DU_DOSSIER],
-      rows: [
-        {
-          rubrique: 'L’entreprise',
-          contenu:
-            'Partie Libre : quatre boutiques-bars à jeux, à Nantes, Angers, Tours et Le Mans, et un site web.',
-        },
-        { rubrique: 'La remise de fidélité', contenu: REGLE_DE_LA_REMISE },
-        { rubrique: 'La livraison', contenu: REGLE_DE_LA_LIVRAISON },
-        { rubrique: 'Le contrôle', contenu: REGLE_DU_CONTROLE },
-      ],
-      note: DONNEES_FICTIVES,
-    },
-  ),
   {
-    screenId: 'B1-05-A1-05-MISSION',
+    screenId: MISSION,
     titre: 'Votre mission : une règle mal écrite',
     diffusion: 'seance',
     brique: 'fp-pro',
     dureeMinutes: 6,
     concepts: ['connecteur', 'proposition'],
     notes: moteur.puces(
-      'Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.',
-      'Consigne orale : pas de calcul, des phrases. Enjeu : chaque remise de trop coûte à la boutique.',
-      'Question 3 : ne pas trancher, c’est la notion 1.',
+      '1 min de lecture, 4 min d’écriture, 1 min de mise en commun.',
+      'Question 3 : ne pas trancher.',
       'Papier : trois lignes d’écriture dans le livret.',
     ),
     proprietes: {
       metier:
         'Alternant·e assistant·e de gestion — Partie Libre (boutiques-bars à jeux, 40 salariés, Nantes)',
       situation: [
-        'Mardi, 10 h. Inès Marchal relit le paramétrage du site.',
-        `Théo a saisi la remise ainsi : « fidèle ou panier ≥ ${SEUIL_DE_LA_REMISE} € ».`,
-        '« Des clients jamais venus ont eu la remise. Il faut comprendre pourquoi, et écrire des règles qu’on puisse contrôler. »',
+        'Mardi, 10 h. Inès Marchal, la gérante, relit les règles de la boutique en ligne.',
+        REGLE_DE_LA_REMISE,
+        REGLE_DE_LA_LIVRAISON,
+        `Contrôle : ${REGLE_DU_CONTROLE}`,
+        `Théo a saisi : « fidèle ou panier ≥ ${SEUIL_DE_LA_REMISE} € ». Des clients jamais venus ont eu la remise.`,
+        DONNEES_FICTIVES,
       ].join('\n'),
       geste: null,
       consequence: null,
       questionsLibres: [
         {
           id: 'b1-05-a1-mission:remise',
-          question:
-            'Quel client, jamais venu, a pu obtenir la remise avec la règle de Théo ?',
+          question: 'Quel client, jamais venu, a pu obtenir la remise ?',
           placeholder: 'Un client qui…',
         },
         {
           id: 'b1-05-a1-mission:livraison',
-          question:
-            'Un abonné dont le panier atteint 60 € a-t-il la livraison offerte ?',
-          placeholder: 'Oui, parce que… / Non, parce que…',
+          question: 'Quels clients paient leur livraison ?',
+          placeholder: 'Ceux qui…',
         },
         {
           id: 'b1-05-a1-mission:controle',
           question:
-            'Un client non abonné paie sa livraison : la règle du contrôle est-elle violée ?',
+            'Un client non abonné paie sa livraison : le contrôle est-il contredit ?',
           placeholder: 'Je pense que…',
         },
       ],
     },
   },
-  pourComprendre(
+];
+
+const ACTE_2: moteur.Acte = [
+  moteur.voteQuiOuvre(
     {
-      screenId: 'B1-05-A1-06-ENFANT-SERRURES',
-      titre: 'Deux clés ou deux portes',
-      concepts: ['connecteur'],
-    },
-    {
-      fichier: 'serrures-portes.webp',
-      imageAlt:
-        'Dessin : à gauche, une porte fermée par un cadenas rouge et un cadenas bleu, un enfant tient une clé de chaque couleur ; à droite, une salle de jeux à deux portes ouvertes, une rouge et une bleue, trois enfants y entrent.',
-      regle:
-        'les connecteurs « et », « ou » et « non » relient des conditions. « P et Q » est vraie si les deux le sont ; « P ou Q » si au moins une l’est, les deux comprises ; « non P » est le contraire de P. La table de vérité donne toutes les combinaisons.',
-    },
-    'Question : « Celui qui passe la tête par les deux portes est-il entré ? » Oui : le « ou » de la logique l’accepte.',
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B1-05-A1-06-COURS-CONNECTEURS',
-      titre: 'Cours : et, ou, non',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['connecteur', 'proposition'],
-      notes: moteur.puces(
-        'Faire répéter le moyen mnémotechnique : « ou » accepte les deux.',
-      ),
-    },
-    'lesson',
-    {
-      title: 'Et, ou, non : « ou » accepte les deux',
-      blocks: [
-        {
-          kind: 'definition',
-          title: 'Proposition et connecteurs',
-          text: 'Une proposition est une phrase vraie ou fausse.\nLes connecteurs en fabriquent de nouvelles, dont la table de vérité donne la valeur.',
-          formula:
-            'P et Q : vraie seulement si P et Q sont vraies\nP ou Q : fausse seulement si P et Q sont fausses\nnon P : vraie quand P est fausse',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : la sortie de Léa',
-          text: 'P : « Léa a fini ses devoirs ». Q : « il fait beau ». Elle sort si P et Q.',
-          steps: [
-            'P vraie, Q fausse : « P et Q » est fausse, Léa reste.',
-            'Avec « P ou Q », P vraie suffit : elle sort.',
-            'P et Q vraies : « P ou Q » est vraie aussi.',
-          ],
-        },
-        {
-          kind: 'method',
-          title: '« Ou » accepte les deux',
-          text: 'Pour lire ou écrire une règle à deux conditions.',
-          steps: [
-            'Nommer chaque condition par une lettre, P et Q.',
-            'Repérer le connecteur, puis lire sa ligne dans la table de vérité.',
-            'Au tableur : ET(condition;condition), OU(…), NON(…), dans un SI.',
-          ],
-        },
-      ],
-    },
-  ),
-  pourComprendre(
-    {
-      screenId: 'B1-05-A1-07-ENFANT-PLUIE',
-      titre: 'Le chemin mouillé',
-      concepts: ['connecteur'],
-    },
-    {
-      fichier: 'pluie-arrosoir.webp',
-      imageAlt:
-        'Dessin : à gauche, il pleut sur un jardin, le chemin est mouillé, un enfant sous un parapluie ; à droite, grand soleil sur le même jardin, le chemin est mouillé aussi, un enfant l’arrose avec un tuyau.',
-      regle:
-        'l’implication « si P alors Q », P ⇒ Q, n’est fausse que si P est vraie et Q fausse. L’équivalence P ⇔ Q, « P si et seulement si Q », est vraie quand P et Q ont la même valeur : elle affirme aussi la réciproque.',
-    },
-    'Question : « Le chemin est mouillé : a-t-il plu ? » Pas forcément : le tuyau.',
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B1-05-A1-07-COURS-IMPLICATION',
-      titre: 'Cours : implication et équivalence',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['connecteur'],
-      notes: moteur.puces(
-        'Faire répéter le moyen mnémotechnique : un seul cas faux.',
-      ),
-    },
-    'lesson',
-    {
-      title: 'Implication et équivalence : un seul cas faux',
-      blocks: [
-        {
-          kind: 'definition',
-          title: 'Si P alors Q',
-          text: 'P ⇒ Q est fausse dans un seul cas : P vraie et Q fausse.\nP ⇔ Q est vraie quand P et Q sont toutes deux vraies ou toutes deux fausses.',
-          formula:
-            'P ⇒ Q : fausse seulement si P vraie et Q fausse\nP ⇔ Q : (P ⇒ Q) et (Q ⇒ P)',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : la carte de Léa',
-          text: '« Si Léa a 18 ans, alors elle peut voter. »',
-          steps: [
-            'Léa a 18 ans et vote : vraie.',
-            'Léa a 16 ans et ne vote pas : vraie, la condition est fausse.',
-            'Seul « 18 ans et ne peut pas voter » rendrait la phrase fausse.',
-          ],
-        },
-        {
-          kind: 'method',
-          title: 'Un seul cas faux',
-          text: 'Pour contrôler une règle « si… alors ».',
-          steps: [
-            'Chercher les lignes où la condition P est vraie.',
-            'Parmi elles, celles où Q est fausse : ce sont les contre-exemples.',
-            'Une ligne où P est fausse ne contredit jamais la règle.',
-          ],
-        },
-      ],
-    },
-  ),
-  moteur.corrigeEtapeParEtape(
-    {
-      screenId: 'B1-05-A1-08-EXEMPLE-ANGERS',
-      titre: 'Exemple guidé : la carte cadeau d’Angers',
-      diffusion: 'seance',
-      brique: 'fp-worked',
+      screenId: 'B1-05-A2-01-QUESTION',
+      titre: 'Vote : « ou » et « si… alors »',
       dureeMinutes: 4,
-      concepts: ['connecteur', 'proposition'],
-      notes: '',
-      proprietes: {
-        modalite: 'solo',
-        exemple: {
-          id: 'b1-05-a1-exemple-angers',
-          enonce:
-            'Boutique d’Angers : une carte cadeau si le client achète au moins trois jeux (P) et s’inscrit à la lettre d’information (Q). Contrôle affiché : « si un client a une carte cadeau, alors il a acheté au moins trois jeux ».',
-          etapes: [
-            {
-              id: 'propositions',
-              intitule: 'Les propositions',
-              raisonnement:
-                'P : « le client achète au moins trois jeux ». Q : « il s’inscrit à la lettre ». La règle est « P et Q ».',
-              invite: 'Quelles sont les deux conditions ?',
-            },
-            {
-              id: 'et',
-              intitule: 'Le connecteur « et »',
-              raisonnement:
-                'Trois jeux sans inscription : P vraie, Q fausse, « P et Q » fausse. Pas de carte.',
-              invite:
-                'Un client achète trois jeux sans s’inscrire : a-t-il la carte ?',
-            },
-            {
-              id: 'ou',
-              intitule: 'Si la règle disait « ou »',
-              raisonnement:
-                'Avec « P ou Q », le même client aurait la carte : une condition suffit.',
-              invite: 'Et si la règle était « P ou Q » ?',
-            },
-            {
-              id: 'implication',
-              intitule: 'Le contrôle',
-              raisonnement:
-                'Un client sans carte qui achète un seul jeu : la condition « a une carte » est fausse, le contrôle reste vrai.',
-              invite:
-                'Un client sans carte achète un jeu : le contrôle est-il violé ?',
-            },
-            {
-              id: 'reciproque',
-              intitule: 'La réciproque',
-              raisonnement:
-                'Un client achète cinq jeux sans s’inscrire : pas de carte. Le contrôle ne dit pas que trois jeux donnent une carte.',
-              invite: 'Trois jeux achetés donnent-ils toujours une carte ?',
-            },
-          ],
-        },
-        etayage: 0,
-      },
+      concepts: ['connecteur'],
+      notes: moteur.puces(
+        '« Oui » : il remplit les deux conditions, « ou » l’accepte.',
+        '« Rien de sûr » : il peut être annulé pour une autre raison.',
+      ),
     },
+    [
+      moteur.vote(
+        'b1-05-a2-vote-ou',
+        'connecteur',
+        false,
+        '« Stage ouvert aux étudiants de BTS ou aux alternants. » Yanis est les deux. Peut-il s’inscrire ?',
+        'Oui',
+        [
+          ['Non', OU_EXCLUSIF],
+          ['On ne peut pas savoir', OU_EXCLUSIF],
+        ],
+      ),
+      moteur.vote(
+        'b1-05-a2-vote-si-alors',
+        'connecteur',
+        false,
+        '« S’il pleut, le tournoi est annulé. » Le tournoi est annulé. Pleut-il ?',
+        'Rien de sûr',
+        [
+          ['Il pleut', RECIPROQUE],
+          ['Il ne pleut pas', RECIPROQUE],
+        ],
+      ),
+    ],
+  ),
+  moteur.ecranDeSchema(
     {
-      minutes: 2,
-      notes: [
-        'S’arrêter sur le contrôle (étape 4) et la réciproque (étape 5).',
-        'Transition : « Les tables de vérité des cinq connecteurs, puis l’exercice 1. »',
+      screenId: 'B1-05-A2-02-GROUPES',
+      titre: 'Deux conditions, quatre groupes de clients',
+      concepts: ['connecteur', 'proposition'],
+    },
+    'effectifs',
+    {
+      title: 'Deux conditions, quatre groupes de clients',
+      subtitle:
+        'P : « a acheté trois jeux ». Q : « s’est inscrit à la lettre ».',
+      groups: [
+        {
+          label: 'P et Q',
+          size: 6,
+          marked: { label: 'P ou Q', size: 6 },
+        },
+        {
+          label: 'P sans Q',
+          size: 5,
+          marked: { label: 'P ou Q', size: 5 },
+        },
+        {
+          label: 'Q sans P',
+          size: 7,
+          marked: { label: 'P ou Q', size: 7 },
+        },
+        {
+          label: 'Ni P ni Q',
+          size: 9,
+          marked: { label: 'P ou Q', size: 0 },
+        },
+      ],
+      reading:
+        '« P et Q » : le premier groupe. « P ou Q » : les trois premiers.',
+      source: 'Données fictives.',
+      description:
+        'Vingt-sept points, un par client, en quatre groupes : six vérifient P et Q, cinq P sans Q, sept Q sans P, neuf ni l’une ni l’autre. Les points des trois premiers groupes sont marqués : ils vérifient « P ou Q ».',
+    },
+    'Question : « Où sont ceux qui remplissent les deux ? » Dans le « et », et aussi dans le « ou ».',
+  ),
+  moteur.ecranV2(
+    {
+      screenId: COURS_LIRE,
+      titre: 'Cours : et, ou, si… alors',
+      diffusion: 'catalogue',
+      dureeMinutes: 3,
+      concepts: ['connecteur', 'proposition'],
+      notes: moteur.puces(
+        'Faire redire : « ou » accepte aussi ceux qui remplissent les deux.',
+      ),
+    },
+    'lesson',
+    {
+      title: 'Et, ou, si… alors',
+      blocks: [
+        {
+          kind: 'definition',
+          title: 'Et, ou',
+          text: '« Ou » accepte les deux à la fois : on les compte une seule fois.',
+          formula:
+            'P et Q : vraie si P et Q sont vraies\nP ou Q : fausse si P et Q sont fausses\nnombre de (P ou Q) = nombre de P + nombre de Q − nombre de (P et Q)',
+        },
+        {
+          kind: 'property',
+          title: 'Si P alors Q',
+          text: 'Un seul cas faux. Q vraie ne prouve pas P.',
+          formula:
+            'P ⇒ Q : fausse seulement si P vraie et Q fausse\nP ⇔ Q, « P si et seulement si Q » : (P ⇒ Q) et (Q ⇒ P)',
+        },
+        {
+          kind: 'property',
+          title: 'La borne',
+          text: '« Atteint a » comprend a.',
+          formula: 'x ≥ a : a compris\nx > a : a exclu',
+        },
       ],
     },
   ),
   moteur.ecranV2(
     {
-      screenId: 'B1-05-A1-09-TABLES-DE-VERITE',
+      screenId: 'B1-05-A2-04-TABLES-DE-VERITE',
       titre: 'Les tables de vérité des cinq connecteurs',
       diffusion: 'seance',
       dureeMinutes: 1,
       concepts: ['connecteur'],
-      notes: moteur.puces(
-        '1 min : faire lire la seule ligne fausse de P ⇒ Q et la ligne où « ou » est vrai deux fois.',
-      ),
+      notes: moteur.puces('Faire lire la seule ligne fausse de P ⇒ Q.'),
     },
     'table',
     {
       title: 'Les tables de vérité des cinq connecteurs',
-      subtitle: 'V : vraie · F : fausse. Une ligne par combinaison de P et Q.',
+      subtitle: 'V : vraie · F : fausse',
       columns: [
         { key: 'p', label: 'P' },
         { key: 'q', label: 'Q' },
@@ -429,304 +284,51 @@ const ACTE_1: moteur.Acte = [
         implique: lettre(implique(p, q)),
         equivaut: lettre(p === q),
       })),
-      note: 'P ⇒ Q n’est fausse qu’à la deuxième ligne : P vraie et Q fausse.',
-    },
-  ),
-  moteur.corrigeSurPlace(
-    {
-      screenId: 'B1-05-A1-10-ATELIER-CONNECTEURS',
-      titre: 'Exercice 1 — Les règles appliquées à quatre clients',
-      diffusion: 'seance',
-      brique: 'questionnaire',
-      dureeMinutes: 11,
-      concepts: ['connecteur', 'proposition'],
-      notes: moteur.puces(
-        'Réflexion : écrire chaque règle avec ses lettres P et Q.',
-        'Pièges : borne stricte ; « ou » exclusif ; implication jugée fausse quand sa condition l’est ; réciproque.',
-        'Papier : exercice 1 du livret.',
-      ),
-      proprietes: {
-        intitule: 'Exercice 1 — Les règles appliquées à quatre clients',
-        consigne: `Les règles du dossier. ${REGLE_DE_LA_REMISE} ${REGLE_DE_LA_LIVRAISON} Contrôle : ${REGLE_DU_CONTROLE} ${DONNEES_FICTIVES}`,
-        regime: 'focus',
-        ordre: 'fixe',
-        questions: [
-          moteur.vote(
-            'b1-05-a1-remise-chloe',
-            'proposition',
-            true,
-            `Chloé est fidèle et son panier fait ${SEUIL_DE_LA_REMISE} € pile. A-t-elle la remise ?`,
-            'Oui',
-            [['Non', BORNE]],
-          ),
-          moteur.vote(
-            'b1-05-a1-livraison-farid',
-            'connecteur',
-            true,
-            'Farid est abonné et son panier fait 64 €. Sa livraison est-elle offerte ?',
-            'Oui',
-            [['Non', OU_EXCLUSIF]],
-          ),
-          moteur.vote(
-            'b1-05-a1-implication-hugo',
-            'connecteur',
-            true,
-            'Hugo n’est pas abonné, son panier fait 49 € et il paie sa livraison. Contredit-il la règle du contrôle ?',
-            'Non',
-            [['Oui', PREMISSE_FAUSSE]],
-          ),
-          moteur.vote(
-            'b1-05-a1-reciproque-ana',
-            'connecteur',
-            true,
-            'Ana n’est pas abonnée, son panier fait 72 € et sa livraison est offerte. Contredit-elle la règle du contrôle ?',
-            'Non',
-            [['Oui', RECIPROQUE]],
-          ),
-        ],
-      },
-    },
-    {
-      minutes: 3,
-      notes: [
-        'Faire montrer la ligne de la table de vérité qui tranche chaque question.',
-      ],
-    },
-    [
-      [
-        'b1-05-a1-remise-chloe',
-        `P : « fidèle », vraie. Q : « panier ≥ ${SEUIL_DE_LA_REMISE} € », vraie à la borne. « P et Q » est vraie : remise.`,
-      ],
-      [
-        'b1-05-a1-livraison-farid',
-        '« P ou Q » est vraie quand les deux le sont : livraison offerte.',
-      ],
-      [
-        'b1-05-a1-implication-hugo',
-        'Seul un abonné qui paie sa livraison contredirait le contrôle. Hugo n’est pas abonné.',
-      ],
-      [
-        'b1-05-a1-reciproque-ana',
-        'Le contrôle n’affirme pas « livraison offerte ⇒ abonné ». Ana a la livraison par son panier.',
-      ],
-    ],
-  ),
-  moteur.pulsation(
-    {
-      screenId: 'B1-05-A1-11-JALON',
-      titre: 'Jalon 1 : lire une règle à deux conditions',
-      concepts: ['connecteur'],
-    },
-    {
-      id: 'b1-05-a1-jalon',
-      invite:
-        'Je sais dire quand « et », « ou » et « si… alors » sont vrais, avec la table de vérité.',
-    },
-    'Si plus de 30 % « Perdu » : reprendre la ligne fausse de l’implication après la pause.',
-  ),
-];
-
-const ACTE_2: moteur.Acte = [
-  moteur.ecranV2(
-    {
-      screenId: 'B1-05-A2-01-REFLEXION-CONTRAIRE',
-      titre: 'Réfléchir : qui paie sa livraison ?',
-      diffusion: 'seance',
-      dureeMinutes: 5,
-      concepts: ['negation', 'connecteur'],
-      notes: moteur.puces(
-        'Ne rien trancher : la trace écrite suivante répond.',
-        'Relance : « Un abonné à 30 € paie-t-il avec la règle de Théo ? »',
-        'Papier : cadre de réponse du livret.',
-      ),
-    },
-    'reflection',
-    {
-      promptData: {
-        id: 'b1-05-a2-reflexion-contraire',
-        type: 'reflection',
-        question: `Inès veut la liste des clients qui paient leur livraison. Théo écrit : « panier < ${SEUIL_DE_LA_LIVRAISON} € ou non abonné ». Sa règle est-elle le contraire de « panier ≥ ${SEUIL_DE_LA_LIVRAISON} € ou abonné » ? Comment écrire ce contraire ?`,
-        placeholder: 'Un client qui… / Le contraire serait…',
-        competency: 'Raisonner · nier une règle',
-      },
-    },
-    {
-      correction: {
-        expected: `Non : un abonné à 30 € vérifie la règle de Théo alors que sa livraison est offerte. Le contraire est « panier < ${SEUIL_DE_LA_LIVRAISON} € et non abonné ».`,
-        nextAction:
-          'Gardez votre réponse : la trace écrite donne la règle qui nie deux conditions.',
-      },
-    },
-  ),
-  pourComprendre(
-    {
-      screenId: 'B1-05-A2-02-ENFANT-PORTILLON',
-      titre: 'Le billet et le casque',
-      concepts: ['negation'],
-    },
-    {
-      fichier: 'portillon-casque.webp',
-      imageAlt:
-        'Dessin : l’entrée d’un karting pour enfants fermée par un portillon ; un enfant avec billet et casque entre ; trois enfants refusés attendent : un avec billet sans casque, un avec casque sans billet, un sans rien.',
-      regle:
-        'les lois de Morgan nient deux conditions. Le contraire de « P et Q » est « non P ou non Q » ; le contraire de « P ou Q » est « non P et non Q ». On nie chaque condition et on échange le connecteur.',
-    },
-    'Question : « Faut-il n’avoir ni billet ni casque pour rester dehors ? » Non : un seul manque suffit.',
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B1-05-A2-02-COURS-MORGAN',
-      titre: 'Cours : les lois de Morgan',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['negation', 'connecteur'],
-      notes: moteur.puces(
-        'Faire répéter le moyen mnémotechnique : nier, puis échanger.',
-      ),
-    },
-    'lesson',
-    {
-      title: 'Les lois de Morgan : nier, puis échanger',
-      blocks: [
-        {
-          kind: 'definition',
-          title: 'Nier deux conditions',
-          text: 'Pour nier une règle à deux conditions, on nie chacune et on échange « et » et « ou ».',
-          formula:
-            'non (P et Q) = (non P) ou (non Q)\nnon (P ou Q) = (non P) et (non Q)\nNON(ET(A;B)) = OU(NON(A);NON(B))',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : la sortie de Léa',
-          text: 'Léa sort si elle a fini ses devoirs et s’il fait beau.',
-          steps: [
-            'Contraire : elle reste si ses devoirs ne sont pas finis ou s’il ne fait pas beau.',
-            'Un seul empêchement suffit à la garder.',
-            'Écrire « et » ici oublierait le cas d’un seul empêchement.',
-          ],
-        },
-        {
-          kind: 'method',
-          title: 'Nier, puis échanger',
-          text: 'Pour écrire le contraire d’une règle.',
-          steps: [
-            'Nier chaque condition, comparaison comprise.',
-            'Échanger le connecteur : « et » devient « ou », « ou » devient « et ».',
-            'Contrôler sur un cas où une seule condition est vraie.',
-          ],
-        },
-      ],
-    },
-  ),
-  pourComprendre(
-    {
-      screenId: 'B1-05-A2-03-ENFANT-TOISE',
-      titre: 'Sous la barre de la girafe',
-      concepts: ['proposition', 'negation'],
-    },
-    {
-      fichier: 'toise-manege.webp',
-      imageAlt:
-        'Dessin : l’entrée d’un manège avec une toise en forme de girafe et une barre horizontale ; un enfant dépasse la barre, un autre la touche pile du haut de la tête, un troisième est trop petit et regarde le manège.',
-      regle:
-        'un prédicat P(x), comme « x ≥ 120 », devient vrai ou faux quand on remplace x par une valeur. Sa négation non P(x) est « x < 120 » : la valeur de la borne change de camp.',
-    },
-    'Question : « Celui qui touche pile la barre est-il du côté des refusés ? » Non : la négation de « ≥ » est « < ».',
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B1-05-A2-03-COURS-PREDICATS',
-      titre: 'Cours : prédicats et négation',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['proposition', 'negation'],
-      notes: moteur.puces(
-        'Faire répéter le moyen mnémotechnique : la borne change de camp.',
-      ),
-    },
-    'lesson',
-    {
-      title: 'Prédicats et négation : la borne change de camp',
-      blocks: [
-        {
-          kind: 'definition',
-          title: 'Prédicat',
-          text: 'Un prédicat est une phrase qui contient une variable x : P(x) est vraie ou fausse selon x.\nSa négation est vraie exactement quand P(x) est fausse.',
-          formula:
-            'non (x ≥ a) : x < a\nnon (x > a) : x ≤ a\nnon (x = a) : x ≠ a',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : la majorité de Léa',
-          text: 'P(x) : « x ≥ 18 », x l’âge en années.',
-          steps: [
-            'P(18) est vraie : 18 ≥ 18.',
-            'non P(x) : « x < 18 ».',
-            'Écrire « x ≤ 18 » mettrait 18 des deux côtés.',
-          ],
-        },
-        {
-          kind: 'method',
-          title: 'La borne change de camp',
-          text: 'Pour nier une comparaison, au tableur comme à l’écrit.',
-          steps: [
-            'Repérer la borne et si elle est comprise.',
-            'Écrire le contraire : la borne passe de l’autre côté.',
-            'Tester la valeur de la borne : elle vérifie un seul des deux.',
-          ],
-        },
-      ],
+      note: 'P ⇒ Q n’est fausse qu’à la deuxième ligne.',
     },
   ),
   moteur.corrigeEtapeParEtape(
     {
-      screenId: 'B1-05-A2-04-EXEMPLE-PRIME',
-      titre: 'Exemple guidé : la prime des animateurs',
+      screenId: 'B1-05-A2-05-EXEMPLE',
+      titre: 'Exemple guidé : la carte cadeau d’Angers',
       diffusion: 'seance',
       brique: 'fp-worked',
       dureeMinutes: 4,
-      concepts: ['negation', 'tableur'],
+      concepts: ['connecteur', 'proposition'],
       notes: '',
       proprietes: {
         modalite: 'solo',
         exemple: {
-          id: 'b1-05-a2-exemple-prime',
+          id: 'b1-05-a2-exemple-angers',
           enonce:
-            'Les animateurs touchent une prime s’ils animent au moins 20 soirées dans le trimestre ou si leur note des clients atteint 4 sur 5. Soirées en B2, note en C2.',
+            'Carte cadeau si le client a acheté trois jeux (P) et s’est inscrit à la lettre (Q). 11 clients vérifient P, 13 vérifient Q, 6 les deux. Contrôle : « si un client a une carte, alors il a acheté trois jeux ».',
           etapes: [
             {
-              id: 'propositions',
-              intitule: 'Les deux prédicats',
+              id: 'et',
+              intitule: 'Lire « et »',
               raisonnement:
-                'P(s) : « s ≥ 20 », s le nombre de soirées. Q(n) : « n ≥ 4 », n la note. Prime si « P ou Q ».',
-              invite: 'Quelles sont les deux conditions ?',
+                'P vraie, Q fausse : « P et Q » est fausse. Pas de carte.',
+              invite: 'Trois jeux, pas d’inscription : a-t-il la carte ?',
             },
             {
-              id: 'negations',
-              intitule: 'Nier chaque condition',
-              raisonnement: 'non P : « s < 20 ». non Q : « n < 4 ».',
-              invite: 'Quel est le contraire de chaque condition ?',
+              id: 'ou',
+              intitule: 'Compter « ou »',
+              raisonnement:
+                '11 + 13 − 6 = 18 : les 6 étaient comptés deux fois.',
+              invite: 'Avec « P ou Q », combien auraient la carte ?',
             },
             {
-              id: 'morgan',
-              intitule: 'Échanger le connecteur',
+              id: 'controle',
+              intitule: 'Tester le contrôle',
               raisonnement:
-                'Pas de prime si « s < 20 et n < 4 » : il manque les deux.',
-              invite: 'Quand un animateur n’a-t-il pas de prime ?',
+                '« A une carte » est fausse : rien n’est contredit.',
+              invite: 'Sans carte, un seul jeu : contredit-il le contrôle ?',
             },
             {
-              id: 'borne',
-              intitule: 'La borne',
-              raisonnement:
-                'Un animateur à 20 soirées pile a la prime : 20 n’est pas < 20.',
-              invite: 'Un animateur à 20 soirées pile a-t-il la prime ?',
-            },
-            {
-              id: 'tableur',
-              intitule: 'Au tableur',
-              raisonnement:
-                '=SI(ET(B2<20;C2<4);"sans prime";"prime") donne le même résultat que =SI(NON(OU(B2>=20;C2>=4));"sans prime";"prime").',
-              invite: 'Quelle formule avec ET, sans NON ?',
+              id: 'reciproque',
+              intitule: 'Se méfier de la réciproque',
+              raisonnement: 'Non : il faut aussi l’inscription.',
+              invite: 'Trois jeux achetés donnent-ils toujours une carte ?',
             },
           ],
         },
@@ -736,45 +338,388 @@ const ACTE_2: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'S’arrêter sur l’échange du connecteur (étape 3).',
-        'Transition : « Nier les règles de Partie Libre : exercice 2. »',
+        'S’arrêter sur le contrôle : montrer sa ligne dans la table de vérité.',
       ],
     },
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B1-05-A2-05-ATELIER-NEGATIONS',
+      screenId: 'B1-05-A2-06-EXERCICE',
+      titre: 'Exercice 1 — Les règles de la boutique en ligne',
+      diffusion: 'seance',
+      brique: 'questionnaire',
+      dureeMinutes: 7,
+      concepts: ['connecteur', 'proposition'],
+      notes: moteur.puces(
+        'Faire écrire chaque règle avec P et Q.',
+        'Papier : exercice 1 du livret.',
+      ),
+      proprietes: {
+        ...RENVOI_AUX_REGLES,
+        intitule: 'Exercice 1 — Les règles de la boutique en ligne',
+        consigne: `${REGLE_DE_LA_REMISE} ${REGLE_DE_LA_LIVRAISON} Contrôle : ${REGLE_DU_CONTROLE}`,
+        regime: 'focus',
+        ordre: 'fixe',
+        questions: [
+          moteur.vote(
+            'b1-05-a2-remise',
+            'proposition',
+            true,
+            `Chloé : fidèle, panier de ${SEUIL_DE_LA_REMISE} €. Hugo : fidèle, 49 €. Bilal : non fidèle, 85 €. Qui a la remise ?`,
+            'Chloé seulement',
+            [
+              ['Aucun des trois', BORNE],
+              ['Les trois', ET_PAR_OU],
+            ],
+          ),
+          moteur.vote(
+            'b1-05-a2-livraison',
+            'connecteur',
+            true,
+            `Farid : abonné, panier de 64 €. Paul : non abonné, ${SEUIL_DE_LA_LIVRAISON} €. Emma : non abonnée, 45 €. Qui a la livraison offerte ?`,
+            'Farid et Paul',
+            [
+              ['Paul seulement', OU_EXCLUSIF],
+              ['Farid seulement', BORNE],
+            ],
+          ),
+          moteur.vote(
+            'b1-05-a2-contredire',
+            'connecteur',
+            true,
+            'Quel client contredit la règle du contrôle ?',
+            'Un abonné qui paie sa livraison',
+            [
+              ['Un non-abonné qui paie sa livraison', PREMISSE_FAUSSE],
+              ['Un non-abonné dont la livraison est offerte', RECIPROQUE],
+            ],
+          ),
+          moteur.vote(
+            'b1-05-a2-equivalence',
+            'connecteur',
+            true,
+            'A : la règle du contrôle. B : « livraison offerte si et seulement si abonné ». Ana n’est pas abonnée, sa livraison est offerte. Quelle phrase contredit-elle ?',
+            'B seulement',
+            [
+              ['A et B', RECIPROQUE],
+              ['A seulement', PREMISSE_FAUSSE],
+            ],
+          ),
+        ],
+      },
+    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
+    [
+      [
+        'b1-05-a2-remise',
+        `Chloé atteint ${SEUIL_DE_LA_REMISE} € pile. Il manque 1 € à Hugo, la fidélité à Bilal.`,
+      ],
+      [
+        'b1-05-a2-livraison',
+        `« Ou » accepte Farid, qui remplit les deux. Paul atteint ${SEUIL_DE_LA_LIVRAISON} € pile. Emma n’en remplit aucune.`,
+      ],
+      [
+        'b1-05-a2-contredire',
+        'Seul « abonné et livraison payante » contredit. Un non-abonné ne contredit rien.',
+      ],
+      [
+        'b1-05-a2-equivalence',
+        'A ne parle que des abonnés. B affirme aussi « livraison offerte ⇒ abonné » : Ana la rend fausse.',
+      ],
+    ],
+  ),
+  moteur.corrigeSurPlace(
+    {
+      screenId: 'B1-05-A2-07-CAS-NEUF',
+      titre: 'Cas neuf : le tournoi du Mans',
+      diffusion: 'seance',
+      brique: 'questionnaire',
+      dureeMinutes: 6,
+      concepts: ['connecteur', 'proposition'],
+      notes: moteur.puces(
+        'Papier : cas neuf 1 du livret.',
+        'Transition : « Comment écrire le contraire d’une règle ? »',
+      ),
+      proprietes: {
+        intitule: 'Cas neuf : le tournoi du Mans',
+        consigne: `Pour entrer : 16 ans ou plus, et un billet. Affiché : « si un joueur abandonne, alors sa table est rejouée ». ${DONNEES_FICTIVES}`,
+        regime: 'focus',
+        ordre: 'fixe',
+        questions: [
+          moteur.vote(
+            'b1-05-a2-neuf-entree',
+            'proposition',
+            true,
+            'Sofia : 16 ans, un billet. Karim : 17 ans, pas de billet. Jules : 15 ans, un billet. Qui entre ?',
+            'Sofia seulement',
+            [
+              ['Aucun des trois', BORNE],
+              ['Les trois', ET_PAR_OU],
+            ],
+          ),
+          moteur.vote(
+            'b1-05-a2-neuf-rejouee',
+            'connecteur',
+            true,
+            'La table de Sofia est rejouée. Que sait-on de façon sûre ?',
+            'Rien sur les abandons',
+            [
+              ['Un joueur de la table a abandonné', RECIPROQUE],
+              ['Aucun joueur de la table n’a abandonné', RECIPROQUE],
+            ],
+          ),
+          moteur.numerique(
+            'b1-05-a2-neuf-compter',
+            'connecteur',
+            '12 joueurs sont membres, 9 sont mineurs, 4 sont les deux. Combien sont membres ou mineurs ?',
+            'joueurs',
+            17,
+            moteur.TOLERANCE_NULLE,
+            '17 joueurs',
+            [
+              [21, OU_COMPTE_DEUX_FOIS],
+              [13, OU_EXCLUSIF],
+            ],
+          ),
+        ],
+      },
+    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
+    [
+      [
+        'b1-05-a2-neuf-entree',
+        '16 ans : la borne est comprise. Karim et Jules ne remplissent qu’une condition.',
+      ],
+      [
+        'b1-05-a2-neuf-rejouee',
+        'Une table peut être rejouée pour une autre raison.',
+      ],
+      [
+        'b1-05-a2-neuf-compter',
+        '12 + 9 − 4 = 17 : les 4 étaient comptés deux fois.',
+      ],
+    ],
+  ),
+];
+
+const ACTE_3: moteur.Acte = [
+  moteur.voteQuiOuvre(
+    {
+      screenId: 'B1-05-A3-01-QUESTION',
+      titre: 'Vote : le contraire d’une règle',
+      dureeMinutes: 4,
+      concepts: ['negation'],
+      notes: moteur.puces(
+        '« Plus petit que 100 € » : 100 € vérifie déjà la phrase.',
+        'Deuxième question : ne pas trancher, l’image suivante répond.',
+      ),
+    },
+    [
+      moteur.vote(
+        'b1-05-a3-vote-borne',
+        'negation',
+        false,
+        'Quel est le contraire de « le panier atteint 100 € » ?',
+        'Le panier est plus petit que 100 €',
+        [
+          ['Le panier est de 100 € au plus', COMPARAISON],
+          ['Le panier dépasse 100 €', COMPARAISON],
+        ],
+      ),
+      moteur.vote(
+        'b1-05-a3-vote-karting',
+        'negation',
+        false,
+        '« Pour rouler, il faut un billet et un casque. » Qui reste dehors ?',
+        'Ceux à qui il manque au moins un des deux',
+        [
+          ['Ceux à qui il manque les deux', SANS_MORGAN],
+          ['Ceux à qui il manque le billet', SANS_MORGAN],
+        ],
+      ),
+    ],
+  ),
+  pourComprendre(
+    {
+      screenId: 'B1-05-A3-02-ENFANT-PORTILLON',
+      titre: 'Le billet et le casque',
+      concepts: ['negation'],
+    },
+    {
+      fichier: 'portillon-casque.webp',
+      imageAlt:
+        'Dessin : l’entrée d’un karting pour enfants fermée par un portillon ; un enfant avec billet et casque entre ; trois enfants refusés attendent : un avec billet sans casque, un avec casque sans billet, un sans rien.',
+      regle:
+        'le contraire de « P et Q » est « non P ou non Q » ; le contraire de « P ou Q » est « non P et non Q » : lois de Morgan.',
+    },
+    'Question : « Faut-il n’avoir ni billet ni casque pour rester dehors ? » Non : un manque suffit.',
+  ),
+  moteur.ecranDeSchema(
+    {
+      screenId: 'B1-05-A3-03-KARTING',
+      titre: 'Qui reste dehors ?',
+      concepts: ['negation', 'connecteur'],
+    },
+    'effectifs',
+    {
+      title: 'Qui reste dehors ?',
+      subtitle: 'Règle : un billet et un casque.',
+      groups: [
+        {
+          label: 'Billet et casque',
+          size: 8,
+          marked: { label: 'Dehors', size: 0 },
+        },
+        {
+          label: 'Billet seul',
+          size: 5,
+          marked: { label: 'Dehors', size: 5 },
+        },
+        {
+          label: 'Casque seul',
+          size: 4,
+          marked: { label: 'Dehors', size: 4 },
+        },
+        {
+          label: 'Ni billet ni casque',
+          size: 3,
+          marked: { label: 'Dehors', size: 3 },
+        },
+      ],
+      reading: 'Restent dehors 12 sur 20 : pas de billet ou pas de casque.',
+      source: 'Données fictives.',
+      description:
+        'Vingt points, un par enfant, en quatre groupes : huit ont billet et casque, cinq le billet seul, quatre le casque seul, trois n’ont rien. Les douze points des trois derniers groupes sont marqués : ils restent dehors.',
+    },
+    'Question : « Quel mot relie les raisons de rester dehors ? » « Ou ».',
+  ),
+  moteur.ecranV2(
+    {
+      screenId: COURS_NIER,
+      titre: 'Cours : écrire le contraire',
+      diffusion: 'catalogue',
+      dureeMinutes: 3,
+      concepts: ['negation', 'proposition', 'tableur'],
+      notes: moteur.puces(
+        'Faire redire : nier chaque condition, échanger le petit mot.',
+      ),
+    },
+    'lesson',
+    {
+      title: 'Écrire le contraire : nier, puis échanger',
+      blocks: [
+        {
+          kind: 'property',
+          title: 'Une comparaison',
+          text: 'Dans le contraire, la borne change de camp.',
+          formula:
+            'non (x ≥ a) : x < a\nnon (x > a) : x ≤ a\nnon (x = a) : x ≠ a, écrit <> au tableur',
+        },
+        {
+          kind: 'property',
+          title: 'Les lois de Morgan',
+          text: 'On nie chaque condition, puis on échange « et » et « ou ».',
+          formula:
+            'non (P et Q) = (non P) ou (non Q)\nnon (P ou Q) = (non P) et (non Q)\nNON(ET(A;B)) = OU(NON(A);NON(B))',
+        },
+        {
+          kind: 'method',
+          title: 'Vérifier',
+          text: 'Tester la borne, puis un cas où une seule condition est vraie.',
+        },
+      ],
+    },
+  ),
+  moteur.corrigeEtapeParEtape(
+    {
+      screenId: 'B1-05-A3-05-EXEMPLE',
+      titre: 'Exemple guidé : la prime des animateurs',
+      diffusion: 'seance',
+      brique: 'fp-worked',
+      dureeMinutes: 4,
+      concepts: ['negation', 'tableur'],
+      notes: '',
+      proprietes: {
+        modalite: 'solo',
+        exemple: {
+          id: 'b1-05-a3-exemple-prime',
+          enonce:
+            'Prime si un animateur fait au moins 25 soirées ou si sa note atteint 4 sur 5. Soirées en B2, note en C2.',
+          etapes: [
+            {
+              id: 'propositions',
+              intitule: 'Les deux prédicats',
+              raisonnement:
+                'P : « s ≥ 25 », s les soirées. Q : « n ≥ 4 », n la note. Prime si « P ou Q ».',
+              invite: 'Quelles sont les deux conditions ?',
+            },
+            {
+              id: 'negations',
+              intitule: 'Nier chaque condition',
+              raisonnement: 'non P : « s < 25 ». non Q : « n < 4 ».',
+              invite: 'Quel est le contraire de chaque condition ?',
+            },
+            {
+              id: 'morgan',
+              intitule: 'Échanger le connecteur',
+              raisonnement: 'Pas de prime si « s < 25 et n < 4 ».',
+              invite: 'Quand un animateur n’a-t-il pas de prime ?',
+            },
+            {
+              id: 'tableur',
+              intitule: 'Au tableur',
+              raisonnement:
+                '=SI(ET(B2<25;C2<4);"sans prime";"prime") donne le même résultat que =SI(NON(OU(B2>=25;C2>=4));"sans prime";"prime").',
+              invite: 'Quelle formule avec ET, sans NON ?',
+            },
+          ],
+        },
+        etayage: 0,
+      },
+    },
+    {
+      minutes: 2,
+      notes: ['S’arrêter sur l’échange du connecteur (étape 3).'],
+    },
+  ),
+  moteur.corrigeSurPlace(
+    {
+      screenId: 'B1-05-A3-06-EXERCICE',
       titre: 'Exercice 2 — Le contraire des règles',
       diffusion: 'seance',
       brique: 'questionnaire',
       dureeMinutes: 6,
       concepts: ['negation', 'connecteur'],
       notes: moteur.puces(
-        'Réflexion : écrire chaque règle avec P et Q avant de la nier.',
-        'Pièges : connecteur gardé ; borne gardée du même côté.',
+        'Faire écrire P et Q avant de nier.',
         'Papier : exercice 2 du livret.',
       ),
       proprietes: {
+        ...RENVOI_AUX_REGLES,
         intitule: 'Exercice 2 — Le contraire des règles',
-        consigne: `Les règles du dossier. ${REGLE_DE_LA_REMISE} ${REGLE_DE_LA_LIVRAISON} Pour chaque question, choisissez le contraire exact.`,
+        consigne: `${REGLE_DE_LA_REMISE} ${REGLE_DE_LA_LIVRAISON} Pour chaque question, choisissez le contraire exact.`,
         regime: 'focus',
         ordre: 'fixe',
         questions: [
           moteur.vote(
-            'b1-05-a2-contraire-livraison',
+            'b1-05-a3-contraire-livraison',
             'negation',
             true,
-            `Quel est le contraire de « panier ≥ ${SEUIL_DE_LA_LIVRAISON} € ou abonné » ?`,
+            'Quels clients paient leur livraison ?',
             `« Panier < ${SEUIL_DE_LA_LIVRAISON} € et non abonné »`,
             [
               [
                 `« Panier < ${SEUIL_DE_LA_LIVRAISON} € ou non abonné »`,
                 SANS_MORGAN,
               ],
+              [
+                `« Panier ≤ ${SEUIL_DE_LA_LIVRAISON} € et non abonné »`,
+                COMPARAISON,
+              ],
             ],
           ),
           moteur.vote(
-            'b1-05-a2-contraire-remise',
+            'b1-05-a3-contraire-remise',
             'negation',
             true,
             `Quel est le contraire de « fidèle et panier ≥ ${SEUIL_DE_LA_REMISE} € » ?`,
@@ -791,59 +736,62 @@ const ACTE_2: moteur.Acte = [
             ],
           ),
           moteur.vote(
-            'b1-05-a2-predicat',
+            'b1-05-a3-predicat',
             'negation',
             true,
-            'P(p) : « le panier p dépasse 30 € », soit p > 30. Quelle est sa négation ?',
+            'P : « le panier p dépasse 30 € ». Quelle est sa négation ?',
             '« p ≤ 30 »',
-            [['« p < 30 »', COMPARAISON]],
+            [
+              ['« p < 30 »', COMPARAISON],
+              ['« p ≥ 30 »', COMPARAISON],
+            ],
           ),
           moteur.vote(
-            'b1-05-a2-non-et-tableur',
+            'b1-05-a3-non-et-tableur',
             'negation',
             true,
-            `Fidélité en B2, panier en C2. Quelle formule équivaut à =NON(ET(B2="oui";C2>=${SEUIL_DE_LA_REMISE})) ?`,
-            `=OU(B2<>"oui";C2<${SEUIL_DE_LA_REMISE})`,
-            [[`=ET(B2<>"oui";C2<${SEUIL_DE_LA_REMISE})`, SANS_MORGAN]],
+            'Un jeu se prête si sa boîte est complète (D2) et s’il en reste au moins 3 (E2). Quelle formule équivaut à =NON(ET(D2="oui";E2>=3)) ?',
+            '=OU(D2<>"oui";E2<3)',
+            [
+              ['=ET(D2<>"oui";E2<3)', SANS_MORGAN],
+              ['=OU(D2<>"oui";E2<=3)', COMPARAISON],
+            ],
           ),
         ],
       },
     },
-    {
-      minutes: 2,
-      notes: ['Transition : « Ces règles au tableur : exercice 3. »'],
-    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
     [
       [
-        'b1-05-a2-contraire-livraison',
-        'Morgan : non (P ou Q) = non P et non Q. Le client paie s’il manque les deux.',
+        'b1-05-a3-contraire-livraison',
+        `non (P ou Q) = non P et non Q. À ${SEUIL_DE_LA_LIVRAISON} € pile, la livraison est offerte.`,
       ],
       [
-        'b1-05-a2-contraire-remise',
-        `Morgan : non (P et Q) = non P ou non Q ; le contraire de ≥ ${SEUIL_DE_LA_REMISE} est < ${SEUIL_DE_LA_REMISE}.`,
+        'b1-05-a3-contraire-remise',
+        `non (P et Q) = non P ou non Q : un manque suffit. À ${SEUIL_DE_LA_REMISE} € pile, un fidèle a la remise.`,
       ],
       [
-        'b1-05-a2-predicat',
-        'Le contraire de « > 30 » met 30 de l’autre côté : « ≤ 30 ».',
+        'b1-05-a3-predicat',
+        'À 30 €, « p > 30 » est fausse : son contraire accepte 30.',
       ],
       [
-        'b1-05-a2-non-et-tableur',
-        'NON(ET(A;B)) = OU(NON(A);NON(B)) ; NON(B2="oui") s’écrit B2<>"oui".',
+        'b1-05-a3-non-et-tableur',
+        'NON(ET(A;B)) = OU(NON(A);NON(B)). = devient <>, >= devient <.',
       ],
     ],
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B1-05-A2-06-TABLEUR-CONTROLES',
-      titre: 'Exercice 3 — Les contrôles des commandes au tableur',
+      screenId: 'B1-05-A3-07-TABLEUR',
+      titre: FEUILLE_DES_CONTROLES.plan.intitule,
       diffusion: 'seance',
       brique: 'fp-sheet',
       dureeMinutes: 8,
       concepts: ['tableur', 'connecteur', 'negation'],
       notes: moteur.puces(
-        'Réflexion : écrire sur papier la règle de F2 avec Morgan avant de la taper.',
-        'Erreurs à chercher : OU à la place de ET ; > à la place de >= ; contraire sans Morgan ; textes sans guillemets.',
-        'Papier : formules écrites sur la copie avec la grille des cellules.',
+        'Faire écrire la condition de F2 sur papier avant de la taper.',
+        'Erreurs à chercher : OU pour ET ; > pour >= ; textes sans guillemets.',
+        'Papier : formules écrites dans la grille.',
       ),
       proprietes: {
         modalite: 'solo',
@@ -857,189 +805,182 @@ const ACTE_2: moteur.Acte = [
         ],
       },
     },
-    {
-      minutes: 2,
-      notes: ['Transition : jalon 2.'],
-    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
     [
       [
         'E2 à E7',
-        `${FORMULE_DE_LA_REMISE}, recopiée vers le bas : la remise exige les deux conditions, ${SEUIL_DE_LA_REMISE} € compris.`,
+        `${FORMULE_DE_LA_REMISE}, recopiée vers le bas : il faut les deux conditions, ${SEUIL_DE_LA_REMISE} € compris.`,
       ],
       [
         'F2 à F7',
-        `${FORMULE_DU_PORT}, recopiée vers le bas : le contraire de « panier ≥ ${SEUIL_DE_LA_LIVRAISON} € ou abonné », par Morgan. ${FRAIS_DE_PORT} € de port s’ajoutent au panier remisé seulement si les deux manquent.`,
+        `${FORMULE_DU_PORT}, recopiée vers le bas : ${FRAIS_DE_PORT} € de port seulement si les deux conditions manquent.`,
       ],
     ],
   ),
-  moteur.pulsation(
+  moteur.corrigeSurPlace(
     {
-      screenId: 'B1-05-A2-07-JALON',
-      titre: 'Jalon 2 : nier une règle',
-      concepts: ['negation'],
+      screenId: 'B1-05-A3-08-CAS-NEUF',
+      titre: 'Cas neuf : la salle et la boisson de Tours',
+      diffusion: 'seance',
+      brique: 'questionnaire',
+      dureeMinutes: 6,
+      concepts: ['negation', 'tableur'],
+      notes: moteur.puces(
+        'Papier : cas neuf 2 du livret.',
+        'Transition : « Comment contrôler une règle sur tout un fichier ? »',
+      ),
+      proprietes: {
+        intitule: 'Cas neuf : la salle et la boisson de Tours',
+        consigne: `Salle prêtée aux groupes d’au moins 8 joueurs qui ont réservé. Boisson offerte aux porteurs de la carte ou aux moins de 12 ans. ${DONNEES_FICTIVES}`,
+        regime: 'focus',
+        ordre: 'fixe',
+        questions: [
+          moteur.vote(
+            'b1-05-a3-neuf-salle',
+            'negation',
+            true,
+            'Quels groupes n’ont pas la salle ?',
+            '« Moins de 8 joueurs ou pas de réservation »',
+            [
+              ['« Moins de 8 joueurs et pas de réservation »', SANS_MORGAN],
+              ['« 8 joueurs au plus ou pas de réservation »', COMPARAISON],
+            ],
+          ),
+          moteur.vote(
+            'b1-05-a3-neuf-boisson',
+            'negation',
+            true,
+            'Carte en B2 (« oui » ou « non »), âge en C2. Quelle formule repère ceux qui paient ?',
+            '=ET(B2<>"oui";C2>=12)',
+            [
+              ['=OU(B2<>"oui";C2>=12)', SANS_MORGAN],
+              ['=ET(B2<>"oui";C2>12)', COMPARAISON],
+            ],
+          ),
+        ],
+      },
     },
-    {
-      id: 'b1-05-a2-jalon',
-      invite:
-        'Je sais nier une comparaison et une règle à deux conditions avec les lois de Morgan.',
-    },
-    'Si plus de 30 % « Perdu » : reprendre la trace écrite A2-02 sur Morgan.',
+    moteur.CORRECTION_DE_DEUX_MINUTES,
+    [
+      [
+        'b1-05-a3-neuf-salle',
+        'Un seul manque suffit. Un groupe de 8 joueurs qui a réservé a la salle.',
+      ],
+      [
+        'b1-05-a3-neuf-boisson',
+        'Pour payer : ni carte, ni moins de 12 ans. À 12 ans pile, on paie.',
+      ],
+    ],
   ),
 ];
 
-const ACTE_3: moteur.Acte = [
+const ACTE_4: moteur.Acte = [
   moteur.voteQuiOuvre(
     {
-      screenId: 'B1-05-A3-01-VOTE-QUANTIFICATEURS',
+      screenId: 'B1-05-A4-01-QUESTION',
       titre: 'Vote : tous, au moins un',
-      dureeMinutes: 5,
+      dureeMinutes: 4,
       concepts: ['quantificateur'],
       notes: moteur.puces(
-        'Correction de « Non » : la seconde affirme un seul animateur pour toutes les tables.',
+        '« Un seul » : une exception suffit.',
+        '« Aucune table n’est sans animateur » : rien ne dit que c’est le même.',
       ),
     },
     [
       moteur.vote(
-        'b1-05-a3-vote-tous',
+        'b1-05-a4-vote-tous',
         'quantificateur',
         false,
-        '« Tous les jeux du rayon sont en stock. » Que suffit-il de trouver pour la contredire ?',
-        'Un seul jeu du rayon en rupture',
-        [['Que tous les jeux du rayon soient en rupture', POUR_TOUT_EN_AUCUN]],
+        '« Tous les jeux du rayon sont en stock. » Combien de jeux en rupture suffisent, au minimum, pour la contredire ?',
+        'Un seul',
+        [
+          ['Tous ceux du rayon', POUR_TOUT_EN_AUCUN],
+          ['Plus de la moitié du rayon', POUR_TOUT_EN_AUCUN],
+        ],
       ),
       moteur.vote(
-        'b1-05-a3-vote-ordre',
+        'b1-05-a4-vote-ordre',
         'quantificateur',
         false,
-        '« Chaque table a un animateur » et « un animateur s’occupe de toutes les tables » : même sens ?',
-        'Non',
-        [['Oui', ORDRE]],
+        '« Chaque table a un animateur. » Que sait-on de façon sûre ?',
+        'Aucune table n’est sans animateur',
+        [
+          ['Un même animateur s’occupe de toutes les tables', ORDRE],
+          ['Chaque table a un animateur différent', ORDRE],
+        ],
       ),
     ],
   ),
-  pourComprendre(
+  moteur.ecranDeSchema(
     {
-      screenId: 'B1-05-A3-02-ENFANT-PANIER',
-      titre: 'Une pomme dans le panier',
+      screenId: 'B1-05-A4-02-VITRINE',
+      titre: 'Un seul jeu manque',
       concepts: ['quantificateur'],
     },
+    'effectifs',
     {
-      fichier: 'panier-pommes.webp',
-      imageAlt:
-        'Dessin : un grand panier d’osier plein de pommes rouges sur une table de marché ; au milieu, une seule pomme brune avec un petit ver ; un enfant la montre du doigt, un autre tient une belle pomme.',
-      regle:
-        '« pour tout x, P(x) » se nie en « il existe x tel que non P(x) » : un seul contre-exemple suffit. « Il existe x tel que P(x) » se nie en « pour tout x, non P(x) ».',
+      title: 'Un seul jeu manque',
+      subtitle: 'La vitrine de Nantes, trois rayons.',
+      groups: [
+        {
+          label: 'Stratégie',
+          size: 9,
+          marked: { label: 'En stock', size: 9 },
+        },
+        {
+          label: 'Cartes',
+          size: 7,
+          marked: { label: 'En stock', size: 6 },
+        },
+        {
+          label: 'Ambiance',
+          size: 8,
+          marked: { label: 'En stock', size: 8 },
+        },
+      ],
+      reading:
+        '« Tous en stock » est fausse : il en manque un. « Aucun en stock » est fausse aussi.',
+      source: 'Données fictives.',
+      description:
+        'Vingt-quatre points, un par jeu, en trois rayons : neuf jeux de stratégie, tous en stock ; sept jeux de cartes, dont six en stock ; huit jeux d’ambiance, tous en stock.',
     },
-    'Question : « Faut-il que toutes les pommes soient gâtées pour dire que le panier n’est pas parfait ? » Non : une seule suffit.',
+    'Question : « Le contraire de « tous », est-ce « aucun » ? » Non : « au moins un ne l’est pas ».',
   ),
   moteur.ecranV2(
     {
-      screenId: 'B1-05-A3-02-COURS-QUANTIFICATEURS',
+      screenId: COURS_CONTROLER,
       titre: 'Cours : pour tout, il existe',
       diffusion: 'catalogue',
-      dureeMinutes: 2,
+      dureeMinutes: 3,
       concepts: ['quantificateur', 'negation'],
       notes: moteur.puces(
-        'Faire répéter le moyen mnémotechnique : un contre-exemple suffit.',
+        'Lire à voix haute : ∀ « pour tout », ∃ « il existe ».',
+        'L’ordre : une clé par casier, ou un passe-partout.',
       ),
     },
     'lesson',
     {
-      title: 'Pour tout, il existe : un contre-exemple suffit',
+      title: 'Pour tout, il existe',
       blocks: [
         {
           kind: 'definition',
-          title: 'Les quantificateurs',
-          text: '« Pour tout x » (∀) : la propriété vaut pour chaque élément.\n« Il existe x » (∃) : elle vaut pour au moins un.',
+          title: 'Contredire, prouver',
+          text: 'Un contre-exemple contredit « pour tout » (∀). Un cas prouve « il existe » (∃).',
           formula:
             'non (∀x, P(x)) : ∃x, non P(x)\nnon (∃x, P(x)) : ∀x, non P(x)',
         },
         {
-          kind: 'example',
-          title: 'Pour débuter : les notes de Léa',
-          text: '« Toutes les notes de Léa sont au-dessus de 10. » Notes : 12, 9, 14.',
-          steps: [
-            'La note 9 est un contre-exemple : la phrase est fausse.',
-            'Son contraire : « au moins une note est au plus 10 ».',
-            'Pas « aucune note n’est au-dessus de 10 » : 12 et 14 le sont.',
-          ],
-        },
-        {
-          kind: 'method',
-          title: 'Un contre-exemple suffit',
-          text: 'Pour contrôler une règle sur un fichier.',
-          steps: [
-            '« Pour tout » : chercher une seule ligne qui la contredit.',
-            '« Il existe » : trouver une seule ligne qui la vérifie.',
-            'Nier : échanger ∀ et ∃, puis nier la propriété.',
-          ],
-        },
-      ],
-    },
-  ),
-  pourComprendre(
-    {
-      screenId: 'B1-05-A3-03-ENFANT-CLES',
-      titre: 'Une clé chacun ou une clé pour tous',
-      concepts: ['quantificateur'],
-    },
-    {
-      fichier: 'cles-cadenas.webp',
-      imageAlt:
-        'Dessin : à gauche, quatre casiers colorés, devant chacun un enfant avec une clé de la même couleur ; à droite, les mêmes casiers ouverts et un seul enfant qui tient une grosse clé dorée.',
-      regle:
-        'l’ordre des quantificateurs compte. « Pour tout casier, il existe une clé qui l’ouvre » permet une clé par casier ; « il existe une clé qui ouvre tous les casiers » exige un passe-partout.',
-    },
-    'Question : « Quatre clés différentes font-elles un passe-partout ? » Non : la seconde phrase est plus exigeante.',
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B1-05-A3-03-COURS-ORDRE',
-      titre: 'Cours : l’ordre des quantificateurs',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['quantificateur'],
-      notes: moteur.puces(
-        'Faire répéter le moyen mnémotechnique : qui choisit en second dépend du premier.',
-      ),
-    },
-    'lesson',
-    {
-      title: 'L’ordre des quantificateurs : le second dépend du premier',
-      blocks: [
-        {
-          kind: 'definition',
-          title: '∀ puis ∃, ou ∃ puis ∀',
-          text: '« ∀x, ∃y », pour tout x, il existe y : y peut changer avec x.\n« ∃y, ∀x », il existe y pour tout x : un même y convient à tous les x. La seconde phrase entraîne la première, pas l’inverse.',
-          formula:
-            '∃y, ∀x, P(x ; y) ⇒ ∀x, ∃y, P(x ; y)\nS’il existe y pour tout x, alors pour tout x il existe y',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : les tuteurs de la classe',
-          text: '« Chaque élève a un tuteur » et « un tuteur suit tous les élèves ».',
-          steps: [
-            'Quatre élèves, quatre tuteurs différents : la première est vraie.',
-            'La seconde est fausse : aucun tuteur ne suit les quatre.',
-            'Échanger l’ordre change le sens.',
-          ],
-        },
-        {
-          kind: 'method',
-          title: 'Le second dépend du premier',
-          text: 'Pour lire une phrase à deux quantificateurs.',
-          steps: [
-            'Repérer le premier quantificateur : il fixe ce qu’on choisit d’abord.',
-            'Le second peut dépendre du premier, jamais l’inverse.',
-            'Tester sur un petit exemple avant de conclure.',
-          ],
+          kind: 'property',
+          title: 'L’ordre compte',
+          text: '« Pour tout x, il existe y » : y change avec x. « Il existe y pour tout x » : le même y.',
+          formula: '(∃y, ∀x, P(x ; y)) ⇒ (∀x, ∃y, P(x ; y))',
         },
       ],
     },
   ),
   moteur.corrigeEtapeParEtape(
     {
-      screenId: 'B1-05-A3-04-EXEMPLE-STOCK',
+      screenId: 'B1-05-A4-04-EXEMPLE',
       titre: 'Exemple guidé : le stock du bar de Tours',
       diffusion: 'seance',
       brique: 'fp-worked',
@@ -1049,46 +990,38 @@ const ACTE_3: moteur.Acte = [
       proprietes: {
         modalite: 'solo',
         exemple: {
-          id: 'b1-05-a3-exemple-stock',
+          id: 'b1-05-a4-exemple-stock',
           enonce:
-            'Bar de Tours, cinq jeux de la vitrine : quantités en stock 4, 0, 7, 3 et 9. Chaque jeu a son fournisseur.',
+            'Cinq jeux du bar de Tours, en stock : 7, 0, 11, 6 et 14. Chaque jeu a un fournisseur.',
           etapes: [
             {
               id: 'pour-tout',
-              intitule: '« Tous en stock » ?',
+              intitule: '« Tous » ?',
               raisonnement:
-                'Le deuxième jeu, à 0, est un contre-exemple : la phrase est fausse.',
+                'Le deuxième jeu, à 0, est un contre-exemple : fausse.',
               invite: '« Tous les jeux sont en stock » : vraie ou fausse ?',
             },
             {
               id: 'negation-pour-tout',
-              intitule: 'Son contraire',
-              raisonnement:
-                '« Au moins un jeu n’est pas en stock », et non « aucun jeu n’est en stock ».',
-              invite:
-                'Quel est le contraire de « tous les jeux sont en stock » ?',
-            },
-            {
-              id: 'il-existe',
-              intitule: '« Il existe » ?',
-              raisonnement:
-                '« Il existe un jeu à plus de 8 exemplaires » : vraie, le dernier en a 9.',
-              invite: 'Existe-t-il un jeu à plus de 8 exemplaires ?',
+              intitule: 'Le contraire de « tous »',
+              raisonnement: '« Au moins un jeu n’est pas en stock ».',
+              invite: 'Quel est son contraire ?',
             },
             {
               id: 'negation-il-existe',
-              intitule: 'Son contraire',
-              raisonnement: '« Tous les jeux ont au plus 8 exemplaires ».',
+              intitule: 'Le contraire de « il existe »',
+              raisonnement:
+                'Vraie : le dernier en a 14. Son contraire : « tous les jeux ont 12 exemplaires au plus ».',
               invite:
-                'Quel est le contraire de « il existe un jeu à plus de 8 exemplaires » ?',
+                '« Il existe un jeu à plus de 12 exemplaires » : vraie ? Son contraire ?',
             },
             {
               id: 'ordre',
               intitule: 'L’ordre',
               raisonnement:
-                '« Chaque jeu a un fournisseur » est vraie ; « un fournisseur livre tous les jeux » ne l’est pas forcément.',
+                '« Chaque jeu a un fournisseur » est vraie. « Un fournisseur livre tous les jeux » : pas forcément.',
               invite:
-                'Les deux phrases sur les fournisseurs disent-elles la même chose ?',
+                'Un même fournisseur livre-t-il forcément tous les jeux ?',
             },
           ],
         },
@@ -1097,10 +1030,7 @@ const ACTE_3: moteur.Acte = [
     },
     {
       minutes: 2,
-      notes: [
-        'S’arrêter sur le contraire de « tous » (étape 2).',
-        'Transition : « Le fichier des clients, puis l’exercice 4. »',
-      ],
+      notes: ['S’arrêter sur le contraire de « tous ».'],
     },
   ),
   moteur.ecranV2(
@@ -1111,7 +1041,7 @@ const ACTE_3: moteur.Acte = [
       dureeMinutes: 1,
       concepts: ['proposition'],
       notes: moteur.puces(
-        '1 min : faire lire une ligne à voix haute, sans rien compter ; l’exercice 4 compte.',
+        'Faire lire une ligne à voix haute, sans rien compter.',
       ),
     },
     'table',
@@ -1135,31 +1065,30 @@ const ACTE_3: moteur.Acte = [
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B1-05-A3-06-ATELIER-CLIENTS',
+      screenId: 'B1-05-A4-06-EXERCICE',
       titre: 'Exercice 4 — Contrôler le fichier des clients',
       diffusion: 'seance',
       brique: 'questionnaire',
-      dureeMinutes: 10,
+      dureeMinutes: 8,
       concepts: ['quantificateur', 'connecteur', 'negation'],
       notes: moteur.puces(
-        'Réflexion : pour chaque règle, écrire quelles lignes la contredisent.',
-        'Pièges : condition fausse comptée comme contre-exemple ; « ou » compté deux fois ; quantificateurs niés ou échangés.',
+        'Faire nommer chaque client qui contredit la règle.',
         'Papier : exercice 4 du livret, fichier imprimé.',
       ),
       proprietes: {
         renvoi: RENVOI_AU_FICHIER_DES_CLIENTS,
         intitule: 'Exercice 4 — Contrôler le fichier des clients',
-        consigne: `Lisez le fichier des huit clients. ${REGLE_DE_LA_LIVRAISON} ${DONNEES_FICTIVES}`,
+        consigne: REGLE_DE_LA_LIVRAISON,
         regime: 'focus',
         ordre: 'fixe',
         questions: [
           moteur.numerique(
-            'b1-05-a3-contre-exemples',
+            'b1-05-a4-contre-exemples',
             'connecteur',
-            `Règle de contrôle : « si le panier atteint ${SEUIL_DE_LA_REMISE} €, alors le client est fidèle ». Combien de clients du fichier la contredisent ?`,
+            `Règle : « pour tout client, si son panier atteint ${SEUIL_DE_LA_REMISE} €, alors il est fidèle ». Combien de clients la contredisent ?`,
             'clients',
             CONTRE_EXEMPLES,
-            moteur.A_L_UNITE,
+            moteur.TOLERANCE_NULLE,
             enClients(CONTRE_EXEMPLES),
             [
               [NON_FIDELES, PREMISSE_FAUSSE],
@@ -1167,12 +1096,12 @@ const ACTE_3: moteur.Acte = [
             ],
           ),
           moteur.numerique(
-            'b1-05-a3-livraison',
+            'b1-05-a4-livraison',
             'connecteur',
-            'Combien de clients du fichier ont la livraison offerte ?',
+            'Combien de clients ont la livraison offerte ?',
             'clients',
             LIVRAISONS_OFFERTES,
-            moteur.A_L_UNITE,
+            moteur.TOLERANCE_NULLE,
             enClients(LIVRAISONS_OFFERTES),
             [
               [LIVRAISONS_ADDITIONNEES, OU_COMPTE_DEUX_FOIS],
@@ -1180,15 +1109,21 @@ const ACTE_3: moteur.Acte = [
             ],
           ),
           moteur.vote(
-            'b1-05-a3-negation-tous',
+            'b1-05-a4-negation-tous',
             'quantificateur',
             true,
-            'Inès affirme : « tous les abonnés sont fidèles ». Quel est le contraire de sa phrase ?',
+            'Théo affirme : « tous les abonnés sont fidèles ». Quel est le contraire ?',
             '« Au moins un abonné n’est pas fidèle »',
-            [['« Aucun abonné n’est fidèle »', POUR_TOUT_EN_AUCUN]],
+            [
+              ['« Aucun abonné n’est fidèle »', POUR_TOUT_EN_AUCUN],
+              [
+                '« Plus de la moitié des abonnés ne sont pas fidèles »',
+                POUR_TOUT_EN_AUCUN,
+              ],
+            ],
           ),
           moteur.vote(
-            'b1-05-a3-negation-existe',
+            'b1-05-a4-negation-existe',
             'quantificateur',
             true,
             'Quel est le contraire de « il existe un client au panier d’au moins 80 € » ?',
@@ -1198,97 +1133,148 @@ const ACTE_3: moteur.Acte = [
                 '« Il existe un client au panier de moins de 80 € »',
                 IL_EXISTE_GARDE,
               ],
+              [
+                '« Tous les clients ont un panier de 80 € au plus »',
+                COMPARAISON,
+              ],
             ],
           ),
           moteur.vote(
-            'b1-05-a3-ordre',
+            'b1-05-a4-ordre',
             'quantificateur',
             true,
-            'A : « pour tout client fidèle, il existe un client au panier plus grand ». B : « il existe un client fidèle dont le panier dépasse celui de tous les autres ». Laquelle est vraie dans le fichier ?',
+            `Clients au panier d’au moins ${SEUIL_DE_LA_LIVRAISON} €. A : « pour chaque client, il existe une colonne où il a “oui” ». B : « il existe une colonne où tous ont “oui” ». Laquelle est vraie ?`,
             'A seulement',
-            [['Les deux', ORDRE]],
+            [
+              ['A et B', ORDRE],
+              ['B seulement', ORDRE],
+            ],
           ),
         ],
       },
     },
-    {
-      minutes: 3,
-      notes: ['Faire nommer au pupitre chaque contre-exemple du fichier.'],
-    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
     [
       [
-        'b1-05-a3-contre-exemples',
-        `Seuls les clients au panier d’au moins ${SEUIL_DE_LA_REMISE} € et non fidèles contredisent la règle : Bilal et Gaël. Emma, non fidèle à 45 €, ne la contredit pas : sa condition est fausse.`,
+        'b1-05-a4-contre-exemples',
+        `Bilal et Gaël : panier d’au moins ${SEUIL_DE_LA_REMISE} €, non fidèles.`,
       ],
       [
-        'b1-05-a3-livraison',
-        `Ana, Bilal, David et Farid. Additionner les ${SEUIL_DE_LA_LIVRAISON} € et plus et les abonnés compte Bilal et Farid deux fois.`,
+        'b1-05-a4-livraison',
+        'Ana, Bilal, David et Farid. Bilal et Farid comptent une seule fois.',
+      ],
+      ['b1-05-a4-negation-tous', 'Un abonné non fidèle suffit : Bilal.'],
+      [
+        'b1-05-a4-negation-existe',
+        '« Il existe » devient « pour tout », et « au moins 80 € » devient « moins de 80 € ».',
       ],
       [
-        'b1-05-a3-negation-tous',
-        'Un seul abonné non fidèle suffit à contredire Inès : Bilal.',
-      ],
-      [
-        'b1-05-a3-negation-existe',
-        'Le contraire de « il existe » est « pour tout », avec la propriété niée.',
-      ],
-      [
-        'b1-05-a3-ordre',
-        'A : chaque fidèle a moins que Bilal, à 85 €. B : aucun fidèle ne dépasse Bilal, qui n’est pas fidèle.',
+        'b1-05-a4-ordre',
+        'A : Ana a « oui » à Fidèle, Bilal à Abonné, Farid aux deux. B : Bilal n’est pas fidèle, Ana n’est pas abonnée.',
       ],
     ],
   ),
-  moteur.pulsation(
+  moteur.corrigeSurPlace(
     {
-      screenId: 'B1-05-A3-07-JALON',
-      titre: 'Jalon 3 : contrôler avec des quantificateurs',
-      concepts: ['quantificateur'],
+      screenId: 'B1-05-A4-07-CAS-NEUF',
+      titre: 'Cas neuf : le planning des soirées',
+      diffusion: 'seance',
+      brique: 'questionnaire',
+      dureeMinutes: 6,
+      concepts: ['quantificateur', 'connecteur'],
+      notes: moteur.puces('Papier : cas neuf 3 du livret.'),
+      proprietes: {
+        intitule: 'Cas neuf : le planning des soirées',
+        consigne: `${PLANNING_DES_SOIREES}. ${DONNEES_FICTIVES}`,
+        regime: 'focus',
+        ordre: 'fixe',
+        questions: [
+          moteur.numerique(
+            'b1-05-a4-neuf-soirees',
+            'connecteur',
+            'Règle : « pour toute soirée, si elle dépasse 20 joueurs, alors deux animateurs sont présents ». Combien de soirées la contredisent ?',
+            'soirées',
+            SOIREES_EN_DEFAUT,
+            moteur.TOLERANCE_NULLE,
+            `${SOIREES_EN_DEFAUT} soirées`,
+            [
+              [SOIREES_A_UN_ANIMATEUR, PREMISSE_FAUSSE],
+              [SOIREES_A_LA_BORNE, BORNE],
+            ],
+          ),
+          moteur.vote(
+            'b1-05-a4-neuf-ordre',
+            'quantificateur',
+            true,
+            'A : « à chaque soirée, il y a un animateur ». B : « il y a un animateur présent à toutes les soirées ». Laquelle est vraie ?',
+            'A seulement',
+            [
+              ['A et B', ORDRE],
+              ['B seulement', ORDRE],
+            ],
+          ),
+          moteur.vote(
+            'b1-05-a4-neuf-negation',
+            'quantificateur',
+            true,
+            'Quel est le contraire de « toutes les soirées ont plus de 15 joueurs » ?',
+            '« Au moins une soirée a 15 joueurs ou moins »',
+            [
+              ['« Aucune soirée n’a plus de 15 joueurs »', POUR_TOUT_EN_AUCUN],
+              ['« Au moins une soirée a moins de 15 joueurs »', COMPARAISON],
+            ],
+          ),
+        ],
+      },
     },
-    {
-      id: 'b1-05-a3-jalon',
-      invite:
-        'Je sais nier « pour tout » et « il existe », et je lis l’ordre des quantificateurs.',
-    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
+    [
+      [
+        'b1-05-a4-neuf-soirees',
+        'Lundi, jeudi et samedi. Vendredi a 18 joueurs ; dimanche en a 20, ce qui ne dépasse pas 20.',
+      ],
+      [
+        'b1-05-a4-neuf-ordre',
+        'Chaque soirée a son animateur : A est vraie. Zoé manque jeudi, Malik manque lundi : B est fausse.',
+      ],
+      [
+        'b1-05-a4-neuf-negation',
+        'Une soirée suffit à contredire « toutes ». Le contraire de « plus de 15 » accepte 15.',
+      ],
+    ],
   ),
 ];
 
 const REMEDIATIONS: ContenuDeCours['remediations'] = {
-  [OU_EXCLUSIF]: 'B1-05-A1-06-COURS-CONNECTEURS',
-  [ET_PAR_OU]: 'B1-05-A1-06-COURS-CONNECTEURS',
-  [OU_COMPTE_DEUX_FOIS]: 'B1-05-A1-06-COURS-CONNECTEURS',
-  [BORNE]: 'B1-05-A1-06-COURS-CONNECTEURS',
-  [RECIPROQUE]: 'B1-05-A1-07-COURS-IMPLICATION',
-  [PREMISSE_FAUSSE]: 'B1-05-A1-07-COURS-IMPLICATION',
-  [SANS_MORGAN]: 'B1-05-A2-02-COURS-MORGAN',
-  [COMPARAISON]: 'B1-05-A2-03-COURS-PREDICATS',
-  [POUR_TOUT_EN_AUCUN]: 'B1-05-A3-02-COURS-QUANTIFICATEURS',
-  [IL_EXISTE_GARDE]: 'B1-05-A3-02-COURS-QUANTIFICATEURS',
-  [ORDRE]: 'B1-05-A3-03-COURS-ORDRE',
+  [OU_EXCLUSIF]: COURS_LIRE,
+  [ET_PAR_OU]: COURS_LIRE,
+  [OU_COMPTE_DEUX_FOIS]: COURS_LIRE,
+  [BORNE]: COURS_LIRE,
+  [RECIPROQUE]: COURS_LIRE,
+  [PREMISSE_FAUSSE]: COURS_LIRE,
+  [SANS_MORGAN]: COURS_NIER,
+  [COMPARAISON]: COURS_NIER,
+  [POUR_TOUT_EN_AUCUN]: COURS_CONTROLER,
+  [IL_EXISTE_GARDE]: COURS_CONTROLER,
+  [ORDRE]: COURS_CONTROLER,
 };
 
-const POUR_COMPRENDRE = [
-  ['M1', 'serrures-portes.webp', 'Deux clés ou deux portes'],
-  ['M2', 'pluie-arrosoir.webp', 'Le chemin mouillé'],
+const ILLUSTRATIONS = [
   ['M3', 'portillon-casque.webp', 'Le billet et le casque'],
-  ['M4', 'toise-manege.webp', 'Sous la barre de la girafe'],
-  ['M5', 'panier-pommes.webp', 'Une pomme dans le panier'],
-  ['M6', 'cles-cadenas.webp', 'Une clé chacun ou une clé pour tous'],
 ] as const;
 
-const MEDIAS = moteur.mediasDesIllustrations(
-  DOSSIER_DES_IMAGES,
-  POUR_COMPRENDRE,
-  GRAVURE_DE_L_ACCROCHE,
-);
-
 export const COURS_B1_05 = moteur.coursB1(
-  [ACTE_1, ACTE_2, ACTE_3, ACTE_4],
+  [ACTE_1, ACTE_2, ACTE_3, ACTE_4, ACTE_5],
   REMEDIATIONS,
-  MEDIAS,
+  moteur.mediasSansNombre(
+    DOSSIER_DES_IMAGES,
+    ILLUSTRATIONS,
+    GRAVURE_DE_L_ACCROCHE,
+  ),
   {
     slug: 'b1-05-logique-conditions',
     titre: 'Logique : conditions et contrôles',
-    gabarit: 'v3',
+    gabarit: 'v4',
     concepts: [...CONCEPTS_DU_COURS],
   },
 );

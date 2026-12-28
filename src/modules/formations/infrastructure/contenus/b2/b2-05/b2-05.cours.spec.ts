@@ -17,6 +17,10 @@ import {
   recopier,
   texteDeLEcran as texteDe,
 } from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
+import {
+  annuite,
+  tableauDAmortissement,
+} from '../../../../../../../test/helpers/formations/cours/corrige/emprunts-de-cours';
 import { avecVirgule } from '../../../../../../common/domain/nombres/ecriture-francaise';
 import { somme } from '../../../../../../common/domain/nombres/statistiques';
 import {
@@ -69,9 +73,6 @@ const suiteDAnnuites = (versement: number, taux: number, nombre: number) =>
   auMillionieme((versement * ((1 + taux) ** nombre - 1)) / taux);
 const placesToutLaDuree = (versement: number, taux: number, nombre: number) =>
   nombre * valeurAcquise(versement, taux, nombre);
-const annuite = (capital: number, taux: number, duree: number): number =>
-  (capital * taux) / (1 - (1 + taux) ** -duree);
-
 const placement = (rang: number): number =>
   valeurAcquise(TRESORERIE, TAUX_DU_PLACEMENT, rang);
 
@@ -79,30 +80,6 @@ function epargne(rang: number): number {
   return rang === 1
     ? VERSEMENT
     : auMillionieme(epargne(rang - 1) * (1 + TAUX_DE_L_EPARGNE) + VERSEMENT);
-}
-
-interface LigneDAmortissement {
-  readonly capital: number;
-  readonly interets: number;
-  readonly amortissement: number;
-}
-
-function tableauDAmortissement(
-  capital: number,
-  taux: number,
-  versement: number,
-  duree: number,
-  auPas: (valeur: number) => number,
-): LigneDAmortissement[] {
-  const lignes: LigneDAmortissement[] = [];
-  let restant = capital;
-  for (let annee = 1; annee <= duree; annee += 1) {
-    const interets = auPas(restant * taux);
-    const amortissement = auPas(versement - interets);
-    lignes.push({ capital: restant, interets, amortissement });
-    restant = auPas(restant - amortissement);
-  }
-  return lignes;
 }
 
 const ANNUITE_ARRONDIE = auCentime(

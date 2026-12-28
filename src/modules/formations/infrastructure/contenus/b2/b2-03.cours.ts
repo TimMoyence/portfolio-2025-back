@@ -633,21 +633,33 @@ const ACTE_2: moteur.Acte = [
       renvoi: RENVOI_AUX_FACTURES,
     },
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-03-A2-02-ILLUSTRATION-NEGATION',
       titre: 'Illustration : le cas de Léo',
       concepts: ['negation'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'table',
     {
-      fichier: 'prime-anciennete-negation.webp',
-      imageAlt:
-        'Schéma de l’exemple de la prime d’ancienneté : prime si ancienneté > 3 ans. Sur une droite graduée de 0 à 5, « sans prime » couvre ≤ 3 et « prime » couvre > 3. Léo a trois ans pile : 3 n’est pas > 3, il est dans le contraire, au plus trois ans, pas de prime. L’erreur à éviter : écrire « ancienneté < 3 » oublierait Léo, qui ne serait ni dans la règle, ni dans son contraire. Autre contraire : « le client est en France » devient « le client n’est pas en France », au tableur B2<>"France", qui renvoie VRAI si le client n’est pas en France. Exemple au tableur : Emma 1 an, Sam 3 ans, Léo 3 ans sans prime ; Mia 4 ans et Tom 6 ans avec prime, par la formule =SI(B2>3;"Prime";"").',
+      title: 'La prime d’ancienneté : le cas de Léo',
+      subtitle: 'Règle : prime si l’ancienneté dépasse 3 ans.',
+      columns: [
+        { key: 'salarie', label: 'A · Salarié' },
+        { key: 'anciennete', label: 'B · Ancienneté (ans)' },
+        { key: 'test', label: 'C · B > 3 ?' },
+        { key: 'prime', label: 'D · Prime' },
+      ],
+      rows: [
+        { salarie: 'Emma', anciennete: '1', test: 'FAUX', prime: '(vide)' },
+        { salarie: 'Sam', anciennete: '3', test: 'FAUX', prime: '(vide)' },
+        { salarie: 'Léo', anciennete: '3', test: 'FAUX', prime: '(vide)' },
+        { salarie: 'Mia', anciennete: '4', test: 'VRAI', prime: 'Prime' },
+        { salarie: 'Tom', anciennete: '6', test: 'VRAI', prime: 'Prime' },
+      ],
+      note: 'Formule écrite en D2 : =SI(B2>3;"Prime";""), puis recopiée. Léo a trois ans pile : il est dans le contraire, ancienneté ≤ 3. Écrire « < 3 » l’oublierait.',
     },
-    [
-      'Question : « Léo a trois ans pile. Est-il dans la règle ou dans son contraire ? » Dans le contraire.',
-    ],
+
+    'Question : « Léo a trois ans pile. Est-il dans la règle ou dans son contraire ? » Dans le contraire.',
   ),
   moteur.ecranV2(
     {
@@ -987,21 +999,41 @@ const ACTE_3: moteur.Acte = [
       ],
     },
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-03-A3-03-ILLUSTRATION-QUANTIFICATEURS',
       titre: 'Illustration : les voiles vendues',
       concepts: ['quantificateur', 'tableur'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'table',
     {
-      fichier: 'voiles-vendues-nb-si.webp',
-      imageAlt:
-        'Schéma de l’exemple des voiles vendues : en B2:B4, Léa 12, Karim 7, Sofia 15. =NB.SI(B2:B4;">=10") donne 2 : deux commerciaux ont vendu au moins 10 voiles, Léa et Sofia, il en existe donc au moins un. =NB.SI(B2:B4;"<10") donne 1 : un seul commercial a vendu moins de 10 voiles, Karim, donc « tous ont vendu au moins 10 voiles » est faux. L’erreur à éviter : =NB.SI(B2:B4;>=10), sans guillemets, affiché « #VALEUR ! » ; le critère doit être écrit entre guillemets. Un récapitulatif reprend les trois formules ; dans NB.SI, le critère (>=10, <10, etc.) doit toujours être écrit entre guillemets.',
+      title: 'Les voiles vendues : compter pour conclure',
+      subtitle: 'En B2:B4, Léa 12, Karim 7, Sofia 15.',
+      columns: [
+        { key: 'formule', label: 'Formule' },
+        { key: 'resultat', label: 'Ce que fait Excel' },
+        { key: 'conclusion', label: 'Ce qu’on en conclut' },
+      ],
+      rows: [
+        {
+          formule: '=NB.SI(B2:B4;">=10")',
+          resultat: '2 : Léa et Sofia',
+          conclusion: '« Il existe un commercial à 10 voiles ou plus » : vrai.',
+        },
+        {
+          formule: '=NB.SI(B2:B4;"<10")',
+          resultat: '1 : Karim',
+          conclusion: '« Tous ont vendu au moins 10 voiles » : faux.',
+        },
+        {
+          formule: '=NB.SI(B2:B4;>=10)',
+          resultat: 'Excel refuse la saisie',
+          conclusion: 'Le critère s’écrit entre guillemets.',
+        },
+      ],
     },
-    [
-      'Faire taper NB.SI sans guillemets sur un poste volontaire : l’erreur fixe la règle.',
-    ],
+
+    'Faire taper NB.SI sans guillemets sur un poste volontaire : Excel refuse la saisie, ce refus fixe la règle.',
   ),
   moteur.ecranV2(
     {
@@ -1019,7 +1051,7 @@ const ACTE_3: moteur.Acte = [
         {
           kind: 'method',
           title: 'Vérifier ∀ et ∃ avec NB.SI',
-          text: 'NB.SI(plage;critère) compte les cellules qui vérifient le critère. « Il existe » se vérifie par un NB.SI d’au moins 1 ; « pour tout » par un NB.SI du contraire égal à 0. Le critère s’écrit entre guillemets : ">=5000", "Impayée", "<>France". Sans guillemets, le tableur renvoie une erreur.',
+          text: 'NB.SI(plage;critère) compte les cellules qui vérifient le critère. « Il existe » se vérifie par un NB.SI d’au moins 1 ; « pour tout » par un NB.SI du contraire égal à 0. Le critère s’écrit entre guillemets : ">=5000", "Impayée", "<>France". Sans guillemets, Excel refuse la saisie.',
           formula:
             '∃ : NB.SI(plage;"critère") ≥ 1 · ∀ : NB.SI(plage;"contraire") = 0',
         },
@@ -1030,7 +1062,7 @@ const ACTE_3: moteur.Acte = [
           steps: [
             '=NB.SI(B2:B4;">=10") compte deux commerciaux : il en existe au moins un à 10 voiles ou plus.',
             '=NB.SI(B2:B4;"<10") compte Karim : « tous ont vendu au moins 10 voiles » est faux.',
-            '=NB.SI(B2:B4;>=10), sans guillemets, renvoie une erreur.',
+            '=NB.SI(B2:B4;>=10), sans guillemets : Excel refuse la saisie.',
           ],
         },
       ],
@@ -1577,14 +1609,8 @@ const REMEDIATIONS: ContenuDeCours['remediations'] = {
 const ILLUSTRATIONS = [
   ['M1', 'remise-boutique-ou.webp', 'La remise de la boutique'],
   ['M2', 'prime-anciennete-implication.webp', 'La prime d’ancienneté'],
-  [
-    'M3',
-    'prime-anciennete-negation.webp',
-    'La prime d’ancienneté, le cas de Léo',
-  ],
   ['M4', 'remise-boutique-morgan.webp', 'Le contraire de la remise'],
   ['M5', 'equipe-de-vente-quantificateurs.webp', 'L’équipe de vente'],
-  ['M6', 'voiles-vendues-nb-si.webp', 'Les voiles vendues'],
 ] as const;
 
 const MEDIAS = moteur.mediasDesIllustrations(

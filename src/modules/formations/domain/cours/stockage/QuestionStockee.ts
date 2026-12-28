@@ -44,8 +44,43 @@ export function slugOption(libelle: string): string {
   return `${tronque}-${empreinte}`;
 }
 
+const LONGUEUR_MAX_D_UN_INDICE = 110;
+
+const indice = texte
+  .max(
+    LONGUEUR_MAX_D_UN_INDICE,
+    `un indice tient en ${LONGUEUR_MAX_D_UN_INDICE} signes`,
+  )
+  .optional();
+
+const MOTS_ET_NOMBRES = /[\p{L}\p{N}%€+−-]+(?:[.,][\p{L}\p{N}%€+−-]+)*/gu;
+
+function signalerIndicesBavards(
+  pieges: readonly { readonly indice?: string }[],
+  bonneReponse: string,
+  chemin: string,
+  signaler: ReturnType<typeof signaleurDe>,
+): void {
+  const reponse = motsDe(bonneReponse);
+  for (const [rang, piege] of pieges.entries()) {
+    if (piege.indice !== undefined && motsDe(piege.indice).includes(reponse)) {
+      signaler([chemin, rang, 'indice'], 'l’indice contient la bonne réponse');
+    }
+  }
+}
+
+function motsDe(texteLu: string): string {
+  const mots = sansTypographie(texteLu).toLowerCase().match(MOTS_ET_NOMBRES);
+  return ` ${(mots ?? []).join(' ')} `;
+}
+
 const optionStockee = z
-  .object({ id: texte, libelle: texte, confusion: confusion.nullable() })
+  .object({
+    id: texte,
+    libelle: texte,
+    confusion: confusion.nullable(),
+    indice,
+  })
   .strict();
 
 export const voteStocke = z
@@ -78,9 +113,14 @@ export const voteStocke = z
       ['options'],
       signaler,
     );
+    for (const bonne of bonnes) {
+      signalerIndicesBavards(vote.options, bonne.libelle, 'options', signaler);
+    }
   });
 
-const piegeNumerique = z.object({ valeur: z.number(), confusion }).strict();
+const piegeNumerique = z
+  .object({ valeur: z.number(), confusion, indice })
+  .strict();
 
 export const numeriqueStockee = z
   .object({
@@ -95,12 +135,21 @@ export const numeriqueStockee = z
     formePubliee: texte,
     pieges: auMoinsUn(piegeNumerique),
   })
-  .strict();
+  .strict()
+  .superRefine((question, contexte) => {
+    signalerIndicesBavards(
+      question.pieges,
+      question.formePubliee,
+      'pieges',
+      signaleurDe(contexte),
+    );
+  });
 
 interface OptionPiege {
   readonly id: string;
   readonly libelle: string;
   readonly confusion: ConfusionId;
+  readonly indice?: string;
 }
 
 function estPiege(
@@ -132,6 +181,7 @@ export function questionDeVote(stockee: VoteStockee): QuestionVote {
     confusion: piege.confusion,
     libelle: () => piege.libelle,
     optionId: () => piege.id,
+    indice: piege.indice,
   });
   return {
     ...questionVote({
@@ -148,19 +198,18 @@ export function questionDeNumerique(
   stockee: NumeriqueStockee,
 ): QuestionNumerique {
   const [premier, ...suite] = stockee.pieges;
+  const versPiege = (piege: NumeriqueStockee['pieges'][number]) => ({
+    confusion: piege.confusion,
+    valeur: () => piege.valeur,
+    indice: piege.indice,
+  });
   return {
     ...questionNumerique({
       ...definitionFixe(stockee),
       unite: stockee.unite,
       solution: () => stockee.solution,
       tolerance: stockee.tolerance,
-      pieges: [
-        { confusion: premier.confusion, valeur: () => premier.valeur },
-        ...suite.map((piege) => ({
-          confusion: piege.confusion,
-          valeur: () => piege.valeur,
-        })),
-      ],
+      pieges: [versPiege(premier), ...suite.map(versPiege)],
     }),
     formePubliee: stockee.formePubliee,
   };

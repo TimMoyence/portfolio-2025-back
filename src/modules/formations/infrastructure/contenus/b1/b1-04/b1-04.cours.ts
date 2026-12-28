@@ -319,20 +319,32 @@ const ACTE_1: moteur.Acte = [
       ],
     },
   ),
-  pourComprendre(
+  moteur.ecranDeSchema(
     {
       screenId: 'B1-04-A1-07-ENFANT-BATON',
-      titre: 'Le bâton au plus près des cailloux',
+      titre: 'La droite au plus près des points',
       concepts: ['ajustement-affine'],
     },
+    'scatter',
     {
-      fichier: 'baton-ficelles.webp',
-      imageAlt:
-        'Dessin : une dizaine de cailloux qui montent de gauche à droite ; un long bâton posé en travers ; de chaque caillou, une petite ficelle verticale tendue jusqu’au bâton ; un enfant ajuste le bâton.',
-      regle:
-        'la droite des moindres carrés y = ax + b rend la somme des carrés des écarts verticaux la plus petite possible.',
+      title: 'La droite au plus près des points',
+      xLabel: 'Heures de révision',
+      yLabel: 'Note',
+      xRange: [0, 8],
+      yRange: [4, 20],
+      points: [
+        { x: 2, y: 9, label: '9' },
+        { x: 4, y: 11, label: '11' },
+        { x: 6, y: 16, label: '16' },
+      ],
+      meanPoint: { x: 4, y: 12 },
+      line: { slope: 1.75, intercept: 5, label: 'y = 1,75x + 5' },
+      reading:
+        'Écarts verticaux à la droite : + 0,5, − 1 et + 0,5. La droite des moindres carrés rend la somme de leurs carrés la plus petite possible.',
+      description:
+        'Les trois semaines de révision de Léa : 2 heures et 9, 4 heures et 11, 6 heures et 16. La droite y = 1,75x + 5 monte entre les points et passe par le point moyen G(4 ; 12).',
     },
-    'Question : « Peut-on rendre une ficelle nulle sans allonger les autres ? » Rarement : on cherche le meilleur compromis.',
+    'Question : « Peut-on annuler un écart sans agrandir les autres ? » Rarement : on cherche le meilleur compromis.',
   ),
   moteur.ecranV2(
     {
@@ -595,11 +607,11 @@ const ACTE_2: moteur.Acte = [
         {
           kind: 'example',
           title: 'Pour débuter : deux nuages de Léa',
-          text: 'Heures de révision et note : r = 0,93. Heures de jeux vidéo et note : r = −0,96.',
+          text: 'Heures de révision et note : r ≈ 0,97. Heures de jeux vidéo et note : r = −0,99.',
           steps: [
-            '|0,93| = 0,93 et |−0,96| = 0,96.',
+            '|0,97| = 0,97 et |−0,99| = 0,99.',
             'Le second est le mieux aligné, même s’il descend.',
-            'r n’est pas la pente : 0,93 ne dit pas « 0,93 point par heure ».',
+            'r n’est pas la pente : 0,97 ne dit pas « 0,97 point par heure ».',
           ],
         },
         {
@@ -1032,7 +1044,7 @@ const ACTE_3: moteur.Acte = [
         modalite: 'solo',
         exemple: {
           id: 'b1-04-a3-exemple-soirees',
-          enonce: `La droite d’Angers de l’exemple guidé : ${DROITE_D_ANGERS}, pour ${SOIREES_D_ANGERS[0]} à ${SOIREES_D_ANGERS.at(-1)} soirées observées par mois, y en k€.`,
+          enonce: `La droite d’Angers trouvée à l’exemple guidé des soirées jeux, pour ${SOIREES_D_ANGERS[0]} à ${SOIREES_D_ANGERS.at(-1)} soirées observées par mois, y en k€.`,
           etapes: [
             {
               id: 'interpoler',
@@ -1096,7 +1108,7 @@ const ACTE_3: moteur.Acte = [
       xLabel: 'Rang de l’année',
       yLabel: 'Espérance de vie (années)',
       xRange: [0, 20],
-      yRange: [83.8, 86.4],
+      yRange: [83.5, 86.5],
       points: ESPERANCES_DE_VIE.map((y, x) => ({
         x,
         y,
@@ -1108,7 +1120,7 @@ const ACTE_3: moteur.Acte = [
         label: 'D',
       },
       reading: 'Les onze points montent en zigzag autour de la droite D.',
-      source: 'Insee, Tableaux de l’économie française, édition 2016.',
+      source: 'Insee, Tableaux de l’économie française, édition 2017.',
       description: `Nuage de onze points : en abscisse les rangs 0 à ${DERNIER_RANG_OBSERVE} ; en ordonnée l’espérance de vie, de ${avecVirgule(ESPERANCES_DE_VIE[0])} ans au rang 0 jusqu’à son maximum, atteint aux rangs ${RANGS_DU_MAXIMUM.join(' et ')}. Les points montent en zigzag. La droite D monte régulièrement sur tout l’axe, jusqu’au rang 20.`,
     },
   ),
@@ -1241,7 +1253,6 @@ const REMEDIATIONS: ContenuDeCours['remediations'] = {
 
 const POUR_COMPRENDRE = [
   ['M1', 'plateau-equilibre.webp', 'Tenir en équilibre sur un doigt'],
-  ['M2', 'baton-ficelles.webp', 'Le bâton au plus près des cailloux'],
   ['M3', 'oiseaux-vols.webp', 'En file ou en désordre'],
   ['M4', 'pluie-parapluies.webp', 'Ce n’est pas le parapluie'],
   ['M5', 'pierres-brouillard.webp', 'Le gué dans le brouillard'],

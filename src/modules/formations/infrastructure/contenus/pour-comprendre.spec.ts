@@ -2,6 +2,7 @@ import { buildCoursDuContenu } from '../../../../../test/factories/formations/co
 import { texteDeLImage } from '../../../../../test/helpers/formations/cours/feuille-de-cours';
 import { estUnEcranDImage } from '../../../../../test/helpers/formations/cours/recit-en-images';
 import { solutionsDansLesTextes } from '../../../../../test/helpers/formations/cours/relecture-de-cours';
+import { presentationDe } from '../../domain/cours/structure/Cours';
 import { COURS_B1_03 } from './b1/b1-03/b1-03.cours';
 import { COURS_B1_04 } from './b1/b1-04/b1-04.cours';
 import { COURS_B1_05 } from './b1/b1-05/b1-05.cours';
@@ -16,11 +17,11 @@ const TITRE_EN_MAJUSCULE = /^(?:\p{Lu}|ln\b)/u;
 
 const COURS = [
   ['B2-07', COURS_B2_07, 12],
-  ['B2-08', COURS_B2_08, 8],
-  ['B2-09', COURS_B2_09, 8],
-  ['B1-03', COURS_B1_03, 6],
-  ['B1-04', COURS_B1_04, 6],
-  ['B1-05', COURS_B1_05, 6],
+  ['B2-08', COURS_B2_08, 2],
+  ['B2-09', COURS_B2_09, 2],
+  ['B1-03', COURS_B1_03, 5],
+  ['B1-04', COURS_B1_04, 5],
+  ['B1-05', COURS_B1_05, 1],
 ] as const;
 
 interface EcranDImage {
@@ -34,7 +35,11 @@ interface EcranDImage {
 
 function ecransDImage(contenu: (typeof COURS)[number][1]): EcranDImage[] {
   return contenu.ecrans
-    .filter(({ screenId }) => estUnEcranDImage(screenId))
+    .filter(
+      (ecran) =>
+        estUnEcranDImage(ecran.screenId) &&
+        presentationDe(ecran)?.renderer === 'image-left',
+    )
     .map(({ screenId, titre, notes }) => {
       return {
         id: screenId,

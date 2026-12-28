@@ -136,7 +136,7 @@ export class FormationsPresenterController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({
     summary:
-      'Cloture la session, enregistre les scores, envoie la synthese et les copies',
+      'Cloture la session, enregistre les scores, envoie la synthese au formateur',
   })
   @ApiNoContentResponse({ description: 'Session cloturee' })
   @ApiConflictResponse({ description: 'Seance deja terminee' })
@@ -235,7 +235,7 @@ export class FormationsPresenterController {
   @Get('sessions/:id/deroule/pieces-jointes/:ecranId')
   @ApiNotFoundResponse({
     description:
-      'Séance introuvable, ou écran sans classeur réservé (PIECE_JOINTE_INTROUVABLE)',
+      'Séance introuvable, ou écran sans classeur réservé, ou classeur retiré depuis (PIECE_JOINTE_INTROUVABLE)',
   })
   @LectureDeSeance()
   @TelechargementDePieceJointe(

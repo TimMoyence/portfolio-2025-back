@@ -24,34 +24,28 @@ function finDeLaFormule(texte: string): number {
   return texte.length;
 }
 
-export function typographier(
-  texte: string,
-  citations: readonly string[] = [],
-): string {
+export function typographier(texte: string): string {
   if (!estUneFormule(texte)) {
-    return typographierLaProse(texte, citations);
+    return typographierLaProse(texte);
   }
   const fin = finDeLaFormule(texte);
-  return `${texte.slice(0, fin)}${typographierLaProse(texte.slice(fin), citations)}`;
+  return `${texte.slice(0, fin)}${typographierLaProse(texte.slice(fin))}`;
 }
 
-export function typographierEnProfondeur<T>(
-  valeur: T,
-  citations: readonly string[] = [],
-): T {
+export function typographierEnProfondeur<T>(valeur: T): T {
   if (typeof valeur === 'string') {
-    return typographier(valeur, citations) as T;
+    return typographier(valeur) as T;
   }
   if (Array.isArray(valeur)) {
     return valeur.map((element: unknown) =>
-      typographierEnProfondeur(element, citations),
+      typographierEnProfondeur(element),
     ) as T;
   }
   if (estObjet(valeur)) {
     return Object.fromEntries(
       Object.entries(valeur).map(([cle, contenu]) => [
         cle,
-        typographierEnProfondeur(contenu, citations),
+        typographierEnProfondeur(contenu),
       ]),
     ) as T;
   }

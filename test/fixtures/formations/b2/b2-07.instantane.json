@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "e761285b855c0f9790e943095efa8dea30080dd8b2503835c88dbde8a323eccd",
+  "empreinte": "083ed633e08e9071be188ec6ec5dee5853e657bdf6b9168246f4f07ad58a94a2",
   "sujet": {
     "id": "b2-07-derivee-optimisation",
     "titre": "Dérivée et optimisation",
@@ -47,6 +47,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -67,7 +71,7 @@
                 "image": "/assets/cours/b2-07/v1/plante-qui-multiplie.webp",
                 "imageAlt": "Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.",
                 "paragraphs": [
-                  "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                  "En maths, on écrit : une suite géométrique s’écrit uₙ = u₀ × qⁿ, un modèle exponentiel f(x) = a e^(kx). À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
                 ]
               }
             },
@@ -79,6 +83,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -111,6 +119,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -143,6 +155,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -175,6 +191,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -212,6 +232,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -244,6 +268,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -276,6 +304,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -333,6 +365,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -373,6 +409,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -405,6 +445,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -602,6 +646,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -658,6 +706,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -705,6 +757,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -797,7 +853,11 @@
             }
           ]
         },
-        "renvoi": "B2-07-A2-01-DOSSIER"
+        "renvoi": "B2-07-A2-01-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A2-08-VOTE-EXPONENTIELLE",
@@ -808,7 +868,7 @@
         "donnees": {
           "question": {
             "id": "b2-07-a2-vote-vitesse",
-            "enonce": "Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
+            "enonce": "Les ventes en ligne de la gamme Sillage suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
             "options": [
               {
                 "id": "oui-0a904076",
@@ -834,6 +894,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -866,6 +930,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -887,7 +955,7 @@
                   {
                     "kind": "property",
                     "title": "La dérivée de e^(kx)",
-                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du B2-06.",
+                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du modèle a e^(kx).",
                     "formula": "(eˣ)′ = eˣ\n(e^(kx))′ = k e^(kx)\n(a e^(kx))′ = a k e^(kx)"
                   },
                   {
@@ -983,16 +1051,20 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
         "id": "B2-07-A2-11-ATELIER-VENTES",
         "type": "questionnaire",
-        "titre": "Exercice 2 — La vitesse des ventes du B2-06",
+        "titre": "Exercice 2 — La vitesse des ventes en ligne",
         "duree": 10,
         "interactif": true,
         "donnees": {
-          "intitule": "Exercice 2 — La vitesse des ventes du B2-06",
+          "intitule": "Exercice 2 — La vitesse des ventes en ligne",
           "consigne": "Ventes en ligne du sac Sillage : V(x) = 400e^(0,06x) sacs au mois x. Ventes en boutique d’un ancien sac : W(x) = 900e^(−0,04x) sacs au mois x. Le mois x = 0 est janvier 2026.",
           "regime": "focus",
           "ordre": "fixe",
@@ -1074,6 +1146,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -1111,6 +1187,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1143,6 +1223,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1175,6 +1259,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1235,6 +1323,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1282,6 +1374,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -1292,7 +1388,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 3 — Le signe de B′ et les variations",
-          "consigne": "B(x) = −12x² + 456x − 2 880 et B′(x) = −24x + 456, pour un prix x de 12 € à 28 €.",
+          "consigne": "B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 €. Reprenez la dérivée B′ trouvée à l’exercice 1.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1301,7 +1397,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-07-a3-signe",
-                  "enonce": "Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?",
+                  "enonce": "Que donne la résolution de B′(x) ≥ 0 ?",
                   "options": [
                     {
                       "id": "x-19-b8e1dc00",
@@ -1320,7 +1416,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-07-a3-sens",
-                  "enonce": "Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?",
+                  "enonce": "Quand B′(x) est négatif, que fait le bénéfice ?",
                   "options": [
                     {
                       "id": "il-est-negatif-bf3f9138",
@@ -1370,7 +1466,11 @@
             }
           ]
         },
-        "renvoi": "B2-07-A2-01-DOSSIER"
+        "renvoi": "B2-07-A2-01-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A4-01-REFLEXION-CAPACITE",
@@ -1389,7 +1489,7 @@
                 "promptData": {
                   "id": "b2-07-a4-reflexion-capacite",
                   "type": "reflection",
-                  "question": "Le bénéfice monte jusqu’au prix de 19 €, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à 19 € les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?",
+                  "question": "Le bénéfice monte jusqu’à un certain prix, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à ce prix les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?",
                   "placeholder": "Je proposerais…, parce que…",
                   "competency": "Raisonner · optimiser sous contrainte"
                 }
@@ -1404,7 +1504,11 @@
             }
           }
         },
-        "renvoi": "B2-07-A2-01-DOSSIER"
+        "renvoi": "B2-07-A2-01-DOSSIER",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A4-02-ENFANT-SOMMET",
@@ -1436,6 +1540,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1468,6 +1576,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1523,7 +1635,7 @@
                   "xLabel": "x",
                   "yLabel": "f(x)",
                   "xRange": [0, 15],
-                  "yRange": [0, 220],
+                  "yRange": [0, 250],
                   "points": [
                     {
                       "x": 0,
@@ -1675,6 +1787,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1686,7 +1802,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-07-a4-exemple-optimum",
-            "enonce": "On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation : f monte de 0 à 52, descend à 25, puis remonte à 77.",
+            "enonce": "On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation, dressé à l’exemple guidé précédent.",
             "etapes": [
               {
                 "id": "maximum-local",
@@ -1722,6 +1838,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1732,7 +1852,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 4 — Le prix optimal du cabas",
-          "consigne": "B(x) = −12x² + 456x − 2 880 croît sur [12 ; 19] et décroît sur [19 ; 28]. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.",
+          "consigne": "B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 € : reprenez son tableau de variation de l’exercice 3. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1808,7 +1928,11 @@
             }
           ]
         },
-        "renvoi": "B2-07-A2-01-DOSSIER"
+        "renvoi": "B2-07-A2-01-DOSSIER",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A4-07-TABLEUR-BENEFICE",
@@ -1904,6 +2028,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -1995,6 +2123,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -2024,6 +2156,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         }
       },
       {
@@ -2041,7 +2177,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : dérivée et optimisation",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nombre dérivé",
@@ -2104,6 +2239,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         }
       }
     ]
@@ -2155,6 +2294,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• Le titre complet de la page affichée : « Nouvelle méthode pour les maximums et les minimums, ainsi que pour les tangentes ». Le tout premier texte publié sur les dérivées, en 1684, annonce déjà le programme du jour.\n• Newton avait trouvé la même méthode vers 1665, sans la publier. En 1712, la Royal Society, qu’il préside, lui donne la priorité dans un rapport qu’il a rédigé lui-même. On reconnaît aujourd’hui deux découvertes indépendantes.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2181,7 +2324,7 @@
                 "image": "/assets/cours/b2-07/v1/plante-qui-multiplie.webp",
                 "imageAlt": "Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.",
                 "paragraphs": [
-                  "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                  "En maths, on écrit : une suite géométrique s’écrit uₙ = u₀ × qⁿ, un modèle exponentiel f(x) = a e^(kx). À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
                 ]
               }
             },
@@ -2193,6 +2336,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Intérêts simples : on ajoute chaque année le même montant. Intérêts composés : on multiplie. 1 000 € à 5 % pendant 10 ans donnent 1 500 € d’un côté, environ 1 628,89 € de l’autre.",
         "diffusion": "catalogue",
@@ -2233,6 +2380,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• En 1683, Jacob Bernoulli place 1 € à 100 % et capitalise de plus en plus souvent : 2 € une fois l’an, environ 2,61 € chaque mois, e ≈ 2,72 € à chaque instant. Le nombre e est né d’un problème d’intérêts.\n• 1 000e^(0,02x), c’est 2 % capitalisés en continu, soit 2,02 % par unité : l’écart entre taux nominal et taux effectif.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2272,6 +2423,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• Si la calculatrice affiche 0,699, c’est la touche log, en base 10. ln 5 vaut 1,609.\n• « Népérien » rend hommage à John Napier (Neper), qui publie en 1614 les premières tables de logarithmes : elles changent les multiplications en additions.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2310,6 +2465,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Le piège arrive avec un résultat comme 5,2 : l’arrondi habituel donne 5, le seuil demande 6. Pour un seuil, on prend toujours l’entier du dessus.\n• Doubler un capital placé à 5 % : ln 2 ÷ ln 1,05 ≈ 14,2, donc 15 ans. Les banquiers ont un raccourci, la règle de 72 (72 ÷ 5 = 14,4), déjà chez Luca Pacioli en 1494, dans l’ouvrage qui imprime pour la première fois la comptabilité en partie double.",
         "diffusion": "catalogue",
@@ -2354,6 +2513,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Correction de « Environ −4,88 % » : e^(−0,05) − 1.\n• Correction de « Environ 1,79 » : x = ln 6.",
         "diffusion": "seance",
@@ -2446,6 +2609,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 5
+        },
         "notes": "• « Algorithme » vient d’al-Khwarizmi, mathématicien de Bagdad au IXe siècle. Le titre de son livre a aussi donné « algèbre », d’« al-jabr ».",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2484,6 +2651,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         },
         "notes": "• Avec « Tant que u > 1 000 » et u qui part de 1, la boucle ne tourne jamais et affiche n = 0. Une réponse 0 trahit une condition inversée.",
         "diffusion": "catalogue",
@@ -2549,6 +2720,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• 360 − 12x se lit en clients : chaque euro de plus sur l’étiquette fait perdre 12 cabas par semaine. À 30 €, plus personne n’achète.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2596,6 +2771,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -2634,6 +2813,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• « Tangente » vient du latin tangere, toucher : c’est la droite qui touche la courbe.\n• Le panneau routier « 10 % » est déjà une pente : 10 m de dénivelé pour 100 m d’avancée, soit 0,1. Les jambes du cycliste sentent la pente, pas l’altitude.",
         "diffusion": "catalogue",
@@ -2839,6 +3022,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• En x = 1, la courbe est à 5 de haut et sa pente vaut 4. Au sommet, elle est à 9 de haut et sa pente vaut 0. Hauteur et pente sont deux nombres différents.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2902,6 +3089,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• La notation f′ et le mot « fonction dérivée » viennent de Lagrange, en 1797. Leibniz écrivait dy/dx : une toute petite montée divisée par une toute petite avancée.\n• Une dérivée a pour unité celle de f par unité de x : B′ se lit en euros de bénéfice par euro de prix, V′ en sacs par mois.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2955,6 +3146,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• En gestion, K′ s’appelle le coût marginal : ce que coûte le mètre de plus. K′(2) = 3 l’annonce, et le vrai écart K(3) − K(2) = 38 − 34 = 4 € en est proche.",
         "diffusion": "seance",
@@ -3055,6 +3250,10 @@
           ]
         },
         "renvoi": "B2-07-A2-01-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• La calculatrice dérive en un point (TI : math, puis nDeriv( ; Casio : OPTN, CALC, d/dx). Elle confirme g′(3) = 18, mais ne donne jamais la formule de g′.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3194,7 +3393,7 @@
         "donnees": {
           "question": {
             "id": "b2-07-a2-vote-vitesse",
-            "enonce": "Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
+            "enonce": "Les ventes en ligne de la gamme Sillage suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
             "options": [
               {
                 "id": "oui-0a904076",
@@ -3220,6 +3419,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• Avec 2ˣ, la dérivée vaut environ 0,69 fois la valeur ; avec 3ˣ, environ 1,10 fois. Entre les deux, un seul nombre donne exactement 1 fois : e ≈ 2,718. C’est pour cela qu’on l’a choisi.\n• Correction de « Oui » : plus les ventes sont grandes, plus elles grandissent vite.",
         "diffusion": "seance",
@@ -3251,7 +3454,7 @@
         "questions": [
           {
             "id": "b2-07-a2-vote-vitesse",
-            "enonce": "Les ventes en ligne du B2-06 suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
+            "enonce": "Les ventes en ligne de la gamme Sillage suivent V(x) = 400e^(0,06x). Gagnent-elles plus de sacs par mois en décembre qu’en janvier ?",
             "options": [
               {
                 "id": "oui-0a904076",
@@ -3312,6 +3515,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "• Une exponentielle grandit d’autant plus vite qu’elle est grosse : c’est l’« effet boule de neige » d’une dette dont on ne paie pas les intérêts.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3339,7 +3546,7 @@
                   {
                     "kind": "property",
                     "title": "La dérivée de e^(kx)",
-                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du B2-06.",
+                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du modèle a e^(kx).",
                     "formula": "(eˣ)′ = eˣ\n(e^(kx))′ = k e^(kx)\n(a e^(kx))′ = a k e^(kx)"
                   },
                   {
@@ -3436,6 +3643,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 5
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3447,11 +3658,11 @@
       {
         "id": "B2-07-A2-11-ATELIER-VENTES",
         "type": "questionnaire",
-        "titre": "Exercice 2 — La vitesse des ventes du B2-06",
+        "titre": "Exercice 2 — La vitesse des ventes en ligne",
         "duree": 10,
         "interactif": true,
         "donnees": {
-          "intitule": "Exercice 2 — La vitesse des ventes du B2-06",
+          "intitule": "Exercice 2 — La vitesse des ventes en ligne",
           "consigne": "Ventes en ligne du sac Sillage : V(x) = 400e^(0,06x) sacs au mois x. Ventes en boutique d’un ancien sac : W(x) = 900e^(−0,04x) sacs au mois x. Le mois x = 0 est janvier 2026.",
           "regime": "focus",
           "ordre": "fixe",
@@ -3533,6 +3744,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         },
         "notes": "• V′(5) ≈ 32,40, c’est 6 % de V(5) ≈ 539,94 : la vitesse reste toujours égale à 6 % des ventes du moment.\n• Le revers : V double en ln 2 ÷ 0,06 ≈ 11,6 mois, un peu moins d’un an.",
         "diffusion": "seance",
@@ -3648,7 +3863,7 @@
           },
           {
             "reference": "b2-07-a2-sens-boutique",
-            "texte": "W′(x) = 900 × (−0,04) × e^(−0,04x) = −36e^(−0,04x) : négatif, car e^(−0,04x) > 0. Les ventes baissent, comme au B2-06 quand k < 0."
+            "texte": "W′(x) = 900 × (−0,04) × e^(−0,04x) = −36e^(−0,04x) : négatif, car e^(−0,04x) > 0. Les ventes baissent : k < 0."
           },
           {
             "reference": "b2-07-a2-vitesse-boutique",
@@ -3691,6 +3906,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "• Passer le prix de 15 € à 16 € fait monter le bénéfice de 1 260 € à 1 344 €, soit + 84 €. La pente B′(15) = 96 annonçait la bonne direction, pas le montant exact.\n• Correction de « Il augmente » : la courbe monte à cet endroit.",
         "diffusion": "seance",
@@ -3783,6 +4002,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Un chiffre d’affaires en baisse peut rester le plus gros du secteur : la tendance n’est pas le niveau.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3821,6 +4044,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         },
         "notes": "",
         "diffusion": "catalogue",
@@ -3889,6 +4116,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Contrôle immédiat du sens : x = 0 dans −4x + 40 ≥ 0 donne 40 ≥ 0, vrai. La solution doit donc contenir 0 : x ≤ 10 le contient, x ≥ 10 non.\n• Diviser par un négatif renverse l’ordre : 2 < 3, mais −2 > −3.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3943,6 +4174,10 @@
           },
           "etayage": 0
         },
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "• Pour vérifier le signe, on teste une valeur par zone : f′(0) = 60 > 0, f′(3) = −12 < 0, f′(6) = 24 > 0. C’est bien + puis − puis +.",
         "diffusion": "seance",
         "seuil": null,
@@ -3959,7 +4194,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 3 — Le signe de B′ et les variations",
-          "consigne": "B(x) = −12x² + 456x − 2 880 et B′(x) = −24x + 456, pour un prix x de 12 € à 28 €.",
+          "consigne": "B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 €. Reprenez la dérivée B′ trouvée à l’exercice 1.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -3968,7 +4203,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-07-a3-signe",
-                  "enonce": "Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?",
+                  "enonce": "Que donne la résolution de B′(x) ≥ 0 ?",
                   "options": [
                     {
                       "id": "x-19-b8e1dc00",
@@ -3987,7 +4222,7 @@
               "donnees": {
                 "question": {
                   "id": "b2-07-a3-sens",
-                  "enonce": "Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?",
+                  "enonce": "Quand B′(x) est négatif, que fait le bénéfice ?",
                   "options": [
                     {
                       "id": "il-est-negatif-bf3f9138",
@@ -4038,6 +4273,10 @@
           ]
         },
         "renvoi": "B2-07-A2-01-DOSSIER",
+        "partie": {
+          "rang": 3,
+          "total": 5
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4090,7 +4329,7 @@
         "questions": [
           {
             "id": "b2-07-a3-signe",
-            "enonce": "Que donne la résolution de B′(x) ≥ 0, soit −24x + 456 ≥ 0 ?",
+            "enonce": "Que donne la résolution de B′(x) ≥ 0 ?",
             "options": [
               {
                 "id": "x-19-b8e1dc00",
@@ -4104,7 +4343,7 @@
           },
           {
             "id": "b2-07-a3-sens",
-            "enonce": "Sur [19 ; 28], B′(x) est négatif. Que fait le bénéfice ?",
+            "enonce": "Quand B′(x) est négatif, que fait le bénéfice ?",
             "options": [
               {
                 "id": "il-est-negatif-bf3f9138",
@@ -4165,7 +4404,7 @@
                 "promptData": {
                   "id": "b2-07-a4-reflexion-capacite",
                   "type": "reflection",
-                  "question": "Le bénéfice monte jusqu’au prix de 19 €, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à 19 € les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?",
+                  "question": "Le bénéfice monte jusqu’à un certain prix, puis descend. Mais l’atelier ne coud que 120 cabas par semaine, et à ce prix les clients en demanderaient davantage. Quel prix proposer à Hélène, et pourquoi ?",
                   "placeholder": "Je proposerais…, parce que…",
                   "competency": "Raisonner · optimiser sous contrainte"
                 }
@@ -4181,6 +4420,10 @@
           }
         },
         "renvoi": "B2-07-A2-01-DOSSIER",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• À 19 €, 132 clients voudraient un cabas et l’atelier n’en coud que 120. Douze repartent déçus, et les 120 autres auraient accepté de payer un peu plus.",
         "diffusion": "seance",
         "seuil": null,
@@ -4227,6 +4470,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Dès les années 1630, Fermat trouve les maximums en cherchant où une petite variation de x ne change presque plus la valeur. C’est l’idée de f′ = 0, une génération avant Newton et Leibniz.\n• Le contre-exemple à retenir : x³ a une dérivée nulle en 0 (3 × 0² = 0), et pourtant elle monte toujours.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4265,6 +4512,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "",
         "diffusion": "catalogue",
@@ -4327,7 +4578,7 @@
                   "xLabel": "x",
                   "yLabel": "f(x)",
                   "xRange": [0, 15],
-                  "yRange": [0, 220],
+                  "yRange": [0, 250],
                   "points": [
                     {
                       "x": 0,
@@ -4480,6 +4731,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4497,7 +4752,7 @@
         "donnees": {
           "exemple": {
             "id": "b2-07-a4-exemple-optimum",
-            "enonce": "On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation : f monte de 0 à 52, descend à 25, puis remonte à 77.",
+            "enonce": "On reprend f(x) = 2x³ − 21x² + 60x sur [0 ; 7] et son tableau de variation, dressé à l’exemple guidé précédent.",
             "etapes": [
               {
                 "id": "maximum-local",
@@ -4534,6 +4789,10 @@
           },
           "etayage": 0
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Un maximum local, c’est la meilleure boutique du quartier, pas forcément de la ville : on regarde toujours les bornes.",
         "diffusion": "seance",
         "seuil": null,
@@ -4550,7 +4809,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 4 — Le prix optimal du cabas",
-          "consigne": "B(x) = −12x² + 456x − 2 880 croît sur [12 ; 19] et décroît sur [19 ; 28]. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.",
+          "consigne": "B(x) = −12x² + 456x − 2 880, pour un prix x de 12 € à 28 € : reprenez son tableau de variation de l’exercice 3. La demande vaut 360 − 12x cabas par semaine ; l’atelier en coud au plus 120.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -4627,6 +4886,10 @@
           ]
         },
         "renvoi": "B2-07-A2-01-DOSSIER",
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• Contrôle sans dérivée : B s’annule à 8 €, où la marge est nulle, et à 30 €, où il n’y a plus de clients. Le sommet est au milieu : (8 + 30) ÷ 2 = 19.\n• Le chiffre d’affaires x(360 − 12x) culmine à 15 € (2 700 €), le bénéfice à 19 €. Viser les ventes ou viser le bénéfice ne donne pas le même prix.\n• La capacité coûte 1 452 − 1 440 = 12 € par semaine, environ 624 € par an : le chiffre à comparer au coût d’une couturière de plus.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -4834,6 +5097,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         },
         "notes": "• Piège d’Excel au bureau : =-2^2 donne 4, parce que le moins s’applique avant le carré. =-A2^2 rend donc +A2² ; on écrit -12*A2^2 ou -(A2^2).",
         "diffusion": "seance",
@@ -5157,6 +5424,10 @@
             }
           ]
         },
+        "partie": {
+          "rang": 4,
+          "total": 5
+        },
         "notes": "• C’est le schéma de la formule de Wilson en gestion des stocks (Harris, 1913) : un coût qui monte, un coût qui baisse, et l’optimum là où leurs pentes se compensent.\n• En pratique, on révise toutes les 14 semaines : C(14) ≈ 1 193,19 €, à peine 5 centimes de plus que le minimum. Près d’un optimum la courbe est plate, et arrondir ne coûte presque rien.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -5310,6 +5581,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         },
         "notes": "• Correction de « 1 » : comme toute puissance d’exposant nul.\n• Correction de « Environ 5,13 % » : e^0,05 − 1.\n• Correction de « Environ 1,39 » : x = ln 4.\n• Correction de « u ≤ 800 » : la boucle tourne tant que l’objectif n’est pas atteint.\n• Correction de « 10x » : l’exposant descend devant et perd un.\n• Correction de « 3 » : la dérivée d’un nombre seul vaut 0.\n• Correction de « 0,5e^(0,5x) » : on multiplie par k.",
         "diffusion": "seance",
@@ -5636,7 +5911,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : dérivée et optimisation",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nombre dérivé",
@@ -5700,6 +5974,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 5,
+          "total": 5
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -5756,6 +6034,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5776,7 +6058,7 @@
                 "image": "/assets/cours/b2-07/v1/plante-qui-multiplie.webp",
                 "imageAlt": "Quatre pots alignés, semaine 0 à semaine 3 : la même plante devient chaque semaine une fois et demie plus haute, si bien que les écarts de hauteur grandissent. Entre deux pots, une flèche marquée × 1,5.",
                 "paragraphs": [
-                  "En maths, on écrit : uₙ = u₀ × qⁿ au B2-04, f(x) = a e^(kx) au B2-06. À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
+                  "En maths, on écrit : une suite géométrique s’écrit uₙ = u₀ × qⁿ, un modèle exponentiel f(x) = a e^(kx). À chaque pas, on multiplie par le même nombre ; on n’ajoute pas la même quantité. Pour e^0,4, on calcule l’exposant d’abord, puis la touche eˣ."
                 ]
               }
             },
@@ -5788,6 +6070,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5820,6 +6106,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5852,6 +6142,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5884,6 +6178,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5892,7 +6190,11 @@
         "titre": "Vote : l’exponentielle et ln, deux questions",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A1-07-ENFANT-BOUCLE",
@@ -5924,6 +6226,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -5956,6 +6262,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 5
         }
       },
       {
@@ -6013,6 +6323,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -6021,7 +6335,11 @@
         "titre": "Votre mission : le meilleur prix du cabas",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A2-03-ENFANT-PENTE",
@@ -6053,6 +6371,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -6250,6 +6572,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -6306,6 +6632,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -6314,7 +6644,11 @@
         "titre": "Exemple guidé : le coût de découpe",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A2-07-ATELIER-DERIVEES",
@@ -6322,7 +6656,11 @@
         "titre": "Exercice 1 — Dériver",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A2-08-VOTE-EXPONENTIELLE",
@@ -6330,7 +6668,11 @@
         "titre": "Vote : à quelle vitesse croît une exponentielle ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A2-09-ENFANT-EXPONENTIELLE",
@@ -6362,6 +6704,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
@@ -6383,7 +6729,7 @@
                   {
                     "kind": "property",
                     "title": "La dérivée de e^(kx)",
-                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du B2-06.",
+                    "text": "Dériver e^(kx), c’est multiplier par k : l’exponentielle reste la même.\nComme e^(kx) est toujours positif, le signe de la dérivée de a e^(kx) est celui de a × k : on retrouve le sens de variation du modèle a e^(kx).",
                     "formula": "(eˣ)′ = eˣ\n(e^(kx))′ = k e^(kx)\n(a e^(kx))′ = a k e^(kx)"
                   },
                   {
@@ -6479,15 +6825,23 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 5
         }
       },
       {
         "id": "B2-07-A2-11-ATELIER-VENTES",
         "type": "ecran-verrouille",
-        "titre": "Exercice 2 — La vitesse des ventes du B2-06",
+        "titre": "Exercice 2 — La vitesse des ventes en ligne",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A3-01-VOTE-SIGNE",
@@ -6495,7 +6849,11 @@
         "titre": "Vote : que dit le signe de la pente ?",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A3-02-ENFANT-PANNEAU",
@@ -6527,6 +6885,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -6559,6 +6921,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -6619,6 +6985,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 5
         }
       },
       {
@@ -6627,7 +6997,11 @@
         "titre": "Exemple guidé : une dérivée en deux facteurs",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A3-06-ATELIER-VARIATIONS",
@@ -6635,7 +7009,11 @@
         "titre": "Exercice 3 — Le signe de B′ et les variations",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A4-01-REFLEXION-CAPACITE",
@@ -6643,7 +7021,11 @@
         "titre": "Réfléchir : le sommet est-il atteignable ?",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A4-02-ENFANT-SOMMET",
@@ -6675,6 +7057,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -6707,6 +7093,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -6762,7 +7152,7 @@
                   "xLabel": "x",
                   "yLabel": "f(x)",
                   "xRange": [0, 15],
-                  "yRange": [0, 220],
+                  "yRange": [0, 250],
                   "points": [
                     {
                       "x": 0,
@@ -6914,6 +7304,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 5
         }
       },
       {
@@ -6922,7 +7316,11 @@
         "titre": "Exemple guidé : sommet ou bord ?",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A4-06-ATELIER-PRIX",
@@ -6930,7 +7328,11 @@
         "titre": "Exercice 4 — Le prix optimal du cabas",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A4-07-TABLEUR-BENEFICE",
@@ -6938,7 +7340,11 @@
         "titre": "Exercice 5 — Le bénéfice au tableur",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A4-08-ATELIER-REVISIONS",
@@ -6946,7 +7352,11 @@
         "titre": "Exercice 6 — Espacer les révisions de la surjeteuse",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A5-01-RAPPEL",
@@ -6954,7 +7364,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 5,
+          "total": 5
+        }
       },
       {
         "id": "B2-07-A5-02-FICHE-MEMO",
@@ -6971,7 +7385,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : dérivée et optimisation",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Nombre dérivé",
@@ -7034,6 +7447,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 5,
+          "total": 5
         }
       }
     ]

@@ -2,7 +2,10 @@ import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { egalEnTempsConstant } from '../../../../common/domain/crypto/empreintes';
 import { signer } from '../../domain/participants/SignatureFormations';
 import { appartenanceDuParticipant } from '../../domain/participants/AppartenanceDuParticipant';
-import { ParticipantEvinceError } from '../../domain/errors/FormationErrors';
+import {
+  ParticipantEvinceError,
+  SeanceEffaceeError,
+} from '../../domain/errors/FormationErrors';
 import type { IParticipantsRepository } from '../../domain/participants/IParticipants.repository';
 import { PARTICIPANTS_REPOSITORY } from '../../domain/token';
 
@@ -106,6 +109,9 @@ export class ParticipantTokenService {
       sessionId,
       identite.generation,
     );
+    if (exclusion === 'absent') {
+      throw new SeanceEffaceeError();
+    }
     if (exclusion === 'evince') {
       throw new ParticipantEvinceError();
     }

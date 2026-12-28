@@ -31,22 +31,19 @@ import {
   TOUCHE_LOG,
 } from './b2-06.donnees';
 import * as moteur from '../../briques';
+import { GRAVURE_DE_NAPIER as GRAVURE_DE_L_ACCROCHE } from '../../gravures';
+import { auMillieme } from '../../../../../../common/domain/nombres/arrondi';
 
-const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
-  id: 'M9',
-  chemin: '/assets/cours/gravures/v1/napier-logarithmes-1614.jpg',
-  pageSource:
-    'https://commons.wikimedia.org/wiki/File:Mirifici_Logarithmorum_canonis_Descriptio.jpg',
-  auteur: 'John Napier, Mirifici logarithmorum canonis descriptio',
-  date: '1614',
-});
+const ABSCISSES_DE_LN = [
+  0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.25, 1.5, 1.75, 2, 2.5, 3,
+] as const;
 
 const DOSSIER_DES_ILLUSTRATIONS = '/assets/cours/b2-06/v1';
 
 const ACTE_1: moteur.Acte = [
   {
     screenId: 'B2-06-A1-01-RAPPEL-PLACEMENT',
-    titre: 'Rappel du B2-05 : un capital placé à 3 %',
+    titre: 'Rappel : un capital placé à 3 %',
     diffusion: 'seance',
     brique: 'fp-recall',
     dureeMinutes: 3,
@@ -64,7 +61,7 @@ const ACTE_1: moteur.Acte = [
           'b2-06-a1-rappel-placement',
           'interets-composes',
           true,
-          'Rappel du B2-05. 1 000 € sont placés à 3 % par an, à intérêts composés. Que valent-ils au bout de n années ?',
+          'Rappel du cours « Mathématiques financières ». 1 000 € sont placés à 3 % par an, à intérêts composés. Que valent-ils au bout de n années ?',
           '1 000 × 1,03ⁿ',
           [
             ['1 000 × 0,03ⁿ', TAUX_POUR_COEFFICIENT],
@@ -105,7 +102,7 @@ const ACTE_1: moteur.Acte = [
   moteur.voteQuiOuvre(
     {
       screenId: 'B2-06-A1-03-VOTE-ACQUIS',
-      titre: 'Vote : deux rappels, B2-04 et B2-02',
+      titre: 'Vote : deux rappels, suites et séries statistiques',
       dureeMinutes: 4,
       concepts: ['suite-geometrique', 'ajustement-affine'],
       notes: moteur.puces(
@@ -117,7 +114,7 @@ const ACTE_1: moteur.Acte = [
         'b2-06-a1-rappel-suite',
         'suite-geometrique',
         false,
-        'Rappel du B2-04. Une suite géométrique a pour premier terme 100 et pour raison 0,9. Comment évoluent ses termes ?',
+        'Rappel du cours « Suites ». Une suite géométrique a pour premier terme 100 et pour raison 0,9. Comment évoluent ses termes ?',
         'Ils baissent de 10 % à chaque rang',
         [['Ils baissent de 0,9 à chaque rang', 'nature-de-suite-confondue']],
       ),
@@ -125,7 +122,7 @@ const ACTE_1: moteur.Acte = [
         'b2-06-a1-rappel-pente',
         'ajustement-affine',
         false,
-        'Rappel du B2-02. Les x sont en A2:A7, les y en B2:B7. Quelle formule donne la pente de la droite d’ajustement de y en x ?',
+        'Rappel du cours « Séries statistiques ». Les x sont en A2:A7, les y en B2:B7. Quelle formule donne la pente de la droite d’ajustement de y en x ?',
         '=PENTE(B2:B7;A2:A7)',
         [['=PENTE(A2:A7;B2:B7)', SERIES_INVERSEES]],
       ),
@@ -150,7 +147,7 @@ const ACTE_1: moteur.Acte = [
       subtitle: 'Trois acquis qui servent à croître, viser et ajuster.',
       columns: [
         {
-          label: 'B2-04 · Suites',
+          label: 'Suites',
           tone: 'info',
           items: [
             'Géométrique : uₙ = u₀ × qⁿ.',
@@ -159,7 +156,7 @@ const ACTE_1: moteur.Acte = [
           ],
         },
         {
-          label: 'B2-05 · Placer',
+          label: 'Placer',
           tone: 'success',
           items: [
             'Cₙ = C₀ × (1 + t)ⁿ.',
@@ -168,7 +165,7 @@ const ACTE_1: moteur.Acte = [
           ],
         },
         {
-          label: 'B2-02 · Ajustement',
+          label: 'Ajustement',
           tone: 'warning',
           items: [
             'Droite des moindres carrés.',
@@ -177,7 +174,7 @@ const ACTE_1: moteur.Acte = [
           ],
         },
       ],
-      note: 'Les fiches mémo du B2-02, du B2-04 et du B2-05 reprennent ces rappels.',
+      note: 'Les fiches mémo des cours « Séries statistiques », « Suites » et « Mathématiques financières » reprennent ces rappels.',
     },
   ),
   moteur.ecranV2(
@@ -310,7 +307,7 @@ const ACTE_1: moteur.Acte = [
         {
           kind: 'definition',
           title: 'Prolonger qⁿ à tout nombre x',
-          text: 'Une suite géométrique u₀ × qⁿ ne prend de valeurs qu’aux rangs entiers. La fonction exponentielle prolonge ces puissances à tout nombre réel x : on note eˣ, où e ≈ 2,718 est un nombre fixe, comme π. Comme les intérêts composés du B2-05, elle multiplie : des intérêts simples ajouteraient. Elle permet de calculer les ventes de la gamme Sillage à tout instant, pas seulement mois par mois.',
+          text: 'Une suite géométrique u₀ × qⁿ ne prend de valeurs qu’aux rangs entiers. La fonction exponentielle prolonge ces puissances à tout nombre réel x : on note eˣ, où e ≈ 2,718 est un nombre fixe, comme π. Comme les intérêts composés, elle multiplie : des intérêts simples ajouteraient. Elle permet de calculer les ventes de la gamme Sillage à tout instant, pas seulement mois par mois.',
           formula:
             'e⁰ = 1 · eˣ > 0 pour tout x · e^(a + b) = e^a × e^b · x ↦ eˣ est croissante',
         },
@@ -338,7 +335,7 @@ const ACTE_1: moteur.Acte = [
       ],
     },
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-06-A1-08-ILLUSTRATION-MODELE',
       titre: 'Illustration : lire a et k',
@@ -348,15 +345,31 @@ const ACTE_1: moteur.Acte = [
         'tableur',
       ],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'chart',
     {
-      fichier: 'lire-a-et-k.webp',
-      imageAlt:
-        'Infographie « Lire a et k avant de calculer ». Deux courbes partent du même point, a = 1 000 : la verte monte, k = 0,02 > 0, croissante ; la rouge descend, k = −0,02 < 0, décroissante. e^0,02 ≈ 1,0202, soit + 2,02 % ; e^(−0,02) ≈ 0,9802, soit − 1,98 %. Taux = e^k − 1. Dans un tableur, avec 1 000 en H1 et 0,02 en H2 : =$H$1*EXP($H$2*A2).',
+      title: 'Lire a et k avant de calculer',
+      labels: ['0', '10', '20', '30', '40', '50'],
+      series: [
+        {
+          label: 'k = 0,02',
+          values: [1000, 1221, 1492, 1822, 2226, 2718],
+          tone: 'teal',
+        },
+        {
+          label: 'k = −0,02',
+          values: [1000, 819, 670, 549, 449, 368],
+          tone: 'gold',
+        },
+      ],
+      kind: 'line',
+      formula: 'f(x) = 1 000e^(kx)',
+      reading:
+        'En 0, les deux courbes partent de a = 1 000. En 50, la première atteint 2 718, la seconde descend à 368 : le signe de k donne le sens.',
+      description:
+        'Deux courbes partent du même point, 1 000 en x = 0. Avec k = 0,02, la courbe monte jusqu’à 2 718 en x = 50 ; avec k = −0,02, elle descend jusqu’à 368.',
     },
-    [
-      'Question : « Que lit-on en 0, et que dit le signe de k ? » La valeur de départ et le sens de variation.',
-    ],
+
+    'Question : « Que lit-on en 0, et que dit le signe de k ? » La valeur de départ et le sens de variation.',
   ),
   moteur.ecranV2(
     {
@@ -423,7 +436,7 @@ const ACTE_1: moteur.Acte = [
         exemple: {
           id: 'b2-06-a1-exemple-abonnes',
           enonce:
-            'La lettre d’information de la gamme Sillage compte 200 abonnés à son lancement. Au bout de x semaines, le nombre d’abonnés est modélisé par A(x) = 200e^(0,05x).',
+            'La lettre d’information de la gamme Sillage compte 200 abonnés inscrits à son lancement. Au bout de x semaines, le nombre d’abonnés est modélisé par A(x) = 200e^(0,05x).',
           etapes: [
             {
               id: 'depart',
@@ -755,21 +768,46 @@ const ACTE_2: moteur.Acte = [
       'Question : « Comment trouver le rang sans tâtonner ? » On passe l’exposant devant ln.',
     ],
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-06-A2-03-ILLUSTRATION-SENS',
       titre: 'Illustration : le sens change',
       concepts: ['resolution-par-logarithme'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'courbe',
     {
-      fichier: 'le-sens-change.webp',
-      imageAlt:
-        'Infographie « q < 1 : le sens change ». La courbe de ln x passe par (1 ; 0) : elle est négative pour x < 1, avec ln 0,7 ≈ −0,357, et positive au-delà, avec ln 1,5 ≈ 0,405. Étapes : 0,7ⁿ ≤ 0,2 ; n × ln 0,7 ≤ ln 0,2 ; n ≥ ln 0,2 ÷ ln 0,7, le signe ≥ écrit en très gros ; ln 0,2 ÷ ln 0,7 ≈ 4,51 ; premier entier n = 5. Contrôle : 0,7⁴ ≈ 0,240 et 0,7⁵ ≈ 0,168.',
+      title: 'q < 1 : le sens change',
+      figure: {
+        formula: 'y = ln x',
+        xLabel: 'x',
+        yLabel: 'ln x',
+        xRange: [0, 3],
+        yRange: [-2, 1.5],
+        points: ABSCISSES_DE_LN.map((x) => ({ x, y: auMillieme(Math.log(x)) })),
+        description:
+          'La courbe de ln x monte. Elle est sous l’axe avant 1, coupe l’axe en 1, puis passe au-dessus.',
+      },
+      steps: [
+        {
+          title: 'La courbe coupe l’axe en 1',
+          text: 'ln 1 = 0. Avant 1, ln x est négatif ; après 1, il est positif.',
+        },
+        {
+          title: '0,7 est avant 1',
+          text: 'ln 0,7 ≈ −0,357 : diviser par ce nombre négatif change le sens.',
+        },
+        {
+          title: 'Résoudre 0,7ⁿ ≤ 0,2',
+          text: 'n × ln 0,7 ≤ ln 0,2, donc n ≥ ln 0,2 ÷ ln 0,7 ≈ 4,51.',
+        },
+        {
+          title: 'Le premier entier',
+          text: 'n = 5. Contrôle : 0,7⁴ ≈ 0,240 et 0,7⁵ ≈ 0,168.',
+        },
+      ],
     },
-    [
-      'Question : « Quel est le signe de ln 0,7 ? » Négatif : diviser par ln 0,7 change le sens.',
-    ],
+
+    'Question : « Quel est le signe de ln 0,7 ? » Négatif : diviser par ln 0,7 change le sens.',
   ),
   moteur.ecranV2(
     {
@@ -791,7 +829,7 @@ const ACTE_2: moteur.Acte = [
         {
           kind: 'definition',
           title: 'Appliquer ln, puis diviser par ln q',
-          text: 'Pour trouver le premier rang n tel que qⁿ ≥ s, on applique ln aux deux membres : ln garde le sens d’une inégalité entre nombres positifs, et ln(qⁿ) = n × ln q. On divise ensuite par ln q : si q > 1, ln q > 0 et le sens reste ; si 0 < q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité. Fini de tâtonner rang par rang, comme au B2-04.',
+          text: 'Pour trouver le premier rang n tel que qⁿ ≥ s, on applique ln aux deux membres : ln garde le sens d’une inégalité entre nombres positifs, et ln(qⁿ) = n × ln q. On divise ensuite par ln q : si q > 1, ln q > 0 et le sens reste ; si 0 < q < 1, ln q < 0 et diviser par ln q change le sens de l’inégalité. Fini de tâtonner rang par rang, comme avec la boucle « Tant que ».',
           formula:
             'q > 1 : qⁿ ≥ s ⇔ n ≥ ln s ÷ ln q · 0 < q < 1 : qⁿ ≤ s ⇔ n ≥ ln s ÷ ln q',
         },
@@ -833,7 +871,7 @@ const ACTE_2: moteur.Acte = [
         exemple: {
           id: 'b2-06-a2-exemple-doublement',
           enonce:
-            'Hélène relit le B2-05 : la trésorerie est placée à 2,5 % par an. En combien d’années aura-t-elle doublé ? Puis : une surjeteuse de 6 000 € perd 20 % de sa valeur chaque année ; quand vaudra-t-elle moins de la moitié de son prix ?',
+            'Hélène reprend son plan de financement : la trésorerie est placée à 2,5 % par an. En combien d’années aura-t-elle doublé ? Puis : une surjeteuse de 6 000 € perd 20 % de sa valeur chaque année ; quand vaudra-t-elle moins de la moitié de son prix ?',
           etapes: [
             {
               id: 'inequation',
@@ -1095,21 +1133,36 @@ const ACTE_3: moteur.Acte = [
       ),
     ],
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-06-A3-03-ILLUSTRATION-MODELES',
       titre: 'Illustration : ajouter ou multiplier',
       concepts: ['ajustement-exponentiel', 'resolution-par-logarithme'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'chart',
     {
-      fichier: 'ajouter-ou-multiplier.webp',
-      imageAlt:
-        'Infographie « Ajouter ou multiplier ? ». On ajoute − 200 : 1 000, 800, 600, 400, des rapports qui changent, 0,80, 0,75, 0,67. On multiplie par 0,8 : 1 000, 800, 640, 512, des rapports constants de 0,80. Sur le graphique, la droite rouge tombe à 0 au pas 5 ; la courbe verte reste au-dessus de 0. f(x) = 500e^(−0,1x) : f(10) ≈ 183,94 ; f(x) = 100 donne x ≈ 16,09.',
+      title: 'Ajouter ou multiplier ?',
+      labels: ['0', '1', '2', '3', '4', '5'],
+      series: [
+        {
+          label: 'On ajoute − 200',
+          values: [1000, 800, 600, 400, 200, 0],
+          tone: 'gold',
+        },
+        {
+          label: 'On multiplie par 0,8',
+          values: [1000, 800, 640, 512, 409.6, 327.68],
+          tone: 'teal',
+        },
+      ],
+      kind: 'line',
+      reading:
+        'On ajoute : les rapports changent, 0,80, puis 0,75, puis 0,67. On multiplie : le rapport reste 0,80, et la courbe ne touche jamais 0.',
+      description:
+        'Deux séries partent de 1 000, un point par entier de 0 à 5. La première perd 200 à chaque pas et tombe à 0 au pas 5. La seconde est multipliée par 0,8 et vaut encore 327,68 au pas 5.',
     },
-    [
-      'Question : « Comment voir si on ajoute ou si on multiplie ? » On calcule les rapports successifs.',
-    ],
+
+    'Question : « Comment voir si on ajoute ou si on multiplie ? » On calcule les rapports successifs.',
   ),
   moteur.ecranV2(
     {
@@ -1158,21 +1211,35 @@ const ACTE_3: moteur.Acte = [
       ],
     },
   ),
-  moteur.ecranDIllustration(
+  moteur.ecranDeSchema(
     {
       screenId: 'B2-06-A3-04-ILLUSTRATION-AJUSTEMENT',
       titre: 'Illustration : la courbe devient une droite',
       concepts: ['ajustement-exponentiel', 'ajustement-affine'],
     },
-    DOSSIER_DES_ILLUSTRATIONS,
+    'scatter',
     {
-      fichier: 'la-courbe-devient-une-droite.webp',
-      imageAlt:
-        'Infographie « La courbe devient une droite ». Les points (x ; y) pour x de 0 à 4 valent 100, 74, 55, 41, 30 et dessinent une courbe. Le tableau z = ln y donne 4,605 ; 4,304 ; 4,007 ; 3,714 ; 3,401. Les points (x ; z) s’alignent sur une droite. z ≈ −0,30x + 4,61 ; y = e^β × e^(αx) ; a = e^4,61 ≈ 100 ; y ≈ 100e^(−0,30x). Piège : écrire a = β est faux.',
+      title: 'La courbe devient une droite',
+      subtitle: 'y vaut 100, 74, 55, 41, puis 30 ; on trace z = ln y.',
+      xLabel: 'x',
+      yLabel: 'z = ln y',
+      xRange: [0, 5],
+      yRange: [3, 5],
+      points: [
+        { x: 0, y: 4.605, label: '4,605' },
+        { x: 1, y: 4.304, label: '4,304' },
+        { x: 2, y: 4.007, label: '4,007' },
+        { x: 3, y: 3.714, label: '3,714' },
+        { x: 4, y: 3.401, label: '3,401' },
+      ],
+      line: { slope: -0.3, intercept: 4.61, label: 'z = −0,30x + 4,61' },
+      reading:
+        'Retour à y : a = e^4,61 ≈ 100, donc y ≈ 100e^(−0,30x). Écrire a = 4,61 serait faux.',
+      description:
+        'Cinq points presque alignés sur une droite qui descend : z vaut 4,605 en x = 0, puis 4,304, 4,007, 3,714 et 3,401 en x = 4.',
     },
-    [
-      'Question : « Comment rendre droite une série qui courbe ? » On passe aux logarithmes.',
-    ],
+
+    'Question : « Comment rendre droite une série qui courbe ? » On passe aux logarithmes.',
   ),
   moteur.ecranV2(
     {
@@ -1193,7 +1260,7 @@ const ACTE_3: moteur.Acte = [
         {
           kind: 'definition',
           title: 'Le changement de variable z = ln y',
-          text: 'Si y = a e^(kx), alors z = ln y vaut kx + ln a : les points (x ; z) sont alignés. On ajuste donc z en x par la méthode des moindres carrés du B2-02, z = αx + β, puis on revient à y en exponentiant : y = e^β × e^(αx). L’énoncé donne toujours le changement de variable.',
+          text: 'Si y = a e^(kx), alors z = ln y vaut kx + ln a : les points (x ; z) sont alignés. On ajuste donc z en x par la méthode des moindres carrés, z = αx + β, puis on revient à y en exponentiant : y = e^β × e^(αx). L’énoncé donne toujours le changement de variable.',
           formula:
             'z = ln y · z = αx + β · y = e^β × e^(αx) : a = e^β et k = α',
         },
@@ -1235,7 +1302,7 @@ const ACTE_3: moteur.Acte = [
         exemple: {
           id: 'b2-06-a3-exemple-ajustement',
           enonce:
-            'La lettre d’information de la gamme Sillage a compté 50, 61, 74 et 91 abonnés actifs aux semaines x = 0, 1, 2 et 3. On cherche un modèle y = a e^(kx).',
+            'La lettre d’information de la gamme Sillage suit aussi ses abonnés actifs, ceux qui ouvrent chaque envoi : 50, 61, 74 et 91 aux semaines x = 0, 1, 2 et 3. C’est un autre compte que les 200 inscrits du lancement. On cherche un modèle y = a e^(kx).',
           etapes: [
             {
               id: 'rapports',
@@ -1268,8 +1335,8 @@ const ACTE_3: moteur.Acte = [
               id: 'prevision',
               intitule: 'La prévision',
               raisonnement:
-                'Semaine 5 : 50 × e^(0,2 × 5) = 50 × e ≈ 135,91, soit environ 136 abonnés.',
-              invite: 'Combien d’abonnés prévoir à la semaine 5 ?',
+                'Semaine 5 : 50 × e^(0,2 × 5) = 50 × e ≈ 135,91, soit environ 136 abonnés actifs.',
+              invite: 'Combien d’abonnés actifs prévoir à la semaine 5 ?',
             },
           ],
         },
@@ -1497,13 +1564,9 @@ const ILLUSTRATIONS = [
     'prolonger-les-puissances.webp',
     'Des puissances pour tous les nombres',
   ],
-  ['M2', 'lire-a-et-k.webp', 'Lire a et k avant de calculer'],
   ['M3', 'ln-defait-l-exponentielle.webp', 'ln défait l’exponentielle'],
   ['M4', 'ln-change-produit-en-somme.webp', 'ln change × en +'],
   ['M5', 'seuil-exposant-devant.webp', 'Passer l’exposant devant'],
-  ['M6', 'le-sens-change.webp', 'q < 1 : le sens change'],
-  ['M7', 'ajouter-ou-multiplier.webp', 'Ajouter ou multiplier ?'],
-  ['M8', 'la-courbe-devient-une-droite.webp', 'La courbe devient une droite'],
 ] as const;
 
 const MEDIAS = moteur.mediasDesIllustrations(

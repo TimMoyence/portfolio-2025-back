@@ -8,23 +8,18 @@ import { bornerLesCorpsDeRequete } from '../../../src/common/interfaces/http/req
 import { appliquerLesTraitementsGlobaux } from '../../../src/common/interfaces/http/traitements-globaux';
 import { PREFIXE_API_PAR_DEFAUT } from '../../../src/config/prefixe-api';
 import type { Cours } from '../../../src/modules/formations/domain/contrats/cours';
-import { libelleDeConfusion } from '../../../src/modules/formations/domain/cours/banque/confusions';
+import { phraseEtudiante } from '../../../src/modules/formations/domain/cours/banque/confusions';
 import { questionNumerique } from '../../../src/modules/formations/domain/cours/structure/Cours';
 import { lireCoursStocke } from '../../../src/modules/formations/domain/cours/stockage/CoursStocke';
 import type { DerouleCours } from '../../../src/modules/formations/domain/cours/diffusion/DeroulePresentateur';
 import type { ICatalogueCours } from '../../../src/modules/formations/domain/cours/ICatalogueCours.port';
 import {
-  ReponseIntrouvableError,
   RevisionDeSeanceObsoleteError,
   ParticipantEvinceError,
   PlaceDejaPriseError,
   SeanceCompleteError,
   SeedPoolExhaustedError,
 } from '../../../src/modules/formations/domain/errors/FormationErrors';
-import type {
-  AnswerRecord,
-  IAnswersRepository,
-} from '../../../src/modules/formations/domain/reponses/IAnswers.repository';
 import type {
   IParticipantsRepository,
   ParticipantRecord,
@@ -57,6 +52,7 @@ import {
   createMockDepotsFormations,
   etatDeSeance,
 } from '../../factories/formations/formation.factory';
+import { creerReponsesEnMemoire } from '../../factories/formations/reponses-en-memoire.factory';
 import {
   abonnerAuFlux,
   attendreQue,
@@ -205,6 +201,8 @@ function creerSessionsRepo(): ISessionsRepository {
         pilotageEcrans: {},
         revision: 0,
         capacite: input.capacite ?? 40,
+        dernierEcranServi: false,
+        syntheseParMail: null,
         ouverteLe: new Date(),
         fermeeLe: null,
         majLe: new Date(),
@@ -350,67 +348,6 @@ function creerParticipantsRepo(): IParticipantsRepository {
   };
 }
 
-function creerAnswersRepo(): IAnswersRepository {
-  const reponses: AnswerRecord[] = [];
-  const soumissions = new Map<string, number>();
-  return {
-    create: (input) => {
-      const reponse: AnswerRecord = {
-        ...input,
-        score: input.score ?? null,
-        details: input.details ?? null,
-        id: randomUUID(),
-        soumisLe: new Date(),
-      };
-      reponses.push(reponse);
-      return Promise.resolve(reponse);
-    },
-    remplacer: (input, soumissionsMax) => {
-      const rang = reponses.findIndex(
-        (reponse) =>
-          reponse.participantId === input.participantId &&
-          reponse.questionId === input.questionId,
-      );
-      if (rang < 0) {
-        return Promise.reject(new ReponseIntrouvableError(input.questionId));
-      }
-      const cle = `${input.participantId}:${input.questionId}`;
-      const dejaSoumises = soumissions.get(cle) ?? 1;
-      if (dejaSoumises >= soumissionsMax) {
-        return Promise.resolve(false);
-      }
-      soumissions.set(cle, dejaSoumises + 1);
-      reponses[rang] = {
-        ...reponses[rang],
-        ...input,
-        score: input.score ?? null,
-        details: input.details ?? null,
-      };
-      return Promise.resolve(true);
-    },
-    listerDuParticipant: (sessionId, participantId) =>
-      Promise.resolve(
-        reponses.filter(
-          (reponse) =>
-            reponse.sessionId === sessionId &&
-            reponse.participantId === participantId,
-        ),
-      ),
-    existsFor: (participantId, questionId) =>
-      Promise.resolve(
-        reponses.some(
-          (reponse) =>
-            reponse.participantId === participantId &&
-            reponse.questionId === questionId,
-        ),
-      ),
-    listBySession: (sessionId) =>
-      Promise.resolve(
-        reponses.filter((reponse) => reponse.sessionId === sessionId),
-      ),
-  };
-}
-
 interface HarnaisFormations {
   app: INestApplication;
   mailer: ReturnType<typeof createMockDepotsFormations>['mailer'];
@@ -435,7 +372,7 @@ async function creerHarnais(
     ...createMockDepotsFormations(),
     sessions: creerSessionsRepo(),
     participants: creerParticipantsRepo(),
-    answers: creerAnswersRepo(),
+    answers: creerReponsesEnMemoire(),
   };
   const { mailer } = depots;
 
@@ -718,7 +655,7 @@ describe('Session de formation (e2e http socket)', () => {
         type: 'text/csv; charset=utf-8',
         disposition: `attachment; filename="session-${code}.csv"`,
         entete:
-          'prénom;nom;email;question;concept;réponse;correcte;confusion;durée_ms;horodatage',
+          'prénom;nom;email;question;concept;réponse;correcte;second_essai;confusion;durée_ms;horodatage',
       });
     });
 
@@ -1102,7 +1039,12 @@ describe('Session de formation (e2e http socket)', () => {
       expect(reponse.body).toEqual({
         correcte: false,
         misconception: TEMOIN.misconception,
-        libelleConfusion: libelleDeConfusion(TEMOIN.misconception),
+        libelleConfusion: phraseEtudiante(TEMOIN.misconception),
+        indice: phraseEtudiante(TEMOIN.misconception),
+        secondEssaiOuvert: true,
+        calcul: null,
+        bonneReponse: null,
+        lecon: null,
       });
       expect(reponse.text).not.toContain(String(TEMOIN.solution));
       expect(reponse.text).not.toContain(TEMOIN.concept);

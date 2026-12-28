@@ -38,8 +38,13 @@ export const VOTES_JUMELES: readonly VoteDUnCoursServi[] = VOTES.filter(
   ({ question }) => question.ouverture !== undefined,
 );
 
+export const VOTES_D_EPREUVE: readonly VoteDUnCoursServi[] = VOTES.filter(
+  ({ cours }) => cours.gabarit === 'epreuve',
+);
+
 export const VOTES_SIMPLES: readonly VoteDUnCoursServi[] = VOTES.filter(
-  ({ question }) => question.ouverture === undefined,
+  ({ cours, question }) =>
+    question.ouverture === undefined && cours.gabarit !== 'epreuve',
 );
 
 export const CAS_DES_COURS_SERVIS: readonly (readonly [string, Cours])[] =

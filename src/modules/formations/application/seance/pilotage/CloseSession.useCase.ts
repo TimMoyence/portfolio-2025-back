@@ -1,31 +1,19 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
-import type {
-  IFormationMailer,
-  RapportSession,
-} from '../../../domain/bilan/IFormationMailer.port';
-import type { ParticipantRecord } from '../../../domain/participants/IParticipants.repository';
+import { Inject, Injectable } from '@nestjs/common';
 import type { ISessionStateCache } from '../../../domain/seance/etat/ISessionStateCache.port';
 import type { ISessionsRepository } from '../../../domain/seance/acces/ISessions.repository';
 import {
-  FORMATION_MAILER,
   SESSION_STATE_CACHE,
   SESSIONS_REPOSITORY,
 } from '../../../domain/token';
-import { enArrierePlan } from '../../../../../common/application/en-arriere-plan';
-import { envString } from '../../../../../config/environnement/env-readers.util';
-import { GetSessionResultsUseCase } from './GetSessionResults.useCase';
+import { RemettreLaSyntheseUseCase } from '../effacement/RemettreLaSynthese.useCase';
 import { ecrireSurLaRevisionLue } from './SessionAccess';
 
 @Injectable()
 export class CloseSessionUseCase {
-  private readonly logger = new Logger(CloseSessionUseCase.name);
-
   constructor(
     @Inject(SESSIONS_REPOSITORY)
     private readonly sessions: ISessionsRepository,
-    private readonly results: GetSessionResultsUseCase,
-    @Inject(FORMATION_MAILER)
-    private readonly mailer: IFormationMailer,
+    private readonly synthese: RemettreLaSyntheseUseCase,
     @Inject(SESSION_STATE_CACHE)
     private readonly cache: ISessionStateCache,
   ) {}
@@ -33,68 +21,22 @@ export class CloseSessionUseCase {
   async execute(
     sessionId: string,
     teacherId: string,
-    destinataireFormateur?: string,
+    maintenant: Date = new Date(),
   ): Promise<void> {
     const misAJour = await ecrireSurLaRevisionLue(
       this.sessions,
       { sessionId, teacherId },
-      () => Promise.resolve({ etat: 'terminee', fermeeLe: new Date() }),
+      () =>
+        Promise.resolve({
+          etat: 'terminee',
+          fermeeLe: maintenant,
+          syntheseParMail: 'en-attente',
+          syntheseDueLe: maintenant,
+        }),
     );
 
     this.cache.drop(sessionId, misAJour.revision);
 
-    const bilan = await this.results.bilanDe(misAJour);
-
-    this.envoyerSynthese(
-      this.resolveDestinataireFormateur(destinataireFormateur),
-      bilan.resultats,
-    );
-    this.envoyerCopies(bilan.participants, bilan.resultats);
-  }
-
-  /**
-   * Ruling 54 : ordre de resolution du destinataire de la synthese
-   * formateur — l'argument explicite en priorite, sinon
-   * FORMATION_TEACHER_NOTIFICATION_TO, jamais teacherId. teacherId est
-   * traite partout ailleurs dans le module comme un identifiant opaque
-   * (cf. ControlSession.useCase.ts), pas comme une adresse email.
-   */
-  private resolveDestinataireFormateur(
-    destinataireFormateur: string | undefined,
-  ): string {
-    return (
-      destinataireFormateur ??
-      envString('FORMATION_TEACHER_NOTIFICATION_TO') ??
-      ''
-    );
-  }
-
-  private envoyerSynthese(destinataire: string, rapport: RapportSession): void {
-    enArrierePlan(
-      this.mailer.sendSyntheseFormateur(destinataire, rapport),
-      `Envoi de la synthese formateur echoue pour ${destinataire}`,
-      this.logger,
-    );
-  }
-
-  private envoyerCopies(
-    participantsListe: readonly ParticipantRecord[],
-    rapport: RapportSession,
-  ): void {
-    participantsListe.forEach((participant, index) => {
-      const rapportParticipant = rapport.participants[index];
-      if (!rapportParticipant) {
-        return;
-      }
-      enArrierePlan(
-        this.mailer.sendCopieEtudiant({
-          courseSlug: rapport.courseSlug,
-          code: rapport.code,
-          participant: rapportParticipant,
-        }),
-        `Envoi de la copie echoue pour ${participant.email}`,
-        this.logger,
-      );
-    });
+    await this.synthese.lancer(misAJour, maintenant);
   }
 }

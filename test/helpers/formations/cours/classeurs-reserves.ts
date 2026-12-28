@@ -7,13 +7,12 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
-import {
-  nomServi,
-  type TypeDeFichier,
-} from '../../../../src/common/domain/types/types-de-fichier';
+import type { TYPES_DE_FICHIER } from '../../../../src/common/domain/types/types-de-fichier';
 import type { Cours } from '../../../../src/modules/formations/domain/contrats/cours';
 import { estReservee } from '../../../../src/modules/formations/domain/cours/structure/Cours';
 import { RACINE } from '../../depot/racine';
+
+type TypeDeFichier = keyof typeof TYPES_DE_FICHIER;
 
 const DOSSIER_DES_CLASSEURS = join(
   RACINE,
@@ -48,7 +47,7 @@ export const nomServiDe = (
   base: string,
   octets: Buffer,
   extension: TypeDeFichier,
-): string => nomServi(base, empreinteDe(octets), extension);
+): string => `${base}.${empreinteDe(octets).slice(0, 8)}.${extension}`;
 
 export function ecrireLeFichierServi(
   dossier: string,

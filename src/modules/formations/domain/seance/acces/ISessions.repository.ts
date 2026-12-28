@@ -1,3 +1,4 @@
+import type { EtatDeLaSynthese } from '../../contrats/contrat-de-l-api';
 import type { Bareme } from '../../contrats/bareme';
 import type { PilotageEcran } from '../../contrats/pilotage';
 import type { FreeRange, PacingMode } from '../etat/PacingMode';
@@ -16,6 +17,8 @@ export interface SessionRecord {
   pilotageEcrans: Readonly<Record<string, PilotageEcran>>;
   revision: number;
   capacite: number;
+  dernierEcranServi: boolean;
+  syntheseParMail: EtatDeLaSynthese | null;
   bareme: Bareme;
   ouverteLe: Date;
   fermeeLe: Date | null;
@@ -41,6 +44,7 @@ export interface CreateSessionInput {
   code: string;
   bareme: Bareme;
   capacite?: number;
+  aCloreLe?: Date;
 }
 
 export interface UpdateSessionInput {
@@ -50,6 +54,9 @@ export interface UpdateSessionInput {
   intervalleLibre?: FreeRange | null;
   pilotageEcrans?: Readonly<Record<string, PilotageEcran>>;
   fermeeLe?: Date | null;
+  dernierEcranServi?: boolean;
+  syntheseParMail?: EtatDeLaSynthese;
+  syntheseDueLe?: Date;
 }
 
 export interface ISessionsRepository {

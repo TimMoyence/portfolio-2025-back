@@ -8,7 +8,7 @@ import {
   ESPACE_FINE_INSECABLE,
   ESPACE_INSECABLE,
 } from '../../../../../../common/domain/texte/nettoyage/sans-espaces-typographiques';
-import { CONTENUS, citationsLitteralesDe } from '../../index';
+import { CONTENUS } from '../../index';
 
 const MILLIER_SANS_ESPACE_FINE = new RegExp(
   `(?<![\\d,])\\d{1,3}[ ${ESPACE_INSECABLE}]\\d{3}(?!\\d)`,
@@ -41,7 +41,7 @@ describe.each(CONTENUS.map((contenu) => [contenu.slug, contenu] as const))(
       expect(livre).toEqual(construit);
     });
 
-    it('écrit chaque millier servi avec l espace fine et lie chaque nombre à son unité par une espace insécable, hors citation littérale d une cellule', () => {
+    it('écrit chaque millier servi avec l espace fine et lie chaque nombre à son unité par une espace insécable', () => {
       const textes = (noeud: unknown): string[] => {
         if (typeof noeud === 'string') {
           return [noeud];
@@ -50,18 +50,10 @@ describe.each(CONTENUS.map((contenu) => [contenu.slug, contenu] as const))(
           ? Object.values(noeud).flatMap(textes)
           : [];
       };
-      const citations = citationsLitteralesDe(contenu.slug);
-      const fautifs = textes(construit)
-        .map((texte) =>
-          citations.reduce(
-            (reste, citation) => reste.replaceAll(citation, '…'),
-            texte,
-          ),
-        )
-        .flatMap((prose) => [
-          ...prose.matchAll(MILLIER_SANS_ESPACE_FINE),
-          ...prose.matchAll(UNITE_SANS_INSECABLE),
-        ]);
+      const fautifs = textes(construit).flatMap((prose) => [
+        ...prose.matchAll(MILLIER_SANS_ESPACE_FINE),
+        ...prose.matchAll(UNITE_SANS_INSECABLE),
+      ]);
 
       expect(fautifs.map(([trouve]) => trouve)).toEqual([]);
     });

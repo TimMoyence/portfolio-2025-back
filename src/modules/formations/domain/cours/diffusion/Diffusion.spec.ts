@@ -1,3 +1,8 @@
+import { buildCoursDuContenu } from '../../../../../../test/factories/formations/cours/contenus-de-cours.factory';
+import {
+  COURS_B1_01,
+  COURS_B2_01,
+} from '../../../../../../test/factories/formations/cours/contenus-publies';
 import {
   buildCoursDeTest,
   buildEcranDeVoteJumele,
@@ -257,5 +262,42 @@ describe('correctionServie', () => {
 
   it('ne sert rien pour un écran qui n est pas une correction', () => {
     expect(correctionServie(cours, cours.ecrans[0], tirage)).toBeNull();
+  });
+});
+
+describe('PAR-1 · chaque écran dit sa partie', () => {
+  const partiesDe = (contenu: Parameters<typeof buildCoursDuContenu>[0]) =>
+    tirer(buildCoursDuContenu(contenu), 1).sujet.ecrans.map(
+      ({ partie }) => partie,
+    );
+
+  it('ouvre le B1-01 sur la partie 1 de 4', () => {
+    expect(partiesDe(COURS_B1_01)[0]).toEqual({ rang: 1, total: 4 });
+  });
+
+  it('ferme le B2-01 sur la partie 6 de 6', () => {
+    expect(partiesDe(COURS_B2_01).at(-1)).toEqual({ rang: 6, total: 6 });
+  });
+
+  it('sert une partie à chaque écran, sans jamais revenir en arrière', () => {
+    const rangs = partiesDe(COURS_B2_01).map((partie) => partie?.rang ?? 0);
+
+    expect([...new Set(rangs)]).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(rangs).toEqual([...rangs].sort((a, b) => a - b));
+  });
+
+  it('garde sa partie à un écran encore verrouillé', () => {
+    const [ecran] = tirer(buildCoursDuContenu(COURS_B1_01), 1).sujet.ecrans;
+
+    expect(ecranVerrouille(ecran)).toMatchObject({
+      type: 'ecran-verrouille',
+      partie: { rang: 1, total: 4 },
+    });
+  });
+
+  it('ne sert aucune partie pour un cours écrit sans actes', () => {
+    const [ecran] = tirer(buildCoursDeTest(), 1).sujet.ecrans;
+
+    expect(ecran).not.toHaveProperty('partie');
   });
 });

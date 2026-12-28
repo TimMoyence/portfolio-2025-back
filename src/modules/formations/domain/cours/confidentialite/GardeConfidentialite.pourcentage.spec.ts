@@ -9,6 +9,7 @@ import {
   buildVoteStocke,
 } from '../../../../../../test/factories/formations/cours/questions-stockees.factory';
 import {
+  buildAtelierDUneQuestion,
   buildCoursConforme,
   fuitesDeConfidentialite as fuites,
   lireEcranStocke,
@@ -21,20 +22,8 @@ const base = buildCoursConforme();
 const [ouverture, , atelier, cloture] = base.ecrans;
 const ARBRE = 'B2-01-A1-02-AVANT';
 
-function atelierAvec(question: NumeriqueStockee | VoteStockee) {
-  return lireEcranStocke(
-    buildEcranDeBrique('questionnaire', {
-      screenId: atelier.id,
-      titre: 'Atelier',
-      proprietes: {
-        regime: 'focus',
-        ordre: 'fixe',
-        intitule: 'Atelier',
-        questions: [question],
-      },
-    }),
-  );
-}
+const atelierAvec = (question: NumeriqueStockee | VoteStockee) =>
+  buildAtelierDUneQuestion(atelier.id, question);
 
 const exercice = (
   solution: number,

@@ -4,10 +4,17 @@ import { estInteractif, presentationDe, questionsDe } from '../Cours';
 import { correctionsDe } from '../../correction/Corrections';
 import type { Manquement } from '../../confidentialite/GardeConfidentialite';
 
-const ECRANS_MAXIMUM_DU_GABARIT = 40;
+const ECRANS_MAXIMUM_DU_GABARIT: Readonly<Record<Gabarit, number>> = {
+  v3: 40,
+  b3: 40,
+  v4: 28,
+  epreuve: 26,
+};
 const MINUTES_MAXIMUM_DU_GABARIT: Readonly<Record<Gabarit, number>> = {
   v3: 180,
   b3: 180,
+  v4: 135,
+  epreuve: 121,
 };
 const BRIQUES_HORS_CYCLE: readonly string[] = [
   'fp-recall',
@@ -17,6 +24,11 @@ const BRIQUES_HORS_CYCLE: readonly string[] = [
 const BRIQUES_D_EXERCICE_OUVERT: readonly string[] = [
   'fp-escape',
   'fp-challenge',
+];
+
+const BRIQUES_QUI_TRAHISSENT_UN_VERDICT: readonly string[] = [
+  'fp-escape',
+  'fp-spaced',
 ];
 
 type Temps = 'reflechir' | 'comprendre' | 'exercer';
@@ -50,10 +62,11 @@ function tempsDe(ecran: Ecran): Temps | null {
 export function controlerBudget(cours: Cours): readonly Manquement[] {
   const gabarit = cours.gabarit ?? 'v3';
   const minutesMaximum = MINUTES_MAXIMUM_DU_GABARIT[gabarit];
+  const ecransMaximum = ECRANS_MAXIMUM_DU_GABARIT[gabarit];
   const ecrans = cours.ecrans.length;
   const exces = [
-    ...(ecrans > ECRANS_MAXIMUM_DU_GABARIT
-      ? [`${ecrans} écrans pour ${ECRANS_MAXIMUM_DU_GABARIT} au plus`]
+    ...(ecrans > ecransMaximum
+      ? [`${ecrans} écrans pour ${ecransMaximum} au plus`]
       : []),
     ...(cours.dureeMinutes > minutesMaximum
       ? [
@@ -140,6 +153,15 @@ export function controlerTempsDesExercices(
     .map((ecran) => ({
       ecran: ecran.id,
       raison: `l'exercice « ${ecran.id} » n'a aucune correction, ni sur place ni sur un écran qui le suit.`,
+    }));
+}
+
+export function controlerEpreuve(cours: Cours): readonly Manquement[] {
+  return cours.ecrans
+    .filter(({ brique }) => BRIQUES_QUI_TRAHISSENT_UN_VERDICT.includes(brique))
+    .map(({ id }) => ({
+      ecran: id,
+      raison: `l'écran « ${id} » laisse deviner un verdict avant la fin : une épreuve ne porte ni énigme ni rappel choisi selon les erreurs.`,
     }));
 }
 

@@ -11,6 +11,7 @@ import type { ICatalogueCours } from '../../../domain/cours/ICatalogueCours.port
 import {
   ecranParId,
   ecranRevele,
+  ecranServi,
 } from '../../../domain/cours/diffusion/EcranServi';
 import { etatEnDirect } from '../../../domain/seance/etat/EtatEnDirect';
 import type { PilotageDemande } from '../../../domain/cours/diffusion/PilotageEcrans';
@@ -80,6 +81,14 @@ export class ControlSessionUseCase {
       throw new DomainValidationError(
         `Écran ${misAJour.ecranCourant} hors du cours : ${totalEcrans} écrans`,
       );
+    }
+    if (
+      session.etat === 'en_cours' &&
+      !session.dernierEcranServi &&
+      ecranServi(session, totalEcrans - 1, totalEcrans) &&
+      !ecranServi({ ...session, ...misAJour }, totalEcrans - 1, totalEcrans)
+    ) {
+      misAJour.dernierEcranServi = true;
     }
     if (
       misAJour.intervalleLibre &&

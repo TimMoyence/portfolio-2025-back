@@ -80,10 +80,9 @@ export const PLAN_DU_TABLEAU_CROISE: moteur.PlanDeTableau = {
   id: 'b2-09-a2-tableau-croise',
   intitule: 'Le tableau croisé des 1 000 commandes',
   consignes: [
-    'Sur 1 000 commandes du mois, 300 sont venues de la lettre (L). 35 % des commandes venues de la lettre comportent un sac (B), contre 20 % des autres.',
-    'Pour chaque ligne, calculez le nombre de commandes avec un sac, puis sans sac.',
-    'La part de sacs se prend sur l’effectif de la ligne, pas sur les 1 000 commandes.',
-    'Le total de chaque colonne se calcule tout seul : vérifiez qu’il redonne 1 000.',
+    'Sur 1 000 commandes, 300 sont venues de la lettre (L). 35 % d’entre elles comportent un sac (B), contre 20 % des autres.',
+    'Pour chaque ligne, calculez les commandes avec un sac, puis sans sac.',
+    'Vérifiez que les totaux des deux colonnes redonnent ensemble 1 000.',
   ],
   echeances: LIGNES_DU_TABLEAU.length,
   intituleDesLignes: 'Origine de la commande',
@@ -169,11 +168,6 @@ export const VOILES_DEFECTUEUSES: Numerique = {
   ],
 };
 
-export const VOILES_SANS_DEFAUT: Numerique = {
-  solution: auMillieme(1 - DEFAUT),
-  pieges: [[auCentime(1 - DEFAUT_SANS_PONDERATION), SANS_PONDERATION]],
-};
-
 export const DEFECTUEUSE_DE_ROCHEFORT: Numerique = {
   solution: auCentime(CHEMIN_ROCHEFORT / DEFAUT),
   pieges: [
@@ -183,25 +177,48 @@ export const DEFECTUEUSE_DE_ROCHEFORT: Numerique = {
   ],
 };
 
-export const DEFECTUEUSE_DE_LA_ROCHELLE: Numerique = {
-  solution: auCentime(CHEMIN_LA_ROCHELLE / DEFAUT),
+const partSachant = ({
+  deux,
+  condition,
+  autre,
+  tous,
+}: Readonly<
+  Record<'deux' | 'condition' | 'autre' | 'tous', number>
+>): Numerique => ({
+  solution: auCentime(deux / condition),
   pieges: [
-    [DEFAUT_LA_ROCHELLE, INVERSEE],
-    [LA_ROCHELLE, CONDITION_IGNOREE],
+    [auMillieme(deux / tous), INTERSECTION],
+    [auCentime(deux / autre), INVERSEE],
   ],
-};
+});
 
-const SAC = 0.2;
-const MOBILE = 0.45;
-const MOBILE_ET_SAC = 0.12;
+export const DEVIS_PARMI_LES_PROPRIETAIRES = partSachant({
+  deux: 62,
+  condition: 200,
+  autre: 62 + 99,
+  tous: 500,
+});
 
-export const SAC_SUR_MOBILE: Numerique = {
-  solution: auCentime(MOBILE_ET_SAC / MOBILE),
-  pieges: [
-    [MOBILE_ET_SAC, INTERSECTION],
-    [auCentime(MOBILE_ET_SAC / SAC), INVERSEE],
-  ],
-};
+export const PROPRIETAIRES_PARMI_LES_DEVIS = partSachant({
+  deux: 62,
+  condition: 62 + 99,
+  autre: 200,
+  tous: 500,
+});
+
+export const SAC_SUR_MOBILE = partSachant({
+  deux: 60,
+  condition: 225,
+  autre: 100,
+  tous: 500,
+});
+
+export const REPRISE_EN_TOILE_EPAISSE = partSachant({
+  deux: 88,
+  condition: 800,
+  autre: 160,
+  tous: 2000,
+});
 
 const TROIS_FOIS = 0.3;
 const RETARD_SI_TROIS_FOIS = 0.16;

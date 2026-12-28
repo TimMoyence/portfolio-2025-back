@@ -60,6 +60,9 @@ const CELLULES_DE_LA_FEUILLE: Readonly<Partial<Record<string, number>>> = {
   'b1-03-tcd-serie-une-variable': 12,
   'b1-04-series-deux-variables': 4,
   'b1-05-logique-conditions': 12,
+  'b1-07-seuils-cumuls-algorithmes': 15,
+  'b1-08-placer-de-l-argent': 11,
+  'b1-09-emprunter': 15,
 };
 
 const TABLEAUX_SANS_FEUILLE: Readonly<Partial<Record<string, number>>> = {

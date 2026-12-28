@@ -20,7 +20,7 @@ const options = (noeud: unknown): OptionDeVote[] =>
   );
 
 describe('B2-08 — l’exponentielle recopiée sans dériver', () => {
-  it('B208-06 · nomme le k oublié pour e^(kx), et u′ oublié pour toute autre e^u recopiée', () => {
+  it('B208-06 · nomme k ou son signe oublié pour e^(kx), et u′ oublié pour toute autre e^u recopiée', () => {
     expect(
       options(COURS_B2_08.ecrans)
         .filter(
@@ -30,8 +30,9 @@ describe('B2-08 — l’exponentielle recopiée sans dériver', () => {
         .map(({ libelle, confusion }) => [libelle, confusion]),
     ).toEqual([
       ['300e^(−0,5x)', 'derivee-de-l-exponentielle-sans-k'],
+      ['150e^(−0,5x)', 'signe-de-k-ignore'],
       ['e^(x²)', 'u-prime-oublie'],
-      ['e^(x² − 3x)', 'u-prime-oublie'],
+      ['e^(2x)', 'u-prime-oublie'],
       ['e^(3x²)', 'u-prime-oublie'],
     ]);
   });

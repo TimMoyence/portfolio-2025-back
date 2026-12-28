@@ -34,10 +34,6 @@ const RETIRES: Readonly<Record<string, readonly string[]>> = {
     'B2-06-A4-03-COFFRE-KITS',
     'B2-06-A4-06-BILLET-DE-SORTIE',
   ],
-  'b3-01-donnee-brute-decision': [
-    'B3-01-A3-13-CE-QUI-RESTE-FLOU',
-    'B3-01-A3-14-BILLET-DE-SORTIE',
-  ],
 };
 
 const SANS_MINI_SITUATION: readonly string[] = [
@@ -46,6 +42,13 @@ const SANS_MINI_SITUATION: readonly string[] = [
   'b1-03-tcd-serie-une-variable',
   'b1-04-series-deux-variables',
   'b1-05-logique-conditions',
+  'b1-06-suites-arithmetiques-geometriques',
+  'b1-07-seuils-cumuls-algorithmes',
+  'b1-08-placer-de-l-argent',
+  'b1-09-emprunter',
+  'b1-10-fixer-un-prix',
+  'b1-11-suivre-une-croissance',
+  'b1-12-epreuve-blanche',
   'b2-05-mathematiques-financieres',
   'b2-06-exponentielle-logarithme',
 ];

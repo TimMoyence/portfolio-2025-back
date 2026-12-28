@@ -2,18 +2,20 @@ import { z } from 'zod';
 import { lienHttp } from '../../../../../common/domain/liens/lien-web';
 import { auMillionieme } from '../../../../../common/domain/nombres/arrondi';
 import { avecVirgule } from '../../../../../common/domain/nombres/ecriture-francaise';
+import { somme } from '../../../../../common/domain/nombres/statistiques';
 import { BRANCHE_A_DEDUIRE, produitDuChemin } from './arbre/ArbrePondere';
+import { effectifs, graphique } from './dessins/DessinsCalcules';
 import {
   auMoinsUn,
   media,
   signaleurDe,
+  strict,
   texte,
+  textes,
+  titled,
   type Signaleur,
 } from '../stockage/SchemasCommuns';
 
-const strict = <F extends z.ZodRawShape>(forme: F) => z.object(forme).strict();
-
-const textes = auMoinsUn(texte);
 const lien = strict({ href: lienHttp, label: texte });
 const reflection = strict({
   id: texte,
@@ -23,7 +25,6 @@ const reflection = strict({
   context: texte.optional(),
   competency: texte.optional(),
 });
-const titled = { title: texte, subtitle: texte.optional() };
 const item = strict({
   title: texte,
   description: texte,
@@ -35,11 +36,6 @@ const column = strict({
   label: texte,
   tone: z.enum(['warning', 'info', 'success']).optional(),
   items: textes,
-});
-const series = strict({
-  label: texte,
-  values: auMoinsUn(z.number()),
-  tone: z.enum(['teal', 'gold', 'ink']).optional(),
 });
 const resumeEnCinqNombres = strict({
   label: texte,
@@ -219,16 +215,16 @@ function controlerNoeud(
     probabilite === BRANCHE_A_DEDUIRE ? [] : [probabilite],
   );
   const aDeduire = branches.length - connues.length;
-  const somme = auMillionieme(connues.reduce((total, p) => total + p, 0));
+  const total = auMillionieme(somme(connues));
   if (aDeduire > 1) {
     signaler(`nœud « ${nom} » : deux branches « ? », une seule se déduit`);
-  } else if (aDeduire === 1 && somme >= 1) {
+  } else if (aDeduire === 1 && total >= 1) {
     signaler(
       `nœud « ${nom} » : la somme connue atteint 1, le « ? » vaudrait 0`,
     );
-  } else if (aDeduire === 0 && somme !== 1) {
+  } else if (aDeduire === 0 && total !== 1) {
     signaler(
-      `nœud « ${nom} » : ses branches somment à ${avecVirgule(somme)} au lieu de 1`,
+      `nœud « ${nom} » : ses branches somment à ${avecVirgule(total)} au lieu de 1`,
     );
   }
 }
@@ -411,24 +407,8 @@ export function presentationsVisuelles<S extends z.ZodRawShape>(socle: S) {
         ),
       }),
     ),
-    rendu(
-      'chart',
-      strict({
-        title: texte,
-        caption: texte.optional(),
-        context: texte.optional(),
-        labels: textes,
-        series: auMoinsUn(series),
-        axisRanges: z.array(z.tuple([z.number(), z.number()])).optional(),
-        axisLabels: textes.optional(),
-        unit: texte.optional(),
-        formula: texte.optional(),
-        reading: texte.optional(),
-        source: texte.optional(),
-        kind: z.enum(['bars', 'line']).optional(),
-        description: texte.optional(),
-      }),
-    ),
+    rendu('chart', graphique),
+    rendu('effectifs', effectifs),
     rendu('boxplot', boiteAMoustaches),
     rendu('scatter', nuageDePoints),
     rendu('courbe', courbePasAPas),

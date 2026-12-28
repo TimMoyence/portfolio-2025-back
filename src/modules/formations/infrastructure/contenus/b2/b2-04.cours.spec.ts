@@ -269,6 +269,9 @@ describe('B2-04 — les trois feuilles corrigées par le moteur de formules', ()
     const rangs = rangsDe(1, DERNIER_RANG_DU_PLAN);
 
     attendreLaFeuille(corrige, {
+      ...attendusDeColonne('C', 3, rangs, (rang) =>
+        rang === 1 ? [hypotheseA(1)] : [hypotheseA(rang), hypotheseA(1)],
+      ),
       ...attendusDeColonne('D', 3, rangs, (rang) => [
         hypotheseB(rang),
         rang === 1 ? CA_DE_DEPART * TAUX_B : hypotheseB(1),
@@ -279,6 +282,7 @@ describe('B2-04 — les trois feuilles corrigées par le moteur de formules', ()
     });
     expect(
       corrigerFeuille(corrige, {
+        ...recopier('=C2+$G$1', 'C', 3, 7),
         ...recopier('=D2*(1+$G$2)', 'D', 3, 7),
         ...recopier('=D3-C3', 'E', 3, 7),
       }).score,
@@ -297,6 +301,7 @@ describe('B2-04 — les trois feuilles corrigées par le moteur de formules', ()
       'D',
       4,
     );
+    attendreUneRecopieNonFigee(corrige, recopier('=C2+G1', 'C', 3, 7), 'C', 4);
   });
 
   it('reconnaît juste le plan de la boutique et recalcule ses seize cellules', () => {

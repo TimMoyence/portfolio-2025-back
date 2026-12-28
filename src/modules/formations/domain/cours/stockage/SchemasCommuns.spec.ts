@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { doublonsDe, signalerDoublons, signaleurDe } from './SchemasCommuns';
+import {
+  doublonsDe,
+  signalerDoublons,
+  signaleurDe,
+  strict,
+} from './SchemasCommuns';
 
 function issuesDe(
   controler: (contexte: z.RefinementCtx) => void,
@@ -61,5 +66,14 @@ describe('signalerDoublons', () => {
     });
 
     expect(issues).toEqual([]);
+  });
+});
+
+describe('strict', () => {
+  it('refuse une clé que le schéma ne nomme pas', () => {
+    const schema = strict({ label: z.string() });
+
+    expect(schema.safeParse({ label: 'A' }).success).toBe(true);
+    expect(schema.safeParse({ label: 'A', total: 3 }).success).toBe(false);
   });
 });

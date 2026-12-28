@@ -94,4 +94,44 @@ describe('SynchronisationAuDemarrageService', () => {
       expect.any(String),
     );
   });
+
+  it('nomme au journal chaque cours retiré', async () => {
+    const { publication, service } = monter();
+    publication.retirerSauf.mockResolvedValue(['b3-01-donnee-brute-decision']);
+    const journal = espionnerLeLogger('log');
+
+    await service.onApplicationBootstrap();
+
+    expect(journal).toHaveBeenCalledWith(
+      'Cours b3-01-donnee-brute-decision retiré, ses séances restent',
+    );
+  });
+
+  it('ne retire rien quand la structure refuse la publication', async () => {
+    const premier = buildContenuAPublierB2_01();
+    const { publication, service } = monter([
+      { ...premier, dureeMinutes: premier.dureeMinutes + 1 },
+    ]);
+
+    await service.onApplicationBootstrap();
+
+    expect(publication.retirerSauf).not.toHaveBeenCalled();
+  });
+
+  it('dit le retrait échoué sans taire les cours publiés juste avant', async () => {
+    const { publication, service, contenus } = monter();
+    publication.retirerSauf.mockRejectedValue(new Error('base indisponible'));
+    const erreur = espionnerLeLogger('error');
+    const journal = espionnerLeLogger('log');
+
+    await expect(service.onApplicationBootstrap()).resolves.toBeUndefined();
+
+    expect(journal).toHaveBeenCalledWith(
+      `Cours ${contenus[0].slug} publié en version 1`,
+    );
+    expect(erreur).toHaveBeenLastCalledWith(
+      'Retrait des cours absents du dépôt échoué : base indisponible',
+      expect.any(String),
+    );
+  });
 });

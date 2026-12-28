@@ -104,7 +104,6 @@ const ECRANS_POUR_COMPRENDRE = [
     'plateau-equilibre',
     ['nuage de points', 'point moyen'],
   ],
-  ['A1-07', 'BATON', 'DROITE', 'baton-ficelles', ['moindres carrés']],
   [
     'A2-02',
     'OISEAUX',

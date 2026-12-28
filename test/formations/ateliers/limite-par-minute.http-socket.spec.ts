@@ -1,5 +1,8 @@
 import { IDS_DES_ATELIERS } from '../../factories/ateliers/jugements.factory';
-import { soixanteAcceptesPuisRefus } from '../../helpers/formations/ateliers/corriges';
+import {
+  soixanteAcceptesPuisRefus,
+  statutsSuccessifs,
+} from '../../helpers/formations/ateliers/corriges';
 import { applicationDesAteliers } from '../../helpers/formations/ateliers/montage-des-ateliers';
 import { avancerLaDateDe, dateSeuleSimulee } from '../../helpers/temps/horloge';
 
@@ -11,19 +14,16 @@ describe('ATL-5 · une adresse IP fait 60 envois et 60 demandes d’épreuve par
   const { invoke, envoyer, corpsValide, demanderUneEpreuve } =
     applicationDesAteliers();
 
-  const envoisDe = async (ip: string, nombre: number): Promise<number[]> => {
-    const statuts: number[] = [];
-    for (let rang = 0; rang < nombre; rang += 1) {
+  const envoisDe = (ip: string, nombre: number): Promise<number[]> =>
+    statutsSuccessifs(nombre, async (rang) => {
       const atelier = IDS_DES_ATELIERS[rang % IDS_DES_ATELIERS.length];
       const langue = LANGUES[rang % LANGUES.length];
       const { status } = await envoyer(corpsValide({ langue }, atelier), {
         atelier,
         ip,
       });
-      statuts.push(status);
-    }
-    return statuts;
-  };
+      return status;
+    });
 
   it('corrige deux envois de 30 élèves d’une même connexion, refuse le 61e, puis corrige une minute plus tard', async () => {
     const ip = '203.0.113.10';

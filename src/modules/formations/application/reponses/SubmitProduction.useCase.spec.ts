@@ -22,10 +22,8 @@ import {
   SessionNotStartedError,
   TypeDeQuestionError,
 } from '../../domain/errors/FormationErrors';
-import {
-  SOUMISSIONS_MAX_PAR_PRODUCTION,
-  SubmitProductionUseCase,
-} from './SubmitProduction.useCase';
+import { SOUMISSIONS_MAX_PAR_PRODUCTION } from '../../domain/cours/evaluation/ProductionSoumise';
+import { SubmitProductionUseCase } from './SubmitProduction.useCase';
 
 const COURS = buildCoursAvecProductions();
 const DERNIER_ECRAN = COURS.ecrans.length - 1;
@@ -113,7 +111,7 @@ describe('SubmitProductionUseCase', () => {
 
     expect(verdict.correcte).toBe(false);
     expect(verdict.libelleConfusion).not.toBeNull();
-    expect(verdict.details[0]).toEqual(
+    expect(verdict.details?.[0]).toEqual(
       expect.objectContaining({ cle: 'D2', juste: false }),
     );
   });
@@ -125,6 +123,9 @@ describe('SubmitProductionUseCase', () => {
     });
 
     expect(verdict).toEqual({
+      calcul: null,
+      bonneReponse: null,
+      lecon: null,
       correcte: false,
       score: 0,
       details: [
@@ -253,7 +254,7 @@ describe('SubmitProductionUseCase', () => {
     });
 
     expect(verdict.correcte).toBe(true);
-    expect(verdict.details.map((detail) => detail.cle)).toEqual([
+    expect(verdict.details?.map((detail) => detail.cle)).toEqual([
       '0:prix',
       '1:prix',
     ]);

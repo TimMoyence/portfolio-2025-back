@@ -1,8 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger';
 import type {
+  BilanDuFormateur,
+  LigneDuBilan,
+} from '../../../domain/bilan/bilan-du-formateur';
+import type {
   ConceptFragile,
   RapportIncident,
 } from '../../../domain/bilan/IFormationMailer.port';
+import {
+  ETATS_DE_LA_SYNTHESE,
+  type EtatDeLaSynthese,
+} from '../../../domain/contrats/contrat-de-l-api';
 import {
   INCIDENT_TYPES,
   type IncidentType,
@@ -12,6 +20,12 @@ import {
 export class RapportQuestionResponseDto {
   @ApiProperty({ example: 'Q-OUV-RAPPEL' })
   questionId: string;
+
+  @ApiProperty({
+    description: 'Enonce lu par cet etudiant, ou titre de l ecran',
+    example: 'Sur 200 clients, 40 ont payé par carte. Quelle part ?',
+  })
+  enonce: string;
 
   @ApiProperty({ example: 'evolutions-successives' })
   concept: string;
@@ -28,6 +42,12 @@ export class RapportQuestionResponseDto {
 
   @ApiProperty({ example: true })
   correcte: boolean;
+
+  @ApiProperty({
+    description: 'Premiere reponse fausse, second essai juste',
+    example: false,
+  })
+  repris: boolean;
 
   @ApiProperty({
     example: null,
@@ -53,6 +73,12 @@ export class RapportReponseLibreResponseDto {
 
   @ApiProperty({ example: 'b3-01-a3-regles:regle-visualiser' })
   activityId: string;
+
+  @ApiProperty({
+    description: 'Titre de l ecran qui porte l activite',
+    example: 'Votre cahier de règles',
+  })
+  enonce: string;
 
   @ApiProperty({
     example: 'Je lis le dictionnaire des données avant de calculer.',
@@ -139,6 +165,12 @@ export class ResultatQuestionResponseDto {
   @ApiProperty({ example: 21 })
   correctes: number;
 
+  @ApiProperty({
+    description: 'Etudiants repris au second essai',
+    example: 2,
+  })
+  repris: number;
+
   @ApiProperty({ example: 2 })
   neSaitPas: number;
 
@@ -214,7 +246,44 @@ export class ConceptFragileResponseDto implements ConceptFragile {
   effectif: number;
 }
 
+export class LigneDuBilanResponseDto implements LigneDuBilan {
+  @ApiProperty({
+    description: 'Cle d echange, jamais affichee',
+    example: 'Q-M2-PIVOT',
+  })
+  questionId: string;
+
+  @ApiProperty({
+    example: 'Sur 200 clients, 40 ont payé par carte. Quelle part ?',
+  })
+  enonce: string;
+
+  @ApiProperty({ example: '25 % au premier essai, 2 repris' })
+  reussite: string;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    example: '3 étudiants s’y sont trompés',
+  })
+  erreurs: string | null;
+}
+
+export class BilanDuFormateurResponseDto implements BilanDuFormateur {
+  @ApiProperty({
+    type: [LigneDuBilanResponseDto],
+    description: 'Questions repondues, de la plus manquee a la moins manquee',
+  })
+  lignes: readonly LigneDuBilanResponseDto[];
+
+  @ApiProperty({ type: [LigneDuBilanResponseDto] })
+  sansReponse: readonly LigneDuBilanResponseDto[];
+}
+
 export class SessionResultsResponseDto {
+  @ApiProperty({ type: BilanDuFormateurResponseDto })
+  bilan: BilanDuFormateurResponseDto;
+
   @ApiProperty({ example: 'b2-01-traitement-information-chiffree' })
   courseSlug: string;
 
@@ -231,6 +300,23 @@ export class SessionResultsResponseDto {
     description: 'Date de cloture, null tant que la seance est ouverte',
   })
   fermeeLe: Date | null;
+
+  @ApiProperty({
+    enum: [...ETATS_DE_LA_SYNTHESE, null],
+    nullable: true,
+    description:
+      'Mail de synthese au formateur : la seance ne s efface qu une fois ce mail parti. Null tant que la seance est ouverte',
+  })
+  syntheseParMail: EtatDeLaSynthese | null;
+
+  @ApiProperty({
+    type: String,
+    format: 'date-time',
+    nullable: true,
+    description:
+      'Heure a partir de laquelle la seance s efface, null tant que la synthese n est pas remise',
+  })
+  effacementLe: Date | null;
 
   @ApiProperty({
     type: [RapportParticipantResponseDto],

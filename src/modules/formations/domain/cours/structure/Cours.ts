@@ -24,12 +24,14 @@ interface QuestionLibre {
 interface PiegeNumerique<D> {
   readonly confusion: ConfusionId;
   readonly valeur: (donnees: D) => number;
+  readonly indice?: string;
 }
 
 interface PiegeVote<D> {
   readonly confusion: ConfusionId;
   readonly libelle: (donnees: D) => string;
   readonly optionId?: (donnees: D) => string;
+  readonly indice?: string;
 }
 
 interface DefinitionCommune<D> {
@@ -61,6 +63,7 @@ interface QuestionNumeriqueTiree {
   readonly pieges: readonly {
     readonly confusion: ConfusionId;
     readonly valeur: number;
+    readonly indice?: string;
   }[];
 }
 
@@ -73,6 +76,7 @@ export interface QuestionVoteTiree {
     readonly confusion: ConfusionId;
     readonly libelle: string;
     readonly optionId?: string;
+    readonly indice?: string;
   }[];
 }
 
@@ -129,6 +133,7 @@ export function questionNumerique<D>(
       pieges: definition.pieges.map((piege) => ({
         confusion: piege.confusion,
         valeur: piege.valeur(donnees),
+        indice: piege.indice,
       })),
     })),
     type: 'numeric',
@@ -147,6 +152,7 @@ export function questionVote<D>(definition: DefinitionVote<D>): QuestionVote {
         confusion: piege.confusion,
         libelle: piege.libelle(donnees),
         optionId: piege.optionId?.(donnees),
+        indice: piege.indice,
       })),
     })),
     type: 'vote',
@@ -263,7 +269,7 @@ export type Ecran = {
   };
 }[BriqueDExpositionHistorique];
 
-export const GABARITS = ['v3', 'b3'] as const;
+export const GABARITS = ['v3', 'b3', 'v4', 'epreuve'] as const;
 export type Gabarit = (typeof GABARITS)[number];
 
 export interface Cours {

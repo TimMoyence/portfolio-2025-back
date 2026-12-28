@@ -59,17 +59,9 @@ import {
   type ResumeDUneSerie,
 } from './b1-03.donnees';
 import * as moteur from '../../briques';
+import { GRAVURE_DE_HOLLERITH as GRAVURE_DE_L_ACCROCHE } from '../../gravures';
 
 const DOSSIER_DES_IMAGES = '/assets/cours/b1-03/v1';
-
-const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
-  id: 'M7',
-  chemin: '/assets/cours/gravures/v1/hollerith-recensement-1890.jpg',
-  pageSource:
-    'https://commons.wikimedia.org/wiki/File:1890_Census_Hollerith_Electrical_Counting_Machines_Sci_Amer.jpg',
-  auteur: 'Scientific American, machines de Herman Hollerith',
-  date: '1890',
-});
 
 const pourComprendre = moteur.pourComprendreDans(DOSSIER_DES_IMAGES);
 
@@ -242,7 +234,7 @@ const ACTE_1: moteur.Acte = [
         {
           rubrique: 'Le taux de marge',
           contenu:
-            'Marge ÷ coût d’achat HT, comme au B1-01 ; la marge vaut CA HT − coût d’achat HT.',
+            'Marge ÷ coût d’achat HT, comme au cours « Proportions et pourcentages » ; la marge vaut CA HT − coût d’achat HT.',
         },
       ],
       note: DONNEES_FICTIVES,
@@ -305,7 +297,7 @@ const ACTE_1: moteur.Acte = [
       imageAlt:
         'Dessin : un sac de bonbons vidé sur une table ; trois tas bien séparés, rouges, jaunes et verts, de tailles différentes ; des enfants autour de la table, l’un montre le tas rouge du doigt.',
       regle:
-        'regrouper les ventes par canal, puis additionner les montants de chaque groupe, c’est un TCD : Somme des montants, pas Nombre.',
+        'regrouper les bonbons par couleur, puis additionner les montants de chaque tas, c’est un TCD : Somme des montants, pas Nombre.',
     },
     'Question : « Compte-t-on les bonbons ou additionne-t-on leurs prix ? » Les prix : la Somme, pas le Nombre.',
   ),
@@ -334,12 +326,12 @@ const ACTE_1: moteur.Acte = [
         },
         {
           kind: 'example',
-          title: 'Pour débuter : les dépenses de Léa',
-          text: 'Six dépenses d’octobre : courses 42 €, sorties 16 €, courses 58 €, transport 20 €, sorties 24 €, transport 20 €.',
+          title: 'Pour débuter : les sachets de bonbons',
+          text: 'Six sachets de bonbons : rouges 42 c, jaunes 16 c, rouges 58 c, verts 20 c, jaunes 24 c, verts 20 c.',
           steps: [
-            'Catégorie en Lignes, montant en Valeurs.',
-            'Courses 100 €, sorties 40 €, transport 40 €.',
-            'Total général : 180 €, la somme des six dépenses.',
+            'Couleur en Lignes, prix en Valeurs.',
+            'Rouges 100 c, jaunes 40 c, verts 40 c.',
+            'Total général : 180 c, la somme des six prix.',
           ],
         },
         {
@@ -367,7 +359,7 @@ const ACTE_1: moteur.Acte = [
       imageAlt:
         'Dessin : un stand de limonade le soir ; deux pots en verre, l’un plein de pièces gagnées, l’autre des pièces dépensées pour les citrons ; l’enfant les vide côte à côte sur la table, un seul carnet ouvert devant lui.',
       regle:
-        'le champ calculé prend le taux de marge une seule fois, sur les sommes du TCD, et non vente par vente.',
+        'le champ calculé prend le taux de marge une seule fois, sur les deux pots de limonade, recettes et dépenses, et non verre par verre.',
     },
     'Question : « Calcule-t-on le taux vente par vente, ou sur les pots ? » Sur les pots, les sommes.',
   ),
@@ -396,10 +388,10 @@ const ACTE_1: moteur.Acte = [
         },
         {
           kind: 'example',
-          title: 'Pour débuter : le stand de crêpes',
-          text: 'Samedi, 120 € de recettes pour 80 € d’ingrédients ; dimanche, 200 € pour 100 €.',
+          title: 'Pour débuter : le stand de limonade',
+          text: 'Samedi, 120 € de recettes pour 80 € de citrons et de sucre ; dimanche, 200 € pour 100 €.',
           steps: [
-            'Sommes : 320 € de recettes, 180 € d’ingrédients.',
+            'Sommes : 320 € de recettes, 180 € de dépenses.',
             '(320 − 180) ÷ 180 ≈ 77,8 %.',
             'La moyenne de 50 % et 100 % donnerait 75 % : faux.',
           ],
@@ -646,18 +638,34 @@ const ACTE_2: moteur.Acte = [
       },
     },
   ),
-  pourComprendre(
+  moteur.ecranDeSchema(
     {
       screenId: 'B1-03-A2-02-ENFANT-FILE',
       titre: 'Ranger, puis couper',
       concepts: ['mediane', 'quartiles'],
     },
+    'scatter',
     {
-      fichier: 'file-rubans.webp',
-      imageAlt:
-        'Dessin : huit enfants rangés du plus petit au plus grand ; un ruban rouge au milieu de la file, deux rubans bleus au milieu de chaque moitié ; quatre petits groupes de deux enfants.',
-      regle:
-        'on range la série dans l’ordre croissant, puis on la coupe : la médiane Me au milieu, les quartiles Q₁ et Q₃ au milieu de chaque moitié.',
+      title: 'Ranger, puis couper : neuf notes',
+      xLabel: 'Rang dans la série rangée',
+      yLabel: 'Note',
+      xRange: [0, 10],
+      yRange: [6, 20],
+      points: [
+        { x: 1, y: 8 },
+        { x: 2, y: 9 },
+        { x: 3, y: 10, label: 'Q₁ = 10' },
+        { x: 4, y: 11 },
+        { x: 5, y: 12, label: 'Me = 12' },
+        { x: 6, y: 13 },
+        { x: 7, y: 14, label: 'Q₃ = 14' },
+        { x: 8, y: 15 },
+        { x: 9, y: 18 },
+      ],
+      reading:
+        'On range, puis on coupe par les rangs. Q₁ : 9 ÷ 4 = 2,25, donc rang 3. Me : rang 5. Q₃ : 6,75, donc rang 7.',
+      description:
+        'Neuf notes rangées de la plus petite à la plus grande, une par rang : 8, 9, 10, 11, 12, 13, 14, 15 et 18. Trois points portent un nom : Q₁ au rang 3, la médiane au rang 5, Q₃ au rang 7.',
     },
     'Question : « Que faut-il faire avant de couper ? » Ranger.',
   ),
@@ -680,7 +688,7 @@ const ACTE_2: moteur.Acte = [
         {
           kind: 'definition',
           title: 'Le centre et les quarts',
-          text: 'La moyenne partage le total en parts égales ; la médiane Me coupe la série rangée en deux moitiés.\nQ₁ est la plus petite valeur qui laisse au moins un quart des valeurs à sa hauteur ou au-dessous ; Q₃, trois quarts.',
+          text: 'La moyenne partage le total en parts égales ; la médiane Me coupe la série rangée en deux moitiés.\nPour les quartiles, on coupe par les rangs : Q₁ est la plus petite valeur qui laisse au moins un quart des valeurs à sa hauteur ou au-dessous ; Q₃, trois quarts.',
           formula:
             'x̄ = somme des valeurs ÷ n\nMe : rang (n + 1) ÷ 2 si n est impair\nQ₁ : rang n ÷ 4 ; Q₃ : rang 3n ÷ 4, arrondis au-dessus\nécart interquartile = Q₃ − Q₁',
         },
@@ -691,7 +699,7 @@ const ACTE_2: moteur.Acte = [
           steps: [
             'Rangées : 8, 9, 10, 11, 12, 13, 14, 15, 18.',
             'Me : rang 5, la note 12 ; x̄ = 110 ÷ 9 ≈ 12,2.',
-            'Q₁ : 9 ÷ 4 = 2,25, rang 3, la note 10 ; Q₃ : 6,75, rang 7, la note 14.',
+            '9 ÷ 4 = 2,25 : rang 3, Q₁ = 10. 3 × 9 ÷ 4 = 6,75 : rang 7, Q₃ = 14.',
           ],
         },
         {
@@ -1384,7 +1392,6 @@ const REMEDIATIONS: ContenuDeCours['remediations'] = {
 const POUR_COMPRENDRE = [
   ['M1', 'bonbons-tas.webp', 'Un tas par couleur'],
   ['M2', 'limonade-pots.webp', 'Calculer avec tout ce qu’on a'],
-  ['M3', 'file-rubans.webp', 'Ranger, puis couper'],
   ['M4', 'equipes-tailles.webp', 'Loin du milieu ou tout près'],
   ['M5', 'file-boite.webp', 'Une boîte pour ceux du milieu'],
   ['M6', 'billes-boites.webp', 'Des boîtes de billes'],

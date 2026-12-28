@@ -1,5 +1,4 @@
 import {
-  attendreScriptEchappe,
   creationDeTransportSimulee,
   nodemailerSimule,
   smtpSimule,
@@ -9,14 +8,10 @@ import {
   buildConceptFragile,
   buildRapportAvecReponses,
   buildRapportParticipant,
-  buildRapportQuestion as buildReponse,
+  buildRapportQuestion,
   buildRapportSession as buildRapport,
 } from '../../../../test/factories/formations/formation.factory';
-import type {
-  CopieEtudiant,
-  RapportParticipant,
-  RapportSession,
-} from '../domain/bilan/IFormationMailer.port';
+import type { SyntheseDeSeance } from '../domain/bilan/IFormationMailer.port';
 import { ESPACE_INSECABLE } from '../../../common/domain/texte/nettoyage/sans-espaces-typographiques';
 import { rapportEnCsv } from '../domain/bilan/RapportCsv';
 import { FormationMailerService } from './FormationMailer.service';
@@ -27,20 +22,7 @@ const LIBELLE_CONFUSION = 'Croire que la hausse et la baisse s annulent.';
 
 const mockedCreateTransport = creationDeTransportSimulee();
 
-function lignePortant(texte: string, marqueur: string): string {
-  return texte.split('\n').find((ligne) => ligne.includes(marqueur)) ?? '';
-}
-
-function buildCopie(overrides: Partial<CopieEtudiant> = {}): CopieEtudiant {
-  return {
-    courseSlug: 'b1-09-interets-composes',
-    code: '4271',
-    participant: buildRapportParticipant(),
-    ...overrides,
-  };
-}
-
-const VOTE_CONFONDU = buildReponse({
+const VOTE_CONFONDU = buildRapportQuestion({
   questionId: 'Q-VOTE',
   valeur: 'o3',
   reponse: 'revenu au prix de départ',
@@ -56,10 +38,21 @@ describe('FormationMailerService', () => {
     smtp.retirer();
 
     const service = new FormationMailerService();
-    await service.sendSyntheseFormateur('prof@example.com', buildRapport());
-    await service.sendCopieEtudiant(buildCopie());
 
+    await expect(
+      service.sendSyntheseFormateur('prof@example.com', buildRapport()),
+    ).resolves.toBe(false);
     expect(mockedCreateTransport).not.toHaveBeenCalled();
+  });
+
+  it('dit la synthese partie une fois acceptee, jamais sans destinataire', async () => {
+    smtp.brancher();
+    const service = new FormationMailerService();
+    const envois = ['prof@example.com', ''].map((destinataire) =>
+      service.sendSyntheseFormateur(destinataire, buildRapport()),
+    );
+
+    expect(await Promise.all(envois)).toEqual([true, false]);
   });
 
   describe('sendSyntheseFormateur', () => {
@@ -67,7 +60,7 @@ describe('FormationMailerService', () => {
       smtp.brancher();
     });
 
-    async function synthese(rapport: RapportSession): Promise<MailEnvoye> {
+    async function synthese(rapport: SyntheseDeSeance): Promise<MailEnvoye> {
       await new FormationMailerService().sendSyntheseFormateur(
         'prof@example.com',
         rapport,
@@ -122,6 +115,36 @@ describe('FormationMailerService', () => {
       );
     });
 
+    it('dit au formateur ce qui a bloqué, énoncés échappés, sans les questions réussies par tous', async () => {
+      const mail = await synthese(
+        buildRapport({
+          bilan: {
+            lignes: [
+              {
+                questionId: 'q-part',
+                enonce: 'Quelle part <b>',
+                reussite: '25 % au premier essai, 2 repris',
+                erreurs: '3 étudiants s’y sont trompés',
+              },
+              {
+                questionId: 'q-taux',
+                enonce: 'Quel taux',
+                reussite: '100 % au premier essai',
+                erreurs: null,
+              },
+            ],
+            sansReponse: [],
+          },
+        }),
+      );
+
+      expect(mail.text).toContain(
+        '- Quelle part <b> : 25 % au premier essai, 2 repris, 3 étudiants s’y sont trompés',
+      );
+      expect(mail.html).toContain('Quelle part &lt;b&gt; : 25 %');
+      expect(`${mail.text}${mail.html}`).not.toMatch(/Quel taux|q-part/);
+    });
+
     it('echappe une apostrophe dans le nom de famille d un etudiant', async () => {
       const mail = await synthese(
         buildRapportAvecReponses([], { nom: "O'Brien" }),
@@ -146,126 +169,6 @@ describe('FormationMailerService', () => {
       expect(mail.text).toContain('Concepts fragiles : Suite géométrique.');
       expect(mail.html).toContain('Suite géométrique');
       expect(mail.html).not.toContain('suite-geometrique');
-    });
-  });
-
-  describe('sendCopieEtudiant', () => {
-    beforeEach(() => {
-      smtp.brancher();
-    });
-
-    async function copie(
-      overrides: Partial<CopieEtudiant> = {},
-    ): Promise<MailEnvoye> {
-      await new FormationMailerService().sendCopieEtudiant(
-        buildCopie(overrides),
-      );
-      return smtp.premierMail();
-    }
-
-    const copieAvec = (participant: Partial<RapportParticipant>) =>
-      copie({ participant: buildRapportParticipant(participant) });
-
-    it('envoie sa copie au participant, sans lien vers une page de revision qui n existe pas', async () => {
-      const attendue = buildCopie();
-
-      const mail = await copie();
-
-      expect(smtp.transporteur().sendMail).toHaveBeenCalledTimes(1);
-      expect(mail.to).toBe(attendue.participant.email);
-      expect(mail.subject).toContain(attendue.courseSlug);
-      for (const rendu of [mail.text, mail.html]) {
-        expect(rendu).not.toContain('Reprendre mon entraînement');
-        expect(rendu).not.toMatch(/https?:\/\//);
-      }
-      expect(mail.html).not.toContain('<a ');
-    });
-
-    it('ne donne aucune note sur 20 dans la copie', async () => {
-      const mail = await copieAvec({});
-
-      expect(`${mail.text}${mail.html}`).not.toMatch(/\/20|note obtenue/i);
-    });
-
-    it('D-04 · écrit la complétion de la copie en pour cent à la française', async () => {
-      const mail = await copieAvec({ completion: 0.85 });
-
-      expect(mail.text).toContain(
-        `Questions répondues : 85${ESPACE_INSECABLE}%.`,
-      );
-      expect(mail.html).toContain(`<strong>85${ESPACE_INSECABLE}%</strong>`);
-      expect(mail.html).not.toMatch(/85 ?%/);
-    });
-
-    it('detaille chaque reponse avec son verdict, comme le promet le message', async () => {
-      const mail = await copieAvec({
-        reponses: [
-          buildReponse({
-            questionId: 'Q-CAP-03',
-            concept: 'capitalisation',
-            reponse: '1 400',
-            correcte: false,
-            misconception: 'interet-simple',
-            libelleConfusion: 'Confondre interet simple et interet compose',
-          }),
-          buildReponse({
-            questionId: 'Q-CAP-07',
-            concept: 'actualisation',
-            reponse: '1 480,24',
-            correcte: true,
-          }),
-        ],
-      });
-
-      for (const rendu of [mail.text, mail.html]) {
-        expect(rendu).toContain('Q-CAP-03');
-        expect(rendu).toContain('1 400');
-        expect(rendu).toContain('Confondre interet simple et interet compose');
-        expect(rendu).toContain('Q-CAP-07');
-        expect(rendu).toContain('1 480,24');
-      }
-    });
-
-    it('montre a l etudiant l option qu il a choisie et sa confusion par leurs libelles, jamais par leurs identifiants', async () => {
-      const mail = await copieAvec({ reponses: [VOTE_CONFONDU] });
-
-      for (const rendu of [mail.text, mail.html]) {
-        expect(rendu).toContain('revenu au prix de départ');
-        expect(rendu).toContain(LIBELLE_CONFUSION);
-        expect(rendu).not.toContain('« o3 »');
-        expect(rendu).not.toContain('hausse-baisse-symetriques');
-      }
-    });
-
-    it('distingue une reponse juste d une reponse fausse autrement que par leur ordre', async () => {
-      const mail = await copieAvec({
-        reponses: [
-          buildReponse({ questionId: 'Q-JUSTE', correcte: true }),
-          buildReponse({ questionId: 'Q-FAUSSE', correcte: false }),
-        ],
-      });
-
-      const ligneJuste = lignePortant(mail.text, 'Q-JUSTE');
-      const ligneFausse = lignePortant(mail.text, 'Q-FAUSSE');
-      expect(ligneJuste).not.toBe(ligneFausse);
-      expect(ligneJuste.replace('Q-JUSTE', '')).not.toBe(
-        ligneFausse.replace('Q-FAUSSE', ''),
-      );
-    });
-
-    it('echappe une reponse d etudiant qui porte du balisage', async () => {
-      const mail = await copieAvec({
-        reponses: [buildReponse({ reponse: '<img src=x onerror=alert(1)>' })],
-      });
-
-      expect(mail.html).not.toContain('<img src=x');
-      expect(mail.html).toContain('&lt;img');
-    });
-
-    it('echappe le prenom de l etudiant dans la copie', async () => {
-      const mail = await copieAvec({ prenom: 'Bri<script>an' });
-
-      attendreScriptEchappe(mail.html);
     });
   });
 });

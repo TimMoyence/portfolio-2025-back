@@ -1,6 +1,6 @@
 {
   "graine": 0,
-  "empreinte": "4613a7111e3693a3ea61d0edd62f79242656952debdbcf43ed14fd841ea25053",
+  "empreinte": "9fbb3c2c5794e2425814395b83267ea0bdda2134626ba31d302e9930e3abbdbf",
   "sujet": {
     "id": "b1-01-proportions-pourcentages",
     "titre": "Proportions et pourcentages",
@@ -49,6 +49,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -79,6 +83,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -124,6 +132,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -181,6 +193,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -221,6 +237,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -235,10 +255,22 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-01-A1-06-ILLUSTRATION-CLASSE",
-              "renderer": "illustration",
+              "renderer": "effectifs",
               "props": {
-                "image": "/assets/cours/b1-01/v1/classe-alternants.webp",
-                "imageAlt": "Infographie « Pour débuter : la classe de 25 ». Une classe de 25 étudiants, dont 10 en alternance, représentés par 25 silhouettes dont 10 colorées. La partie, 10 alternants, se divise par le tout, 25 étudiants : p = 10 ÷ 25 = 0,4, soit 40 %. Moyen mnémotechnique : partie en haut, tout en bas. Encadré : 60 % de la classe font 0,6 × 25 = 15 étudiants."
+                "title": "La partie sur le tout : 10 sur 25",
+                "groups": [
+                  {
+                    "label": "La classe",
+                    "size": 25,
+                    "marked": {
+                      "label": "En alternance",
+                      "size": 10
+                    }
+                  }
+                ],
+                "total": 25,
+                "reading": "10 ÷ 25 = 0,4, soit 40 % de la classe : la partie en haut, le tout en bas.",
+                "description": "Vingt-cinq points, un par étudiant de la classe ; dix sont marqués, un par alternant."
               }
             },
             "metadonnees": {
@@ -249,6 +281,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -304,6 +340,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -332,6 +372,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -386,6 +430,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -439,6 +487,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -525,7 +577,11 @@
             }
           ]
         },
-        "renvoi": "B1-01-A1-04-DOSSIER"
+        "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-10-TABLEUR-CLIENTS",
@@ -623,6 +679,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -643,6 +703,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -677,7 +741,11 @@
             }
           }
         },
-        "renvoi": "B1-01-A1-04-DOSSIER"
+        "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-02-ILLUSTRATION-SALLE",
@@ -691,10 +759,26 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-01-A2-02-ILLUSTRATION-SALLE",
-              "renderer": "illustration",
+              "renderer": "effectifs",
               "props": {
-                "image": "/assets/cours/b1-01/v1/salle-de-spectacle.webp",
-                "imageAlt": "Infographie « La part d’une part ». Une salle de 200 spectateurs : 30 % ont moins de 18 ans, soit 60 ; parmi eux, 40 % ont une place gratuite, soit 24. Part de la salle : 0,30 × 0,40 = 0,12, soit 12 %, et 24 ÷ 200 = 0,12. L’addition 30 % + 40 % = 70 % est barrée. Moyen mnémotechnique : parmi, je multiplie."
+                "title": "La part d’une part : 24 sur 200",
+                "groups": [
+                  {
+                    "label": "Moins de 18 ans",
+                    "size": 60,
+                    "marked": {
+                      "label": "Place gratuite",
+                      "size": 24
+                    }
+                  },
+                  {
+                    "label": "18 ans et plus",
+                    "size": 140
+                  }
+                ],
+                "total": 200,
+                "reading": "40 % des 60 jeunes, soit 24 places gratuites. Dans la salle : 0,30 × 0,40 = 0,12, soit 12 %, et non 70 %.",
+                "description": "Deux cents points, un par spectateur, en deux groupes : soixante de moins de 18 ans, dont vingt-quatre marqués pour leur place gratuite, et cent quarante de 18 ans et plus."
               }
             },
             "metadonnees": {
@@ -705,6 +789,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -760,6 +848,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -774,10 +866,30 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-01-A2-03-ILLUSTRATION-DEUX-CLASSES",
-              "renderer": "illustration",
+              "renderer": "effectifs",
               "props": {
-                "image": "/assets/cours/b1-01/v1/deux-classes.webp",
-                "imageAlt": "Infographie « Deux classes, un taux ». Classe A : 20 élèves, 50 % reçus, soit 10 ; classe B : 30 élèves, 80 % reçus, soit 24. Taux global : 34 reçus sur 50 élèves, soit 68 %. La moyenne simple des deux taux, 65 %, est barrée : la classe B, plus nombreuse, pèse plus. Moyen mnémotechnique : des personnes, pas des pourcentages."
+                "title": "Deux classes, un taux : 34 reçus sur 50",
+                "groups": [
+                  {
+                    "label": "Classe A",
+                    "size": 20,
+                    "marked": {
+                      "label": "Reçus (50 %)",
+                      "size": 10
+                    }
+                  },
+                  {
+                    "label": "Classe B",
+                    "size": 30,
+                    "marked": {
+                      "label": "Reçus (80 %)",
+                      "size": 24
+                    }
+                  }
+                ],
+                "total": 50,
+                "reading": "34 reçus sur 50 élèves, soit 68 %. La moyenne des deux taux, 65 %, oublie que la classe B est plus nombreuse.",
+                "description": "Cinquante points, un par élève, en deux classes : vingt dans la classe A, dont dix reçus ; trente dans la classe B, dont vingt-quatre reçus."
               }
             },
             "metadonnees": {
@@ -788,6 +900,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -843,6 +959,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -896,6 +1016,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1047,7 +1171,11 @@
             }
           }
         },
-        "renvoi": "B1-01-A1-04-DOSSIER"
+        "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-06-ATELIER-FIDELITE",
@@ -1057,7 +1185,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 4 — Fidélité et réservations",
-          "consigne": "Réseau : 3 000 clients, dont 54 % avec la carte. Parmi les porteurs de la carte, 40 % réservent leur table en ligne.",
+          "consigne": "En novembre, le réseau compte 3 000 clients, dont 52 % avec la carte. Parmi les porteurs de la carte, 40 % réservent leur table en ligne.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -1066,7 +1194,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-01-a2-poids",
-                  "enonce": "Le taux global, 54 %, est plus bas que la moyenne des quatre taux, 57,5 %. Pourquoi ?",
+                  "enonce": "Revenez au tableau de septembre. Le taux global est plus bas que la moyenne des quatre taux. Pourquoi ?",
                   "options": [
                     {
                       "id": "nantes-la-boutique-qui-a-le-plus-de-clie-50fa7c9c",
@@ -1133,7 +1261,11 @@
             }
           ]
         },
-        "renvoi": "B1-01-A1-04-DOSSIER"
+        "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-07-JALON",
@@ -1153,6 +1285,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -1190,6 +1326,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1218,6 +1358,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1272,6 +1416,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1300,6 +1448,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1355,6 +1507,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1408,6 +1564,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1507,6 +1667,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1527,6 +1691,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -1553,6 +1721,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       },
       {
@@ -1570,7 +1742,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : proportions et pourcentages",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Proportion",
@@ -1635,6 +1806,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]
@@ -1687,6 +1862,10 @@
             }
           },
           "delaiMs": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• 4 min : c’est le premier écran de leur BTS ; écrire au tableau l’adresse et le code de séance.\n• Attendre au pupitre que tous les postes aient rejoint avant de lancer.\n• Annoncer « seule la participation compte ». Sans calculatrice.\n• Papier : la question est en tête du livret ; vote à main levée.",
         "diffusion": "seance",
@@ -1760,6 +1939,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Annoncer les deux pauses de 15 minutes, après l’acte 1 et après l’acte 3.\n• Dire que la trace écrite est imprimée dans le livret : on lit, on ne recopie pas.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -1811,6 +1994,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Sans calculatrice : repérer au pupitre les postes sous 50 %.",
         "diffusion": "seance",
@@ -1944,6 +2131,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• 1 min de lecture silencieuse ; ne rien calculer.\n• Faire dire de quoi parle chaque ligne : des salariés, des clients, des porteurs de carte.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -1991,6 +2182,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Lecture à voix haute (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.\n• Consigne orale : sans calculatrice. Enjeu : un bilan faux part chez l’expert-comptable sous le nom de l’alternant.\n• Question 2 : faire dire « 40 % de quoi ? » ; c’est la page 2 de la trace écrite.\n• Question 3 : ne pas trancher, c’est l’acte 2.\n• Papier : trois lignes d’écriture dans le livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2011,10 +2206,22 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-01-A1-06-ILLUSTRATION-CLASSE",
-              "renderer": "illustration",
+              "renderer": "effectifs",
               "props": {
-                "image": "/assets/cours/b1-01/v1/classe-alternants.webp",
-                "imageAlt": "Infographie « Pour débuter : la classe de 25 ». Une classe de 25 étudiants, dont 10 en alternance, représentés par 25 silhouettes dont 10 colorées. La partie, 10 alternants, se divise par le tout, 25 étudiants : p = 10 ÷ 25 = 0,4, soit 40 %. Moyen mnémotechnique : partie en haut, tout en bas. Encadré : 60 % de la classe font 0,6 × 25 = 15 étudiants."
+                "title": "La partie sur le tout : 10 sur 25",
+                "groups": [
+                  {
+                    "label": "La classe",
+                    "size": 25,
+                    "marked": {
+                      "label": "En alternance",
+                      "size": 10
+                    }
+                  }
+                ],
+                "total": 25,
+                "reading": "10 ÷ 25 = 0,4, soit 40 % de la classe : la partie en haut, le tout en bas.",
+                "description": "Vingt-cinq points, un par étudiant de la classe ; dix sont marqués, un par alternant."
               }
             },
             "metadonnees": {
@@ -2025,6 +2232,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Avant de lire : « 10 sur 25, c’est plus ou moins de la moitié ? »",
         "diffusion": "catalogue",
@@ -2088,6 +2299,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : partie en haut, tout en bas.\n• Lien au dossier : « 10 alternants sur 40 salariés : quel calcul ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2122,6 +2337,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• Question : « Les 120 filles, c’est 60 % ou 15 % ? » Les deux : tout dépend du tout.",
         "diffusion": "catalogue",
@@ -2184,6 +2403,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : « parmi qui ? » devant chaque pourcentage du dossier.\n• Faire taper la formule sans $ sur un poste volontaire, puis la recopier : l’erreur fixe la règle.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2243,6 +2466,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         },
         "notes": "• S’arrêter sur le sens de la division (étape 2) et sur le changement de tout (étape 4).\n• Transition : « À vous, sur les salariés de Partie Libre : exercice 1. »",
         "diffusion": "seance",
@@ -2337,6 +2564,10 @@
           ]
         },
         "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : souligner le tout de chaque question avant de calculer.\n• Pièges : tout divisé par la partie ; 0,25 écrit pour 25 % ; mauvais tout.\n• Papier : exercice 1 du livret.\n• Transition : « Faisons calculer toutes les parts par le tableur : exercice 2. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -2543,6 +2774,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Réflexion : écrire sur papier la formule de C2, puis ce qu’elle devient en C3 une fois recopiée.\n• Erreurs à chercher : B6 sans $ (#DIV/0! dès C3) ; total tapé au clavier ; part sans × 100 ; ARRONDI oublié.\n• Papier : formules écrites sur la copie, puis les parts à la calculatrice.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -2666,6 +2901,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 1,
+          "total": 4
+        },
         "notes": "• Si plus de 30 % « Perdu » : reprendre la page A1-07 sur le tout, après la pause.",
         "diffusion": "seance",
         "seuil": null,
@@ -2707,6 +2946,10 @@
           }
         },
         "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Ne rien trancher : la trace écrite suivante répond.\n• Relance : « Les porteurs de la carte sont-ils plus ou moins nombreux que les clients ? »\n• Papier : cadre de réponse du livret.",
         "diffusion": "seance",
         "seuil": null,
@@ -2734,10 +2977,26 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-01-A2-02-ILLUSTRATION-SALLE",
-              "renderer": "illustration",
+              "renderer": "effectifs",
               "props": {
-                "image": "/assets/cours/b1-01/v1/salle-de-spectacle.webp",
-                "imageAlt": "Infographie « La part d’une part ». Une salle de 200 spectateurs : 30 % ont moins de 18 ans, soit 60 ; parmi eux, 40 % ont une place gratuite, soit 24. Part de la salle : 0,30 × 0,40 = 0,12, soit 12 %, et 24 ÷ 200 = 0,12. L’addition 30 % + 40 % = 70 % est barrée. Moyen mnémotechnique : parmi, je multiplie."
+                "title": "La part d’une part : 24 sur 200",
+                "groups": [
+                  {
+                    "label": "Moins de 18 ans",
+                    "size": 60,
+                    "marked": {
+                      "label": "Place gratuite",
+                      "size": 24
+                    }
+                  },
+                  {
+                    "label": "18 ans et plus",
+                    "size": 140
+                  }
+                ],
+                "total": 200,
+                "reading": "40 % des 60 jeunes, soit 24 places gratuites. Dans la salle : 0,30 × 0,40 = 0,12, soit 12 %, et non 70 %.",
+                "description": "Deux cents points, un par spectateur, en deux groupes : soixante de moins de 18 ans, dont vingt-quatre marqués pour leur place gratuite, et cent quarante de 18 ans et plus."
               }
             },
             "metadonnees": {
@@ -2748,6 +3007,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Les 40 %, ce sont 40 % de qui ? » Des moins de 18 ans, pas de la salle.",
         "diffusion": "catalogue",
@@ -2811,6 +3074,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Question : « 30 % + 40 % = 70 % de la salle ? » Non : il n’y a que 24 personnes.\n• Faire répéter le moyen mnémotechnique : « parmi », je multiplie.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2831,10 +3098,30 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-01-A2-03-ILLUSTRATION-DEUX-CLASSES",
-              "renderer": "illustration",
+              "renderer": "effectifs",
               "props": {
-                "image": "/assets/cours/b1-01/v1/deux-classes.webp",
-                "imageAlt": "Infographie « Deux classes, un taux ». Classe A : 20 élèves, 50 % reçus, soit 10 ; classe B : 30 élèves, 80 % reçus, soit 24. Taux global : 34 reçus sur 50 élèves, soit 68 %. La moyenne simple des deux taux, 65 %, est barrée : la classe B, plus nombreuse, pèse plus. Moyen mnémotechnique : des personnes, pas des pourcentages."
+                "title": "Deux classes, un taux : 34 reçus sur 50",
+                "groups": [
+                  {
+                    "label": "Classe A",
+                    "size": 20,
+                    "marked": {
+                      "label": "Reçus (50 %)",
+                      "size": 10
+                    }
+                  },
+                  {
+                    "label": "Classe B",
+                    "size": 30,
+                    "marked": {
+                      "label": "Reçus (80 %)",
+                      "size": 24
+                    }
+                  }
+                ],
+                "total": 50,
+                "reading": "34 reçus sur 50 élèves, soit 68 %. La moyenne des deux taux, 65 %, oublie que la classe B est plus nombreuse.",
+                "description": "Cinquante points, un par élève, en deux classes : vingt dans la classe A, dont dix reçus ; trente dans la classe B, dont vingt-quatre reçus."
               }
             },
             "metadonnees": {
@@ -2845,6 +3132,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Question : « Pourquoi pas 65 % ? » La classe B, plus nombreuse, pèse plus.",
         "diffusion": "catalogue",
@@ -2908,6 +3199,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : des personnes, pas des pourcentages.\n• Relier à la question 3 de la mission : la moyenne de Théo.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -2967,6 +3262,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• S’arrêter sur la moyenne simple (étape 4) et sur la part d’une part (étape 5).\n• Transition : « À vous, sur la carte Pass Partie : exercice 3. »",
         "diffusion": "seance",
@@ -3126,6 +3425,10 @@
           }
         },
         "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : dire en français ce qu’on saisit : des personnes, pas des pourcentages.\n• Pièges : le taux saisi tel quel ; les clients divisés par le taux.\n• Papier : tableau du livret, rempli à la main.\n• Projeter le tableau juste ; comparer le taux global, 54 %, à la moyenne des quatre taux, 57,5 %.\n• Transition : « Le taux global est trouvé : exercice 4. »",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3271,7 +3574,7 @@
         "interactif": true,
         "donnees": {
           "intitule": "Exercice 4 — Fidélité et réservations",
-          "consigne": "Réseau : 3 000 clients, dont 54 % avec la carte. Parmi les porteurs de la carte, 40 % réservent leur table en ligne.",
+          "consigne": "En novembre, le réseau compte 3 000 clients, dont 52 % avec la carte. Parmi les porteurs de la carte, 40 % réservent leur table en ligne.",
           "regime": "focus",
           "ordre": "fixe",
           "questions": [
@@ -3280,7 +3583,7 @@
               "donnees": {
                 "question": {
                   "id": "b1-01-a2-poids",
-                  "enonce": "Le taux global, 54 %, est plus bas que la moyenne des quatre taux, 57,5 %. Pourquoi ?",
+                  "enonce": "Revenez au tableau de septembre. Le taux global est plus bas que la moyenne des quatre taux. Pourquoi ?",
                   "options": [
                     {
                       "id": "nantes-la-boutique-qui-a-le-plus-de-clie-50fa7c9c",
@@ -3348,6 +3651,10 @@
           ]
         },
         "renvoi": "B1-01-A1-04-DOSSIER",
+        "partie": {
+          "rang": 2,
+          "total": 4
+        },
         "notes": "• Réflexion : pour chaque question, écrire « parmi qui ? » avant de calculer.\n• Pièges : taux additionnés ; moyenne simple ; mauvais tout.\n• Papier : exercice 4 du livret.\n• Transition : jalon 2.",
         "diffusion": "seance",
         "seuil": 0.7,
@@ -3365,7 +3672,7 @@
           },
           {
             "questionId": "b1-01-a2-part-reservation",
-            "bonneReponse": "21,6 %",
+            "bonneReponse": "20,8 %",
             "optionId": null,
             "confusions": [
               {
@@ -3380,7 +3687,7 @@
           },
           {
             "questionId": "b1-01-a2-clients-reservation",
-            "bonneReponse": "648 clients",
+            "bonneReponse": "624 clients",
             "optionId": null,
             "confusions": [
               {
@@ -3408,7 +3715,7 @@
         "questions": [
           {
             "id": "b1-01-a2-poids",
-            "enonce": "Le taux global, 54 %, est plus bas que la moyenne des quatre taux, 57,5 %. Pourquoi ?",
+            "enonce": "Revenez au tableau de septembre. Le taux global est plus bas que la moyenne des quatre taux. Pourquoi ?",
             "options": [
               {
                 "id": "nantes-la-boutique-qui-a-le-plus-de-clie-50fa7c9c",
@@ -3445,11 +3752,11 @@
           },
           {
             "reference": "b1-01-a2-part-reservation",
-            "texte": "0,54 × 0,40 = 0,216, soit 21,6 %. 40 % porte sur les porteurs, pas sur tous les clients ; 54 + 40 = 94 % additionne les parts."
+            "texte": "0,52 × 0,40 = 0,208, soit 20,8 %. 40 % porte sur les porteurs, pas sur tous les clients ; 52 + 40 = 92 % additionne les parts."
           },
           {
             "reference": "b1-01-a2-clients-reservation",
-            "texte": "0,216 × 3 000 = 648 clients, soit 40 % des 1 620 porteurs. 40 % des 3 000 clients donnerait 1 200 : le mauvais tout."
+            "texte": "0,208 × 3 000 = 624 clients, soit 40 % des 1 560 porteurs. 40 % des 3 000 clients donnerait 1 200 : le mauvais tout."
           },
           {
             "reference": "b1-01-a2-octobre",
@@ -3475,6 +3782,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         },
         "notes": "• Si plus de 30 % « Perdu » : reprendre l’exemple des deux classes de la trace écrite A2-03.",
         "diffusion": "seance",
@@ -3519,6 +3830,10 @@
               }
             ]
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "",
         "diffusion": "seance",
@@ -3607,6 +3922,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Question : « De 60 % à 66 %, + 6 % ou + 10 % ? » Laisser venir les deux réponses avant de lire.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3668,6 +3987,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Relier au diagnostic A1-03 : une évolution se divise par la valeur de départ.\n• Faire répéter le moyen mnémotechnique : deux % qu’on soustrait, ce sont des points.\n• Les évolutions reviennent au B1-02.",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3702,6 +4025,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Question : « 15 € de marge : 150 % ou 60 % ? » Les deux, selon le prix par lequel on divise.",
         "diffusion": "catalogue",
@@ -3765,6 +4092,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "• Faire répéter le moyen mnémotechnique : la marque se lit sur l’étiquette.\n• Lien au dossier : « La console à 150 € et 240 € : quel taux voit le client ? »",
         "diffusion": "catalogue",
         "seuil": null,
@@ -3824,6 +4155,10 @@
             }
           },
           "etayage": 0
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• S’arrêter sur le diviseur de chaque taux (étapes 2 et 3) et sur les points (étape 5).\n• Transition : « À vous : exercice 5. »",
         "diffusion": "seance",
@@ -3930,6 +4265,10 @@
               }
             }
           ]
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         },
         "notes": "• Réflexion : écrire « proportion », « évolution » ou « marge, marque » devant chaque question.\n• Pièges : points écrits en % ; évolution divisée par l’arrivée ; marge et marque inversées.\n• Papier : exercice 5 du livret.\n• Transition : « Faisons le point : points, marge et marque. »",
         "diffusion": "seance",
@@ -4046,6 +4385,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 3,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "seance",
         "seuil": null,
@@ -4078,6 +4421,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         },
         "notes": "• Correction de « 30 % » : 15 ÷ 50 = 0,3.\n• Correction de « 0,04 » : 4 ÷ 100.\n• Correction de « 30 % » : 12 ÷ 40 = 0,3.\n• Correction de « 10 % » : 0,5 × 0,2 = 0,1.\n• Correction de « 50 % » : (2 + 18) ÷ 40 = 0,5.\n• Correction de « 25 % » : 10 ÷ 40 = 0,25.\n• Correction de « 20 % » : 10 ÷ 50 = 0,2.",
         "diffusion": "seance",
@@ -4404,7 +4751,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : proportions et pourcentages",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Proportion",
@@ -4470,6 +4816,10 @@
             }
           }
         },
+        "partie": {
+          "rang": 4,
+          "total": 4
+        },
         "notes": "",
         "diffusion": "catalogue",
         "seuil": null,
@@ -4501,7 +4851,11 @@
         "titre": "Diagnostic : une part, sans calculatrice",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-02-ACCROCHE",
@@ -4531,6 +4885,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4539,7 +4897,11 @@
         "titre": "Vote : deux pourcentages du lycée",
         "duree": 4,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-04-DOSSIER",
@@ -4596,6 +4958,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4604,7 +4970,11 @@
         "titre": "Votre mission : vérifier le bilan de rentrée",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-06-ILLUSTRATION-CLASSE",
@@ -4618,10 +4988,22 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-01-A1-06-ILLUSTRATION-CLASSE",
-              "renderer": "illustration",
+              "renderer": "effectifs",
               "props": {
-                "image": "/assets/cours/b1-01/v1/classe-alternants.webp",
-                "imageAlt": "Infographie « Pour débuter : la classe de 25 ». Une classe de 25 étudiants, dont 10 en alternance, représentés par 25 silhouettes dont 10 colorées. La partie, 10 alternants, se divise par le tout, 25 étudiants : p = 10 ÷ 25 = 0,4, soit 40 %. Moyen mnémotechnique : partie en haut, tout en bas. Encadré : 60 % de la classe font 0,6 × 25 = 15 étudiants."
+                "title": "La partie sur le tout : 10 sur 25",
+                "groups": [
+                  {
+                    "label": "La classe",
+                    "size": 25,
+                    "marked": {
+                      "label": "En alternance",
+                      "size": 10
+                    }
+                  }
+                ],
+                "total": 25,
+                "reading": "10 ÷ 25 = 0,4, soit 40 % de la classe : la partie en haut, le tout en bas.",
+                "description": "Vingt-cinq points, un par étudiant de la classe ; dix sont marqués, un par alternant."
               }
             },
             "metadonnees": {
@@ -4632,6 +5014,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4687,6 +5073,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4715,6 +5105,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4769,6 +5163,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 1,
+          "total": 4
         }
       },
       {
@@ -4777,7 +5175,11 @@
         "titre": "Exemple guidé : le stock d’Angers",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-09-ATELIER-ALTERNANTS",
@@ -4785,7 +5187,11 @@
         "titre": "Exercice 1 — Les alternants du réseau",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-10-TABLEUR-CLIENTS",
@@ -4793,7 +5199,11 @@
         "titre": "Exercice 2 — La répartition des clients au tableur",
         "duree": 9,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A1-11-JALON",
@@ -4801,7 +5211,11 @@
         "titre": "Jalon 1 : la part d’un tout",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 1,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-01-REFLEXION-CARTE",
@@ -4809,7 +5223,11 @@
         "titre": "Réfléchir : la carte et la réservation en ligne",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-02-ILLUSTRATION-SALLE",
@@ -4823,10 +5241,26 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-01-A2-02-ILLUSTRATION-SALLE",
-              "renderer": "illustration",
+              "renderer": "effectifs",
               "props": {
-                "image": "/assets/cours/b1-01/v1/salle-de-spectacle.webp",
-                "imageAlt": "Infographie « La part d’une part ». Une salle de 200 spectateurs : 30 % ont moins de 18 ans, soit 60 ; parmi eux, 40 % ont une place gratuite, soit 24. Part de la salle : 0,30 × 0,40 = 0,12, soit 12 %, et 24 ÷ 200 = 0,12. L’addition 30 % + 40 % = 70 % est barrée. Moyen mnémotechnique : parmi, je multiplie."
+                "title": "La part d’une part : 24 sur 200",
+                "groups": [
+                  {
+                    "label": "Moins de 18 ans",
+                    "size": 60,
+                    "marked": {
+                      "label": "Place gratuite",
+                      "size": 24
+                    }
+                  },
+                  {
+                    "label": "18 ans et plus",
+                    "size": 140
+                  }
+                ],
+                "total": 200,
+                "reading": "40 % des 60 jeunes, soit 24 places gratuites. Dans la salle : 0,30 × 0,40 = 0,12, soit 12 %, et non 70 %.",
+                "description": "Deux cents points, un par spectateur, en deux groupes : soixante de moins de 18 ans, dont vingt-quatre marqués pour leur place gratuite, et cent quarante de 18 ans et plus."
               }
             },
             "metadonnees": {
@@ -4837,6 +5271,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -4892,6 +5330,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -4906,10 +5348,30 @@
             "presentation": {
               "version": 2,
               "screenId": "B1-01-A2-03-ILLUSTRATION-DEUX-CLASSES",
-              "renderer": "illustration",
+              "renderer": "effectifs",
               "props": {
-                "image": "/assets/cours/b1-01/v1/deux-classes.webp",
-                "imageAlt": "Infographie « Deux classes, un taux ». Classe A : 20 élèves, 50 % reçus, soit 10 ; classe B : 30 élèves, 80 % reçus, soit 24. Taux global : 34 reçus sur 50 élèves, soit 68 %. La moyenne simple des deux taux, 65 %, est barrée : la classe B, plus nombreuse, pèse plus. Moyen mnémotechnique : des personnes, pas des pourcentages."
+                "title": "Deux classes, un taux : 34 reçus sur 50",
+                "groups": [
+                  {
+                    "label": "Classe A",
+                    "size": 20,
+                    "marked": {
+                      "label": "Reçus (50 %)",
+                      "size": 10
+                    }
+                  },
+                  {
+                    "label": "Classe B",
+                    "size": 30,
+                    "marked": {
+                      "label": "Reçus (80 %)",
+                      "size": 24
+                    }
+                  }
+                ],
+                "total": 50,
+                "reading": "34 reçus sur 50 élèves, soit 68 %. La moyenne des deux taux, 65 %, oublie que la classe B est plus nombreuse.",
+                "description": "Cinquante points, un par élève, en deux classes : vingt dans la classe A, dont dix reçus ; trente dans la classe B, dont vingt-quatre reçus."
               }
             },
             "metadonnees": {
@@ -4920,6 +5382,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -4975,6 +5441,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 2,
+          "total": 4
         }
       },
       {
@@ -4983,7 +5453,11 @@
         "titre": "Exemple guidé : les soirées jeux de Tours",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-05-TABLEAU-FIDELITE",
@@ -4991,7 +5465,11 @@
         "titre": "Exercice 3 — Le taux de fidélité du réseau",
         "duree": 8,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-06-ATELIER-FIDELITE",
@@ -4999,7 +5477,11 @@
         "titre": "Exercice 4 — Fidélité et réservations",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A2-07-JALON",
@@ -5007,7 +5489,11 @@
         "titre": "Jalon 2 : la part d’une part, le taux global",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 2,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A3-01-VOTE-POURCENTAGES",
@@ -5015,7 +5501,11 @@
         "titre": "Vote : de quel pourcentage parle-t-on ?",
         "duree": 5,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A3-02-ILLUSTRATION-CODE",
@@ -5043,6 +5533,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5097,6 +5591,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5125,6 +5623,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5180,6 +5682,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 3,
+          "total": 4
         }
       },
       {
@@ -5188,7 +5694,11 @@
         "titre": "Exemple guidé : un jeu de société à 36 €",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A3-05-ATELIER-VENTES",
@@ -5196,7 +5706,11 @@
         "titre": "Exercice 5 — Jeunes clients et manettes",
         "duree": 10,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A3-07-JALON",
@@ -5204,7 +5718,11 @@
         "titre": "Jalon 3 : points, marge et marque",
         "duree": 1,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 3,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A4-04-RAPPEL",
@@ -5212,7 +5730,11 @@
         "titre": "Rappel : de mémoire, sans vos notes",
         "duree": 6,
         "interactif": false,
-        "donnees": {}
+        "donnees": {},
+        "partie": {
+          "rang": 4,
+          "total": 4
+        }
       },
       {
         "id": "B1-01-A4-05-FICHE-MEMO",
@@ -5229,7 +5751,6 @@
               "renderer": "grid",
               "props": {
                 "title": "Fiche mémo : proportions et pourcentages",
-                "subtitle": "Chaque carte part d’une question et donne la méthode et son piège.",
                 "items": [
                   {
                     "title": "Proportion",
@@ -5294,6 +5815,10 @@
               "regime": "ouvert"
             }
           }
+        },
+        "partie": {
+          "rang": 4,
+          "total": 4
         }
       }
     ]

@@ -14,20 +14,20 @@ const alertesApres = (cours: Cours, ajout: string): string =>
 
 describe('B2-09 — corrections sur place', () => {
   it.each([
-    ['P(R) vaudra 0,083.', '0,083 de B2-09-A4-08-ATELIER-SYNTHESE'],
-    ['P(D) vaudra 0,055.', '0,055 de B2-09-A3-05-ATELIER-TOTALES'],
-    ['P(D) vaudra 5,5 %.', '5,5 % de B2-09-A3-05-ATELIER-TOTALES'],
-    ['P(D) vaudra 5,5% collé.', '5,5% de B2-09-A3-05-ATELIER-TOTALES'],
-    ['P(D) vaudra 5,50 %.', '5,50 % de B2-09-A3-05-ATELIER-TOTALES'],
-    ['Environ 49 % des voiles.', '49 % de B2-09-A3-09-ATELIER-REMONTER'],
-    ['Environ 8 % des paiements.', '8 % de B2-09-A4-08-ATELIER-SYNTHESE'],
-    ['P(D) ≈ 6 %.', '6 % de B2-09-A3-05-ATELIER-TOTALES'],
-    ['P(D) ≈ 6,00 %.', '6,00 % de B2-09-A3-05-ATELIER-TOTALES'],
+    ['P(R) vaudra 0,083.', '0,083 de B2-09-A3-06-CAS-NEUF'],
+    ['P(D) vaudra 0,055.', '0,055 de B2-09-A3-05-EXERCICE'],
+    ['P(D) vaudra 5,5 %.', '5,5 % de B2-09-A3-05-EXERCICE'],
+    ['P(D) vaudra 5,5% collé.', '5,5% de B2-09-A3-05-EXERCICE'],
+    ['P(D) vaudra 5,50 %.', '5,50 % de B2-09-A3-05-EXERCICE'],
+    ['Environ 49 % des voiles.', '49 % de B2-09-A3-05-EXERCICE'],
+    ['Environ 8 % des paiements.', '8 % de B2-09-A3-06-CAS-NEUF'],
+    ['P(D) ≈ 6 %.', '6 % de B2-09-A3-05-EXERCICE'],
+    ['P(D) ≈ 6,00 %.', '6,00 % de B2-09-A3-05-EXERCICE'],
   ])(
     'GR-M3 · voit dans une correction antérieure une réponse écrite exactement ou en pourcentage : « %s »',
     (ajout, alerte) => {
       expect(alertesApres(buildCoursDuContenu(COURS_B2_09), ajout)).toContain(
-        `${alerte} dans B2-09-A2-07-ATELIER-ARBRE`,
+        `${alerte} dans B2-09-A2-06-EXERCICE`,
       );
     },
   );
@@ -39,17 +39,17 @@ describe('GR-M3 — une réponse négative en part', () => {
   );
 
   it.each([
-    ['Le taux baissera de 5,5 %.', '5,5 % de B2-09-A3-05-ATELIER-TOTALES'],
-    ['Le taux vaudra −5,5 %.', '-5,5 % de B2-09-A3-05-ATELIER-TOTALES'],
+    ['Le taux baissera de 5,5 %.', '5,5 % de B2-09-A3-05-EXERCICE'],
+    ['Le taux vaudra −5,5 %.', '-5,5 % de B2-09-A3-05-EXERCICE'],
     [
       'Le taux vaudra 0,055 en valeur absolue.',
-      '0,055 de B2-09-A3-05-ATELIER-TOTALES',
+      '0,055 de B2-09-A3-05-EXERCICE',
     ],
   ])(
     'PCT-02 · voit dans une correction antérieure la réponse −0,055 écrite avec ou sans son signe, en part ou en pourcentage : « %s »',
     (ajout, alerte) => {
       expect(alertesApres(COURS_A_REPONSE_NEGATIVE, ajout)).toContain(
-        `${alerte} dans B2-09-A2-07-ATELIER-ARBRE`,
+        `${alerte} dans B2-09-A2-06-EXERCICE`,
       );
     },
   );

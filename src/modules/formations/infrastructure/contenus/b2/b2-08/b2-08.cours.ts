@@ -2,11 +2,14 @@ import type { ContenuDeCours } from '../../../../domain/cours/stockage/CoursStoc
 import { ACTE_5 } from './b2-08.acte-5';
 import {
   ABSCISSE_POUR_EXTREMUM,
+  AGE_DE_LA_MACHINE,
   ATTENDUS_DU_BALAYAGE,
+  CALCUL_FORMEL_EN_0,
   CALCUL_FORMEL_EN_2,
   CONCEPTS_DU_COURS,
   COUT_MARGINAL_EN_3,
   COUT_MOYEN_MINIMAL,
+  CROISSANCE_MAXIMALE,
   FORMULE_DU_BALAYAGE,
   LOGARITHME_EN_3,
   MAL_ENCADRE,
@@ -33,26 +36,18 @@ import {
   VALEUR_POUR_PENTE,
 } from './b2-08.donnees';
 import * as moteur from '../../briques';
-import { VELO_SUR_LA_COLLINE } from '../b2-07/b2-07.cours';
+import { GRAVURE_DE_COURNOT as GRAVURE_DE_L_ACCROCHE } from '../../gravures';
 
-const GRAVURE_DE_L_ACCROCHE = moteur.gravureDuDomainePublic({
-  id: 'M9',
-  chemin: '/assets/cours/gravures/v1/cournot-richesses-1838.jpg',
-  pageSource:
-    'https://commons.wikimedia.org/wiki/File:Recherches_sur_les_principes_math%C3%A9matiques_de_la_th%C3%A9orie_des_richesses,_1838.jpg',
-  auteur:
-    'Antoine-Augustin Cournot, Recherches sur les principes mathématiques de la théorie des richesses',
-  date: '1838',
-});
-
-const IMAGES_DU_B2_07 = '/assets/cours/b2-07/v1';
 const IMAGES_DU_B2_08 = '/assets/cours/b2-08/v1';
-
-const commeAuB207 = moteur.pourComprendreDans(IMAGES_DU_B2_07);
 const pourComprendre = moteur.pourComprendreDans(IMAGES_DU_B2_08);
 
-const COUT_D_EXEMPLE = 'x^3/12-1.5*x^2+20*x+72';
-const COUT_MARGINAL_D_EXEMPLE = 'x^2/4-3*x+20';
+const RAPPEL_DU_COURS_7 = 'B2-08-A1-05-RAPPEL-DERIVEE';
+const COURS_DERIVER = 'B2-08-A2-04-COURS';
+const COURS_COUTS = 'B2-08-A3-03-COURS';
+const COURS_SOLUTIONS = 'B2-08-A4-03-COURS';
+
+const ABSCISSES_DE_LA_FIGURE = [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10];
+const figureDuProduit = (x: number): number => 8 * x * Math.exp(-0.5 * x);
 
 const ACTE_1: moteur.Acte = [
   moteur.ecranV2(
@@ -64,128 +59,19 @@ const ACTE_1: moteur.Acte = [
       dureeMinutes: 1,
       concepts: ['derivees-composees', 'fonctions-economiques'],
       notes: moteur.puces(
-        'Annoncer le plan : douze minutes pour reprendre la dérivée du cours 7 en images, puis trois notions, chacune en trois temps (réfléchir, comprendre, s’exercer), et la fiche mémo.',
-        'Annoncer les deux pauses de 15 minutes, après l’acte 2 et après l’acte 3.',
+        'Deux pauses de 15 minutes : après les actes 2 et 3.',
       ),
     },
     'hero',
     {
       title:
         'Dérivées composées et fonctions économiques : coûts, marché, solutions',
-      subtitle:
-        'Combien coûte une voile de plus ? À quel prix l’offre rencontre-t-elle la demande ? Quand la lettre de l’atelier atteindra-t-elle son objectif d’abonnés ? La dérivée répond, une fois qu’on sait dériver un produit, un quotient, e^u et ln u.',
+      subtitle: 'Combien coûte une voile de plus ? À quel prix vendre un sac ?',
       bgImage: GRAVURE_DE_L_ACCROCHE.chemins[0],
       bgImageAlt:
         'Page de titre des Recherches sur les principes mathématiques de la théorie des richesses d’Antoine-Augustin Cournot, publiées à Paris en 1838, le premier livre à écrire la demande comme une fonction du prix',
     },
   ),
-  commeAuB207(
-    {
-      screenId: 'B2-08-A1-02-ENFANT-PENTE',
-      titre: 'La pente sous le vélo',
-      concepts: ['fonction-derivee'],
-    },
-    {
-      ...VELO_SUR_LA_COLLINE,
-      regle:
-        'f′(a) est la pente de la courbe de f au point d’abscisse a, celle de sa tangente. f(a) dit où l’on est ; f′(a) dit de combien on monte, juste là.',
-    },
-    'Question : « L’altitude du vélo, est-ce f(a) ou f′(a) ? » f(a) ; la pente sous la roue, c’est f′(a).',
-  ),
-  commeAuB207(
-    {
-      screenId: 'B2-08-A1-03-ENFANT-RECETTE',
-      titre: 'La recette des puissances',
-      concepts: ['fonction-derivee'],
-    },
-    {
-      fichier: 'exposant-qui-saute.webp',
-      imageAlt:
-        'Un grand x debout sur un plongeoir : le petit 2 de son exposant saute et atterrit devant lui, on lit 2x. À côté, un caillou marqué 7 sur un sol plat, avec l’étiquette pente 0.',
-      regle:
-        '(xⁿ)′ = n xⁿ⁻¹ ; (k)′ = 0 ; (k × u)′ = k × u′ ; (u + v)′ = u′ + v′. Ce sont les briques de toutes les dérivées de ce cours.',
-    },
-    'Question : « Que vaut la dérivée de x³ ? » 3x² : le 3 saute devant, l’exposant perd un.',
-  ),
-  commeAuB207(
-    {
-      screenId: 'B2-08-A1-04-ENFANT-BOULE',
-      titre: 'La boule de neige',
-      concepts: ['fonction-derivee', 'fonction-exponentielle'],
-    },
-    {
-      fichier: 'boule-de-neige.webp',
-      imageAlt:
-        'Une pente enneigée : on pousse une boule de neige qui roule en grossissant, petite, moyenne, puis très grosse. Derrière chaque boule, des traits de vitesse de plus en plus longs.',
-      regle:
-        '(a e^(kx))′ = a k e^(kx) : on multiplie par k, l’exposant reste. Comme e^(kx) > 0, le signe de la dérivée est celui de a × k.',
-    },
-    'Question : « Quel est le signe de la dérivée de 40e^(−0,5x) ? » Négatif : 40 × (−0,5) < 0.',
-  ),
-  moteur.voteQuiOuvre(
-    {
-      screenId: 'B2-08-A1-05-VOTE-DERIVEE',
-      titre: 'Vote : la dérivée du cours 7, deux questions',
-      dureeMinutes: 6,
-      concepts: ['fonction-derivee', 'optimisation'],
-      notes: moteur.puces(
-        'Avant la révélation, faire dériver 5x³ − 2x + 7 au tableau à main levée : 15x² − 2, le 3 saute devant.',
-        'À la révélation, revenir sur l’écran d’image de chaque erreur : la boule de neige, puis le sommet.',
-        'Correction de « Non » : il faut que f′ change de signe en 4.',
-      ),
-    },
-    [
-      moteur.vote(
-        'b2-08-a1-vote-exponentielle',
-        'fonction-derivee',
-        false,
-        'Quelle est la dérivée de 300e^(−0,5x) ?',
-        '−150e^(−0,5x)',
-        [['300e^(−0,5x)', SANS_K]],
-      ),
-      moteur.vote(
-        'b2-08-a1-vote-extremum',
-        'optimisation',
-        false,
-        'f′(4) = 0. La fonction f a-t-elle forcément un maximum ou un minimum en 4 ?',
-        'Non',
-        [['Oui, dès que f′ s’annule', SANS_CHANGEMENT_DE_SIGNE]],
-      ),
-    ],
-  ),
-  commeAuB207(
-    {
-      screenId: 'B2-08-A1-06-ENFANT-PANNEAU',
-      titre: 'Le panneau de la route',
-      concepts: ['variations-d-une-fonction'],
-    },
-    {
-      fichier: 'panneaux-de-la-route.webp',
-      imageAlt:
-        'Une route de montagne et une voiture. Au bord de la route, un panneau vert marqué + annonce la montée, un panneau rouge marqué − annonce la descente. Un petit repère d’altitude suit la voiture.',
-      regle:
-        'f′ > 0 sur un intervalle : f y est croissante ; f′ < 0 : f y est décroissante. C’est le signe de f′ qu’on lit, pas celui de f.',
-    },
-    'Question : « Une fonction positive peut-elle décroître ? » Oui : c’est le signe de f′ qui compte.',
-  ),
-  commeAuB207(
-    {
-      screenId: 'B2-08-A1-07-ENFANT-SOMMET',
-      titre: 'Le sommet de la colline',
-      concepts: ['optimisation'],
-    },
-    {
-      fichier: 'sommet-de-la-colline.webp',
-      imageAlt:
-        'Le cycliste au sommet de la colline, entre la montée et la descente, à côté d’un drapeau marqué sommet. Plus loin, un replat barré où la route continue de monter.',
-      regle:
-        'f′ s’annule en a en passant de + à − : f(a) est un maximum ; de − à + : un minimum. Le x du sommet n’est pas sa hauteur f(a).',
-    },
-    'Transition : « La dérivée du cours 7 est en place. Place au dossier du jour. »',
-  ),
-];
-
-const ACTE_2: moteur.Acte = [
   moteur.ecranV2(
     {
       screenId: RENVOI_AU_DOSSIER,
@@ -198,77 +84,183 @@ const ACTE_2: moteur.Acte = [
     'table',
     {
       title: 'Le dossier de la voile Brise',
-      subtitle:
-        'Ce que sait Hélène Garnier avant de lancer trois chantiers de l’atelier.',
+      subtitle: 'Trois chantiers de l’atelier.',
       columns: [...moteur.COLONNES_DU_DOSSIER],
       rows: [
         {
           rubrique: 'La voile Brise',
           contenu:
-            'Une voile d’initiation pour les écoles de voile, cousue par dizaines. Le coût total dépend du nombre de dizaines produites dans le mois.',
+            'Une voile d’initiation. Le coût total dépend du nombre de dizaines produites dans le mois.',
         },
         {
           rubrique: 'Le sac Bordée',
           contenu:
-            'Un sac en toile de voile recyclée, vendu en ligne. Plus le prix monte, moins on en demande ; plus il monte, plus l’atelier accepte d’en coudre.',
+            'Un sac en toile recyclée. Plus le prix monte, moins on en demande et plus l’atelier en propose.',
         },
         {
           rubrique: 'La lettre de l’atelier',
           contenu:
-            'Une lettre d’information mensuelle. Les abonnés arrivent vite, puis de moins en moins vite : leur nombre ne dépassera pas 3 000.',
+            'Une lettre mensuelle. Les abonnés arrivent de plus en plus vite, puis de moins en moins vite, sans dépasser 3 000.',
         },
       ],
       note: moteur.DONNEES_FICTIVES_DU_B2,
     },
   ),
   {
-    screenId: 'B2-08-A2-02-MISSION',
+    screenId: 'B2-08-A1-03-MISSION',
     titre: 'Votre mission : coûts, prix et abonnés',
     diffusion: 'seance',
     brique: 'fp-pro',
-    dureeMinutes: 6,
+    dureeMinutes: 4,
     concepts: ['derivees-composees', 'fonctions-economiques'],
     notes: moteur.puces(
-      'Lecture à voix haute du courriel (1 min), puis 4 min d’écriture individuelle et 1 min de mise en commun au pupitre.',
-      'Question 1 : faire dire que le coût d’une voile de plus n’est pas le coût moyen d’une voile.',
-      'Question 2 : faire dire que le prix agit deux fois sur la recette, par le prix et par la quantité : un produit à dériver.',
-      'Question 3 : laisser ouvert ; c’est l’acte 4.',
+      '3 min d’écriture, 1 min de mise en commun.',
+      'Question 1 : le coût d’une voile de plus n’est pas le coût moyen.',
+      'Question 2 : le prix agit sur la recette par le prix et par la quantité.',
+      'Question 3 : laisser ouvert jusqu’à l’acte 4.',
       'Papier : trois lignes d’écriture dans le livret.',
     ),
     proprietes: {
       metier:
         'Assistant·e de gestion — Atelier Rivage (voilerie artisanale, 14 salariés, La Rochelle)',
       situation:
-        'Lundi, 9 h. Hélène Garnier écrit : « Trois chantiers ce mois-ci : la voile Brise, le sac Bordée et notre lettre d’information. Je voudrais savoir combien de voiles produire, à quel prix vendre le sac, et quand la lettre atteindra 2 500 abonnés. » Marc Lefèvre, l’expert-comptable, ajoute : « Attention, une voile de plus ne coûte pas le coût moyen d’une voile. Et pour le sac, la recette dépend du prix deux fois. »',
-      geste:
-        'Sans calculatrice, répondez aux trois questions à partir du dossier.',
-      consequence:
-        'Produire au mauvais niveau renchérit chaque voile ; un prix mal fixé laisse la recette sur la table.',
+        'Hélène Garnier : « Combien de voiles produire, à quel prix vendre le sac, et quand la lettre atteindra-t-elle 2 500 abonnés ? »',
+      geste: 'Sans calculatrice, répondez aux trois questions.',
+      consequence: 'Un mauvais niveau de production renchérit chaque voile.',
       questionsLibres: [
         {
-          id: 'b2-08-a2-mission:voile-de-plus',
+          id: 'b2-08-a1-mission:voile-de-plus',
           question:
-            'Une voile de plus coûte-t-elle autant que le coût moyen d’une voile ? Pourquoi ?',
+            'Une voile de plus coûte-t-elle autant que le coût moyen ? Pourquoi ?',
           placeholder: 'Oui / Non, parce que…',
         },
         {
-          id: 'b2-08-a2-mission:prix',
+          id: 'b2-08-a1-mission:prix',
           question:
             'Quand le prix du sac monte, la recette monte-t-elle forcément ?',
           placeholder: 'Oui / Non, parce que…',
         },
         {
-          id: 'b2-08-a2-mission:abonnes',
+          id: 'b2-08-a1-mission:abonnes',
           question:
-            'Comment trouver le mois où la lettre atteint 2 500 abonnés sans tout recompter ?',
+            'Comment trouver le mois des 2 500 abonnés sans tout recompter ?',
           placeholder: 'On pourrait…',
         },
       ],
     },
   },
+  moteur.voteQuiOuvre(
+    {
+      screenId: 'B2-08-A1-04-VOTE-DERIVEE',
+      titre: 'Vote : que reste-t-il du cours 7 ?',
+      dureeMinutes: 4,
+      concepts: ['fonction-derivee', 'optimisation'],
+      notes: moteur.puces(
+        '« −150e^(−0,5x) » : 300 × (−0,5), l’exposant reste.',
+        '« Non » : il faut que f′ change de signe en 4.',
+      ),
+    },
+    [
+      moteur.vote(
+        'b2-08-a1-vote-exponentielle',
+        'fonction-derivee',
+        false,
+        'Quelle est la dérivée de 300e^(−0,5x) ?',
+        '−150e^(−0,5x)',
+        [
+          ['300e^(−0,5x)', SANS_K],
+          ['150e^(−0,5x)', SIGNE_DE_K],
+        ],
+      ),
+      moteur.vote(
+        'b2-08-a1-vote-extremum',
+        'optimisation',
+        false,
+        'f′(4) = 0. La fonction f a-t-elle forcément un maximum ou un minimum en 4 ?',
+        'Non',
+        [
+          ['Oui, dès que f′ s’annule', SANS_CHANGEMENT_DE_SIGNE],
+          ['Oui, toujours un maximum', SANS_CHANGEMENT_DE_SIGNE],
+        ],
+      ),
+    ],
+  ),
+  moteur.ecranV2(
+    {
+      screenId: RAPPEL_DU_COURS_7,
+      titre: 'Ce que l’on reprend du cours 7',
+      diffusion: 'catalogue',
+      dureeMinutes: 2,
+      concepts: [
+        'fonction-derivee',
+        'fonction-exponentielle',
+        'variations-d-une-fonction',
+        'optimisation',
+      ],
+      notes: moteur.puces('Question : « L’altitude du vélo, f(a) ou f′(a) ? »'),
+    },
+    'lesson',
+    {
+      title: 'Ce que l’on reprend du cours 7',
+      blocks: [
+        {
+          kind: 'property',
+          title: 'La pente',
+          text: 'f(a) dit où l’on est ; f′(a) dit de combien on monte.',
+        },
+        {
+          kind: 'property',
+          title: 'L’exponentielle',
+          text: 'On multiplie par k ; l’exposant reste. k garde son signe, aussi au tableur et quand on regroupe : e^(ap) ÷ e^(bp) = e^((a − b)p).',
+          formula: '(a e^(kx))′ = a k e^(kx)',
+        },
+        {
+          kind: 'property',
+          title: 'Le sommet',
+          text: 'f′ s’annule en changeant de signe.',
+        },
+      ],
+    },
+  ),
+];
+
+const ACTE_2: moteur.Acte = [
+  moteur.voteQuiOuvre(
+    {
+      screenId: 'B2-08-A2-01-QUESTION',
+      titre: 'Vote : dériver un produit, dériver e^u',
+      dureeMinutes: 4,
+      concepts: ['derivees-composees'],
+      notes: moteur.puces('Ne pas corriger tout de suite : la suite répond.'),
+    },
+    [
+      moteur.vote(
+        'b2-08-a2-vote-produit',
+        'derivees-composees',
+        false,
+        'À votre avis, quelle est la dérivée de x e^x ?',
+        'e^x + x e^x',
+        [
+          ['1 × e^x', PRODUIT_TERME_A_TERME],
+          ['x e^x, comme e^x', PRODUIT_TERME_A_TERME],
+        ],
+      ),
+      moteur.vote(
+        'b2-08-a2-vote-exp',
+        'derivees-composees',
+        false,
+        'Et la dérivée de e^(x²) ?',
+        '2x e^(x²)',
+        [
+          ['e^(x²)', SANS_U_PRIME],
+          ['e^(2x)', SANS_U_PRIME],
+        ],
+      ),
+    ],
+  ),
   pourComprendre(
     {
-      screenId: 'B2-08-A2-03-ENFANT-POTAGER',
+      screenId: 'B2-08-A2-02-ENFANT-POTAGER',
       titre: 'Le potager qui s’agrandit',
       concepts: ['derivees-composees'],
     },
@@ -277,57 +269,74 @@ const ACTE_2: moteur.Acte = [
       imageAlt:
         'Un potager rectangulaire vu de dessus. Une jardinière recule la clôture du côté long d’un pas, un jardinier celle du côté court. La surface gagnée est faite de deux bandes colorées, l’une verte le long du côté court, l’autre orange le long du côté long, et d’un minuscule coin gris.',
       regle:
-        '(uv)′ = u′v + uv′ : la longueur u qui grandit, fois la largeur v, plus la longueur u, fois la largeur qui grandit. Pas u′ × v′, le petit coin.',
+        '(uv)′ = u′v + uv′ : une bande pour chaque côté qui grandit. Pas u′ × v′, le petit coin.',
     },
-    'Question : « Que gagne-t-on en surface, si seule la longueur grandit ? » Une bande : u′v.',
+    'Question : « Que gagne-t-on si seule la longueur grandit ? » Une bande : u′v.',
+  ),
+  pourComprendre(
+    {
+      screenId: 'B2-08-A2-03-ENFANT-ENGRENAGES',
+      titre: 'Les deux engrenages',
+      concepts: ['derivees-composees'],
+    },
+    {
+      fichier: 'deux-engrenages.webp',
+      imageAlt:
+        'Une manivelle fait tourner une petite roue dentée marquée u, qui entraîne une grande roue dentée marquée e. Un petit drapeau sur chaque roue montre combien elle a tourné.',
+      regle:
+        '(e^u)′ = u′e^u : on multiplie par u′, la vitesse de la petite roue.',
+    },
+    'Question : « Si la petite roue ne tourne pas, que fait la grande ? » Rien.',
   ),
   moteur.ecranV2(
     {
-      screenId: 'B2-08-A2-04-COURS-PRODUIT-QUOTIENT',
-      titre: 'Cours : dériver un produit et un quotient',
+      screenId: COURS_DERIVER,
+      titre: 'Cours : dériver un produit, un quotient, e^u et ln u',
       diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['derivees-composees'],
-      notes: moteur.puces(
-        'Faire écrire u, v, u′, v′ sur quatre lignes avant toute formule.',
-      ),
+      dureeMinutes: 3,
+      concepts: ['derivees-composees', 'logarithme-neperien'],
+      notes: moteur.puces('Faire dire où la dérivée s’annule : au sommet.'),
     },
     'lesson',
     {
-      title: 'Dériver un produit et un quotient',
+      title: 'Dériver un produit, un quotient, e^u et ln u',
       blocks: [
         {
           kind: 'property',
           title: 'Produit et quotient',
-          text: 'Pour un produit, on dérive l’un en gardant l’autre, puis l’inverse, et on ajoute. Pour un quotient, le numérateur commence par la dérivée du haut, et le dénominateur v ne s’annule pas.',
+          text: 'On écrit u, v, u′ et v′, puis on remplace.',
           formula: '(uv)′ = u′v + uv′ · (u/v)′ = (u′v − uv′)/v²',
         },
         {
-          kind: 'example',
-          title: 'Pour débuter : h(x) = x e^(2x) et k(x) = x/(x + 1)',
-          text: 'Les quatre lignes u, v, u′, v′, puis la formule.',
-          steps: [
-            'h : u = x, v = e^(2x), u′ = 1, v′ = 2e^(2x).',
-            'h′(x) = 1 × e^(2x) + x × 2e^(2x) = (1 + 2x)e^(2x).',
-            'k : u = x, v = x + 1, u′ = 1, v′ = 1 ; k′(x) = (x + 1 − x)/(x + 1)² = 1/(x + 1)².',
-          ],
+          kind: 'property',
+          title: 'e^u et ln u',
+          text: 'On multiplie par u′. ln u demande u > 0.',
+          formula: '(e^u)′ = u′e^u · (ln u)′ = u′/u',
         },
         {
           kind: 'piege',
-          title: 'Les pièges du produit et du quotient',
-          text: 'Pièges : multiplier les dérivées, u′ × v′ ; écrire uv′ − u′v au numérateur ; oublier le carré du dénominateur.',
-          steps: [
-            'Écrire u, v, u′ et v′ sur quatre lignes.',
-            'Remplacer dans la formule, sans rien simplifier.',
-            'Factoriser par l’exponentielle quand il y en a une : son signe est toujours positif.',
-          ],
+          title: 'À éviter',
+          text: 'Multiplier les dérivées ; oublier u′ ou le carré ; croire un logiciel sans vérifier une valeur.',
         },
       ],
+      figure: {
+        formula: 'h(x) = 8x e^(−0,5x)',
+        xLabel: 'x',
+        yLabel: 'h(x)',
+        xRange: [0, 10],
+        yRange: [0, 10],
+        points: ABSCISSES_DE_LA_FIGURE.map((x) => ({
+          x,
+          y: figureDuProduit(x),
+        })),
+        description:
+          'x fait monter la courbe, l’exponentielle la fait descendre. Au sommet, les deux effets se compensent.',
+      },
     },
   ),
   moteur.corrigeEtapeParEtape(
     {
-      screenId: 'B2-08-A2-05-EXEMPLE-PRODUIT',
+      screenId: 'B2-08-A2-05-EXEMPLE',
       titre: 'Exemple guidé : un produit avec une exponentielle',
       diffusion: 'seance',
       brique: 'fp-worked',
@@ -357,14 +366,14 @@ const ACTE_2: moteur.Acte = [
               id: 'factoriser',
               intitule: 'Factoriser',
               raisonnement:
-                'k′(x) = (0,5x² + 2x − 2)e^(0,5x) : l’exponentielle est positive, le signe de k′ est celui du trinôme.',
+                'k′(x) = (0,5x² + 2x − 2)e^(0,5x), du signe du trinôme.',
               invite: 'Mettez e^(0,5x) en facteur.',
             },
             {
               id: 'valeur',
               intitule: 'La pente en 0',
               raisonnement:
-                'k′(0) = (0 + 0 − 2) × 1 = −2 : en 0, la courbe descend. k(0) = −4 est la valeur, pas la pente.',
+                'k′(0) = (0 + 0 − 2) × 1 = −2 : en 0, la courbe descend.',
               invite: 'Calculez k′(0). Ne pas confondre avec k(0).',
             },
           ],
@@ -374,29 +383,25 @@ const ACTE_2: moteur.Acte = [
     },
     {
       minutes: 2,
-      notes: [
-        'S’arrêter sur l’étape 2 : deux termes ajoutés, jamais u′ × v′.',
-        'Transition : « À vous : exercice 1. »',
-      ],
+      notes: ['S’arrêter sur l’étape 2 : deux termes ajoutés, jamais u′ × v′.'],
     },
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-08-A2-06-ATELIER-PRODUIT',
-      titre: 'Exercice 1 — Produits et quotients',
+      screenId: 'B2-08-A2-06-EXERCICE',
+      titre: 'Exercice 1 — Produit, quotient, e^u et ln u',
       diffusion: 'seance',
       brique: 'questionnaire',
-      dureeMinutes: 8,
+      dureeMinutes: 10,
       concepts: ['derivees-composees'],
       notes: moteur.puces(
-        'Réflexion : écrire u, v, u′, v′ pour chaque fonction avant la calculatrice.',
-        'Pièges : u′ × v′ ; le numérateur du quotient à l’envers ; le carré du dénominateur oublié ; f(a) au lieu de f′(a).',
+        'Faire écrire u, v, u′, v′ avant la calculatrice.',
         'Papier : exercice 1 du livret.',
       ),
       proprietes: {
-        intitule: 'Exercice 1 — Produits et quotients',
+        intitule: 'Exercice 1 — Produit, quotient, e^u et ln u',
         consigne:
-          'f(x) = (3x − 2)e^(0,5x) et g(x) = (2x + 1)/(x + 3), pour x ≥ 0.',
+          'f(x) = (3x − 2)e^(0,5x) ; g(x) = (2x + 1)/(x + 3) ; h(x) = ln(x² + 5), pour x ≥ 0.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -404,9 +409,12 @@ const ACTE_2: moteur.Acte = [
             'b2-08-a2-produit',
             'derivees-composees',
             true,
-            'Quelle est la dérivée de f(x) = (3x − 2)e^(0,5x) ?',
+            'Quelle est la dérivée de f ?',
             'f′(x) = 3e^(0,5x) + (3x − 2) × 0,5e^(0,5x)',
-            [['f′(x) = 3 × 0,5e^(0,5x)', PRODUIT_TERME_A_TERME]],
+            [
+              ['f′(x) = 3 × 0,5e^(0,5x)', PRODUIT_TERME_A_TERME],
+              ['f′(x) = 3e^(0,5x) + (3x − 2)e^(0,5x)', SANS_U_PRIME],
+            ],
           ),
           moteur.numerique(
             'b2-08-a2-produit-valeur',
@@ -422,7 +430,7 @@ const ACTE_2: moteur.Acte = [
             'b2-08-a2-quotient',
             'derivees-composees',
             true,
-            'Quelle est la dérivée de g(x) = (2x + 1)/(x + 3) ?',
+            'Quelle est la dérivée de g ?',
             'g′(x) = 5/(x + 3)²',
             [
               ['g′(x) = −5/(x + 3)²', QUOTIENT_INVERSE],
@@ -439,152 +447,6 @@ const ACTE_2: moteur.Acte = [
             '0,31',
             QUOTIENT_EN_1.pieges,
           ),
-        ],
-      },
-    },
-    {
-      minutes: 2,
-      notes: [
-        'Transition : « Et quand l’exponentielle contient une fonction ? Un vote pour le deviner. »',
-      ],
-    },
-    [
-      [
-        'b2-08-a2-produit',
-        'u = 3x − 2, v = e^(0,5x), u′ = 3, v′ = 0,5e^(0,5x) : f′ = u′v + uv′ = 3e^(0,5x) + (3x − 2) × 0,5e^(0,5x) = (1,5x + 2)e^(0,5x). Le produit des dérivées oublie les deux bandes.',
-      ],
-      [
-        'b2-08-a2-produit-valeur',
-        'f′(2) = (3 + 2)e¹ = 5e ≈ 13,59. u′v′ en 2 donne 1,5e ≈ 4,08 ; f(2) = 4e ≈ 10,87 est la valeur, pas la pente.',
-      ],
-      [
-        'b2-08-a2-quotient',
-        'u = 2x + 1, v = x + 3, u′ = 2, v′ = 1 : g′ = (2(x + 3) − (2x + 1))/(x + 3)² = 5/(x + 3)². Le numérateur commence par u′v ; le dénominateur est au carré.',
-      ],
-      [
-        'b2-08-a2-quotient-valeur',
-        'g′(1) = 5/16 ≈ 0,31. Le numérateur à l’envers donne −0,31 ; sans carré, 5/4 = 1,25 ; g(1) = 0,75 est la valeur.',
-      ],
-    ],
-  ),
-  moteur.voteQuiOuvre(
-    {
-      screenId: 'B2-08-A2-07-VOTE-COMPOSEE',
-      titre: 'Vote : dériver e^u et ln u',
-      dureeMinutes: 4,
-      concepts: ['derivees-composees'],
-      notes: moteur.puces('Correction de « 1/x » : 3/(3x).'),
-    },
-    [
-      moteur.vote(
-        'b2-08-a2-vote-exp',
-        'derivees-composees',
-        false,
-        'Quelle est la dérivée de e^(x²) ?',
-        '2x e^(x²)',
-        [['e^(x²)', SANS_U_PRIME]],
-      ),
-      moteur.vote(
-        'b2-08-a2-vote-ln',
-        'derivees-composees',
-        false,
-        'Quelle est la dérivée de ln(3x), pour x > 0 ?',
-        '1/x',
-        [['1/(3x)', SANS_U_PRIME]],
-      ),
-    ],
-  ),
-  pourComprendre(
-    {
-      screenId: 'B2-08-A2-08-ENFANT-ENGRENAGES',
-      titre: 'Les deux engrenages',
-      concepts: ['derivees-composees'],
-    },
-    {
-      fichier: 'deux-engrenages.webp',
-      imageAlt:
-        'Une manivelle fait tourner une petite roue dentée marquée u, qui entraîne une grande roue dentée marquée e. Un petit drapeau sur chaque roue montre combien elle a tourné.',
-      regle:
-        '(e^u)′ = u′e^u et (ln u)′ = u′/u, pour u > 0. On dérive la grande roue, puis on multiplie par u′, la vitesse de la petite.',
-    },
-    'Question : « Si la petite roue ne tourne pas, que fait la grande ? » Rien : sans u′, pas de dérivée.',
-  ),
-  moteur.ecranV2(
-    {
-      screenId: 'B2-08-A2-09-COURS-EXP-LN',
-      titre: 'Cours : dériver e^u et ln u',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['derivees-composees', 'logarithme-neperien'],
-      notes: moteur.puces(
-        'Montrer une sortie de calcul formel au vidéoprojecteur, puis la vérifier en une valeur simple.',
-      ),
-    },
-    'lesson',
-    {
-      title: 'Dériver e^u et ln u, à la main ou au calcul formel',
-      blocks: [
-        {
-          kind: 'property',
-          title: 'e^u et ln u',
-          text: 'On dérive l’extérieur, puis on multiplie par u′. Comme e^u > 0, (e^u)′ a le signe de u′. ln u n’existe que pour u > 0.',
-          formula: '(e^u)′ = u′e^u · (ln u)′ = u′/u',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter',
-          text: 'Repérer u, puis u′.',
-          steps: [
-            'e^(−3x + 1) : u = −3x + 1, u′ = −3, la dérivée vaut −3e^(−3x + 1).',
-            'ln(2x + 5) : u = 2x + 5, u′ = 2, la dérivée vaut 2/(2x + 5).',
-          ],
-        },
-        {
-          kind: 'definition',
-          title: 'Le calcul formel',
-          text: 'Quand l’expression est longue, un logiciel de calcul formel (GeoGebra, Xcas) donne la dérivée. On vérifie sa sortie à la main en une valeur simple. Pour (2x + 1)/(x² + 1), il affiche (−2x² − 2x + 2)/(x² + 1)² ; en x = 0, la formule du quotient donne (2 × 1 − 1 × 0)/1 = 2, et la sortie aussi.',
-        },
-        {
-          kind: 'piege',
-          title: 'Les pièges de e^u et ln u',
-          text: 'Pièges : oublier u′ ; écrire 1/u pour (ln u)′ ; recopier une sortie de logiciel sans la vérifier.',
-          steps: [
-            'Écrire u et u′.',
-            'Appliquer u′e^u ou u′/u.',
-            'Vérifier une sortie de logiciel en une valeur simple.',
-          ],
-        },
-      ],
-    },
-  ),
-  moteur.corrigeSurPlace(
-    {
-      screenId: 'B2-08-A2-10-ATELIER-COMPOSEES',
-      titre: 'Exercice 2 — e^u, ln u et calcul formel',
-      diffusion: 'seance',
-      brique: 'questionnaire',
-      dureeMinutes: 8,
-      concepts: ['derivees-composees', 'variations-d-une-fonction'],
-      notes: moteur.puces(
-        'Réflexion : écrire u et u′ avant tout calcul ; pour la sortie du logiciel, la vérifier en x = 0.',
-        'Pièges : u′ oublié ; f(a) au lieu de f′(a) ; un extremum conclu dès que f′ s’annule.',
-        'Papier : exercice 2 du livret.',
-      ),
-      proprietes: {
-        intitule: 'Exercice 2 — e^u, ln u et calcul formel',
-        consigne:
-          'h(x) = ln(x² + 5) ; f(x) = (x² + 1)e^(−x), pour x de 0 à 5. Un logiciel de calcul formel affiche, pour la dérivée de f : f′(x) = −(x − 1)²e^(−x).',
-        regime: 'focus',
-        ordre: 'fixe',
-        questions: [
-          moteur.vote(
-            'b2-08-a2-exp-u',
-            'derivees-composees',
-            true,
-            'Quelle est la dérivée de e^(x² − 3x) ?',
-            '(2x − 3)e^(x² − 3x)',
-            [['e^(x² − 3x)', SANS_U_PRIME]],
-          ),
           moteur.numerique(
             'b2-08-a2-ln-valeur',
             'derivees-composees',
@@ -595,18 +457,71 @@ const ACTE_2: moteur.Acte = [
             '0,43',
             LOGARITHME_EN_3.pieges,
           ),
+        ],
+      },
+    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
+    [
+      [
+        'b2-08-a2-produit',
+        'u = 3x − 2, v = e^(0,5x), u′ = 3, v′ = 0,5e^(0,5x) : f′ = u′v + uv′ = (1,5x + 2)e^(0,5x).',
+      ],
+      ['b2-08-a2-produit-valeur', 'f′(2) = (3 + 2)e¹ = 5e ≈ 13,59.'],
+      [
+        'b2-08-a2-quotient',
+        'u = 2x + 1, v = x + 3, u′ = 2, v′ = 1 : g′ = (2(x + 3) − (2x + 1))/(x + 3)² = 5/(x + 3)².',
+      ],
+      ['b2-08-a2-quotient-valeur', 'g′(1) = 5/16 ≈ 0,31.'],
+      [
+        'b2-08-a2-ln-valeur',
+        'u = x² + 5, u′ = 2x : h′(x) = 2x/(x² + 5), h′(3) = 6/14 ≈ 0,43.',
+      ],
+    ],
+  ),
+  moteur.corrigeSurPlace(
+    {
+      screenId: 'B2-08-A2-07-CAS-NEUF',
+      titre: 'Cas neuf : peut-on croire le logiciel ?',
+      diffusion: 'seance',
+      brique: 'questionnaire',
+      dureeMinutes: 8,
+      concepts: ['derivees-composees', 'variations-d-une-fonction'],
+      notes: moteur.puces(
+        'Papier : cas neuf 1, avec la sortie du logiciel.',
+        'Pause de 15 minutes après la correction.',
+      ),
+      proprietes: {
+        intitule: 'Cas neuf : peut-on croire le logiciel ?',
+        consigne:
+          'f(x) = (x² + 1)e^(−x), pour x de 0 à 8. Un logiciel de calcul formel affiche : f′(x) = −(x − 1)²e^(−x).',
+        regime: 'focus',
+        ordre: 'fixe',
+        questions: [
+          moteur.numerique(
+            'b2-08-a2-formel-en-0',
+            'derivees-composees',
+            'Sans le logiciel, combien vaut f′(0) ?',
+            null,
+            CALCUL_FORMEL_EN_0.solution,
+            moteur.TOLERANCE_NULLE,
+            '−1',
+            CALCUL_FORMEL_EN_0.pieges,
+          ),
           moteur.vote(
             'b2-08-a2-calcul-formel',
             'variations-d-une-fonction',
             true,
-            'Avec la sortie du logiciel, que peut-on dire du sens de f sur [0 ; 5] ?',
+            'La sortie est juste. Que dit-elle du sens de f sur [0 ; 8] ?',
             'f est décroissante',
-            [['f a un maximum en 1, où f′ s’annule', SANS_CHANGEMENT_DE_SIGNE]],
+            [
+              ['f a un maximum là où f′ s’annule', SANS_CHANGEMENT_DE_SIGNE],
+              ['f a un minimum là où f′ s’annule', SANS_CHANGEMENT_DE_SIGNE],
+            ],
           ),
           moteur.numerique(
             'b2-08-a2-calcul-formel-valeur',
             'derivees-composees',
-            'Avec la sortie du logiciel, combien vaut f′(2) ? Arrondir au centième.',
+            'Combien vaut f′(2) ? Arrondir au centième.',
             null,
             CALCUL_FORMEL_EN_2.solution,
             moteur.DEUX_DECIMALES,
@@ -619,57 +534,41 @@ const ACTE_2: moteur.Acte = [
     moteur.CORRECTION_DE_DEUX_MINUTES,
     [
       [
-        'b2-08-a2-exp-u',
-        'u = x² − 3x, u′ = 2x − 3 : (e^u)′ = u′e^u = (2x − 3)e^(x² − 3x). Sans u′, la petite roue ne tourne pas.',
-      ],
-      [
-        'b2-08-a2-ln-valeur',
-        'u = x² + 5, u′ = 2x : h′(x) = 2x/(x² + 5), h′(3) = 6/14 ≈ 0,43. 1/(x² + 5) oublie u′ et donne 0,07 ; h(3) = ln 14 ≈ 2,64 est la valeur.',
+        'b2-08-a2-formel-en-0',
+        'u′v + uv′ en 0 : 2 × 0 × 1 + 1 × (−1) = −1. Le logiciel donne aussi −(0 − 1)²e⁰ = −1.',
       ],
       [
         'b2-08-a2-calcul-formel',
-        'Vérification à la main en 0 : u′v + uv′ = 2 × 0 × 1 + 1 × (−1) = −1, et −(0 − 1)²e⁰ = −1 aussi. Un carré est positif : f′(x) ≤ 0, nulle en 1 sans changer de signe, f décroît sur [0 ; 5], sans extremum en 1.',
+        'Un carré est positif : f′(x) ≤ 0, nulle en 1 sans changer de signe. f décroît.',
       ],
       [
         'b2-08-a2-calcul-formel-valeur',
-        'f′(2) = −(2 − 1)²e^(−2) = −e^(−2) ≈ −0,14. f(2) = 5e^(−2) ≈ 0,68 est la valeur, pas la pente.',
+        'f′(2) = −(2 − 1)²e^(−2) = −e^(−2) ≈ −0,14.',
       ],
     ],
-  ),
-  moteur.pulsation(
-    {
-      screenId: 'B2-08-A2-11-JALON',
-      titre: 'Jalon 1 : les dérivées',
-      concepts: ['derivees-composees'],
-    },
-    {
-      id: 'b2-08-a2-jalon',
-      invite:
-        'Je sais dériver un produit, un quotient, e^u et ln u, et vérifier une sortie de calcul formel.',
-    },
-    'Si plus de 30 % « Perdu » : reprendre l’écran du potager après la pause.',
   ),
 ];
 
 const ACTE_3: moteur.Acte = [
   moteur.voteQuiOuvre(
     {
-      screenId: 'B2-08-A3-01-VOTE-MARGINAL',
+      screenId: 'B2-08-A3-01-QUESTION',
       titre: 'Vote : que coûte une unité de plus ?',
       dureeMinutes: 4,
       concepts: ['fonctions-economiques'],
-      notes: moteur.puces(
-        'Correction de « 30 € » : l’écart entre les deux coûts totaux.',
-      ),
+      notes: moteur.puces('« 30 € » : l’écart entre les deux coûts totaux.'),
     },
     [
       moteur.vote(
         'b2-08-a3-vote-unite',
         'fonctions-economiques',
         false,
-        'Produire 40 voiles coûte 9 200 €, en produire 41 coûte 9 230 €. Que coûte la 41e voile ?',
+        '40 bâches coûtent 9 200 €, 41 bâches 9 230 €. Que coûte la 41e bâche ?',
         '30 €',
-        [['Environ 225 €', MOYEN_POUR_MARGINAL]],
+        [
+          ['Environ 225 €', MOYEN_POUR_MARGINAL],
+          ['9 230 €', VALEUR_POUR_PENTE],
+        ],
       ),
       moteur.vote(
         'b2-08-a3-vote-derivee',
@@ -677,70 +576,26 @@ const ACTE_3: moteur.Acte = [
         false,
         'C(q) est le coût total de q unités. Que mesure C′(q) ?',
         'Environ le coût d’une unité de plus, au niveau q',
-        [['Le coût total des q unités', VALEUR_POUR_PENTE]],
+        [
+          ['Le coût total des q unités', VALEUR_POUR_PENTE],
+          ['Le coût d’une unité en moyenne', MOYEN_POUR_MARGINAL],
+        ],
       ),
     ],
   ),
   {
-    screenId: 'B2-08-A3-02-GRAPHE-TANGENTE',
-    titre: 'Le coût marginal, pente de la courbe du coût',
-    diffusion: 'catalogue',
-    brique: 'fp-plot',
-    dureeMinutes: 1,
-    concepts: ['fonctions-economiques', 'fonction-derivee'],
-    notes: moteur.puces(
-      'Faire glisser q de 0 à 24 : la tangente roule sur la courbe ; sa pente est le coût marginal.',
-      'Faire dire où la pente est la plus faible : en q = 6, là où la courbe passe de « ralentit » à « accélère ».',
-    ),
-    proprietes: {
-      titre: 'Coût total C(q) et sa tangente au point d’abscisse q',
-      source: 'Exemple de cours, données fictives.',
-      abscisse: { libelle: 'Production q (unités)', min: 0, max: 24 },
-      ordonnee: 'Coût total (€)',
-      parametres: [
-        {
-          cle: 'q',
-          libelle: 'Production q',
-          min: 0,
-          max: 24,
-          pas: 1,
-          defaut: 8,
-        },
-      ],
-      series: [
-        {
-          id: 'cout',
-          libelle: 'Coût total C(q)',
-          trait: 'plein',
-          calcul: COUT_D_EXEMPLE,
-        },
-        {
-          id: 'tangente',
-          libelle: 'Tangente au point d’abscisse q',
-          trait: 'tirets',
-          calcul: `q^3/12-1.5*q^2+20*q+72+(q^2/4-3*q+20)*(x-q)`,
-        },
-      ],
-      description:
-        'C(q) = q³/12 − 1,5q² + 20q + 72. Faites glisser q : la tangente en tirets touche la courbe au point d’abscisse q, et sa pente est le coût marginal C′(q). Placez q sur 12 : la tangente monte de 20 € par unité, C′(12) = 20.',
-      descriptionPapier:
-        'C(q) = q³/12 − 1,5q² + 20q + 72. Sur la figure, q vaut 8 : la tangente en tirets touche la courbe au point d’abscisse 8, et sa pente C′(8) = 12 est le coût marginal, le coût d’une unité de plus, environ.',
-    },
-  },
-  {
-    screenId: 'B2-08-A3-03-GRAPHE-COUT-MOYEN',
+    screenId: 'B2-08-A3-02-GRAPHE-COUT-MOYEN',
     titre: 'Coût moyen et coût marginal se croisent',
     diffusion: 'catalogue',
     brique: 'fp-plot',
     dureeMinutes: 1,
     concepts: ['fonctions-economiques', 'optimisation'],
     notes: moteur.puces(
-      'Faire lire le point de rencontre : le coût moyen y est le plus bas.',
-      'Faire dire pourquoi : tant qu’une unité de plus coûte moins que la moyenne, elle fait baisser la moyenne.',
+      'Tant qu’une unité de plus coûte moins que la moyenne, elle fait baisser la moyenne.',
     ),
     proprietes: {
       titre: 'Coût moyen CM(q) et coût marginal Cm(q)',
-      source: 'Exemple de cours, données fictives.',
+      source: 'Données fictives.',
       abscisse: { libelle: 'Production q (unités)', min: 1, max: 25 },
       ordonnee: 'Coût par unité (€)',
       parametres: [],
@@ -749,72 +604,52 @@ const ACTE_3: moteur.Acte = [
           id: 'cout-moyen',
           libelle: 'Coût moyen CM(q) = C(q) ÷ q',
           trait: 'plein',
-          calcul: `(${COUT_D_EXEMPLE})/x`,
+          calcul: '0.04*x^2-x+20+45/x',
         },
         {
           id: 'cout-marginal',
-          libelle: 'Coût marginal Cm(q) = C′(q)',
+          libelle: 'Coût marginal Cm(q) ≈ C′(q)',
           trait: 'tirets',
-          calcul: COUT_MARGINAL_D_EXEMPLE,
+          calcul: '0.12*x^2-2*x+20',
         },
       ],
       description:
-        'Les deux courbes se croisent en q = 12 : le coût moyen y est minimal et vaut 20 € par unité, autant que le coût marginal. Avant 12, Cm < CM et le coût moyen baisse ; après, Cm > CM et il remonte.',
+        'Les courbes se croisent là où le coût moyen est le plus bas.',
       descriptionPapier:
-        'Lisez le point où les deux courbes se croisent, en q = 12 : le coût moyen y est minimal et vaut 20 € par unité, autant que le coût marginal.',
+        'Lisez le croisement : le coût moyen y est le plus bas.',
     },
   },
   moteur.ecranV2(
     {
-      screenId: 'B2-08-A3-04-COURS-COUTS',
-      titre: 'Cours : coût total, coût moyen, coût marginal',
+      screenId: COURS_COUTS,
+      titre: 'Cours : les coûts et le marché',
       diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['fonctions-economiques'],
-      notes: moteur.puces(
-        'Relier aux deux graphiques : la pente de la tangente, puis le croisement des deux courbes.',
-      ),
+      dureeMinutes: 3,
+      concepts: ['fonctions-economiques', 'resolution-par-logarithme'],
+      notes: moteur.puces(),
     },
     'lesson',
     {
-      title: 'Coût total, coût moyen, coût marginal',
+      title: 'Les coûts et le marché',
       blocks: [
         {
           kind: 'definition',
           title: 'Trois coûts',
-          text: 'Le coût total C(q) est le coût de q unités. Le coût moyen est le coût d’une unité en moyenne. Le coût marginal est le coût d’une unité de plus : C(q + 1) − C(q), que l’on approche par la dérivée.',
+          text: 'C(q) est le coût total. Le coût moyen est minimal là où il égale le coût marginal, celui d’une unité de plus.',
           formula: 'CM(q) = C(q) ÷ q · Cm(q) ≈ C′(q)',
         },
         {
-          kind: 'property',
-          title: 'Le minimum du coût moyen',
-          text: 'CM′(q) = (q C′(q) − C(q))/q², par la formule du quotient. CM′ s’annule là où C′(q) = C(q) ÷ q : le coût moyen est minimal là où il égale le coût marginal.',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : C(q) = q³/12 − 1,5q² + 20q + 72',
-          text: 'L’exemple des deux graphiques.',
-          steps: [
-            'C′(q) = q²/4 − 3q + 20 ; C′(12) = 36 − 36 + 20 = 20.',
-            'CM(12) = C(12) ÷ 12 = 240 ÷ 12 = 20 : coût moyen et coût marginal se rejoignent.',
-          ],
-        },
-        {
-          kind: 'piege',
-          title: 'Nommer le bon coût',
-          text: 'Pièges : prendre C′(q) pour le coût moyen ; chercher le minimum du coût moyen là où le coût marginal est minimal ; donner q pour le coût.',
-          steps: [
-            'Coût d’une unité en moyenne : diviser par q.',
-            'Coût d’une unité de plus : dériver.',
-            'Conclure par la production et par la valeur du coût moyen.',
-          ],
+          kind: 'definition',
+          title: 'Le marché',
+          text: 'La recette est le prix fois la quantité. À l’équilibre, la demande égale l’offre : on regroupe les exponentielles, puis on passe par ln.',
+          formula: 'R(p) = p × D(p) · D(p) = O(p)',
         },
       ],
     },
   ),
   moteur.corrigeEtapeParEtape(
     {
-      screenId: 'B2-08-A3-05-EXEMPLE-COUTS',
+      screenId: 'B2-08-A3-04-EXEMPLE',
       titre: 'Exemple guidé : le minimum du coût moyen',
       diffusion: 'seance',
       brique: 'fp-worked',
@@ -826,7 +661,7 @@ const ACTE_3: moteur.Acte = [
         exemple: {
           id: 'b2-08-a3-exemple-couts',
           enonce:
-            'C(q) = q³/12 − 1,5q² + 20q + 72 euros pour q unités, q de 1 à 24. Trouver la production qui rend le coût moyen minimal.',
+            'C(q) = q³/12 − 1,5q² + 20q + 72 euros pour q unités, q de 1 à 24. Quelle production rend le coût moyen minimal ?',
           etapes: [
             {
               id: 'cout-moyen',
@@ -845,7 +680,7 @@ const ACTE_3: moteur.Acte = [
               id: 'signe',
               intitule: 'Le signe',
               raisonnement:
-                'En q = 12 : 288 − 216 − 72 = 0. En q = 6, le numérateur vaut −90 ; en q = 18, il vaut 414. CM′ passe de − à + en 12.',
+                'En q = 12 : 288 − 216 − 72 = 0. En q = 6, le numérateur vaut −90 ; en q = 18, il vaut 414 : CM′ passe de − à +.',
               invite:
                 'Où CM′ s’annule-t-elle, et avec quel changement de signe ?',
             },
@@ -853,7 +688,7 @@ const ACTE_3: moteur.Acte = [
               id: 'conclusion',
               intitule: 'Conclure',
               raisonnement:
-                'Le coût moyen est minimal pour 12 unités et vaut CM(12) = 20 € par unité, autant que C′(12).',
+                'Minimum pour 12 unités : CM(12) = 20 € par unité, autant que C′(12).',
               invite: 'Donnez la production et le coût moyen minimal.',
             },
           ],
@@ -864,27 +699,25 @@ const ACTE_3: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'S’arrêter sur l’étape 3 : le minimum se justifie par le changement de signe.',
-        'Transition : « À vous : exercice 3. »',
+        'S’arrêter sur l’étape 3 : le changement de signe justifie le minimum.',
       ],
     },
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-08-A3-06-ATELIER-COUTS',
-      titre: 'Exercice 3 — Les coûts de la voile Brise',
+      screenId: 'B2-08-A3-05-EXERCICE',
+      titre: 'Exercice 2 — Les coûts de la voile Brise',
       diffusion: 'seance',
       brique: 'questionnaire',
-      dureeMinutes: 6,
+      dureeMinutes: 8,
       concepts: ['fonctions-economiques', 'optimisation'],
       notes: moteur.puces(
-        'Réflexion : écrire C′(q) et CM(q) avant de calculer.',
-        'Pièges : coût moyen et coût marginal confondus ; q donné pour le coût.',
-        'Papier : exercice 3 du livret.',
+        'Faire écrire C′(q) et CM(q) avant de calculer.',
+        'Papier : exercice 2 du livret.',
       ),
       proprietes: {
         renvoi: RENVOI_AU_DOSSIER,
-        intitule: 'Exercice 3 — Les coûts de la voile Brise',
+        intitule: 'Exercice 2 — Les coûts de la voile Brise',
         consigne:
           'Pour q dizaines de voiles Brise, q de 1 à 8, le coût total vaut C(q) = q³ − 6q² + 20q + 100 centaines d’euros. On admet que CM′(q) = (2q³ − 6q² − 100)/q².',
         regime: 'focus',
@@ -906,7 +739,10 @@ const ACTE_3: moteur.Acte = [
             true,
             'Pour quelle production le coût moyen est-il minimal ?',
             'q = 5 dizaines',
-            [['q = 2 dizaines', MOYEN_POUR_MARGINAL]],
+            [
+              ['q = 2 dizaines', MOYEN_POUR_MARGINAL],
+              ['q = 8 dizaines', SANS_CHANGEMENT_DE_SIGNE],
+            ],
           ),
           moteur.numerique(
             'b2-08-a3-cout-moyen-minimal',
@@ -921,68 +757,35 @@ const ACTE_3: moteur.Acte = [
         ],
       },
     },
-    {
-      minutes: 2,
-      notes: [
-        'Transition : « Du coût au prix : un vote sur la recette et l’équilibre. »',
-      ],
-    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
     [
       [
         'b2-08-a3-cout-marginal',
-        'C′(q) = 3q² − 12q + 20, C′(3) = 27 − 36 + 20 = 11 : la dizaine suivante coûte environ 1 100 €. C(3) ÷ 3 ≈ 44,33 est le coût moyen.',
+        'C′(q) = 3q² − 12q + 20, C′(3) = 27 − 36 + 20 = 11 : une voile de plus coûte environ 110 €.',
       ],
       [
         'b2-08-a3-minimum-cout-moyen',
-        '2q³ − 6q² − 100 vaut 0 en 5, il est négatif avant et positif après : CM descend puis remonte, minimum en 5. Le minimum du coût marginal, en 2, n’est pas celui du coût moyen.',
+        '2q³ − 6q² − 100 vaut 0 en 5, négatif avant, positif après : minimum en 5.',
       ],
       [
         'b2-08-a3-cout-moyen-minimal',
-        'CM(5) = C(5) ÷ 5 = 175 ÷ 5 = 35, et C′(5) = 75 − 60 + 20 = 35 : coût moyen et coût marginal se rejoignent. 5 est la production, pas le coût.',
+        'CM(5) = C(5) ÷ 5 = 175 ÷ 5 = 35, autant que C′(5) = 75 − 60 + 20 = 35.',
       ],
     ],
   ),
-  moteur.voteQuiOuvre(
-    {
-      screenId: 'B2-08-A3-07-VOTE-MARCHE',
-      titre: 'Vote : recette et équilibre du marché',
-      dureeMinutes: 4,
-      concepts: ['fonctions-economiques', 'resolution-par-logarithme'],
-      notes: '',
-    },
-    [
-      moteur.vote(
-        'b2-08-a3-vote-recette',
-        'fonctions-economiques',
-        false,
-        'Au prix de p euros, l’atelier vend D(p) sacs. Que vaut sa recette ?',
-        'p × D(p) euros',
-        [['D(p) euros', RECETTE_SANS_PRIX]],
-      ),
-      moteur.vote(
-        'b2-08-a3-vote-equilibre',
-        'resolution-par-logarithme',
-        false,
-        'L’équilibre du marché revient à résoudre e^(0,2p) = 10. Que vaut p ?',
-        'p = ln 10 ÷ 0,2',
-        [['p = 10 ÷ 0,2 = 50', SEUIL_PAR_DIVISION]],
-      ),
-    ],
-  ),
   {
-    screenId: 'B2-08-A3-08-GRAPHE-MARCHE',
+    screenId: 'B2-08-A3-06-GRAPHE-MARCHE',
     titre: 'L’offre et la demande se croisent',
     diffusion: 'catalogue',
     brique: 'fp-plot',
     dureeMinutes: 1,
-    concepts: ['fonctions-economiques'],
+    concepts: ['fonctions-economiques', 'resolution-par-logarithme'],
     notes: moteur.puces(
-      'Faire dire le sens de chaque courbe : la demande baisse avec le prix, l’offre monte.',
-      'Faire lire le prix au croisement, puis la quantité.',
+      'Écrire au tableau : 600 ÷ 150 = 4, et 0,03 − (−0,05) = 0,08.',
     ),
     proprietes: {
       titre: 'Demande D(p) et offre O(p)',
-      source: 'Exemple de cours, données fictives.',
+      source: 'Données fictives.',
       abscisse: { libelle: 'Prix p (€)', min: 0, max: 48 },
       ordonnee: 'Quantité (articles)',
       parametres: [],
@@ -1001,78 +804,29 @@ const ACTE_3: moteur.Acte = [
         },
       ],
       description:
-        'La demande baisse quand le prix monte, l’offre monte. Les courbes se croisent au prix d’équilibre, vers 17,33 € : on y lit environ 252 articles, autant demandés qu’offerts.',
+        'Au croisement : 600e^(−0,05p) = 150e^(0,03p) donne e^(0,08p) = 4, donc p = ln 4 ÷ 0,08 ≈ 17,33 €, pour environ 252 articles.',
       descriptionPapier:
-        'Lisez le croisement des deux courbes : le prix d’équilibre, vers 17,33 €, pour environ 252 articles demandés et offerts.',
+        'Lisez le croisement : e^(0,08p) = 4, donc p = ln 4 ÷ 0,08 ≈ 17,33 €, pour environ 252 articles.',
     },
   },
-  moteur.ecranV2(
-    {
-      screenId: 'B2-08-A3-09-COURS-MARCHE',
-      titre: 'Cours : recette, offre, demande et prix d’équilibre',
-      diffusion: 'catalogue',
-      dureeMinutes: 2,
-      concepts: ['fonctions-economiques', 'resolution-par-logarithme'],
-      notes: moteur.puces(
-        'Relier au graphique : le croisement est la solution de D(p) = O(p).',
-      ),
-    },
-    'lesson',
-    {
-      title: 'Recette, offre, demande et prix d’équilibre',
-      blocks: [
-        {
-          kind: 'definition',
-          title: 'Demande, offre, recette',
-          text: 'La demande D(p) est la quantité que les clients achètent au prix p ; elle décroît. L’offre O(p) est la quantité que le vendeur accepte de produire ; elle croît. La recette est le prix fois la quantité vendue.',
-          formula: 'R(p) = p × D(p)',
-        },
-        {
-          kind: 'property',
-          title: 'Le prix d’équilibre',
-          text: 'C’est le prix où la quantité demandée égale la quantité offerte : on résout D(p) = O(p). Avec deux exponentielles, on regroupe les e d’un côté, puis on passe par ln.',
-          formula: 'D(p) = O(p)',
-        },
-        {
-          kind: 'example',
-          title: 'Pour débuter : D(p) = 600e^(−0,05p) et O(p) = 150e^(0,03p)',
-          text: 'L’exemple du graphique.',
-          steps: [
-            '600e^(−0,05p) = 150e^(0,03p) ⇔ e^(0,08p) = 4 ⇔ p = ln 4 ÷ 0,08 ≈ 17,33 €.',
-            'R(p) = 600p e^(−0,05p) : produit, R′(p) = 600e^(−0,05p)(1 − 0,05p), nulle en p = 20 ; recette maximale R(20) = 12 000e^(−1) ≈ 4 414,55 €.',
-          ],
-        },
-        {
-          kind: 'piege',
-          title: 'Les pièges du marché',
-          text: 'Pièges : prendre la quantité pour la recette ; diviser au lieu de passer par ln ; ajouter les k au lieu de les soustraire en regroupant les e.',
-          steps: [
-            'Écrire R(p) = p × D(p), puis la dériver comme un produit.',
-            'Pour l’équilibre, regrouper les exponentielles d’un même côté.',
-            'Passer par ln, puis diviser.',
-          ],
-        },
-      ],
-    },
-  ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-08-A3-10-ATELIER-MARCHE',
-      titre: 'Exercice 4 — Le prix du sac Bordée',
+      screenId: 'B2-08-A3-07-CAS-NEUF',
+      titre: 'Cas neuf : le prix du sac Bordée',
       diffusion: 'seance',
       brique: 'questionnaire',
-      dureeMinutes: 6,
+      dureeMinutes: 8,
       concepts: ['fonctions-economiques', 'derivees-composees'],
       notes: moteur.puces(
-        'Réflexion : écrire l’équation d’équilibre et R(p) avant la calculatrice.',
-        'Pièges : les k ajoutés au lieu d’être soustraits ; u′ × v′ ; la quantité prise pour la recette ; le prix donné pour la recette.',
-        'Papier : exercice 4 du livret.',
+        'Faire écrire l’équation d’équilibre et R(p) avant la calculatrice.',
+        'Papier : cas neuf 2 du livret.',
+        'Pause de 15 minutes après la correction.',
       ),
       proprietes: {
         renvoi: RENVOI_AU_DOSSIER,
-        intitule: 'Exercice 4 — Le prix du sac Bordée',
+        intitule: 'Cas neuf : le prix du sac Bordée',
         consigne:
-          'Au prix de p euros, la demande du sac Bordée vaut D(p) = 900e^(−0,04p) sacs par mois et l’offre O(p) = 100e^(0,05p) sacs par mois.',
+          'Sac Bordée, au prix de p euros : demande D(p) = 900e^(−0,04p) et offre O(p) = 100e^(0,05p), en sacs par mois.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
@@ -1092,7 +846,10 @@ const ACTE_3: moteur.Acte = [
             true,
             'La recette vaut R(p) = 900p e^(−0,04p). Quelle est R′(p) ?',
             'R′(p) = 900e^(−0,04p)(1 − 0,04p)',
-            [['R′(p) = 900 × (−0,04)e^(−0,04p)', PRODUIT_TERME_A_TERME]],
+            [
+              ['R′(p) = 900 × (−0,04)e^(−0,04p)', PRODUIT_TERME_A_TERME],
+              ['R′(p) = 900e^(−0,04p)(1 + p)', SANS_U_PRIME],
+            ],
           ),
           moteur.numerique(
             'b2-08-a3-recette-maximale',
@@ -1111,37 +868,24 @@ const ACTE_3: moteur.Acte = [
     [
       [
         'b2-08-a3-prix-equilibre',
-        '900e^(−0,04p) = 100e^(0,05p) ⇔ e^(0,09p) = 9 ⇔ p = ln 9 ÷ 0,09 ≈ 24,41 €. Ajouter −0,04 au lieu de le soustraire donne 0,01, et un prix de 219,72 €.',
+        '900e^(−0,04p) = 100e^(0,05p) ⇔ e^(0,09p) = 9 ⇔ p = ln 9 ÷ 0,09 ≈ 24,41 €.',
       ],
       [
         'b2-08-a3-recette-derivee',
-        'u = 900p, v = e^(−0,04p), u′ = 900, v′ = −0,04e^(−0,04p) : R′ = 900e^(−0,04p) − 36p e^(−0,04p) = 900e^(−0,04p)(1 − 0,04p). Le produit des dérivées oublie un terme.',
+        'u = 900p, v = e^(−0,04p), u′ = 900, v′ = −0,04e^(−0,04p) : R′ = 900e^(−0,04p) − 36p e^(−0,04p) = 900e^(−0,04p)(1 − 0,04p).',
       ],
       [
         'b2-08-a3-recette-maximale',
-        'R′ est du signe de 1 − 0,04p : positive avant 25, négative après. R(25) = 22 500e^(−1) ≈ 8 277 €. 25 € est le prix, pas la recette ; D(25) ≈ 331 sacs est la quantité.',
+        'R′ est du signe de 1 − 0,04p : positive avant 25, négative après. R(25) = 22 500e^(−1) ≈ 8 277 €.',
       ],
     ],
-  ),
-  moteur.pulsation(
-    {
-      screenId: 'B2-08-A3-11-JALON',
-      titre: 'Jalon 2 : les fonctions économiques',
-      concepts: ['fonctions-economiques'],
-    },
-    {
-      id: 'b2-08-a3-jalon',
-      invite:
-        'Je sais lire le coût marginal comme C′(q), trouver le minimum du coût moyen et un prix d’équilibre.',
-    },
-    'Si plus de 30 % « Perdu » : reprendre le graphique du coût moyen après la pause.',
   ),
 ];
 
 const ACTE_4: moteur.Acte = [
   moteur.voteQuiOuvre(
     {
-      screenId: 'B2-08-A4-01-VOTE-SOLUTIONS',
+      screenId: 'B2-08-A4-01-QUESTION',
       titre: 'Vote : combien de solutions, et où ?',
       dureeMinutes: 4,
       concepts: ['resolution-approchee'],
@@ -1152,17 +896,23 @@ const ACTE_4: moteur.Acte = [
         'b2-08-a4-vote-nombre',
         'resolution-approchee',
         false,
-        'f est strictement croissante sur [0 ; 10], f(0) = 2 et f(10) = 50. Combien de solutions a f(x) = 30 sur [0 ; 10] ?',
+        'f est continue et strictement croissante, f(0) = 2 et f(10) = 50. Combien de solutions a f(x) = 30 sur [0 ; 10] ?',
         'Exactement une',
-        [['On ne peut pas savoir sans la formule de f', SANS_VARIATIONS]],
+        [
+          ['On ne peut pas savoir sans la formule de f', SANS_VARIATIONS],
+          ['Deux', SANS_VARIATIONS],
+        ],
       ),
       moteur.vote(
         'b2-08-a4-vote-encadrement',
         'resolution-approchee',
         false,
-        'f est croissante, f(2) = 25 et f(3) = 34. Où est la solution de f(x) = 30 ?',
+        'f est continue et croissante, f(2) = 25 et f(3) = 34. Où est la solution de f(x) = 30 ?',
         'Entre 2 et 3',
-        [['En 3, la valeur la plus proche', MAL_ENCADRE]],
+        [
+          ['En 3, la valeur la plus proche', MAL_ENCADRE],
+          ['Après 3', MAL_ENCADRE],
+        ],
       ),
     ],
   ),
@@ -1174,8 +924,8 @@ const ACTE_4: moteur.Acte = [
     dureeMinutes: 1,
     concepts: ['resolution-approchee', 'variations-d-une-fonction'],
     notes: moteur.puces(
-      'Faire monter k et compter les points de rencontre : deux sous le sommet, aucun au-dessus. Faire dire ce que donnerait k égal au sommet, environ 73,58 : une seule rencontre.',
-      'Faire dire que le tableau de variation suffit à compter les solutions, sans tracer.',
+      'Faire monter k et compter les rencontres.',
+      'Le tableau de variation suffit à compter les solutions.',
     ),
     proprietes: {
       titre: 'g(x) = 20x e^(−0,1x) et la droite y = k',
@@ -1195,118 +945,47 @@ const ACTE_4: moteur.Acte = [
         { id: 'droite', libelle: 'Droite y = k', trait: 'tirets', calcul: 'k' },
       ],
       description:
-        'g croît jusqu’à son sommet, environ 73,58 en x = 10, puis décroît. Faites monter la droite y = k de 10 à 80 : sous le sommet, elle coupe la courbe deux fois, une sur la montée et une sur la descente ; au-dessus, aucune. Seul k égal au sommet donnerait une rencontre unique.',
+        'Faites monter la droite y = k de 10 à 80. Sous le sommet, environ 73,58 en x = 10, elle coupe la courbe deux fois ; au-dessus, aucune.',
       descriptionPapier:
-        'Sur la figure, k vaut 40 : la droite coupe la courbe deux fois, une sur la montée et une sur la descente. Le sommet vaut environ 73,58 en x = 10.',
+        'Ici k vaut 40 : la droite coupe la courbe deux fois. Le sommet vaut environ 73,58 en x = 10.',
     },
   },
-  {
-    screenId: 'B2-08-A4-03-GRAPHE-LOGISTIQUE',
-    titre: 'Une courbe qui monte toujours',
-    diffusion: 'catalogue',
-    brique: 'fp-plot',
-    dureeMinutes: 1,
-    concepts: ['resolution-approchee', 'fonction-exponentielle'],
-    notes: moteur.puces(
-      'Faire décrire la courbe : elle monte vite, puis de plus en plus lentement, sans dépasser 1 000.',
-      'Faire glisser k : une seule rencontre, toujours. Annoncer la question : où, précisément ?',
-    ),
-    proprietes: {
-      titre: 'L(t) = 1 000/(1 + 9e^(−0,3t)) et la droite y = k',
-      source: 'Exemple de cours.',
-      abscisse: { libelle: 'Temps t', min: 0, max: 24 },
-      ordonnee: 'L(t)',
-      parametres: [
-        {
-          cle: 'k',
-          libelle: 'Valeur k',
-          min: 100,
-          max: 950,
-          pas: 50,
-          defaut: 600,
-        },
-      ],
-      series: [
-        {
-          id: 'courbe',
-          libelle: 'L(t) = 1 000/(1 + 9e^(−0,3t))',
-          trait: 'plein',
-          calcul: '1000/(1+9*EXP(-0.3*x))',
-        },
-        { id: 'droite', libelle: 'Droite y = k', trait: 'tirets', calcul: 'k' },
-      ],
-      description:
-        'La courbe part de 100 et monte toujours, sans dépasser 1 000. Faites glisser k entre 100 et 950 : la droite y = k la coupe une seule fois. Pour k = 600, la rencontre est entre t = 8 et t = 9.',
-      descriptionPapier:
-        'Sur la figure, k vaut 600 : la droite coupe la courbe une seule fois, entre t = 8 et t = 9, car la courbe monte toujours.',
-    },
-  },
-  pourComprendre(
-    {
-      screenId: 'B2-08-A4-04-ENFANT-NOMBRE-SECRET',
-      titre: 'Le nombre secret',
-      concepts: ['resolution-approchee'],
-    },
-    {
-      fichier: 'nombre-secret.webp',
-      imageAlt:
-        'Deux amis jouent au nombre secret. Une ficelle graduée de 1 à 100 est tendue entre deux poteaux ; l’une coupe la ficelle en son milieu, à 50, avec des ciseaux ; l’autre répond « plus grand ! ». La moitié gauche est grisée, la moitié droite reste colorée.',
-      regle:
-        'la dichotomie coupe [a ; b] en son milieu m, puis garde la moitié aux bornes de laquelle f(x) − k change de signe. Chaque coupe divise l’encadrement par deux.',
-    },
-    'Question : « Combien de coupes pour passer de 100 nombres à un seul ? » Sept, car 2⁷ = 128.',
-  ),
   moteur.ecranV2(
     {
-      screenId: 'B2-08-A4-05-COURS-SOLUTIONS',
+      screenId: COURS_SOLUTIONS,
       titre: 'Cours : résoudre f(x) = k, balayage et dichotomie',
       diffusion: 'catalogue',
-      dureeMinutes: 2,
+      dureeMinutes: 3,
       concepts: ['resolution-approchee'],
       notes: moteur.puces(
-        'Faire justifier « une seule solution » par les trois mots : strictement monotone, k entre les valeurs aux bornes.',
+        'Trois conditions à citer : continue, strictement monotone, k entre les valeurs aux bornes.',
       ),
     },
     'lesson',
     {
-      title: 'Résoudre f(x) = k : combien de solutions, et où',
+      title: 'Résoudre f(x) = k',
       blocks: [
         {
           kind: 'property',
           title: 'Combien de solutions',
-          text: 'Si f est continue et strictement monotone sur [a ; b], et si k est compris entre f(a) et f(b), alors l’équation f(x) = k a une seule solution sur [a ; b]. On le lit dans le tableau de variation, intervalle par intervalle.',
+          text: 'f continue et strictement monotone sur [a ; b], k entre f(a) et f(b) : une seule solution.',
         },
         {
-          kind: 'definition',
-          title: 'Balayage et dichotomie',
-          text: 'Le balayage calcule f au pas de 1, puis au pas de 0,1 entre les deux valeurs qui encadrent k : la solution est entre elles. La dichotomie coupe l’intervalle en son milieu et garde la moitié où f(x) − k change de signe.',
+          kind: 'method',
+          title: 'Le balayage',
+          text: 'Avancer d’un pas fixe jusqu’à dépasser k. Borne de gauche : valeur par défaut ; de droite : par excès.',
         },
         {
-          kind: 'example',
-          title: 'Pour débuter : L(t) = 1 000/(1 + 9e^(−0,3t)) = 600',
-          text: 'L’exemple du graphique, sur [0 ; 24].',
-          steps: [
-            'L est strictement croissante, L(0) = 100 et L(24) ≈ 993,33 : une seule solution.',
-            'Au pas de 1 : L(8) ≈ 550,52 < 600 < L(9) ≈ 623,11, la solution est entre 8 et 9.',
-            'Au pas de 0,1 : elle est entre 8,6 et 8,7.',
-          ],
-        },
-        {
-          kind: 'piege',
-          title: 'Justifier, puis encadrer',
-          text: 'Pièges : annoncer une solution sans regarder les variations ; donner la borne du mauvais côté ; garder la mauvaise moitié.',
-          steps: [
-            'Citer la stricte monotonie et les valeurs aux bornes.',
-            'Encadrer par balayage, à la calculatrice ou au tableur.',
-            'Conclure par la valeur par défaut, ou par excès, demandée.',
-          ],
+          kind: 'method',
+          title: 'La dichotomie',
+          text: 'Couper au milieu, garder la moitié où f(x) − k change de signe.',
         },
       ],
     },
   ),
   moteur.corrigeEtapeParEtape(
     {
-      screenId: 'B2-08-A4-06-EXEMPLE-DICHOTOMIE',
+      screenId: 'B2-08-A4-04-EXEMPLE',
       titre: 'Exemple guidé : couper en deux',
       diffusion: 'seance',
       brique: 'fp-worked',
@@ -1345,7 +1024,7 @@ const ACTE_4: moteur.Acte = [
               id: 'quatrieme-milieu',
               intitule: 'Quatrième milieu',
               raisonnement:
-                'm = 10,5 : L(10,5) ≈ 721,67 > 700, la solution est dans [9 ; 10,5], un encadrement d’amplitude 1,5.',
+                'm = 10,5 : L(10,5) ≈ 721,67 > 700, la solution est dans [9 ; 10,5].',
               invite: 'Coupez [9 ; 12] en deux et concluez.',
             },
           ],
@@ -1356,52 +1035,45 @@ const ACTE_4: moteur.Acte = [
     {
       minutes: 2,
       notes: [
-        'S’arrêter sur chaque choix de moitié : on garde celle aux bornes de laquelle L(t) − 700 change de signe.',
-        'Transition : « À vous : exercice 5. »',
+        'S’arrêter sur chaque choix : L(t) − 700 change de signe sur la moitié gardée.',
       ],
     },
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-08-A4-07-ATELIER-SOLUTIONS',
-      titre: 'Exercice 5 — Quand atteindra-t-on 2 500 abonnés ?',
+      screenId: 'B2-08-A4-05-EXERCICE',
+      titre: 'Exercice 3 — Quand atteindra-t-on 2 500 abonnés ?',
       diffusion: 'seance',
       brique: 'questionnaire',
-      dureeMinutes: 6,
-      concepts: ['resolution-approchee'],
+      dureeMinutes: 8,
+      concepts: ['resolution-approchee', 'resolution-par-logarithme'],
       notes: moteur.puces(
-        'Réflexion : écrire les variations de N et les valeurs aux bornes avant de calculer.',
-        'Pièges : compter les solutions sans les variations ; garder la mauvaise moitié ; la valeur par excès au lieu de la valeur par défaut.',
-        'Papier : exercice 5 du livret, calculatrice en mode table.',
+        'Dernière question : elle se résout par ln, sans balayer.',
+        'Papier : exercice 3, calculatrice en mode table.',
       ),
       proprietes: {
         renvoi: RENVOI_AU_DOSSIER,
-        intitule: 'Exercice 5 — Quand atteindra-t-on 2 500 abonnés ?',
+        intitule: 'Exercice 3 — Quand atteindra-t-on 2 500 abonnés ?',
         consigne:
-          'Le nombre d’abonnés à la lettre de l’atelier au mois t vaut N(t) = 3 000 / (1 + 29e^(−0,5t)), pour t de 0 à 20. N est strictement croissante, N(0) = 100 et N(20) ≈ 2 996.',
+          'Abonnés au mois t : N(t) = 3 000 / (1 + 29e^(−0,5t)), pour t de 0 à 20. N est strictement croissante, N(0) = 100 et N(20) ≈ 2 996.',
         regime: 'focus',
         ordre: 'fixe',
         questions: [
           moteur.vote(
-            'b2-08-a4-nombre-solutions',
-            'resolution-approchee',
-            true,
-            'Combien de solutions a l’équation N(t) = 2 500 sur [0 ; 20] ?',
-            'Un seul mois t',
-            [['Deux, une à la montée et une à la descente', SANS_VARIATIONS]],
-          ),
-          moteur.vote(
             'b2-08-a4-moitie',
             'resolution-approchee',
             true,
-            'Dichotomie sur [0 ; 20] : N(10) ≈ 2 509,62. Quelle moitié garder ?',
+            'On cherche N(t) = 2 500. Dichotomie sur [0 ; 20] : N(10) ≈ 2 509,62. Quelle moitié garder ?',
             '[0 ; 10]',
-            [['[10 ; 20], la moitié qui suit', MAUVAISE_MOITIE]],
+            [
+              ['[10 ; 20], la moitié qui suit', MAUVAISE_MOITIE],
+              ['Aucune des deux', MAL_ENCADRE],
+            ],
           ),
           moteur.numerique(
             'b2-08-a4-dichotomie',
             'resolution-approchee',
-            'Poursuivez la dichotomie : N(5) ≈ 887,45 et N(7,5) ≈ 1 783,58. Quel est le quatrième milieu calculé ?',
+            'N(5) ≈ 887,45 et N(7,5) ≈ 1 783,58. Quel est le quatrième milieu calculé ?',
             null,
             MILIEU_DE_LA_DICHOTOMIE.solution,
             moteur.TOLERANCE_NULLE,
@@ -1411,53 +1083,57 @@ const ACTE_4: moteur.Acte = [
           moteur.numerique(
             'b2-08-a4-valeur-approchee',
             'resolution-approchee',
-            'Par balayage au pas de 0,1, donnez la valeur approchée par défaut, au dixième, de la solution de N(t) = 2 500.',
+            'Par balayage, donnez la valeur par défaut, au dixième, de la solution de N(t) = 2 500.',
             null,
             VALEUR_APPROCHEE.solution,
             moteur.TOLERANCE_NULLE,
             '9,9',
             VALEUR_APPROCHEE.pieges,
           ),
+          moteur.numerique(
+            'b2-08-a4-croissance',
+            'resolution-par-logarithme',
+            'Les abonnés arrivent le plus vite quand N(t) = 1 500, soit 29e^(−0,5t) = 1. Quel est ce t ? Arrondir au dixième.',
+            null,
+            CROISSANCE_MAXIMALE.solution,
+            moteur.UNE_DECIMALE,
+            '6,7',
+            CROISSANCE_MAXIMALE.pieges,
+          ),
         ],
       },
     },
-    {
-      minutes: 2,
-      notes: [
-        'Transition : « Le balayage, maintenant au tableur : exercice 6. »',
-      ],
-    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
     [
       [
-        'b2-08-a4-nombre-solutions',
-        'N est strictement croissante sur [0 ; 20] et 100 < 2 500 < 2 996 : une seule solution. Une courbe qui monte toujours ne repasse jamais par la même hauteur.',
-      ],
-      [
         'b2-08-a4-moitie',
-        'N(0) < 2 500 < N(10) : N(t) − 2 500 change de signe sur [0 ; 10], la solution y est.',
+        'N(0) < 2 500 < N(10) : la solution est dans [0 ; 10].',
       ],
       [
         'b2-08-a4-dichotomie',
-        'Milieux : 10, puis 5 (N(5) < 2 500, on garde [5 ; 10]), puis 7,5 (N(7,5) < 2 500, on garde [7,5 ; 10]), puis 8,75. Garder [5 ; 7,5] au troisième pas donnerait 6,25.',
+        '10, puis 5 (on garde [5 ; 10]), puis 7,5 (on garde [7,5 ; 10]), puis 8,75.',
       ],
       [
         'b2-08-a4-valeur-approchee',
-        'N(9,9) ≈ 2 488,76 < 2 500 < N(10) ≈ 2 509,62 : la solution est entre 9,9 et 10, valeur par défaut 9,9. 10 est la valeur par excès.',
+        'N(9,9) ≈ 2 488,76 < 2 500 < N(10) ≈ 2 509,62 : 9,9 par défaut.',
+      ],
+      [
+        'b2-08-a4-croissance',
+        '29e^(−0,5t) = 1 ⇔ e^(0,5t) = 29 ⇔ t = ln 29 ÷ 0,5 ≈ 6,7 mois.',
       ],
     ],
   ),
   moteur.corrigeSurPlace(
     {
-      screenId: 'B2-08-A4-08-TABLEUR-BALAYAGE',
-      titre: 'Exercice 6 — Le balayage au tableur',
+      screenId: 'B2-08-A4-06-TABLEUR',
+      titre: PLAN_DU_BALAYAGE.intitule,
       diffusion: 'seance',
       brique: 'fp-sheet',
       dureeMinutes: 6,
       concepts: ['tableur', 'resolution-approchee'],
       notes: moteur.puces(
-        'Réflexion : écrire sur papier la formule de B2, parenthèses du dénominateur comprises.',
-        'Erreurs à chercher : EXP(0,5*A2) sans le signe moins ; les parenthèses du dénominateur oubliées.',
-        'Papier : formule écrite sur la copie, puis les valeurs à la calculatrice en mode table.',
+        'Erreurs à chercher : le signe moins oublié ; les parenthèses du dénominateur oubliées.',
+        'Papier : la formule sur la copie, les valeurs à la calculatrice.',
       ),
       proprietes: {
         modalite: 'solo',
@@ -1471,82 +1147,121 @@ const ACTE_4: moteur.Acte = [
         ],
       },
     },
-    {
-      minutes: 2,
-      notes: [
-        'Projeter la feuille d’un poste volontaire : N passe 2 500 entre les lignes de 9,9 et de 10.',
-        'Transition : jalon 3.',
-      ],
-    },
+    moteur.CORRECTION_DE_DEUX_MINUTES,
     [
       [
         'B2 à B12',
-        `${FORMULE_DU_BALAYAGE}, recopiée : N(t) croît ligne après ligne et franchit 2 500 entre 9,9 et 10. Sans le signe moins, les valeurs s’effondrent au lieu de monter.`,
+        `${FORMULE_DU_BALAYAGE}, recopiée : N(t) franchit 2 800 entre 12 et 12,1, soit 12 par défaut.`,
       ],
     ],
   ),
-  moteur.pulsation(
+  moteur.corrigeSurPlace(
     {
-      screenId: 'B2-08-A4-09-JALON',
-      titre: 'Jalon 3 : les solutions approchées',
-      concepts: ['resolution-approchee'],
+      screenId: 'B2-08-A4-07-CAS-NEUF',
+      titre: 'Cas neuf : quand revendre la machine ?',
+      diffusion: 'seance',
+      brique: 'questionnaire',
+      dureeMinutes: 8,
+      concepts: ['resolution-approchee', 'variations-d-une-fonction'],
+      notes: moteur.puces(
+        'La fonction décroît : la moitié à garder s’inverse.',
+        'Papier : cas neuf 3, calculatrice en mode table.',
+      ),
+      proprietes: {
+        intitule: 'Cas neuf : quand revendre la machine ?',
+        consigne:
+          'Une machine à coudre vaut V(t) = 500 + 8 000e^(−0,2t) euros au bout de t années, pour t de 0 à 14. L’atelier la revendra à 2 000 €. Données fictives.',
+        regime: 'focus',
+        ordre: 'fixe',
+        questions: [
+          moteur.vote(
+            'b2-08-a4-machine-nombre',
+            'resolution-approchee',
+            true,
+            'V est strictement décroissante, V(0) = 8 500 et V(14) ≈ 986. Combien de solutions a V(t) = 2 000 ?',
+            'Une seule',
+            [
+              ['Aucune', SANS_VARIATIONS],
+              ['On ne peut pas savoir sans tracer la courbe', SANS_VARIATIONS],
+            ],
+          ),
+          moteur.vote(
+            'b2-08-a4-machine-moitie',
+            'resolution-approchee',
+            true,
+            'Dichotomie sur [0 ; 14] : V(7) ≈ 2 472,78. Quelle moitié garder ?',
+            '[7 ; 14]',
+            [
+              ['[0 ; 7]', MAUVAISE_MOITIE],
+              ['Aucune des deux', MAL_ENCADRE],
+            ],
+          ),
+          moteur.numerique(
+            'b2-08-a4-machine',
+            'resolution-approchee',
+            'Par balayage, donnez la valeur par défaut, au dixième d’année, de la solution.',
+            null,
+            AGE_DE_LA_MACHINE.solution,
+            moteur.TOLERANCE_NULLE,
+            '8,3',
+            AGE_DE_LA_MACHINE.pieges,
+          ),
+        ],
+      },
     },
-    {
-      id: 'b2-08-a4-jalon',
-      invite:
-        'Je sais justifier qu’une équation f(x) = k a une seule solution et l’encadrer par balayage ou dichotomie.',
-    },
-    'Si plus de 30 % « Perdu » : reprendre l’exemple guidé couper en deux.',
+    moteur.CORRECTION_DE_DEUX_MINUTES,
+    [
+      [
+        'b2-08-a4-machine-nombre',
+        'V est continue et strictement décroissante, et 986 < 2 000 < 8 500 : une seule solution.',
+      ],
+      [
+        'b2-08-a4-machine-moitie',
+        'V(7) > 2 000 > V(14) : la solution est dans [7 ; 14].',
+      ],
+      [
+        'b2-08-a4-machine',
+        'V(8,3) ≈ 2 021,11 > 2 000 > V(8,4) ≈ 1 990,99 : 8,3 par défaut.',
+      ],
+    ],
   ),
 ];
 
 const REMEDIATIONS: ContenuDeCours['remediations'] = {
-  [VALEUR_POUR_PENTE]: 'B2-08-A1-02-ENFANT-PENTE',
-  [SANS_K]: 'B2-08-A1-04-ENFANT-BOULE',
-  [SIGNE_DE_K]: 'B2-08-A1-04-ENFANT-BOULE',
-  [SANS_CHANGEMENT_DE_SIGNE]: 'B2-08-A1-07-ENFANT-SOMMET',
-  [ABSCISSE_POUR_EXTREMUM]: 'B2-08-A1-07-ENFANT-SOMMET',
-  [PRODUIT_TERME_A_TERME]: 'B2-08-A2-04-COURS-PRODUIT-QUOTIENT',
-  [QUOTIENT_INVERSE]: 'B2-08-A2-04-COURS-PRODUIT-QUOTIENT',
-  [QUOTIENT_SANS_CARRE]: 'B2-08-A2-04-COURS-PRODUIT-QUOTIENT',
-  [SANS_U_PRIME]: 'B2-08-A2-09-COURS-EXP-LN',
-  [MOYEN_POUR_MARGINAL]: 'B2-08-A3-04-COURS-COUTS',
-  [RECETTE_SANS_PRIX]: 'B2-08-A3-09-COURS-MARCHE',
-  [SEUIL_PAR_DIVISION]: 'B2-08-A3-09-COURS-MARCHE',
-  [SANS_VARIATIONS]: 'B2-08-A4-05-COURS-SOLUTIONS',
-  [MAL_ENCADRE]: 'B2-08-A4-05-COURS-SOLUTIONS',
-  [MAUVAISE_MOITIE]: 'B2-08-A4-05-COURS-SOLUTIONS',
+  [VALEUR_POUR_PENTE]: RAPPEL_DU_COURS_7,
+  [SANS_K]: RAPPEL_DU_COURS_7,
+  [SIGNE_DE_K]: RAPPEL_DU_COURS_7,
+  [SANS_CHANGEMENT_DE_SIGNE]: RAPPEL_DU_COURS_7,
+  [ABSCISSE_POUR_EXTREMUM]: RAPPEL_DU_COURS_7,
+  [PRODUIT_TERME_A_TERME]: COURS_DERIVER,
+  [QUOTIENT_INVERSE]: COURS_DERIVER,
+  [QUOTIENT_SANS_CARRE]: COURS_DERIVER,
+  [SANS_U_PRIME]: COURS_DERIVER,
+  [MOYEN_POUR_MARGINAL]: COURS_COUTS,
+  [RECETTE_SANS_PRIX]: COURS_COUTS,
+  [SEUIL_PAR_DIVISION]: 'B2-08-A3-06-GRAPHE-MARCHE',
+  [SANS_VARIATIONS]: COURS_SOLUTIONS,
+  [MAL_ENCADRE]: COURS_SOLUTIONS,
+  [MAUVAISE_MOITIE]: COURS_SOLUTIONS,
 };
 
-const ILLUSTRATIONS_DU_B2_07 = [
-  ['M1', 'velo-sur-la-colline.webp', 'La pente sous le vélo'],
-  ['M2', 'exposant-qui-saute.webp', 'La recette des puissances'],
-  ['M3', 'boule-de-neige.webp', 'La boule de neige'],
-  ['M4', 'panneaux-de-la-route.webp', 'Le panneau de la route'],
-  ['M5', 'sommet-de-la-colline.webp', 'Le sommet de la colline'],
-] as const;
-
-const ILLUSTRATIONS_DU_B2_08 = [
+const ILLUSTRATIONS = [
   ['M6', 'potager-qui-s-agrandit.webp', 'Le potager qui s’agrandit'],
   ['M7', 'deux-engrenages.webp', 'Les deux engrenages'],
-  ['M8', 'nombre-secret.webp', 'Le nombre secret'],
 ] as const;
 
 export const COURS_B2_08 = moteur.coursB2(
   [ACTE_1, ACTE_2, ACTE_3, ACTE_4, ACTE_5],
   REMEDIATIONS,
-  [
-    ...moteur.mediasDesIllustrations(IMAGES_DU_B2_07, ILLUSTRATIONS_DU_B2_07),
-    ...moteur.mediasDesIllustrations(
-      IMAGES_DU_B2_08,
-      ILLUSTRATIONS_DU_B2_08,
-      GRAVURE_DE_L_ACCROCHE,
-    ),
-  ],
+  moteur.mediasSansNombre(
+    IMAGES_DU_B2_08,
+    ILLUSTRATIONS,
+    GRAVURE_DE_L_ACCROCHE,
+  ),
   {
     slug: 'b2-08-derivees-composees-fonctions-economiques',
     titre: 'Dérivées composées et fonctions économiques',
-    gabarit: 'v3',
+    gabarit: 'v4',
     concepts: [...CONCEPTS_DU_COURS],
   },
 );

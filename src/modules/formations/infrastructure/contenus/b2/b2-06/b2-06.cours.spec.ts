@@ -1,9 +1,9 @@
 import { buildCoursDuContenu } from '../../../../../../../test/factories/formations/cours/contenus-de-cours.factory';
+import { droiteDesMoindresCarres } from '../../../../../../../test/helpers/formations/cours/corrige/fonctions-de-cours';
 import * as fiche from '../../../../../../../test/helpers/formations/cours/fiche-de-cours';
 import * as feuille from '../../../../../../../test/helpers/formations/cours/feuille-de-cours';
 import { motsHorsProgramme } from '../../../../../../../test/helpers/formations/cours/lecture-de-cours';
 import { arrondi } from '../../../../../../common/domain/nombres/arrondi';
-import { somme } from '../../../../../../common/domain/nombres/statistiques';
 import type { CorrigeTableau } from '../../../../domain/cours/correction/Corrige';
 import {
   corrigerFeuille,
@@ -38,24 +38,6 @@ const ventesLuesCommeProduit = (mois: number): number =>
 const ventesAuTauxK = (mois: number): number =>
   VENTES_DE_JANVIER * (1 + K_DES_VENTES) ** mois;
 const premierEntier = (seuil: number): number => Math.ceil(seuil);
-
-interface Droite {
-  readonly pente: number;
-  readonly ordonnee: number;
-}
-
-function droiteDesMoindresCarres(
-  abscisses: readonly number[],
-  ordonnees: readonly number[],
-): Droite {
-  const n = abscisses.length;
-  const sx = somme(abscisses);
-  const sy = somme(ordonnees);
-  const sxy = somme(abscisses.map((x, i) => x * ordonnees[i]));
-  const sxx = somme(abscisses.map((x) => x * x));
-  const pente = (n * sxy - sx * sy) / (n * sxx - sx * sx);
-  return { pente, ordonnee: (sy - pente * sx) / n };
-}
 
 const logarithmes = (valeurs: readonly number[]): number[] =>
   valeurs.map((valeur) => Math.log(valeur));
@@ -118,17 +100,9 @@ describe('B2-06 — illustrations de la trace écrite', () => {
         '2,718',
         'e^0,4 ≈ 1,492',
       ],
-      'B2-06-A1-08-ILLUSTRATION-MODELE': [
-        'a = 1 000',
-        '1,98 %',
-        '=$H$1*EXP($H$2*A2)',
-      ],
       'B2-06-A2-02-ILLUSTRATION-RECIPROQUE': ['1,609', '0,699'],
       'B2-06-A2-02-ILLUSTRATION-PROPRIETES': ['0,693', '0,961', '2,079'],
       'B2-06-A2-03-ILLUSTRATION-SEUIL': ['7,59', '11,39', '5,68', 'n = 6'],
-      'B2-06-A2-03-ILLUSTRATION-SENS': ['0,357', '4,51', 'n = 5', '0,168'],
-      'B2-06-A3-03-ILLUSTRATION-MODELES': ['183,94', '16,09', '0,67'],
-      'B2-06-A3-04-ILLUSTRATION-AJUSTEMENT': ['4,605', '3,401', 'e^4,61'],
     };
 
   it('ILLU-1 · chaque page de cours du B2-06 suit ses illustrations', () => {
@@ -175,13 +149,9 @@ describe('B2-06 — illustrations de la trace écrite', () => {
     }
     expect(COURS.medias.map(({ id }) => id)).toEqual([
       'M1',
-      'M2',
       'M3',
       'M4',
       'M5',
-      'M6',
-      'M7',
-      'M8',
       'M9',
     ]);
   });
