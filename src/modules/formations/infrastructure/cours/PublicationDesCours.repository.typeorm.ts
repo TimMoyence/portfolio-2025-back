@@ -107,8 +107,9 @@ export class PublicationDesCoursRepositoryTypeORM implements IPublicationDesCour
       FormationCoursePublicationEntity,
     );
     const absents = await publications.findBy({ slug: Not(In([...slugs])) });
+    const retires = absents.map(({ slug }) => slug);
     await publications.remove(absents);
-    return absents.map(({ slug }) => slug);
+    return retires;
   }
 
   private async versionPubliee(

@@ -174,6 +174,14 @@ describeDb(
       expect(await publications()).toBe(1);
     });
 
+    it('nomme chaque cours qu’il retire', async () => {
+      const retires = await banc
+        .contexte()
+        .publication.retirerSauf(CONTENUS.map(({ slug }) => slug));
+
+      expect(retires).toEqual([SLUG]);
+    });
+
     it('ne retire rien quand un contenu du dépôt est refusé', async () => {
       await demarrer([
         { ...COURS_DU_DEPOT, dureeMinutes: COURS_DU_DEPOT.dureeMinutes + 1 },
