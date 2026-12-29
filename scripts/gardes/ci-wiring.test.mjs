@@ -260,6 +260,9 @@ const fauxDocker = () => {
   let i = 1;
   while (['-p', '-f', '--env-file'].includes(args[i] ?? '')) i += 2;
   const [sousCommande, ...reste] = args.slice(i);
+  if (sousCommande === 'config') {
+    process.exit(Number(process.env.FAUX_CONFIG_EXIT));
+  }
   if (args[0] !== 'compose' || !['exec', 'run'].includes(sousCommande ?? '')) {
     process.exit(0);
   }
@@ -322,16 +325,25 @@ const lireJournal = (chemin) =>
         .map((ligne) => JSON.parse(ligne))
     : [];
 
+const COMPOSE_EN_PLACE = 'services: { en-place: {} }\n';
+const COMPOSE_LIVRE = 'services: { livre: {} }\n';
+
 /**
- * @param {{ envDuMigrate: Record<string, string>, envDuDb: Record<string, string>, dumpEchoue?: boolean }} cas
+ * @param {{ envDuMigrate: Record<string, string>, envDuDb: Record<string, string>, dumpEchoue?: boolean, composeRefuse?: boolean }} cas
  */
-const jouerLeDeploiement = ({ envDuMigrate, envDuDb, dumpEchoue = false }) => {
+const jouerLeDeploiement = ({
+  envDuMigrate,
+  envDuDb,
+  dumpEchoue = false,
+  composeRefuse = false,
+}) => {
   const dossier = mkdtempSync(join(tmpdir(), 'deploiement-'));
   try {
     return jouerLeDeploiementDans(dossier, {
       envDuMigrate,
       envDuDb,
       dumpEchoue,
+      composeRefuse,
     });
   } finally {
     rmSync(dossier, { recursive: true, force: true });
@@ -340,16 +352,17 @@ const jouerLeDeploiement = ({ envDuMigrate, envDuDb, dumpEchoue = false }) => {
 
 /**
  * @param {string} dossier
- * @param {{ envDuMigrate: Record<string, string>, envDuDb: Record<string, string>, dumpEchoue: boolean }} cas
+ * @param {{ envDuMigrate: Record<string, string>, envDuDb: Record<string, string>, dumpEchoue: boolean, composeRefuse: boolean }} cas
  */
 const jouerLeDeploiementDans = (
   dossier,
-  { envDuMigrate, envDuDb, dumpEchoue },
+  { envDuMigrate, envDuDb, dumpEchoue, composeRefuse },
 ) => {
   const bin = join(dossier, 'bin');
   const travail = join(dossier, 'travail');
   mkdirSync(bin);
   mkdirSync(travail);
+  writeFileSync(join(travail, 'compose.yaml'), COMPOSE_EN_PLACE);
   for (const [nom, faux] of [
     ['docker', fauxDocker],
     ['pg_dump', fauxPgDump],
@@ -375,6 +388,8 @@ const jouerLeDeploiementDans = (
       FAUX_ENV_MIGRATE: JSON.stringify(envDuMigrate),
       FAUX_ENV_DB: JSON.stringify(envDuDb),
       FAUX_PG_DUMP_EXIT: dumpEchoue ? '1' : '0',
+      FAUX_CONFIG_EXIT: composeRefuse ? '1' : '0',
+      COMPOSE_NEUF: Buffer.from(COMPOSE_LIVRE).toString('base64'),
     },
   });
   const appels = lireJournal(journalDocker);
@@ -397,6 +412,14 @@ const jouerLeDeploiementDans = (
     ),
     rangDeMigrate: rangDe(migre),
     rangDuRemplacement: rangDe(remplaceLApi),
+    servicesDemarres: appels
+      .filter(remplaceLApi)
+      .map((appel) =>
+        appel.filter((mot) =>
+          ['api', 'db-backup', 'menage-des-copies'].includes(mot),
+        ),
+      ),
+    compose: readFileSync(join(travail, 'compose.yaml'), 'utf8'),
     sauvegardes: existsSync(join(travail, 'sauvegardes'))
       ? readdirSync(join(travail, 'sauvegardes'))
       : [],
@@ -460,6 +483,36 @@ for (const [cas, entree, basesAttendues] of /** @type {const} */ ([
     );
   });
 }
+
+void test('le deploiement installe le compose.yaml du depot, puis demarre la sauvegarde et le menage apres l api', () => {
+  const deploiement = jouerLeDeploiement({
+    envDuMigrate: { POSTGRES_DB: 'base-de-backend-env' },
+    envDuDb: ENV_DU_DB_FIGEE,
+  });
+
+  assert.equal(deploiement.code, 0, deploiement.sortie);
+  assert.equal(deploiement.compose, COMPOSE_LIVRE);
+  assert.deepEqual(deploiement.servicesDemarres, [
+    ['api'],
+    ['db-backup', 'menage-des-copies'],
+  ]);
+  const workflow = readFileSync(WORKFLOW_PATH, 'utf8');
+  assert.match(workflow, /COMPOSE_NEUF=\$\(base64 -w0 deploy\/compose\.yaml\)/);
+  assert.match(workflow, /^ {10}envs: COMPOSE_NEUF$/m);
+});
+
+void test('le deploiement garde le compose.yaml en place et s arrete quand docker refuse le neuf', () => {
+  const deploiement = jouerLeDeploiement({
+    envDuMigrate: { POSTGRES_DB: 'base-de-backend-env' },
+    envDuDb: ENV_DU_DB_FIGEE,
+    composeRefuse: true,
+  });
+
+  assert.notEqual(deploiement.code, 0, deploiement.sortie);
+  assert.equal(deploiement.compose, COMPOSE_EN_PLACE);
+  assert.equal(deploiement.rangDeMigrate, -1, 'migrate ne doit pas tourner');
+  assert.deepEqual(deploiement.servicesDemarres, []);
+});
 
 void test('les suites de resilience et de concurrence sont prises par la configuration db-integration bloquante', () => {
   const configDbIntegration = lireJson(
