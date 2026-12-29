@@ -37,7 +37,12 @@ BACK_IMAGE="$(docker inspect -f '{{.Config.Image}}' "$PROJET-api-1")"
 FRONT_IMAGE="$(docker inspect -f '{{.Config.Image}}' "$PROJET-web-fr-1")"
 export BACK_IMAGE FRONT_IMAGE
 
+ETAPE="lecture de l'instant de suppression"
+SUPPRIMER_AVANT="${SUPPRIMER_AVANT:-}"
+[ -z "$SUPPRIMER_AVANT" ] || printf '%s\n' "$SUPPRIMER_AVANT" | grep -xE '[0-9]{8}T[0-9]{6}Z'
+
 ETAPE='lecture de la nouvelle configuration'
+chmod 600 "$TRAVAIL/backend.env"
 printf '%s' "$COMPOSE_NEUF" | base64 -d >"$COMPOSE.neuf"
 dc "$COMPOSE.neuf" config --quiet
 
@@ -55,7 +60,7 @@ ETAPE='installation de la configuration'
 cp -p "$COMPOSE" "$COMPOSE.avant-$INSTANT"
 cat "$COMPOSE.neuf" >"$COMPOSE"
 rm "$COMPOSE.neuf"
-dc "$COMPOSE" up -d --no-deps db-backup
+dc "$COMPOSE" up -d --no-deps db-backup menage-des-copies
 
 ETAPE='première sauvegarde'
 DEBUT="$(date +%s)"
@@ -84,6 +89,21 @@ dc "$COMPOSE" exec -T db-backup sh -c "zcat '$NOUVELLE'" |
   docker exec -i "$ESSAI" psql -q -U postgres -v ON_ERROR_STOP=1
 dire '== Sauvegarde restaurée sans erreur'
 
+if [ -n "$SUPPRIMER_AVANT" ]; then
+  ETAPE='suppression des anciennes copies'
+  SUPPRIMEES=0
+  for COPIE_ANCIENNE in "$TRAVAIL"/sauvegardes/avant-migrate-*.dump; do
+    PRISE="${COPIE_ANCIENNE##*/avant-migrate-}"
+    if [ "${PRISE%%-*}" \< "$SUPPRIMER_AVANT" ] && [ -f "$COPIE_ANCIENNE" ]; then
+      rm "$COPIE_ANCIENNE"
+      SUPPRIMEES=$((SUPPRIMEES + 1))
+    fi
+  done
+  dire "== $SUPPRIMEES copie$([ "$SUPPRIMEES" -lt 2 ] || echo s) supprimée$([ "$SUPPRIMEES" -lt 2 ] || echo s)"
+fi
+
 ETAPE='liste finale'
+dire '== Copies prises avant migration à la fin'
+lister "$TRAVAIL/sauvegardes" '*.dump'
 dire '== Copies quotidiennes à la fin'
 lister "${PROJET}_db_backups" '*.sql.gz'
