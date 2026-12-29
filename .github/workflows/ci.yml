@@ -244,20 +244,20 @@ jobs:
             echo "Required secrets missing. Skipping deploy."
             exit 1
           fi
+      - uses: actions/checkout@v4
+      - name: Read the compose file to install
+        run: echo "COMPOSE_NEUF=$(base64 -w0 deploy/compose.yaml)" >> "$GITHUB_ENV"
       - name: Deploy API container
         uses: appleboy/ssh-action@v1.2.0
-        env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          DEPLOY_COMPOSE_FILE: ${{ secrets.DEPLOY_COMPOSE_FILE }}
-          PROJECT: 'portfolio25'
         with:
           host: ${{ secrets.DEPLOY_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          envs: COMPOSE_NEUF
           script: |
             set -euo pipefail
             WORKDIR="${DEPLOY_PATH:-/opt/portfolio-2025}"
-            COMPOSE_FILE="${DEPLOY_COMPOSE_FILE:-$WORKDIR/compose.yaml}"
+            COMPOSE_FILE="$WORKDIR/compose.yaml"
             BACK_IMAGE_VALUE="ghcr.io/${{ secrets.DEPLOY_REGISTRY_USER }}/portfolio-2025-back:${{ github.sha }}"
             FRONT_IMAGE_VALUE="ghcr.io/${{ secrets.DEPLOY_REGISTRY_USER }}/portfolio-2025-front:latest"
 
@@ -265,6 +265,10 @@ jobs:
 
             cd "$WORKDIR"
             echo "${{ secrets.DEPLOY_REGISTRY_TOKEN }}" | docker login ghcr.io -u "${{ secrets.DEPLOY_REGISTRY_USER }}" --password-stdin || true
+            printf '%s' "$COMPOSE_NEUF" | base64 -d > "$COMPOSE_FILE.neuf"
+            BACK_IMAGE="$BACK_IMAGE_VALUE" FRONT_IMAGE="$FRONT_IMAGE_VALUE" \
+            docker compose -p "$PROJECT" -f "$COMPOSE_FILE.neuf" --env-file "$WORKDIR/backend.env" config --quiet
+            mv "$COMPOSE_FILE.neuf" "$COMPOSE_FILE"
             BACK_IMAGE="$BACK_IMAGE_VALUE" FRONT_IMAGE="$FRONT_IMAGE_VALUE" \
             docker compose -p "$PROJECT" -f "$COMPOSE_FILE" --env-file "$WORKDIR/backend.env" pull api migrate
 
@@ -298,3 +302,6 @@ jobs:
             fi
 
             docker exec reverse-proxy-nginx-1 nginx -s reload
+
+            BACK_IMAGE="$BACK_IMAGE_VALUE" FRONT_IMAGE="$FRONT_IMAGE_VALUE" \
+            docker compose -p "$PROJECT" -f "$COMPOSE_FILE" --env-file "$WORKDIR/backend.env" up -d --no-deps db-backup menage-des-copies
