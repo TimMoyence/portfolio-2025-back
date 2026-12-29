@@ -215,7 +215,7 @@ void test('le deploiement sauvegarde la base, puis migre, puis remplace l api', 
     'le deploiement doit s arreter a la premiere erreur, fermer le dossier des sauvegardes, sauvegarder la base avant migrate, et migrer avant de remplacer l api',
   );
   assert.deepEqual(
-    commandes.match(/(^|\n)\s*set \+\S*/g),
+    commandes.match(/^ *set \+/gm),
     null,
     'le deploiement ne doit jamais rendre une erreur muette avant de remplacer l api',
   );
@@ -244,19 +244,28 @@ const scriptDuDeploiement = () => {
   return corps
     .join('\n')
     .replace(
-      /\$\{\{\s*([^}]+?)\s*\}\}/g,
-      (_, expression) => `faux-${String(expression).replace(/\W+/g, '-')}`,
+      /\$\{\{([^{}]+)\}\}/g,
+      (_, expression) =>
+        `faux-${String(expression).trim().replace(/\W+/g, '-')}`,
     );
 };
 
 const fauxDocker = () => {
-  const { appendFileSync } = process.getBuiltinModule('node:fs');
+  const { appendFileSync, readFileSync } = process.getBuiltinModule('node:fs');
   const { spawnSync } = process.getBuiltinModule('node:child_process');
   const args = String(process.env.FAUX_ARGS).split('\u001f').slice(0, -1);
   appendFileSync(
     String(process.env.JOURNAL_DOCKER),
     `${JSON.stringify(args)}\n`,
   );
+  if (
+    args[0] === 'compose' &&
+    readFileSync(String(args[args.indexOf('-f') + 1]), 'utf8') !==
+      process.env.FAUX_COMPOSE_ATTENDU
+  ) {
+    process.stderr.write('docker compose ne lit pas le compose.yaml livre\n');
+    process.exit(1);
+  }
   let i = 1;
   while (['-p', '-f', '--env-file'].includes(args[i] ?? '')) i += 2;
   const [sousCommande, ...reste] = args.slice(i);
@@ -378,7 +387,7 @@ const jouerLeDeploiementDans = (
   writeFileSync(join(dossier, 'deploiement.sh'), scriptDuDeploiement());
   const journalDocker = join(dossier, 'docker.jsonl');
   const journalPgDump = join(dossier, 'pg_dump.jsonl');
-  const resultat = spawnSync('bash', [join(dossier, 'deploiement.sh')], {
+  const resultat = spawnSync('/bin/bash', [join(dossier, 'deploiement.sh')], {
     encoding: 'utf8',
     env: {
       PATH: `${bin}:${process.env.PATH}`,
@@ -389,6 +398,7 @@ const jouerLeDeploiementDans = (
       FAUX_ENV_DB: JSON.stringify(envDuDb),
       FAUX_PG_DUMP_EXIT: dumpEchoue ? '1' : '0',
       FAUX_CONFIG_EXIT: composeRefuse ? '1' : '0',
+      FAUX_COMPOSE_ATTENDU: COMPOSE_LIVRE,
       COMPOSE_NEUF: Buffer.from(COMPOSE_LIVRE).toString('base64'),
     },
   });
