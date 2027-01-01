@@ -3,6 +3,10 @@ import {
   buildArticleRecord,
   createMockArticlesService,
 } from '../../../../test/factories/diffusion/article.factory';
+import {
+  limiteDeThrottle,
+  methodeDe,
+} from '../../../../test/helpers/http/metadonnees-de-route';
 import { ArticlesController } from './articles.controller';
 
 function controleurAvec(
@@ -44,5 +48,22 @@ describe('ArticlesController — langue demandée', () => {
     );
 
     expect(articles.feed).toHaveBeenCalledWith('en');
+  });
+});
+
+describe('ArticlesController — lecture de tout le Journal', () => {
+  it.each(['list', 'getBySlug'] as const)(
+    'un moteur de recherche appelle %s 300 fois par minute sans refus',
+    (lecture) => {
+      expect(
+        limiteDeThrottle(methodeDe(ArticlesController, lecture)),
+      ).toMatchObject({ limite: 300, fenetre: 60_000 });
+    },
+  );
+
+  it('le dépôt d’une édition garde le plafond global', () => {
+    expect(
+      limiteDeThrottle(methodeDe(ArticlesController, 'ingest')).limite,
+    ).toBeUndefined();
   });
 });

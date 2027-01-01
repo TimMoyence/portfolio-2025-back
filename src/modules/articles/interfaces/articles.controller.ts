@@ -21,6 +21,7 @@ import {
   ApiTags,
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
 import { LocaleCode } from '../../../common/domain/value-objects/LocaleCode';
 import { Roles } from '../../../common/interfaces/auth/roles.decorator';
@@ -40,6 +41,8 @@ import {
   ArticleListResponseDto,
   PublishedArticleResponseDto,
 } from './dto/article.response.dto';
+
+const LECTURE_DU_JOURNAL = { default: { limit: 300, ttl: 60_000 } };
 
 @ApiTags('articles')
 @Controller(['articles', 'api/articles'])
@@ -102,6 +105,7 @@ export class ArticlesController {
   }
 
   @RoutePublique()
+  @Throttle(LECTURE_DU_JOURNAL)
   @Get()
   @ApiOperation({ summary: 'Lister les articles publiés' })
   @ApiOkResponse({
@@ -124,6 +128,7 @@ export class ArticlesController {
   }
 
   @RoutePublique()
+  @Throttle(LECTURE_DU_JOURNAL)
   @Get(':slug')
   @ApiOperation({ summary: 'Lire un article publié' })
   @ApiOkResponse({
