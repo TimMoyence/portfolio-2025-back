@@ -1,3 +1,4 @@
+import { moduleUndiciSimule } from '../../../../../../../test/helpers/reseau/fetch-spy';
 import * as undici from 'undici';
 import { Agent, Headers, Response } from 'undici';
 import { buildAuditAutomationConfig } from '../../../../../../../test/factories/audits/audit-config.factory';
@@ -7,10 +8,7 @@ import * as ssrfGuard from './ssrf-guard.util';
 
 jest.mock('./ssrf-guard.util');
 
-jest.mock('undici', () => ({
-  ...jest.requireActual<typeof undici>('undici'),
-  fetch: jest.fn(),
-}));
+jest.mock('undici', () => moduleUndiciSimule());
 
 const mockedAssertSafeHttpUrl =
   ssrfGuard.assertSafeHttpUrl as jest.MockedFunction<

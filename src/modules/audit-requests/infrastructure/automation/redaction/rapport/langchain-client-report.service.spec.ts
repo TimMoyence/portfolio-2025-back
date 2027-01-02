@@ -3,7 +3,7 @@ import { silenceNestLogger } from '../../../../../../../test/helpers/http/silenc
 import {
   attendreUnPayloadEmballe,
   BALISE_FERMANTE_INJECTEE,
-} from '../../../../../../../test/helpers/appels-llm';
+} from '../../../../../../../test/helpers/reseau/appels-llm';
 import { buildAuditAutomationConfig } from '../../../../../../../test/factories/audits/audit-config.factory';
 import {
   buildClientReportConforme,

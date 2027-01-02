@@ -1,5 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { journaliserLEchec } from '../../../../../common/application/en-arriere-plan';
+import { enArrierePlan } from '../../../../../common/application/en-arriere-plan';
 import { envString } from '../../../../../config/environnement/env-readers.util';
 import type {
   IFormationMailer,
@@ -40,13 +40,13 @@ export class RemettreLaSyntheseUseCase {
     }
     const { resultats } = await this.results.bilanDe(session);
     const destinataire = envString('FORMATION_TEACHER_NOTIFICATION_TO') ?? '';
-    return {
-      envoi: journaliserLEchec(
-        this.envoyer(session.id, destinataire, resultats, maintenant),
-        `Envoi de la synthese formateur echoue pour ${destinataire}`,
-        this.logger,
-      ),
-    };
+    const envoi = this.envoyer(session.id, destinataire, resultats, maintenant);
+    enArrierePlan(
+      envoi,
+      `Envoi de la synthese formateur echoue pour ${destinataire}`,
+      this.logger,
+    );
+    return { envoi };
   }
 
   private async envoyer(

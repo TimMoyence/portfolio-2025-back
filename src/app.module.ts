@@ -16,8 +16,10 @@ import { optionsJournalHttp } from './config/journal-http';
 import { optionsTypeOrmDeLApi } from './database/options-typeorm';
 import { ArticlesModule } from './modules/articles/Articles.module';
 import { AteliersModule } from './modules/ateliers/Ateliers.module';
+import { AudienceModule } from './modules/audience/Audience.module';
 import { AuditRequestsModule } from './modules/audit-requests/AuditRequests.module';
 import { ContactsModule } from './modules/contacts/Contacts.module';
+import { EspacesModule } from './modules/espaces/Espaces.module';
 import { FormationsModule } from './modules/formations/Formations.module';
 import { NewsletterModule } from './modules/newsletter/Newsletter.module';
 import { ProspectionModule } from './modules/prospection/Prospection.module';
@@ -56,6 +58,8 @@ import { logBootstrapStep } from './runtime/log-bootstrap-step';
     AteliersModule,
     FormationsModule,
     ProspectionModule,
+    AudienceModule,
+    EspacesModule,
     HealthModule,
     SecurityModule,
   ],

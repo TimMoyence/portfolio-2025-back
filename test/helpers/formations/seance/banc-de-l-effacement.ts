@@ -65,7 +65,7 @@ export function installerBancDeLEffacement() {
   const formateur = (methode: 'post' | 'get', suffixe: string) =>
     clientFormations(banc.app, FORMATEUR).formateur(methode, suffixe);
 
-  const passer = (minutes: number): Promise<void> =>
+  const passer = (minutes: number): Promise<Error | undefined> =>
     banc.app
       .get(EntretienDesSeancesUseCase)
       .executer(new Date(Date.now() + minutes * MINUTE_MS));

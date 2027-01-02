@@ -17,6 +17,7 @@ export interface IAuditRequestsRepository extends VerrouParBoite<IAuditRequestsR
     contactValue: string,
     fenetreMs: number,
   ): Promise<readonly number[]>;
+  recuesDepuis(instant: Date): Promise<number>;
   findById(id: string): Promise<AuditSnapshot | null>;
   findSummaryById(id: string): Promise<AuditSummarySnapshot | null>;
   updateState(id: string, state: UpdateAuditStateInput): Promise<void>;

@@ -30,6 +30,7 @@ const JSON_LD = 'script[type="application/ld+json"]';
 
 export const BALISES = {
   description: 'meta[name="description" i]',
+  viewport: 'meta[name="viewport" i]',
   robots: 'meta[name="robots" i], meta[name="googlebot" i]',
   auteur: 'meta[name="author" i]',
   canonical: 'link[rel~="canonical" i]',
@@ -89,7 +90,7 @@ function extractInternalLinks($: CheerioAPI, finalUrl: string): string[] {
   return Array.from(links).slice(0, 30);
 }
 
-function attributsNonVides(
+export function attributsNonVides(
   $: CheerioAPI,
   selecteur: string,
   attribut: string,
@@ -179,6 +180,12 @@ export interface SignauxDePage extends TraceursDetectes {
 const texteOuNull = (valeur: string | undefined): string | null =>
   valeur?.trim() || null;
 
+export const titreDeLaPage = ($: CheerioAPI): string | null =>
+  texteOuNull($('head > title').first().text());
+
+export const descriptionDeLaPage = ($: CheerioAPI): string | null =>
+  texteOuNull($(BALISES.description).attr('content'));
+
 export function lireSignauxDePage(
   $: CheerioAPI,
   html: string,
@@ -186,8 +193,8 @@ export function lireSignauxDePage(
 ): SignauxDePage {
   const lowerHtml = html.toLowerCase();
   return {
-    title: texteOuNull($('title').first().text()),
-    metaDescription: texteOuNull($(BALISES.description).attr('content')),
+    title: titreDeLaPage($),
+    metaDescription: descriptionDeLaPage($),
     robotsMeta:
       attributsNonVides($, BALISES.robots, 'content').join(', ') || null,
     canonicalUrls: attributsNonVides($, BALISES.canonical, 'href'),

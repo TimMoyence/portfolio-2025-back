@@ -1,3 +1,10 @@
+import type * as undici from 'undici';
+
+export const moduleUndiciSimule = (): typeof undici => ({
+  ...jest.requireActual<typeof undici>('undici'),
+  fetch: jest.fn(),
+});
+
 export function okJsonResponse(payload: unknown): {
   ok: true;
   json: () => Promise<unknown>;

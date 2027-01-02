@@ -1,4 +1,9 @@
-import { PARAMETRE_DU_JETON } from '../../../domain/liens/lien-avec-jeton';
+import {
+  PARAMETRE_DE_RECOMMANDATION,
+  PARAMETRE_DU_JETON,
+} from '../../../domain/liens/lien-avec-jeton';
+
+const PARAMETRES_CENSURES = [PARAMETRE_DU_JETON, PARAMETRE_DE_RECOMMANDATION];
 
 export const CENSURE = '[REDACTED]';
 
@@ -10,16 +15,18 @@ function decode(composant: string): string {
   }
 }
 
-function porteLeJeton(nom: string): boolean {
-  return nom === PARAMETRE_DU_JETON || nom.startsWith(`${PARAMETRE_DU_JETON}[`);
+function estCensure(nom: string): boolean {
+  return PARAMETRES_CENSURES.some(
+    (censure) => nom === censure || nom.startsWith(`${censure}[`),
+  );
 }
 
-function requeteSansJeton(requete: string): string {
+function requeteCensuree(requete: string): string {
   return requete
     .split('&')
     .map((paire) => {
       const [nom] = paire.split('=', 1);
-      return porteLeJeton(decode(nom)) ? `${nom}=${CENSURE}` : paire;
+      return estCensure(decode(nom)) ? `${nom}=${CENSURE}` : paire;
     })
     .join('&');
 }
@@ -30,5 +37,5 @@ export function urlJournalisable(url: string): string {
     return url;
   }
   const chemin = url.slice(0, debutDeLaRequete);
-  return `${chemin}?${requeteSansJeton(url.slice(debutDeLaRequete + 1))}`;
+  return `${chemin}?${requeteCensuree(url.slice(debutDeLaRequete + 1))}`;
 }

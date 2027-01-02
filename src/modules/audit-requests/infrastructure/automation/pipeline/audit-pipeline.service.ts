@@ -23,7 +23,10 @@ import {
   DeepUrlAnalysisResult,
   DeepUrlAnalysisService,
 } from '../collecte/page/deep-url-analysis.service';
-import { HomepageAnalyzerService } from '../collecte/page/homepage-analyzer.service';
+import {
+  HomepageAnalyzerService,
+  type HomepageAuditSnapshot,
+} from '../collecte/page/homepage-analyzer.service';
 import type { TechFingerprint } from '../redaction/schemas/audit-report.schemas';
 import {
   LangchainAuditReportService,
@@ -100,7 +103,7 @@ export class AuditPipelineService {
         normalized.normalizedUrl,
         this.config.htmlMaxBytes,
       );
-      const homepage = this.homepageAnalyzer.analyze(homepageResponse);
+      const homepage = await this.homepageAnalyzer.analyze(homepageResponse);
       const fastScoring = this.scoring.compute(homepage, [], [], locale);
       const technicalKeyChecks = {
         ...fastScoring.keyChecks,
@@ -664,7 +667,7 @@ export class AuditPipelineService {
   private buildFullReport(input: {
     locale: AuditLocale;
     llmOutput: LangchainAuditOutput;
-    homepage: ReturnType<HomepageAnalyzerService['analyze']>;
+    homepage: HomepageAuditSnapshot;
     sitemapResult: { sitemapUrls: string[]; urls: string[] };
     candidateUrls: string[];
     selectedUrls: string[];

@@ -204,6 +204,7 @@ export function createMockAuditRequestsRepo(): jest.Mocked<IAuditRequestsReposit
     create: jest.fn(),
     confirmer: jest.fn(),
     secondesAvantLaSortieDesDemandesVers: jest.fn().mockResolvedValue([]),
+    recuesDepuis: jest.fn().mockResolvedValue(0),
     findById: jest.fn(),
     findSummaryById: jest.fn(),
     updateState: jest.fn(),

@@ -34,6 +34,11 @@ export const poseeIlYAPlusDe = (ancienneteMs: number) =>
 export const poseeIlYAPlusDeMois = (mois: number) =>
   compareeALHorlogeDeLaBase('<', fenetreEnMois(mois));
 
+export const poseeDepuis = (instant: Date) =>
+  Raw((colonne) => `${colonne} >= CAST(:instant AS timestamptz)`, {
+    instant: instant.toISOString(),
+  });
+
 export function secondesAvantDeSortirDeLaFenetre(
   colonne: string,
   ancienneteMs: number,

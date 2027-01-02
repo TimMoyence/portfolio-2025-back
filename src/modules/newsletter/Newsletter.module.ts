@@ -25,5 +25,6 @@ import { NewsletterController } from './interfaces/Newsletter.controller';
     { provide: NEWSLETTER_REPOSITORY, useClass: NewsletterRepositoryTypeORM },
     { provide: NEWSLETTER_MAILER, useClass: NewsletterMailerService },
   ],
+  exports: [NEWSLETTER_REPOSITORY],
 })
 export class NewsletterModule {}

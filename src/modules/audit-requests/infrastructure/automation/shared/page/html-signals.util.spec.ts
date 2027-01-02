@@ -6,6 +6,9 @@ import {
   CACHE_HEADER_KEYS,
   SECURITY_HEADER_KEYS,
   lireSignauxDePage,
+  attributsNonVides,
+  descriptionDeLaPage,
+  titreDeLaPage,
 } from './html-signals.util';
 
 const liensInternes = (liens: string[], urlDeLaPage: string): string[] => {
@@ -179,5 +182,32 @@ describe('html-signals.util', () => {
       expect(SECURITY_HEADER_KEYS).toContain('strict-transport-security');
       expect(SECURITY_HEADER_KEYS).toContain('content-security-policy');
     });
+  });
+});
+
+describe('textes lus dans une page', () => {
+  it('lit le titre de l en-tête, jamais celui d un dessin', () => {
+    const dessin = '<svg><title>Logo</title></svg>';
+
+    expect(titreDeLaPage(load(`<title> Pain </title>${dessin}`))).toBe('Pain');
+    expect(titreDeLaPage(load(`<body>${dessin}`))).toBeNull();
+    expect(titreDeLaPage(load('<title> </title>'))).toBeNull();
+  });
+
+  it('lit la description quelle que soit la casse de son nom, vide à null', () => {
+    const description = (contenu: string) =>
+      descriptionDeLaPage(
+        load(`<meta name="Description" content="${contenu}">`),
+      );
+
+    expect(description(' Pain frais ')).toBe('Pain frais');
+    expect(description(' ')).toBeNull();
+    expect(descriptionDeLaPage(load(''))).toBeNull();
+  });
+
+  it('rend les attributs sans blancs autour, sans les vides ni les absents', () => {
+    const $ = load('<a href=" /a ">a</a><a href=" ">b</a><a>c</a>');
+
+    expect(attributsNonVides($, 'a', 'href')).toEqual(['/a']);
   });
 });

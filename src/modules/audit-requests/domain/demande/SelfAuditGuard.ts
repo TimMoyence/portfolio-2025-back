@@ -1,7 +1,10 @@
 import { DomainValidationError } from '../../../../common/domain/errors/DomainValidationError';
+import { domaineSansWww } from '../../../../common/domain/liens/domaine-sans-www';
 import { adresseDuSite } from './AdresseDuSite';
 
 export class SelfAuditForbiddenError extends DomainValidationError {
+  readonly code = 'site_de_tim';
+
   constructor(hostname: string) {
     super(`Self-audit is not allowed for domain "${hostname}".`);
   }
@@ -31,7 +34,5 @@ export class SelfAuditGuard {
 }
 
 function domaineDuSite(saisie: string): string {
-  return adresseDuSite(saisie)
-    .hostname.replace(/^www\./, '')
-    .replace(/\.$/, '');
+  return domaineSansWww(adresseDuSite(saisie));
 }

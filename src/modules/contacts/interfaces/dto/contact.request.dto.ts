@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { Equals, IsDate, IsOptional, IsString } from 'class-validator';
+import { Allow, Equals, IsDate, IsOptional, IsString } from 'class-validator';
 import type { SupportedLocale } from '../../../../common/domain/value-objects/LocaleCode';
 import { AdresseEmail } from '../../../../common/interfaces/dto/champs/adresse-email.decorator';
 import { LocaleSupportee } from '../../../../common/interfaces/dto/champs/locale-supportee.decorator';
@@ -66,4 +66,12 @@ export class ContactRequestDto extends ChampsAntiRobotDto {
   @Type(() => Date)
   @IsDate()
   termsAcceptedAt?: Date;
+
+  @ApiProperty({
+    type: String,
+    required: false,
+    description: 'Code de recommandation ; une valeur inconnue est ignorée',
+  })
+  @Allow()
+  recommandation?: unknown;
 }

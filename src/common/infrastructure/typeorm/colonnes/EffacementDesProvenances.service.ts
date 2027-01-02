@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { Cron, CronExpression } from '@nestjs/schedule';
+import { CronExpression } from '@nestjs/schedule';
+import { TachePlanifiee } from '../../alertes/tache-planifiee';
 import type { EntityTarget, ObjectLiteral } from 'typeorm';
 import { DataSource, IsNull, Not } from 'typeorm';
 import { MOIS_DE_CONSERVATION_DE_LA_PROVENANCE } from '../../../domain/liens/provenance';
@@ -15,7 +16,7 @@ export class EffacementDesProvenancesService {
 
   constructor(private readonly dataSource: DataSource) {}
 
-  @Cron(CronExpression.EVERY_DAY_AT_4AM)
+  @TachePlanifiee(CronExpression.EVERY_DAY_AT_4AM)
   async effacer(): Promise<number> {
     const perimee = poseeIlYAPlusDeMois(MOIS_DE_CONSERVATION_DE_LA_PROVENANCE);
     let effacees = 0;

@@ -1,5 +1,5 @@
 import { XMLParser } from 'fast-xml-parser';
-import { estObjet } from '../../../../../../common/domain/objets/est-objet';
+import { estObjet } from '../../domain/objets/est-objet';
 
 export interface ParsedSitemap {
   urls: string[];

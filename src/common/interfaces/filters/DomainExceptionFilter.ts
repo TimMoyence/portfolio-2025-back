@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { DomainError } from '../../domain/errors/DomainError';
 import { DomainValidationError } from '../../domain/errors/DomainValidationError';
+import { CibleInjoignableError } from '../../domain/errors/CibleInjoignableError';
 import { InvalidCredentialsError } from '../../domain/errors/auth/InvalidCredentialsError';
 import { InsufficientPermissionsError } from '../../domain/errors/auth/InsufficientPermissionsError';
 import { InvalidInputError } from '../../domain/errors/InvalidInputError';
@@ -16,6 +17,7 @@ import { TokenExpiredError } from '../../domain/errors/auth/TokenExpiredError';
 import { TokenReuseDetectedError } from '../../domain/errors/auth/TokenReuseDetectedError';
 import { UserNotFoundError } from '../../domain/errors/auth/UserNotFoundError';
 import { httpProblemTarget } from './http-problem-target';
+import { signalerUnePanne } from './signaler-une-panne';
 
 /**
  * @see https://www.rfc-editor.org/rfc/rfc7807
@@ -50,6 +52,8 @@ export class DomainExceptionFilter implements ExceptionFilter {
       );
     }
 
+    signalerUnePanne(exception, status, host);
+
     response.status(status).json(body);
   }
 
@@ -78,6 +82,10 @@ export class DomainExceptionFilter implements ExceptionFilter {
       exception instanceof DomainValidationError
     ) {
       return HttpStatus.BAD_REQUEST;
+    }
+
+    if (exception instanceof CibleInjoignableError) {
+      return HttpStatus.UNPROCESSABLE_ENTITY;
     }
 
     if (exception instanceof ResourceConflictError) {

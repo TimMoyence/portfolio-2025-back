@@ -1,2 +1,3 @@
 export const CONTACTS_REPOSITORY = Symbol('CONTACTS_REPOSITORY');
+export const RECOMMANDEURS = Symbol('RECOMMANDEURS');
 export const CONTACT_NOTIFIER = Symbol('CONTACT_NOTIFIER');

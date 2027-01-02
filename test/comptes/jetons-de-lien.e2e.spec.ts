@@ -1,8 +1,6 @@
 import { Test } from '@nestjs/testing';
 import { once } from 'node:events';
-import { LoggerModule } from 'nestjs-pino';
 import request from 'supertest';
-import { optionsJournalHttp } from '../../src/config/journal-http';
 import { ResetPasswordUseCase } from '../../src/modules/users/application/mot-de-passe/ResetPassword.useCase';
 import { VerifyEmailUseCase } from '../../src/modules/users/application/inscription/VerifyEmail.useCase';
 import {
@@ -20,6 +18,7 @@ import {
   fluxDeJournal,
   type LigneEcrite,
 } from '../helpers/depot/flux-de-journal';
+import { moduleDuJournal } from '../helpers/depot/journal-de-production';
 import { documentOpenApiFormations } from '../helpers/http/schema-openapi';
 
 type Serveur = ReturnType<typeof serveurHttpDe>;
@@ -146,11 +145,7 @@ function reponseSansInstance(reponse: request.Response) {
 describe('Liens a jeton envoyes par courriel — un jeton refuse ne se distingue pas d un jeton inconnu', () => {
   const app = applicationDeLaSuite(async () => {
     const moduleRef = await Test.createTestingModule({
-      imports: [
-        LoggerModule.forRoot({
-          pinoHttp: [optionsJournalHttp({ NODE_ENV: 'production' }), journal],
-        }),
-      ],
+      imports: [moduleDuJournal(journal)],
       controllers: [AuthController],
       providers: [VerifyEmailUseCase, ResetPasswordUseCase],
     })

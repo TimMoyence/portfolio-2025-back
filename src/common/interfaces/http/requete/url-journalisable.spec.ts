@@ -24,6 +24,11 @@ describe('urlJournalisable', () => {
       `/api/auth/verify-email?token%5Bjeton%5D=${JETON}`,
       `/api/auth/verify-email?token%5Bjeton%5D=${CENSURE}`,
     ],
+    [
+      'le code de recommandation',
+      `https://asilidesign.fr/fr/contact?source=mail&recommandation=${JETON}`,
+      `https://asilidesign.fr/fr/contact?source=mail&recommandation=${CENSURE}`,
+    ],
   ])('censure %s', (_cas, url, attendue) => {
     expect(urlJournalisable(url)).toBe(attendue);
   });

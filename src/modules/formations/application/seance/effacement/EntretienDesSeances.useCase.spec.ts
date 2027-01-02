@@ -4,6 +4,7 @@ import {
   createMockSessionsRepo,
 } from '../../../../../../test/factories/formations/formation.factory';
 import { espionnerLesAvertissements } from '../../../../../../test/helpers/depot/avertissements';
+import { SessionClosedError } from '../../../domain/errors/FormationErrors';
 import type { CloseSessionUseCase } from '../pilotage/CloseSession.useCase';
 import { EntretienDesSeancesUseCase } from './EntretienDesSeances.useCase';
 import type { RemettreLaSyntheseUseCase } from './RemettreLaSynthese.useCase';
@@ -16,12 +17,12 @@ describe('EntretienDesSeancesUseCase', () => {
   const monter = () => {
     const entretien = createMockEntretienDesSeances();
     const sessions = createMockSessionsRepo();
-    const clore = jest.fn().mockResolvedValue(undefined);
+    const clore = jest.fn().mockResolvedValue({ envoi: Promise.resolve() });
     const lancer = jest.fn().mockResolvedValue({ envoi: Promise.resolve() });
     const sut = new EntretienDesSeancesUseCase(
       entretien,
       sessions,
-      { execute: clore } as unknown as CloseSessionUseCase,
+      { clore } as unknown as CloseSessionUseCase,
       { lancer } as unknown as RemettreLaSyntheseUseCase,
     );
     return { entretien, sessions, clore, lancer, sut };
@@ -54,6 +55,50 @@ describe('EntretienDesSeancesUseCase', () => {
       ['Clôture automatique de la séance o1 en échec: déjà close'],
       ['Synthèse de la séance s1 en échec: cours absent'],
     ]);
+  });
+
+  it.each([
+    ['la clôture', 'listerLesOubliees', [{ id: 'o1', teacherId: 'f1' }]],
+    ['la synthèse', 'listerLesSynthesesDues', ['s1']],
+  ] as const)(
+    'rend l échec de %s après avoir effacé les séances remises',
+    async (_cas, liste, dues) => {
+      const { entretien, sessions, clore, lancer, sut } = monter();
+      const panne = new RangeError('relais coupé');
+      entretien[liste].mockResolvedValue(dues as never);
+      sessions.findById.mockResolvedValue(buildSessionRecord({ id: 's1' }));
+      clore.mockRejectedValue(panne);
+      lancer.mockImplementation(() =>
+        Promise.resolve({ envoi: Promise.reject(panne) }),
+      );
+
+      expect(await sut.executer(MAINTENANT)).toBe(panne);
+      expect(entretien.effacerLesRemises.mock.calls).toHaveLength(1);
+    },
+  );
+
+  it('rend l échec d envoi de la synthèse d une séance que le passage vient de clore', async () => {
+    const { entretien, clore, sut } = monter();
+    const panne = new RangeError('421 relais');
+    const envoi = Promise.reject(panne);
+    envoi.catch(() => undefined);
+    entretien.listerLesOubliees.mockResolvedValue([
+      { id: 'o1', teacherId: 'f1' },
+    ]);
+    clore.mockResolvedValue({ envoi });
+
+    expect(await sut.executer(MAINTENANT)).toBe(panne);
+    expect(entretien.effacerLesRemises.mock.calls).toHaveLength(1);
+  });
+
+  it('ne rend aucun échec quand le formateur a clos la séance pendant le passage', async () => {
+    const { entretien, clore, sut } = monter();
+    entretien.listerLesOubliees.mockResolvedValue([
+      { id: 'o1', teacherId: 'f1' },
+    ]);
+    clore.mockRejectedValue(new SessionClosedError());
+
+    expect(await sut.executer(MAINTENANT)).toBeUndefined();
   });
 
   it('passe une synthèse dont la séance vient de disparaître', async () => {

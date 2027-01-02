@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { Cron, CronExpression } from '@nestjs/schedule';
+import { CronExpression } from '@nestjs/schedule';
+import { TachePlanifiee } from '../../../../common/infrastructure/alertes/tache-planifiee';
 import type { IRefreshTokensRepository } from '../../domain/jetons/IRefreshTokens.repository';
 import { REFRESH_TOKENS_REPOSITORY } from '../../domain/token';
 
@@ -12,7 +13,7 @@ export class RefreshTokenCleanupService {
     private readonly refreshTokensRepo: IRefreshTokensRepository,
   ) {}
 
-  @Cron(CronExpression.EVERY_DAY_AT_3AM)
+  @TachePlanifiee(CronExpression.EVERY_DAY_AT_3AM)
   async purgeExpiredTokens(): Promise<void> {
     const count = await this.refreshTokensRepo.purgeExpired();
     this.logger.log(`Purgé ${count} refresh token(s) expiré(s)`);

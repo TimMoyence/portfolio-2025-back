@@ -4,6 +4,7 @@ import {
   LONGUEUR_MIN_DU_SECRET,
 } from '../../common/domain/crypto/secret-hmac';
 import { EmailAddress } from '../../common/domain/value-objects/EmailAddress';
+import { lireAdresseSentry } from '../../common/infrastructure/alertes/adresse-sentry';
 import {
   emplacementDeLUrl,
   resoudreConnexionPostgres,
@@ -172,6 +173,13 @@ const formeDeLEnv = z.object({
   API_PREFIX: z.string().default(PREFIXE_API_PAR_DEFAUT),
   SWAGGER_PATH: z.string().optional(),
   CORS_ORIGIN: z.string().optional(),
+  SENTRY_DSN: z
+    .string()
+    .optional()
+    .refine(
+      (dsn) => !dsn?.trim() || lireAdresseSentry(dsn.trim()) !== undefined,
+      'doit etre une adresse https de la region allemande de Sentry (.de.sentry.io)',
+    ),
 
   DB_HOST: z.string().min(1, 'DB_HOST (ou DATABASE_HOST / PGHOST) est requis'),
   DB_PORT: portTcp(5432),

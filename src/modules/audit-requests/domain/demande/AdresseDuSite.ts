@@ -1,4 +1,6 @@
+import { domainToUnicode } from 'node:url';
 import { DomainValidationError } from '../../../../common/domain/errors/DomainValidationError';
+import { domaineSansWww } from '../../../../common/domain/liens/domaine-sans-www';
 import { requireHttpUrl } from '../../../../common/domain/validation/domain-validators';
 
 const SCHEMA_EXPLICITE = /^[a-z][a-z\d+\-.]*:\/\//i;
@@ -14,3 +16,6 @@ export function adresseDuSite(saisie: string): URL {
   adresse.hash = '';
   return adresse;
 }
+
+export const nomLisible = (adresse: URL): string =>
+  domainToUnicode(domaineSansWww(adresse));

@@ -3,8 +3,7 @@ import {
   escapeHtml,
   safeHtml,
 } from '../../../common/domain/texte/nettoyage/html-escape.util';
-import { ExpediteurSmtp } from '../../../common/infrastructure/mail/expediteur-smtp';
-import { destinataireDesNotifications } from '../../../config/adresses-de-courriel';
+import { ExpediteurATim } from '../../../common/infrastructure/mail/expediteur-smtp';
 import type {
   INotificateurDeProspection,
   OrigineDeLaVisite,
@@ -28,11 +27,9 @@ const lignes = (champs: readonly (readonly [string, string])[]): string =>
 
 @Injectable()
 export class ProspectionMailer
-  extends ExpediteurSmtp
+  extends ExpediteurATim
   implements INotificateurDeProspection
 {
-  private readonly to = destinataireDesNotifications();
-
   constructor() {
     super(ProspectionMailer.name, 'Prospection mailer');
   }
@@ -44,15 +41,13 @@ export class ProspectionMailer
     appareil,
     essai,
   }: SignalementDeVisite): Promise<void> {
-    if (!this.to) return Promise.resolve();
     const champs = [
       ['Origine', LIBELLE_DE_L_ORIGINE[origine]],
       ['Ville', ville],
       ['Appareil', appareil],
       ['Maquette', prospect.urlPage],
     ] as const;
-    return this.envoyer({
-      to: this.to,
+    return this.prevenirTim({
       subject: titre(
         essai,
         `${prospect.nom} : ${LIBELLE_DE_L_ORIGINE[origine]}`,
@@ -73,14 +68,12 @@ export class ProspectionMailer
     message,
     essai,
   }: SignalementDeMessage): Promise<void> {
-    if (!this.to) return Promise.resolve();
     const champs = [
       ['Nom', nom],
       ['E-mail', email ?? 'non renseigné'],
       ['Téléphone', telephone ?? 'non renseigné'],
     ] as const;
-    return this.envoyer({
-      to: this.to,
+    return this.prevenirTim({
       replyTo: email ?? undefined,
       subject: titre(essai, `${prospect.nom} vous écrit`),
       text: `${lignes(champs)}\n\n${message}`,

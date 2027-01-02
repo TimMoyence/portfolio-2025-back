@@ -1,5 +1,6 @@
 import type { IContactsRepository } from '../../src/modules/contacts/domain/IContacts.repository';
 import type { IContactNotifier } from '../../src/modules/contacts/domain/IContactNotifier';
+import type { IRecommandeurs } from '../../src/modules/contacts/domain/IRecommandeurs';
 import { Contacts } from '../../src/modules/contacts/domain/Contacts';
 
 export function buildContact(overrides?: Partial<Contacts>): Contacts {
@@ -19,6 +20,7 @@ export function buildContact(overrides?: Partial<Contacts>): Contacts {
 export function createMockContactsRepo(): jest.Mocked<IContactsRepository> {
   return {
     create: jest.fn(),
+    recusDepuis: jest.fn().mockResolvedValue(0),
   };
 }
 
@@ -26,4 +28,8 @@ export function createMockContactNotifier(): jest.Mocked<IContactNotifier> {
   return {
     sendContactNotification: jest.fn(),
   };
+}
+
+export function createMockRecommandeurs(): jest.Mocked<IRecommandeurs> {
+  return { nomDe: jest.fn().mockResolvedValue(null) };
 }

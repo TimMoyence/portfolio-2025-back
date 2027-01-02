@@ -1,6 +1,9 @@
 import { Logger } from '@nestjs/common';
 import type { Transporter } from 'nodemailer';
-import { expediteurDesCourriels } from '../../../config/adresses-de-courriel';
+import {
+  destinataireDesNotifications,
+  expediteurDesCourriels,
+} from '../../../config/adresses-de-courriel';
 import { enArrierePlan } from '../../application/en-arriere-plan';
 import { messageDErreur } from '../../domain/errors/message-d-erreur';
 import { RefusDuDestinataire } from '../../domain/errors/RefusDuDestinataire';
@@ -166,5 +169,16 @@ export abstract class ExpediteurSmtp {
 
   protected envoyer(message: Omit<CourrielHtml, 'from'>): Promise<void> {
     return this.#expediteur.envoyer({ from: this.from, ...message });
+  }
+}
+
+export abstract class ExpediteurATim extends ExpediteurSmtp {
+  readonly #tim = destinataireDesNotifications();
+
+  protected async prevenirTim(
+    message: Omit<CourrielHtml, 'from' | 'to'>,
+  ): Promise<void> {
+    if (!this.#tim) return;
+    await this.envoyer({ to: this.#tim, ...message });
   }
 }

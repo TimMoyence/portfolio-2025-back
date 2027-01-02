@@ -1,5 +1,5 @@
 import { sousEnvironnement } from '../../../../test/helpers/depot/environnement';
-import { mockAbortableFetchOnce } from '../../../../test/helpers/fetch-spy';
+import { mockAbortableFetchOnce } from '../../../../test/helpers/reseau/fetch-spy';
 import { AnnoncesIndexNowService } from './AnnoncesIndexNow.service';
 
 const PAGES = [

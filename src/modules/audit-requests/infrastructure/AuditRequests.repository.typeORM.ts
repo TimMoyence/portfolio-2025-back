@@ -4,6 +4,7 @@ import { estObjet } from '../../../common/domain/objets/est-objet';
 import { boiteDeLivraison } from '../../../common/domain/value-objects/boite-de-livraison';
 import { DepotDeRequetes } from '../../../common/infrastructure/typeorm/depots/DepotDeRequetes';
 import {
+  poseeDepuis,
   poseeDepuisMoinsDe,
   secondesAvantDeSortirDeLaFenetre,
 } from '../../../common/infrastructure/typeorm/horloge-de-la-base';
@@ -136,6 +137,10 @@ export class AuditRequestsRepositoryTypeORM
       .orderBy('demande.createdAt', 'ASC')
       .getRawMany<{ secondes: string }>();
     return lignes.map(({ secondes }) => Number(secondes));
+  }
+
+  recuesDepuis(instant: Date): Promise<number> {
+    return this.repo.countBy({ createdAt: poseeDepuis(instant) });
   }
 
   async findById(id: string): Promise<AuditSnapshot | null> {

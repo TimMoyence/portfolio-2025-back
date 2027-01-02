@@ -1,4 +1,4 @@
-import { attendreUnPayloadEmballe } from '../../../../test/helpers/appels-llm';
+import { attendreUnPayloadEmballe } from '../../../../test/helpers/reseau/appels-llm';
 import {
   buildJugement,
   buildJugements,
