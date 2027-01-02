@@ -5,7 +5,7 @@ interface AjoutDate {
   readonly ajouteeLe: string;
 }
 
-export type EntreeDuCarnet = AjoutDate &
+type EntreeDuCarnet = AjoutDate &
   (
     | Exclude<Contenu, Decision>
     | (Decision & {

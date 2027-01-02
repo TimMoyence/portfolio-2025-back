@@ -1,8 +1,8 @@
-import { JETONS_REFUSES } from '../../../../test/helpers/prospection/montage-de-la-prospection';
 import {
   BOULANGERIE,
   jetonDuLien,
   monterLesEspaces,
+  refuseLesAutresComptes,
 } from '../../../../test/helpers/espaces/montage-des-espaces';
 import { empreinteSha256 } from '../../../common/domain/crypto/empreintes';
 
@@ -141,17 +141,10 @@ describe('ESP-1 · un espace s’ouvre par un lien secret', () => {
     }
   });
 
-  it.each(JETONS_REFUSES)('le compte %s reçoit %s', async (compte, attendu) => {
-    const { id } = await montage.ouvrir();
-    const avant = structuredClone(montage.depot.gardes);
-    const essais = [
-      montage.enAdmin('get', '', undefined, compte),
-      montage.enAdmin('post', '', { client: 'X' }, compte),
-      montage.enAdmin('post', `/${id}/lien`, undefined, compte),
-      montage.enAdmin('patch', `/${id}`, { miseEnLigneLe: null }, compte),
-    ];
-
-    for (const essai of essais) expect((await essai).status).toBe(attendu);
-    expect(montage.depot.gardes).toEqual(avant);
-  });
+  refuseLesAutresComptes(montage, (id) => [
+    ['get', ''],
+    ['post', '', { client: 'X' }],
+    ['post', `/${id}/lien`],
+    ['patch', `/${id}`, { miseEnLigneLe: null }],
+  ]);
 });

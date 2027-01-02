@@ -1,12 +1,7 @@
 import { Test } from '@nestjs/testing';
-import { LoggerModule } from 'nestjs-pino';
 import request from 'supertest';
 import { AudienceEnMemoire } from '../../../../test/helpers/audience/audience-en-memoire';
-import {
-  EVENEMENT_LIGNE,
-  fluxDeJournal,
-  type LigneEcrite,
-} from '../../../../test/helpers/depot/flux-de-journal';
+import { journalDeProduction } from '../../../../test/helpers/depot/journal-de-production';
 import { authentificationTemoin } from '../../../../test/helpers/http/acces/authentification-temoin';
 import {
   applicationDeLaSuite,
@@ -15,7 +10,6 @@ import {
 } from '../../../../test/helpers/http/nest-test-app';
 import { UA_IPHONE } from '../../../../test/helpers/prospection/montage-de-la-prospection';
 import { prefixerLesRoutes } from '../../../common/interfaces/http/prefixer-les-routes';
-import { optionsJournalHttp } from '../../../config/journal-http';
 import { cheminDeLApi } from '../../../config/prefixe-api';
 import { CompterUneVueUseCase } from '../application/CompterUneVue.useCase';
 import { LireLAudienceUseCase } from '../application/LireLAudience.useCase';
@@ -35,18 +29,13 @@ const AHREFS =
 
 describe('AUD-2 · rien de ce qui est enregistré ne désigne un visiteur', () => {
   const audience = new AudienceEnMemoire();
-  const journal = fluxDeJournal();
-  const lignes: string[] = [];
-  journal.on(EVENEMENT_LIGNE, ({ brute }: LigneEcrite) => lignes.push(brute));
+  const journal = journalDeProduction();
+  const { lignes } = journal;
 
   const app = applicationDeLaSuite(async () =>
     ouvrirApplication(
       await Test.createTestingModule({
-        imports: [
-          LoggerModule.forRoot({
-            pinoHttp: [optionsJournalHttp({ NODE_ENV: 'production' }), journal],
-          }),
-        ],
+        imports: [journal.module()],
         controllers: [AudienceController],
         providers: [
           CompterUneVueUseCase,

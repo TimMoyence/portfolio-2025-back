@@ -1,21 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import { ExpediteurSmtp } from '../../../common/infrastructure/mail/expediteur-smtp';
+import { ExpediteurATim } from '../../../common/infrastructure/mail/expediteur-smtp';
 import {
   escapeHtml,
   escapeUrl,
   safeHtml,
 } from '../../../common/domain/texte/nettoyage/html-escape.util';
-import { destinataireDesNotifications } from '../../../config/adresses-de-courriel';
 import { Contacts } from '../domain/Contacts';
 import type { IContactNotifier } from '../domain/IContactNotifier';
 
 @Injectable()
 export class ContactMailerService
-  extends ExpediteurSmtp
+  extends ExpediteurATim
   implements IContactNotifier
 {
-  private readonly to = destinataireDesNotifications();
-
   constructor() {
     super(ContactMailerService.name, 'Contact mailer');
   }
@@ -24,7 +21,6 @@ export class ContactMailerService
     contact: Contacts,
     recommandePar: string | null,
   ): Promise<void> {
-    if (!this.to) return;
     const { firstName, lastName, email, phone, subject, message, role } =
       contact;
 
@@ -32,8 +28,7 @@ export class ContactMailerService
       recommandePar === null ? null : `Recommandé par ${recommandePar}`;
     const fullName = `${firstName} ${lastName}`;
 
-    await this.envoyer({
-      to: this.to,
+    await this.prevenirTim({
       subject: `📩 Nouveau message de contact — ${subject}`,
       text: `
 NOUVEAU MESSAGE DE CONTACT

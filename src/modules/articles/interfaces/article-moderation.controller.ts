@@ -1,31 +1,14 @@
+import { Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
 import {
-  Controller,
-  Get,
-  HttpCode,
-  HttpStatus,
-  Param,
-  Post,
-  UseGuards,
-} from '@nestjs/common';
-import {
-  ApiBearerAuth,
-  ApiForbiddenResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
-  ApiTags,
 } from '@nestjs/swagger';
-import { Roles } from '../../../common/interfaces/auth/roles.decorator';
-import { RolesGuard } from '../../../common/interfaces/auth/roles.guard';
+import { RoutesAdmin } from '../../../common/interfaces/auth/routes-admin.decorator';
 import { ArticleModerationService } from '../application/article-moderation.service';
 import { ArticleModerationResponseDto } from './dto/article-moderation.response.dto';
 
-@ApiTags('articles-admin')
-@ApiBearerAuth()
-@ApiForbiddenResponse({ description: 'Rôle admin requis' })
-@UseGuards(RolesGuard)
-@Roles('admin')
-@Controller('articles/admin')
+@RoutesAdmin('articles')
 export class ArticleModerationController {
   constructor(private readonly moderation: ArticleModerationService) {}
 

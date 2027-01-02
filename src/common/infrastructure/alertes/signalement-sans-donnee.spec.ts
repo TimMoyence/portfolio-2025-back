@@ -1,14 +1,8 @@
-import { Controller, Get, Post, type INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
-import request from 'supertest';
-import {
-  applicationDeLaSuite,
-  bootstrapTestApp,
-  serveurHttpDe,
-} from '../../../../test/helpers/http/nest-test-app';
+import { Controller, Get, Post } from '@nestjs/common';
 import {
   DSN_ALLEMAND,
   espionnerSentry,
+  visiteurDe,
 } from '../../../../test/helpers/http/signalements';
 import { silenceNestLogger } from '../../../../test/helpers/http/silence-nest-logger';
 import { EffacementDesProvenancesService } from '../typeorm/colonnes/EffacementDesProvenances.service';
@@ -28,13 +22,6 @@ class RoutesEnPanne {
   }
 }
 
-async function monter(): Promise<INestApplication> {
-  const moduleRef = await Test.createTestingModule({
-    controllers: [RoutesEnPanne],
-  }).compile();
-  return bootstrapTestApp(moduleRef);
-}
-
 const DONNEES = [
   'jean@x.fr',
   'boulangerie-exemple.fr',
@@ -47,7 +34,7 @@ const DONNEES = [
 
 describe('Signalement sans donnée personnelle', () => {
   silenceNestLogger(['log', 'warn', 'error']);
-  const app = applicationDeLaSuite(monter);
+  const visiteur = visiteurDe(RoutesEnPanne);
   const sentry = espionnerSentry(DSN_ALLEMAND);
 
   const attendreSansDonnee = () => {
@@ -58,13 +45,20 @@ describe('Signalement sans donnée personnelle', () => {
   };
 
   const ecrireUnMessage = () =>
-    request(serveurHttpDe(app()))
+    visiteur()
       .post('/api/contacts?token=jeton-secret')
       .set('Cookie', 'session=biscuit-secret')
       .set('User-Agent', 'NavigateurDeJean')
       .set('X-Forwarded-For', '203.0.113.7')
       .send({ email: 'jean@x.fr' })
       .expect(500);
+
+  const typeSignale = async (erreur: unknown): Promise<string> => {
+    erreurLevee = erreur;
+    await ecrireUnMessage();
+    attendreSansDonnee();
+    return sentry.lus()[0].exception.values[0].type;
+  };
 
   it('ALE-2 · seuls le type, la pile et la route partent', async () => {
     erreurLevee = new TypeError('jean@x.fr introuvable', {
@@ -107,12 +101,7 @@ describe('Signalement sans donnée personnelle', () => {
   ])(
     'ALE-2 · un message qui imite une pile ne part pas (%j)',
     async (message) => {
-      erreurLevee = new Error(message);
-
-      await ecrireUnMessage();
-
-      attendreSansDonnee();
-      expect(sentry.lus()[0].exception.values[0].type).toBe('Error');
+      expect(await typeSignale(new Error(message))).toBe('Error');
     },
   );
 
@@ -129,20 +118,15 @@ describe('Signalement sans donnée personnelle', () => {
   });
 
   it('ALE-2 · un nom d’erreur recopié d’une saisie ne part pas', async () => {
-    erreurLevee = Object.assign(new Error('x'), { name: 'jean@x.fr' });
-
-    await ecrireUnMessage();
-
-    attendreSansDonnee();
-    expect(sentry.lus()[0].exception.values[0].type).toBe('inconnu');
+    expect(
+      await typeSignale(Object.assign(new Error('x'), { name: 'jean@x.fr' })),
+    ).toBe('inconnu');
   });
 
   it('ALE-2 · la route part en modèle, sans la page lue', async () => {
     erreurLevee = new Error('mon-article');
 
-    await request(serveurHttpDe(app()))
-      .get('/api/articles/mon-article')
-      .expect(500);
+    await visiteur().get('/api/articles/mon-article').expect(500);
 
     attendreSansDonnee();
     expect(sentry.lus()[0].transaction).toBe('GET /articles/:slug');

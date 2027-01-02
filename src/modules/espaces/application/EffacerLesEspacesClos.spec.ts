@@ -5,11 +5,9 @@ import {
   BILAN,
   le,
   monterLesEspaces,
+  refuseLesAutresComptes,
 } from '../../../../test/helpers/espaces/montage-des-espaces';
-import {
-  figerLaDate,
-  JETONS_REFUSES,
-} from '../../../../test/helpers/prospection/montage-de-la-prospection';
+import { figerLaDate } from '../../../../test/helpers/prospection/montage-de-la-prospection';
 import { ESPACES_REPOSITORY } from '../domain/ports';
 import { EffacementDesEspacesClos } from '../infrastructure/EffacementDesEspacesClos.service';
 
@@ -100,18 +98,8 @@ describe('ESP-4 · un espace clos s’efface douze mois après', () => {
     expect(taches).toEqual([['0 03 * * *', 'Europe/Paris']]);
   });
 
-  it.each(JETONS_REFUSES)('le compte %s reçoit %s', async (compte, attendu) => {
-    const { id } = await montage.ouvrir();
-
-    for (const geste of ['cloture', 'reouverture']) {
-      const essai = montage.enAdmin(
-        'post',
-        `/${id}/${geste}`,
-        undefined,
-        compte,
-      );
-      expect((await essai).status).toBe(attendu);
-    }
-    expect(montage.depot.gardes[0].espace.echeance).toBeNull();
-  });
+  refuseLesAutresComptes(montage, (id) => [
+    ['post', `/${id}/cloture`],
+    ['post', `/${id}/reouverture`],
+  ]);
 });

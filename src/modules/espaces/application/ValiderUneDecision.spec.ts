@@ -11,6 +11,7 @@ import {
   figerLaDate,
   mailsEnvoyes,
 } from '../../../../test/helpers/prospection/montage-de-la-prospection';
+import type { CarnetResponseDto } from '../interfaces/dto/espace.response.dto';
 
 const INCONNUE = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
 
@@ -23,14 +24,17 @@ describe('ESP-3 · le client valide une décision une seule fois', () => {
     return { ...espace, decision };
   };
 
+  const carnetValide = async (jeton: string, decision: string) => {
+    const { status, body } = await montage.valider(jeton, decision);
+    expect(status).toBe(200);
+    return body as CarnetResponseDto;
+  };
+
   it('garde le jour de Paris et prévient Tim, sans le lien secret', async () => {
     const { id, jeton, decision } = await avecUneDecision('Léa & Co');
     figerLaDate('2027-01-21T23:30:00.000Z');
 
-    const reponse = await montage.valider(jeton, decision);
-
-    expect(reponse.status).toBe(200);
-    expect(reponse.body).toMatchObject({
+    expect(await carnetValide(jeton, decision)).toMatchObject({
       client: 'Léa & Co',
       entrees: [{ id: decision, valideeLe: '2027-01-22', aValider: false }],
     });
@@ -52,10 +56,7 @@ describe('ESP-3 · le client valide une décision une seule fois', () => {
     await montage.valider(jeton, decision);
     await montage.clore(id);
 
-    const reponse = await montage.valider(jeton, decision);
-
-    expect(reponse.status).toBe(200);
-    expect(reponse.body).toMatchObject({
+    expect(await carnetValide(jeton, decision)).toMatchObject({
       entrees: [{ valideeLe: '2027-01-22' }],
     });
     expect(mailsEnvoyes()).toHaveLength(1);

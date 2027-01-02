@@ -1,3 +1,4 @@
+import { moduleUndiciSimule } from '../../../../test/helpers/fetch-spy';
 import * as dns from 'node:dns/promises';
 import { createServer, type Socket } from 'node:net';
 import type { AddressInfo } from 'node:net';
@@ -11,10 +12,7 @@ import { VisiteDePageService } from '../infrastructure/automation/collecte/page/
 import { SafeFetchService } from '../infrastructure/automation/collecte/securite/safe-fetch.service';
 import { ConstaterUnSiteUseCase } from './ConstaterUnSite.useCase';
 
-jest.mock('undici', () => ({
-  ...jest.requireActual<typeof undici>('undici'),
-  fetch: jest.fn(),
-}));
+jest.mock('undici', () => moduleUndiciSimule());
 jest.mock('dns/promises', () => ({ lookup: jest.fn() }));
 
 interface PageServie {

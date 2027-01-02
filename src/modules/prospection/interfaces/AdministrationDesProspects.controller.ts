@@ -1,24 +1,11 @@
+import { Body, Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
 import {
-  Body,
-  Controller,
-  Get,
-  HttpCode,
-  HttpStatus,
-  Param,
-  Post,
-  UseGuards,
-} from '@nestjs/common';
-import {
-  ApiBearerAuth,
   ApiConflictResponse,
   ApiCreatedResponse,
-  ApiForbiddenResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
-  ApiTags,
 } from '@nestjs/swagger';
-import { Roles } from '../../../common/interfaces/auth/roles.decorator';
-import { RolesGuard } from '../../../common/interfaces/auth/roles.guard';
+import { RoutesAdmin } from '../../../common/interfaces/auth/routes-admin.decorator';
 import { urlDuSite } from '../../../config/urls-publiques';
 import { AdministrationDesProspects } from '../application/AdministrationDesProspects.service';
 import {
@@ -28,12 +15,7 @@ import {
   PublicationDuProspectRequestDto,
 } from './dto/publication-du-prospect.dto';
 
-@ApiTags('prospection-admin')
-@ApiBearerAuth()
-@ApiForbiddenResponse({ description: 'Rôle admin requis' })
-@UseGuards(RolesGuard)
-@Roles('admin')
-@Controller('prospection/admin')
+@RoutesAdmin('prospection')
 export class AdministrationDesProspectsController {
   constructor(private readonly administration: AdministrationDesProspects) {}
 

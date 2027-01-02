@@ -6,10 +6,8 @@ import {
 } from '../../factories/mailer.factory';
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { LoggerModule } from 'nestjs-pino';
 import request from 'supertest';
 import { prefixerLesRoutes } from '../../../src/common/interfaces/http/prefixer-les-routes';
-import { optionsJournalHttp } from '../../../src/config/journal-http';
 import { cheminDeLApi } from '../../../src/config/prefixe-api';
 import { ESPACES_REPOSITORY } from '../../../src/modules/espaces/domain/ports';
 import { ContactsModule } from '../../../src/modules/contacts/Contacts.module';
@@ -25,11 +23,7 @@ import type {
   EspaceResponseDto,
 } from '../../../src/modules/espaces/interfaces/dto/espace.response.dto';
 import { createMockContactsRepo } from '../../factories/contacts.factory';
-import {
-  EVENEMENT_LIGNE,
-  fluxDeJournal,
-  type LigneEcrite,
-} from '../depot/flux-de-journal';
+import { journalDeProduction } from '../depot/journal-de-production';
 import { authentificationTemoin } from '../http/acces/authentification-temoin';
 import {
   applicationDeLaSuite,
@@ -40,6 +34,7 @@ import {
   figerLaDate,
   JETON_ADMIN,
   JETON_MEMBRE,
+  JETONS_REFUSES,
 } from '../prospection/montage-de-la-prospection';
 import { EspacesEnMemoire } from './espaces-en-memoire';
 
@@ -81,22 +76,15 @@ export const le = (jour: string): void => figerLaDate(`${jour}T10:00:00+01:00`);
 export function monterLesEspaces() {
   const depot = new EspacesEnMemoire();
   const contacts = createMockContactsRepo();
-  const journal = fluxDeJournal();
-  const lignes: string[] = [];
-  journal.on(EVENEMENT_LIGNE, ({ brute }: LigneEcrite) => lignes.push(brute));
+  const journal = journalDeProduction();
+  const { lignes } = journal;
   let restaurerEnv: () => void = () => undefined;
 
   const app = applicationDeLaSuite(async () => {
     restaurerEnv = setSmtpEnv(DEFAULT_AUDIT_ENV);
     return ouvrirApplication(
       await Test.createTestingModule({
-        imports: [
-          LoggerModule.forRoot({
-            pinoHttp: [optionsJournalHttp({ NODE_ENV: 'production' }), journal],
-          }),
-          EspacesModule,
-          ContactsModule,
-        ],
+        imports: [journal.module(), EspacesModule, ContactsModule],
         providers: [
           ...authentificationTemoin({
             [JETON_ADMIN]: { id: JETON_ADMIN, roles: ['admin'] },
@@ -200,4 +188,23 @@ export function monterLesEspaces() {
     rouvrir: async (id: string): Promise<EspaceResponseDto> =>
       (await enAdmin('post', `/${id}/reouverture`)).body as EspaceResponseDto,
   };
+}
+
+type GesteAdmin = readonly [Methode, string, object?];
+
+export function refuseLesAutresComptes(
+  montage: ReturnType<typeof monterLesEspaces>,
+  gestesSur: (id: string) => readonly GesteAdmin[] | Promise<GesteAdmin[]>,
+): void {
+  it.each(JETONS_REFUSES)('le compte %s reçoit %s', async (compte, attendu) => {
+    const { id } = await montage.ouvrir();
+    const gestes = await gestesSur(id);
+    const avant = structuredClone(montage.depot.gardes);
+
+    for (const [methode, chemin, corps] of gestes) {
+      const { status } = await montage.enAdmin(methode, chemin, corps, compte);
+      expect(status).toBe(attendu);
+    }
+    expect(montage.depot.gardes).toEqual(avant);
+  });
 }

@@ -4,11 +4,9 @@ import {
   le,
   MAQUETTE,
   monterLesEspaces,
+  refuseLesAutresComptes,
 } from '../../../../test/helpers/espaces/montage-des-espaces';
-import {
-  figerLaDate,
-  JETONS_REFUSES,
-} from '../../../../test/helpers/prospection/montage-de-la-prospection';
+import { figerLaDate } from '../../../../test/helpers/prospection/montage-de-la-prospection';
 import type { CarnetResponseDto } from '../interfaces/dto/espace.response.dto';
 
 const resume = ({ entrees }: CarnetResponseDto) =>
@@ -16,6 +14,13 @@ const resume = ({ entrees }: CarnetResponseDto) =>
 
 describe('ESP-2 · le carnet montre d’abord ce qui attend une réponse', () => {
   const montage = monterLesEspaces();
+
+  const decisionPuisMaquette = async (id: string, jour: string) => {
+    le(jour);
+    await montage.ajouter(id, 'decisions', DECISION);
+    le('2027-01-28');
+    await montage.ajouter(id, 'maquettes', MAQUETTE);
+  };
 
   it('rend chaque sorte d’entrée avec son jour et ce qui reste à valider', async () => {
     const { id, jeton } = await montage.ouvrir();
@@ -51,10 +56,7 @@ describe('ESP-2 · le carnet montre d’abord ce qui attend une réponse', () =>
     const { id, jeton } = await montage.ouvrir();
     le('2027-01-21');
     const premiere = await montage.ajouter(id, 'decisions', DECISION);
-    le('2027-01-25');
-    await montage.ajouter(id, 'decisions', DECISION);
-    le('2027-01-28');
-    await montage.ajouter(id, 'maquettes', MAQUETTE);
+    await decisionPuisMaquette(id, '2027-01-25');
 
     expect(resume(await montage.carnet(jeton))).toEqual([
       'decision du 25',
@@ -73,10 +75,7 @@ describe('ESP-2 · le carnet montre d’abord ce qui attend une réponse', () =>
 
   it('n’a plus rien à valider une fois l’espace clos', async () => {
     const { id, jeton } = await montage.ouvrir();
-    le('2027-01-21');
-    await montage.ajouter(id, 'decisions', DECISION);
-    le('2027-01-28');
-    await montage.ajouter(id, 'maquettes', MAQUETTE);
+    await decisionPuisMaquette(id, '2027-01-21');
     await montage.clore(id);
 
     const carnet = await montage.carnet(jeton);
@@ -161,22 +160,13 @@ describe('ESP-2 · le carnet montre d’abord ce qui attend une réponse', () =>
     expect((await montage.carnet(boulangerie.jeton)).entrees).toHaveLength(1);
   });
 
-  it.each(JETONS_REFUSES)('le compte %s reçoit %s', async (compte, attendu) => {
-    const { id } = await montage.ouvrir();
+  refuseLesAutresComptes(montage, async (id) => {
     const maquette = await montage.ajouter(id, 'maquettes', MAQUETTE);
-    const essais = [
-      montage.enAdmin('post', `/${id}/maquettes`, MAQUETTE, compte),
-      montage.enAdmin('post', `/${id}/decisions`, DECISION, compte),
-      montage.enAdmin('post', `/${id}/bilans`, BILAN, compte),
-      montage.enAdmin(
-        'delete',
-        `/${id}/entrees/${maquette}`,
-        undefined,
-        compte,
-      ),
+    return [
+      ['post', `/${id}/maquettes`, MAQUETTE],
+      ['post', `/${id}/decisions`, DECISION],
+      ['post', `/${id}/bilans`, BILAN],
+      ['delete', `/${id}/entrees/${maquette}`],
     ];
-
-    for (const essai of essais) expect((await essai).status).toBe(attendu);
-    expect(montage.depot.gardes[0].entrees).toHaveLength(1);
   });
 });

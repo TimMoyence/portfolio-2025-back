@@ -10,19 +10,12 @@ import {
   ServiceUnavailableException,
   UnauthorizedException,
   UnprocessableEntityException,
-  type INestApplication,
 } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
-import request from 'supertest';
 import { buildValidEnv } from '../../../../test/factories/env.factory';
-import {
-  applicationDeLaSuite,
-  bootstrapTestApp,
-  serveurHttpDe,
-} from '../../../../test/helpers/http/nest-test-app';
 import {
   DSN_ALLEMAND,
   espionnerSentry,
+  visiteurDe,
 } from '../../../../test/helpers/http/signalements';
 import { silenceNestLogger } from '../../../../test/helpers/http/silence-nest-logger';
 import { validateEnv } from '../../../config/environnement/env.validation';
@@ -49,13 +42,6 @@ class RoutesEnPanne {
   }
 }
 
-async function monter(): Promise<INestApplication> {
-  const moduleRef = await Test.createTestingModule({
-    controllers: [RoutesEnPanne],
-  }).compile();
-  return bootstrapTestApp(moduleRef);
-}
-
 const PANNE = new Error('panne');
 const executer = () => Promise.reject(PANNE);
 
@@ -63,11 +49,10 @@ describe('Signalement des pannes', () => {
   silenceNestLogger(['log', 'warn', 'error']);
 
   describe('adresse Sentry réglée', () => {
-    const app = applicationDeLaSuite(monter);
+    const visiteur = visiteurDe(RoutesEnPanne);
     const sentry = espionnerSentry(DSN_ALLEMAND);
 
-    const ouvrir = (chemin: string) =>
-      request(serveurHttpDe(app())).get(chemin);
+    const ouvrir = (chemin: string) => visiteur().get(chemin);
 
     it.each([
       ['une erreur imprévue', new Error('imprévue'), 500],
@@ -167,13 +152,13 @@ describe('Signalement des pannes', () => {
   });
 
   describe('sans adresse Sentry', () => {
-    const app = applicationDeLaSuite(monter);
+    const visiteur = visiteurDe(RoutesEnPanne);
     const sentry = espionnerSentry(undefined);
 
     it('ALE-1 · le serveur démarre et ne signale rien', async () => {
       erreurLevee = new Error('imprévue');
 
-      await request(serveurHttpDe(app())).get('/api/articles').expect(500);
+      await visiteur().get('/api/articles').expect(500);
 
       expect(() => validateEnv(buildValidEnv())).not.toThrow();
       expect(sentry.fetch()).not.toHaveBeenCalled();

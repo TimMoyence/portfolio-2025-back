@@ -1,4 +1,12 @@
+import type { Type } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import request from 'supertest';
 import { installerVariables } from '../depot/environnement';
+import {
+  applicationDeLaSuite,
+  bootstrapTestApp,
+  serveurHttpDe,
+} from './nest-test-app';
 
 export const DSN_ALLEMAND = 'https://cle-publique@o1.ingest.de.sentry.io/42';
 
@@ -42,4 +50,13 @@ export function espionnerSentry(dsn: string | undefined): EspionDeSentry {
     lus: () =>
       bruts().map((corps) => JSON.parse(corps.split('\n')[2]) as Signalement),
   };
+}
+
+export function visiteurDe(controleur: Type): () => ReturnType<typeof request> {
+  const app = applicationDeLaSuite(async () =>
+    bootstrapTestApp(
+      await Test.createTestingModule({ controllers: [controleur] }).compile(),
+    ),
+  );
+  return () => request(serveurHttpDe(app()));
 }

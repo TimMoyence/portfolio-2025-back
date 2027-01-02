@@ -1,7 +1,6 @@
 import {
   applyDecorators,
   Body,
-  Controller,
   Delete,
   Get,
   HttpCode,
@@ -9,19 +8,14 @@ import {
   Param,
   Patch,
   Post,
-  UseGuards,
 } from '@nestjs/common';
 import {
-  ApiBearerAuth,
   ApiConflictResponse,
   ApiCreatedResponse,
-  ApiForbiddenResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
-  ApiTags,
 } from '@nestjs/swagger';
-import { Roles } from '../../../common/interfaces/auth/roles.decorator';
-import { RolesGuard } from '../../../common/interfaces/auth/roles.guard';
+import { RoutesAdmin } from '../../../common/interfaces/auth/routes-admin.decorator';
 import { JetonDeLienPipe } from '../../../common/interfaces/security/jeton-de-lien.pipe';
 import {
   AdministrationDesEspaces,
@@ -49,12 +43,7 @@ const AjoutDocumente = (): MethodDecorator =>
 
 const IdDeLEspace = (): ParameterDecorator => Param('id', JetonDeLienPipe);
 
-@ApiTags('espaces-admin')
-@ApiBearerAuth()
-@ApiForbiddenResponse({ description: 'Rôle admin requis' })
-@UseGuards(RolesGuard)
-@Roles('admin')
-@Controller('espaces/admin')
+@RoutesAdmin('espaces')
 export class AdministrationDesEspacesController {
   constructor(private readonly administration: AdministrationDesEspaces) {}
 
