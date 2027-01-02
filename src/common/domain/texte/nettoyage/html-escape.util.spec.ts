@@ -840,13 +840,14 @@ describe('safeHtml — un tableau interpole coute un temps lineaire', () => {
     lignes: readonly EscapedHtml[],
     fois: number,
   ): number => {
-    const debut = performance.now();
+    const debut = process.cpuUsage();
     const tableaux = Array.from(
       { length: fois },
       () => safeHtml`<table>${lignes}</table>`,
     );
     expect(tableaux).toHaveLength(fois);
-    return performance.now() - debut;
+    const { user, system } = process.cpuUsage(debut);
+    return user + system;
   };
 
   it('assemble seize fois plus de lignes dans le temps de seize petits tableaux, quelle que soit la charge du poste', () => {
@@ -856,8 +857,8 @@ describe('safeHtml — un tableau interpole coute un temps lineaire', () => {
     const rapports = [0, 1, 2]
       .map(
         () =>
-          dureeDAssembler(longues, 1) /
-          Math.max(dureeDAssembler(courtes, 16), 1),
+          dureeDAssembler(longues, 8) /
+          Math.max(dureeDAssembler(courtes, 128), 1),
       )
       .sort((a, b) => a - b);
 

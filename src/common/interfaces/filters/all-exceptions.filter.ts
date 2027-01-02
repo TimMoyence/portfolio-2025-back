@@ -13,6 +13,7 @@ import {
   MESSAGE_DEPENDANCE_INJOIGNABLE,
 } from './dependency-outage';
 import { httpProblemTarget } from './http-problem-target';
+import { signalerUnePanne } from './signaler-une-panne';
 
 /**
  * Note : les {@link DomainError} sont interceptees en amont par {@link DomainExceptionFilter}.
@@ -84,6 +85,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
         exception instanceof Error ? exception.stack : undefined,
       );
     }
+
+    signalerUnePanne(exception, status, host);
 
     response.status(status).json({
       type: `https://httpstatuses.com/${status}`,

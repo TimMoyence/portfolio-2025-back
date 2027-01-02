@@ -18,11 +18,15 @@ export class CloseSessionUseCase {
     private readonly cache: ISessionStateCache,
   ) {}
 
-  async execute(
+  async execute(sessionId: string, teacherId: string): Promise<void> {
+    await this.clore(sessionId, teacherId, new Date());
+  }
+
+  async clore(
     sessionId: string,
     teacherId: string,
-    maintenant: Date = new Date(),
-  ): Promise<void> {
+    maintenant: Date,
+  ): Promise<{ readonly envoi: Promise<void> }> {
     const misAJour = await ecrireSurLaRevisionLue(
       this.sessions,
       { sessionId, teacherId },
@@ -37,6 +41,6 @@ export class CloseSessionUseCase {
 
     this.cache.drop(sessionId, misAJour.revision);
 
-    await this.synthese.lancer(misAJour, maintenant);
+    return this.synthese.lancer(misAJour, maintenant);
   }
 }

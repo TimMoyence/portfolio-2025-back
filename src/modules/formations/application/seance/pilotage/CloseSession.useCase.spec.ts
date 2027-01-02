@@ -36,6 +36,7 @@ import {
 import type { RapportQuestion } from '../../../domain/bilan/IFormationMailer.port';
 import { RemettreLaSyntheseUseCase } from '../effacement/RemettreLaSynthese.useCase';
 import { CloseSessionUseCase } from './CloseSession.useCase';
+import { promesseSuspendue } from '../../../../../../test/helpers/temps/plancher-de-latence';
 import { GetSessionResultsUseCase } from './GetSessionResults.useCase';
 
 const COURS = buildCoursDeTest();
@@ -227,6 +228,17 @@ describe('CloseSessionUseCase', () => {
       mailer.sendSyntheseFormateur,
     ],
   }));
+
+  it('rend l envoi de la synthese sans l attendre, et le laisse echouer', async () => {
+    const lent = promesseSuspendue<boolean>();
+    mailer.sendSyntheseFormateur.mockReturnValue(lent.promesse);
+
+    const cloture = await sut.clore('session-uuid', TEACHER_ID, new Date());
+    lent.rompre(new RangeError('421 relais'));
+
+    expect(cloture).toEqual({ envoi: expect.any(Promise) as unknown });
+    await expect(cloture.envoi).rejects.toThrow(RangeError);
+  });
 
   it('journalise la cause d un echec d envoi de la synthese', async () => {
     mailer.sendSyntheseFormateur.mockRejectedValue(
