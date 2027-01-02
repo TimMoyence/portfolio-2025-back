@@ -1,4 +1,4 @@
-import { moduleUndiciSimule } from '../../../../test/helpers/fetch-spy';
+import { moduleUndiciSimule } from '../../../../test/helpers/reseau/fetch-spy';
 import * as dns from 'node:dns/promises';
 import { createServer, type Socket } from 'node:net';
 import type { AddressInfo } from 'node:net';

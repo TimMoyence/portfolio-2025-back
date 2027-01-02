@@ -1,7 +1,7 @@
 import {
   DSN_ALLEMAND,
   espionnerSentry,
-} from '../../../../../test/helpers/http/signalements';
+} from '../../../../../test/helpers/reseau/signalements';
 import { figerLHeureAChaqueTest } from '../../../../../test/helpers/temps/horloge';
 import {
   heuresDesToursDeChaqueMinute,

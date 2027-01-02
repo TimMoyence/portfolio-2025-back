@@ -6,7 +6,7 @@ import {
   applicationDeLaSuite,
   bootstrapTestApp,
   serveurHttpDe,
-} from './nest-test-app';
+} from '../http/nest-test-app';
 
 export const DSN_ALLEMAND = 'https://cle-publique@o1.ingest.de.sentry.io/42';
 

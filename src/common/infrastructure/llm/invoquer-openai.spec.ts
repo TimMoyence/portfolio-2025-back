@@ -3,7 +3,7 @@ import { createStructuredOutputLlmStub } from '../../../../test/factories/audits
 import {
   attendreUnPayloadEmballe,
   BALISE_FERMANTE_INJECTEE,
-} from '../../../../test/helpers/appels-llm';
+} from '../../../../test/helpers/reseau/appels-llm';
 import { lireReglagesOpenAi } from './reglages-openai';
 import { invoquerOpenAi } from './invoquer-openai';
 

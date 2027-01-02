@@ -11,7 +11,7 @@ import {
   buildJugements,
   IDS_DES_ATELIERS,
 } from '../../factories/ateliers/jugements.factory';
-import { attendreUnPayloadEmballe } from '../../helpers/appels-llm';
+import { attendreUnPayloadEmballe } from '../../helpers/reseau/appels-llm';
 import {
   CHEMIN_DU_CONTRAT_DES_ATELIERS,
   contratDesAteliers,

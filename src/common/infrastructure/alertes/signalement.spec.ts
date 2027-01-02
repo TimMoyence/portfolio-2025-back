@@ -16,7 +16,7 @@ import {
   DSN_ALLEMAND,
   espionnerSentry,
   visiteurDe,
-} from '../../../../test/helpers/http/signalements';
+} from '../../../../test/helpers/reseau/signalements';
 import { silenceNestLogger } from '../../../../test/helpers/http/silence-nest-logger';
 import { validateEnv } from '../../../config/environnement/env.validation';
 import { PlanificateurDesDiffusionsService } from '../../../modules/articles/infrastructure/PlanificateurDesDiffusions.service';

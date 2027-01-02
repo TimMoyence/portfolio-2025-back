@@ -34,7 +34,7 @@ function lignesDAppel(erreur: Error): LigneDAppel[] {
   return appels
     .map(([, fonction = '?', fichier, numero]) => ({
       function: fonction,
-      filename: fichier.replace(`${process.cwd()}/`, ''),
+      filename: fichier,
       lineno: Number(numero),
       in_app: fichier.startsWith('/') && !fichier.includes('/node_modules/'),
     }))

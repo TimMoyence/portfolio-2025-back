@@ -7,7 +7,7 @@ import { Test } from '@nestjs/testing';
 import {
   DSN_ALLEMAND,
   espionnerSentry,
-} from '../../../../test/helpers/http/signalements';
+} from '../../../../test/helpers/reseau/signalements';
 import { silenceNestLogger } from '../../../../test/helpers/http/silence-nest-logger';
 import { signaler } from './signalement';
 import { TachePlanifiee } from './tache-planifiee';

@@ -2,7 +2,7 @@ import { createHttpExecutionContext } from '../../../../test/factories/execution
 import {
   DSN_ALLEMAND,
   espionnerSentry,
-} from '../../../../test/helpers/http/signalements';
+} from '../../../../test/helpers/reseau/signalements';
 import { signalerUnePanne } from './signaler-une-panne';
 
 describe('signalerUnePanne', () => {

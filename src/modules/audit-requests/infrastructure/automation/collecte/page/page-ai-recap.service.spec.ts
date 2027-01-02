@@ -14,7 +14,7 @@ import {
 import {
   attendreUnPayloadEmballe,
   BALISE_FERMANTE_INJECTEE,
-} from '../../../../../../../test/helpers/appels-llm';
+} from '../../../../../../../test/helpers/reseau/appels-llm';
 import type { AuditLocale } from '../../../../domain/traitement/audit-locale.util';
 import { nonVerifiable } from '../../../../domain/score/non-verifiable';
 import type { AuditAutomationConfig } from '../../pipeline/audit.config';

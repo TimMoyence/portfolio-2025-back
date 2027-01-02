@@ -1,4 +1,4 @@
-import { DSN_ALLEMAND } from '../../../../test/helpers/http/signalements';
+import { DSN_ALLEMAND } from '../../../../test/helpers/reseau/signalements';
 import { lireAdresseSentry } from './adresse-sentry';
 
 describe('lireAdresseSentry', () => {

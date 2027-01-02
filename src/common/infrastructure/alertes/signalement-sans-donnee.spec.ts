@@ -3,7 +3,7 @@ import {
   DSN_ALLEMAND,
   espionnerSentry,
   visiteurDe,
-} from '../../../../test/helpers/http/signalements';
+} from '../../../../test/helpers/reseau/signalements';
 import { silenceNestLogger } from '../../../../test/helpers/http/silence-nest-logger';
 import { EffacementDesProvenancesService } from '../typeorm/colonnes/EffacementDesProvenances.service';
 
