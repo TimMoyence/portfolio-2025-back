@@ -2,7 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { AUDIT_AUTOMATION_CONFIG } from '../../../../domain/token';
 import type { AuditAutomationConfig } from '../../pipeline/audit.config';
 import { extractSitemapUrlsFromRobots } from './robots-sitemap-discovery.util';
-import { parseSitemapXml } from './sitemap-parser.util';
+import { parseSitemapXml } from '../../../../../../common/infrastructure/reseau/sitemap-parser.util';
 import { SafeFetchService } from '../securite/safe-fetch.service';
 import { origineSure } from '../../shared/page/url.util';
 

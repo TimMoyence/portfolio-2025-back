@@ -19,6 +19,7 @@ export function buildContact(overrides?: Partial<Contacts>): Contacts {
 export function createMockContactsRepo(): jest.Mocked<IContactsRepository> {
   return {
     create: jest.fn(),
+    recusDepuis: jest.fn().mockResolvedValue(0),
   };
 }
 

@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { poseeDepuis } from '../../../common/infrastructure/typeorm/horloge-de-la-base';
 import { DepotDeRequetes } from '../../../common/infrastructure/typeorm/depots/DepotDeRequetes';
 import { Contacts } from '../domain/Contacts';
 import { IContactsRepository } from '../domain/IContacts.repository';
@@ -34,5 +35,9 @@ export class ContactsRepositoryTypeORM
     return {
       message: 'Contact message created successfully.',
     };
+  }
+
+  recusDepuis(instant: Date): Promise<number> {
+    return this.repo.countBy({ createdAt: poseeDepuis(instant) });
   }
 }

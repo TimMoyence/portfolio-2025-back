@@ -1,3 +1,5 @@
+import { estUnRobotDeclare } from '../../../common/domain/liens/robot-declare';
+
 const NAVIGATEURS: readonly (readonly [RegExp, string])[] = [
   [/Edg(?:A|iOS)?\//, 'Edge'],
   [/OPR\//, 'Opera'],
@@ -6,9 +8,6 @@ const NAVIGATEURS: readonly (readonly [RegExp, string])[] = [
   [/Chrome\/|CriOS\//, 'Chrome'],
   [/Safari\//, 'Safari'],
 ];
-
-const ROBOTS_ET_APERCUS =
-  /facebookexternalhit|Facebot|Twitterbot|WhatsApp|TelegramBot|Slackbot|LinkedInBot|Discordbot|SkypeUriPreview|Googlebot|bingbot|Applebot|HeadlessChrome|curl|Wget|python-requests/i;
 
 function formatDe(userAgent: string): string {
   if (/iPad|Tablet/.test(userAgent)) return 'tablette';
@@ -28,9 +27,5 @@ export function estUnApercu(
   methode: string,
   userAgent: string | null,
 ): boolean {
-  return (
-    methode === 'HEAD' ||
-    !userAgent?.trim() ||
-    ROBOTS_ET_APERCUS.test(userAgent)
-  );
+  return methode === 'HEAD' || estUnRobotDeclare(userAgent);
 }

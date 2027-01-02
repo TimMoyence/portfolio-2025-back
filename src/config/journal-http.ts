@@ -16,6 +16,7 @@ import {
   estEnProduction,
   type SourceDEnv,
 } from './environnement/env-readers.util';
+import { cheminDeLApi } from './prefixe-api';
 
 const EN_TETES_SECRETS = [
   'req.headers.authorization',
@@ -40,8 +41,12 @@ function identifiantDeCorrelation(
   return identifiant;
 }
 
-function estSondeDeSante(req: IncomingMessage): boolean {
-  return req.url?.includes('/health') ?? false;
+function estHorsDuJournal({ url = '' }: IncomingMessage): boolean {
+  const chemin = url.split('?', 1)[0].toLowerCase().replace(/\/$/, '');
+  return (
+    url.includes('/health') ||
+    chemin === cheminDeLApi('audience/vues').toLowerCase()
+  );
 }
 
 function enTeteConsignable(
@@ -88,7 +93,7 @@ export function optionsJournalHttp(source: SourceDEnv = process.env): Options {
         },
     redact: { paths: EN_TETES_SECRETS, censor: CENSURE },
     serializers: { req: requeteJournalisee },
-    autoLogging: { ignore: estSondeDeSante },
+    autoLogging: { ignore: estHorsDuJournal },
     quietReqLogger: true,
     quietResLogger: true,
     customSuccessObject: (req, _res, valeur: Record<string, unknown>) => ({

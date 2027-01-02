@@ -14,4 +14,5 @@ export interface INewsletterRepository extends VerrouParBoite<INewsletterReposit
   mettreAJour(abonne: NewsletterSubscriber): Promise<NewsletterSubscriber>;
   enregistrerLeLien(lien: LienDeConfirmation): Promise<void>;
   supprimerLesLiensDe(boite: string): Promise<void>;
+  confirmesDepuis(instant: Date): Promise<number>;
 }

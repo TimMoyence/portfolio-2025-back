@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { poseeDepuis } from '../../../common/infrastructure/typeorm/horloge-de-la-base';
 import { TokenHash } from '../../../common/domain/crypto/TokenHash';
 import { enTransactionSurLaBoite } from '../../../common/infrastructure/typeorm/verrou-de-transaction';
 import type { INewsletterRepository } from '../domain/INewsletterRepository';
@@ -115,5 +116,12 @@ export class NewsletterRepositoryTypeORM implements INewsletterRepository {
 
   async supprimerLesLiensDe(boite: string): Promise<void> {
     await this.liens.delete({ boite });
+  }
+
+  confirmesDepuis(instant: Date): Promise<number> {
+    return this.abonnes.countBy({
+      status: 'confirmed',
+      createdAt: poseeDepuis(instant),
+    });
   }
 }

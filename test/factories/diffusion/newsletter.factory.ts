@@ -65,6 +65,7 @@ export function createMockNewsletterRepository(): jest.Mocked<INewsletterReposit
       ),
     enregistrerLeLien: jest.fn().mockResolvedValue(undefined),
     supprimerLesLiensDe: jest.fn().mockResolvedValue(undefined),
+    confirmesDepuis: jest.fn().mockResolvedValue(0),
   };
   return depot;
 }

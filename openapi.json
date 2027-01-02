@@ -3980,6 +3980,79 @@
         ]
       }
     },
+    "/api/v1/portfolio25/audience/vues": {
+      "post": {
+        "operationId": "AudienceController_recevoir",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VueDePageRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Vue reçue, sans rien du visiteur"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "audience"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/audience": {
+      "get": {
+        "operationId": "AudienceController_bilan",
+        "parameters": [
+          {
+            "name": "jours",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "enum": [
+                7,
+                30,
+                90
+              ],
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BilanDAudienceResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "La période vaut 7, 30 ou 90 jours."
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "audience"
+        ]
+      }
+    },
     "/api/v1/portfolio25/health": {
       "get": {
         "operationId": "HealthController_check",
@@ -12005,6 +12078,127 @@
           "nb_visites",
           "dernier_cta",
           "a_rappeler_le"
+        ]
+      },
+      "VueDePageRequestDto": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "example": "/fr/offer"
+          },
+          "origine": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192,
+            "example": "https://www.google.com/"
+          }
+        },
+        "required": [
+          "page"
+        ]
+      },
+      "VuesDUnJourDto": {
+        "type": "object",
+        "properties": {
+          "jour": {
+            "type": "string",
+            "format": "date"
+          },
+          "vues": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "jour",
+          "vues"
+        ]
+      },
+      "VuesDUnePageDto": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "example": "/offer"
+          },
+          "vues": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page",
+          "vues"
+        ]
+      },
+      "VuesDUneOrigineDto": {
+        "type": "object",
+        "properties": {
+          "origine": {
+            "type": "string",
+            "example": "google.com"
+          },
+          "vues": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "origine",
+          "vues"
+        ]
+      },
+      "BilanDAudienceResponseDto": {
+        "type": "object",
+        "properties": {
+          "periode": {
+            "type": "number",
+            "enum": [
+              7,
+              30,
+              90
+            ]
+          },
+          "vues": {
+            "type": "integer"
+          },
+          "parJour": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VuesDUnJourDto"
+            }
+          },
+          "parPage": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VuesDUnePageDto"
+            }
+          },
+          "parOrigine": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VuesDUneOrigineDto"
+            }
+          },
+          "diagnostics": {
+            "type": "integer"
+          },
+          "messages": {
+            "type": "integer"
+          },
+          "inscriptions": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "periode",
+          "vues",
+          "parJour",
+          "parPage",
+          "parOrigine",
+          "diagnostics",
+          "messages",
+          "inscriptions"
         ]
       },
       "StatutDeSante": {

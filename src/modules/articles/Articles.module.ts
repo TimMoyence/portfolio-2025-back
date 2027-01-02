@@ -46,5 +46,6 @@ import { ArticlesController } from './interfaces/articles.controller';
     { provide: ANNONCES_D_INDEXATION, useClass: AnnoncesIndexNowService },
     { provide: MAILER_DES_ARTICLES, useClass: MailerDesArticlesService },
   ],
+  exports: [ARTICLES_REPOSITORY],
 })
 export class ArticlesModule {}
