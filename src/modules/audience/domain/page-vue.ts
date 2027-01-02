@@ -1,3 +1,4 @@
+import { domaineSansWww } from '../../../common/domain/liens/domaine-sans-www';
 import { sansBords } from '../../../common/domain/texte/nettoyage/sans-bords';
 
 const ORIGINE_DIRECTE = 'direct';
@@ -10,9 +11,9 @@ export function pageSansLangue(adresse: string): string {
 
 function domaineDe(adresse: string): string | null {
   if (!URL.canParse(adresse)) return null;
-  const { protocol, hostname } = new URL(adresse);
-  const domaine = hostname.replace(/^www\./, '');
-  return /^https?:$/.test(protocol) && NOM_DE_DOMAINE.test(domaine)
+  const url = new URL(adresse);
+  const domaine = domaineSansWww(url);
+  return /^https?:$/.test(url.protocol) && NOM_DE_DOMAINE.test(domaine)
     ? domaine
     : null;
 }

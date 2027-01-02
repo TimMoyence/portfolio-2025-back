@@ -29,6 +29,8 @@ describe('origineDe', () => {
     ['https://192.168.1.20:5000/x', 'direct'],
     ['https://[2001:db8::1]/', 'direct'],
     ['https://www./', 'direct'],
+    ['https://www.de/', 'www.de'],
+    ['https://www.exemple.fr./', 'exemple.fr'],
     ['https://1.fr/', '1.fr'],
     ['???', 'direct'],
     ['', 'direct'],

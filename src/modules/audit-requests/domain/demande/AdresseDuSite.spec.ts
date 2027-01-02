@@ -46,6 +46,8 @@ describe('nomLisible', () => {
     ['exemple%2Efr', 'exemple.fr'],
     ['exemple.fr.', 'exemple.fr'],
     ['www.wwwagon.fr', 'wwwagon.fr'],
+    ['www.de', 'www.de'],
+    ['www.fr.', 'www.fr'],
   ])('%p se lit %p', (saisie, nom) => {
     expect(nomLisible(adresseDuSite(saisie))).toBe(nom);
   });

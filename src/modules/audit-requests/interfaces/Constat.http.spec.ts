@@ -98,6 +98,14 @@ describe('CST-3 · la route publique du constat', () => {
     expect(lignes.join('').toLowerCase()).not.toContain('boulangerie');
   });
 
+  it('sert le nom lisible du site, sans www, ni port, ni xn--', async () => {
+    const reponse = await demander({
+      adresse: 'https://www.xn--caf-exemple-dbb.fr:8080/contact',
+    }).expect(200);
+
+    expect(reponse.body).toHaveProperty('nom', 'café-exemple.fr');
+  });
+
   it('accepte dix demandes dans l’heure, refusées comprises, puis fait attendre avant même de lire la saisie', async () => {
     await demander({ adresse: '' }).expect(400);
     for (let rang = 2; rang <= 10; rang += 1) {

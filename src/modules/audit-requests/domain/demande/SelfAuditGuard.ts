@@ -1,5 +1,6 @@
 import { DomainValidationError } from '../../../../common/domain/errors/DomainValidationError';
-import { adresseDuSite, domaineSansWww } from './AdresseDuSite';
+import { domaineSansWww } from '../../../../common/domain/liens/domaine-sans-www';
+import { adresseDuSite } from './AdresseDuSite';
 
 export class SelfAuditForbiddenError extends DomainValidationError {
   readonly code = 'site_de_tim';
