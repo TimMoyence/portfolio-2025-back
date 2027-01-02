@@ -1,30 +1,22 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
 import { messageDErreur } from '../../../common/domain/errors/message-d-erreur';
 import { parseSitemapXml } from '../../../common/infrastructure/reseau/sitemap-parser.util';
 import { urlDuSite } from '../../../config/urls-publiques';
-import {
-  ARTICLES_REPOSITORY,
-  type ArticlesRepository,
-} from '../../articles/application/articles.repository';
 import { pageSansLangue } from '../domain/page-vue';
-import type { IPagesDuSite } from '../domain/ports';
+import type { ArticlesPublies, IPagesDuSite } from '../domain/ports';
 
 const DUREE_D_UNE_LECTURE_MS = 3_600_000;
 const DELAI_DE_REPONSE_MS = 5000;
 const PAGES_MAX = 50_000;
 const ARTICLE = /^\/articles\/([^/]+)$/;
 
-@Injectable()
 export class PagesDuSiteService implements IPagesDuSite {
   private readonly logger = new Logger(PagesDuSiteService.name);
   private plan: ReadonlySet<string> = new Set();
   private relireApres = 0;
   private lecture: Promise<void> | undefined;
 
-  constructor(
-    @Inject(ARTICLES_REPOSITORY)
-    private readonly articles: Pick<ArticlesRepository, 'languesPubliees'>,
-  ) {}
+  constructor(private readonly articles: ArticlesPublies) {}
 
   async contient(page: string, maintenant: Date): Promise<boolean> {
     if (maintenant.getTime() >= this.relireApres) {

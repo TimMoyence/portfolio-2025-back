@@ -46,6 +46,22 @@ export interface IPagesDuSite {
   contient(page: string, maintenant: Date): Promise<boolean>;
 }
 
+export interface ArticlesPublies {
+  languesPubliees(slugs: readonly string[]): Promise<readonly unknown[]>;
+}
+
+export interface DemandesRecues {
+  recuesDepuis(instant: Date): Promise<number>;
+}
+
+export interface MessagesRecus {
+  recusDepuis(instant: Date): Promise<number>;
+}
+
+export interface AbonnesConfirmes {
+  confirmesDepuis(instant: Date): Promise<number>;
+}
+
 export interface ITotauxDuSite {
   depuis(instant: Date): Promise<TotauxDuSite>;
 }

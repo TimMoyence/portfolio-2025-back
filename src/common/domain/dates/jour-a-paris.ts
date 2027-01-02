@@ -30,6 +30,12 @@ export function decalerLeJour(
   return date.toISOString().slice(0, 10);
 }
 
+export function estUnJour(valeur: string): boolean {
+  return (
+    /^\d{4}-\d\d-\d\d$/.test(valeur) && decalerLeJour(valeur, {}) === valeur
+  );
+}
+
 export function jourEnFrancais(jour: string): string {
   return jour.split('-').reverse().join('/');
 }

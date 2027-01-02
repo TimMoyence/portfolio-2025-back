@@ -1,0 +1,176 @@
+import {
+  DEFAULT_AUDIT_ENV,
+  envoiSmtpSimule,
+  moduleSmtpSimule,
+  setSmtpEnv,
+} from '../../factories/mailer.factory';
+import { Test } from '@nestjs/testing';
+import { getRepositoryToken } from '@nestjs/typeorm';
+import { LoggerModule } from 'nestjs-pino';
+import request from 'supertest';
+import { prefixerLesRoutes } from '../../../src/common/interfaces/http/prefixer-les-routes';
+import { optionsJournalHttp } from '../../../src/config/journal-http';
+import { cheminDeLApi } from '../../../src/config/prefixe-api';
+import { ESPACES_REPOSITORY } from '../../../src/modules/espaces/domain/ports';
+import { EspacesModule } from '../../../src/modules/espaces/Espaces.module';
+import { EffacementDesEspacesClos } from '../../../src/modules/espaces/infrastructure/EffacementDesEspacesClos.service';
+import { EntreeDEspaceEntity } from '../../../src/modules/espaces/infrastructure/entities/EntreeDEspace.entity';
+import { EspaceEntity } from '../../../src/modules/espaces/infrastructure/entities/Espace.entity';
+import type {
+  CarnetResponseDto,
+  EspaceOuvertResponseDto,
+  EspaceResponseDto,
+} from '../../../src/modules/espaces/interfaces/dto/espace.response.dto';
+import {
+  EVENEMENT_LIGNE,
+  fluxDeJournal,
+  type LigneEcrite,
+} from '../depot/flux-de-journal';
+import { authentificationTemoin } from '../http/acces/authentification-temoin';
+import {
+  applicationDeLaSuite,
+  ouvrirApplication,
+  serveurHttpDe,
+} from '../http/nest-test-app';
+import {
+  figerLaDate,
+  JETON_ADMIN,
+  JETON_MEMBRE,
+} from '../prospection/montage-de-la-prospection';
+import { EspacesEnMemoire } from './espaces-en-memoire';
+
+jest.mock('../../../src/common/infrastructure/mail/smtp-transporter.util', () =>
+  moduleSmtpSimule(),
+);
+
+export const BOULANGERIE = 'Boulangerie Exemple';
+export const MAQUETTE = { lien: 'https://exemple.fr/maquette' };
+export const DECISION = {
+  question: 'Photo ou dessin ?',
+  recommandation: 'La photo.',
+};
+export const BILAN = { texte: 'Le site est en ligne.' };
+
+type Methode = 'get' | 'post' | 'patch' | 'delete';
+type Sorte = 'maquettes' | 'decisions' | 'bilans';
+
+export interface EspaceOuvert {
+  readonly id: string;
+  readonly lien: string;
+  readonly jeton: string;
+}
+
+export const jetonDuLien = (lien: string): string => lien.split('#')[1] ?? '';
+
+export const le = (jour: string): void => figerLaDate(`${jour}T10:00:00+01:00`);
+
+export function monterLesEspaces() {
+  const depot = new EspacesEnMemoire();
+  const journal = fluxDeJournal();
+  const lignes: string[] = [];
+  journal.on(EVENEMENT_LIGNE, ({ brute }: LigneEcrite) => lignes.push(brute));
+  let restaurerEnv: () => void = () => undefined;
+
+  const app = applicationDeLaSuite(async () => {
+    restaurerEnv = setSmtpEnv(DEFAULT_AUDIT_ENV);
+    return ouvrirApplication(
+      await Test.createTestingModule({
+        imports: [
+          LoggerModule.forRoot({
+            pinoHttp: [optionsJournalHttp({ NODE_ENV: 'production' }), journal],
+          }),
+          EspacesModule,
+        ],
+        providers: [
+          ...authentificationTemoin({
+            [JETON_ADMIN]: { id: JETON_ADMIN, roles: ['admin'] },
+            [JETON_MEMBRE]: { id: JETON_MEMBRE, roles: [] },
+          }),
+        ],
+      })
+        .overrideProvider(getRepositoryToken(EspaceEntity))
+        .useValue({})
+        .overrideProvider(getRepositoryToken(EntreeDEspaceEntity))
+        .useValue({})
+        .overrideProvider(ESPACES_REPOSITORY)
+        .useValue(depot)
+        .compile(),
+      prefixerLesRoutes,
+    );
+  });
+
+  beforeEach(() => {
+    depot.gardes = [];
+    lignes.length = 0;
+    envoiSmtpSimule.mockReset().mockResolvedValue({ messageId: 'temoin' });
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  afterAll(() => restaurerEnv());
+
+  const enAdmin = (
+    methode: Methode,
+    chemin: string,
+    corps?: object,
+    jeton: string | null = JETON_ADMIN,
+  ): request.Test => {
+    const demande = request(serveurHttpDe(app()))
+      [methode](`${cheminDeLApi('espaces/admin')}${chemin}`)
+      .send(corps);
+    return jeton === null
+      ? demande
+      : demande.set('Authorization', `Bearer ${jeton}`);
+  };
+
+  const enClient = (chemin: string, corps?: object): request.Test =>
+    request(serveurHttpDe(app()))
+      .post(cheminDeLApi(`espaces/${chemin}`))
+      .send(corps);
+
+  const ouvrir = async (
+    client = BOULANGERIE,
+    miseEnLigneLe?: string,
+  ): Promise<EspaceOuvert> => {
+    const reponse = await enAdmin('post', '', { client, miseEnLigneLe });
+    expect(reponse.status).toBe(201);
+    const { id, lien } = reponse.body as EspaceOuvertResponseDto;
+    return { id, lien, jeton: jetonDuLien(lien) };
+  };
+
+  const ajouter = async (
+    id: string,
+    sorte: Sorte,
+    corps: object,
+  ): Promise<string> => {
+    const reponse = await enAdmin('post', `/${id}/${sorte}`, corps);
+    expect(reponse.status).toBe(201);
+    const dernieres = await depot.entreesDe(id);
+    expect(dernieres).not.toEqual([]);
+    return dernieres[0].id;
+  };
+
+  return {
+    depot,
+    lignes,
+    effacement: () => app().get(EffacementDesEspacesClos),
+    enAdmin,
+    enClient,
+    ouvrir,
+    ajouter,
+    lire: (jeton: unknown) => enClient('carnet', { jeton }),
+    valider: (jeton: unknown, entreeId: string) =>
+      enClient(`decisions/${entreeId}/validation`, { jeton }),
+    carnet: async (jeton: string): Promise<CarnetResponseDto> => {
+      const reponse = await enClient('carnet', { jeton });
+      expect(reponse.status).toBe(200);
+      return reponse.body as CarnetResponseDto;
+    },
+    clore: async (id: string): Promise<EspaceResponseDto> =>
+      (await enAdmin('post', `/${id}/cloture`)).body as EspaceResponseDto,
+    rouvrir: async (id: string): Promise<EspaceResponseDto> =>
+      (await enAdmin('post', `/${id}/reouverture`)).body as EspaceResponseDto,
+  };
+}

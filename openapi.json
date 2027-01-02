@@ -4094,6 +4094,572 @@
         ]
       }
     },
+    "/api/v1/portfolio25/espaces/carnet": {
+      "post": {
+        "operationId": "EspaceDuClientController_lire",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jeton"
+                ],
+                "properties": {
+                  "jeton": {
+                    "type": "string",
+                    "example": "4f7ab9f3f7b3d0eaa77a4b5b0dcaea31695f15de22f22e53f35b98b0aaf3112c",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarnetResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Lien invalide ou expiré."
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "espaces"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/decisions/{entreeId}/validation": {
+      "post": {
+        "operationId": "EspaceDuClientController_valider",
+        "parameters": [
+          {
+            "name": "entreeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jeton"
+                ],
+                "properties": {
+                  "jeton": {
+                    "type": "string",
+                    "example": "4f7ab9f3f7b3d0eaa77a4b5b0dcaea31695f15de22f22e53f35b98b0aaf3112c",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarnetResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Lien invalide ou expiré."
+          },
+          "409": {
+            "description": "Espace clos"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "tags": [
+          "espaces"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/admin": {
+      "get": {
+        "operationId": "AdministrationDesEspacesController_tous",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EspaceResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      },
+      "post": {
+        "operationId": "AdministrationDesEspacesController_ouvrir",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OuvertureDEspaceRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EspaceOuvertResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/admin/{id}/lien": {
+      "post": {
+        "operationId": "AdministrationDesEspacesController_nouveauLien",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LienDEspaceResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "404": {
+            "description": "Espace inconnu"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/admin/{id}": {
+      "patch": {
+        "operationId": "AdministrationDesEspacesController_changerLaDate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DateDeMiseEnLigneRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EspaceResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "404": {
+            "description": "Espace inconnu"
+          },
+          "409": {
+            "description": "Espace clos"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/admin/{id}/maquettes": {
+      "post": {
+        "operationId": "AdministrationDesEspacesController_ajouterUneMaquette",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaquetteRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EspaceResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "404": {
+            "description": "Espace inconnu"
+          },
+          "409": {
+            "description": "Espace clos"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/admin/{id}/decisions": {
+      "post": {
+        "operationId": "AdministrationDesEspacesController_ajouterUneDecision",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EspaceResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "404": {
+            "description": "Espace inconnu"
+          },
+          "409": {
+            "description": "Espace clos"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/admin/{id}/bilans": {
+      "post": {
+        "operationId": "AdministrationDesEspacesController_ajouterUnBilan",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BilanRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EspaceResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "404": {
+            "description": "Espace inconnu"
+          },
+          "409": {
+            "description": "Espace clos"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/admin/{id}/entrees/{entreeId}": {
+      "delete": {
+        "operationId": "AdministrationDesEspacesController_retirer",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entreeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EspaceResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "404": {
+            "description": "Espace ou entrée inconnus"
+          },
+          "409": {
+            "description": "Décision validée"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/admin/{id}/cloture": {
+      "post": {
+        "operationId": "AdministrationDesEspacesController_clore",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EspaceResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "404": {
+            "description": "Espace inconnu"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      }
+    },
+    "/api/v1/portfolio25/espaces/admin/{id}/reouverture": {
+      "post": {
+        "operationId": "AdministrationDesEspacesController_rouvrir",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EspaceResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Rôle admin requis"
+          },
+          "404": {
+            "description": "Espace inconnu"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "espaces-admin"
+        ]
+      }
+    },
     "/api/v1/portfolio25/health": {
       "get": {
         "operationId": "HealthController_check",
@@ -12315,6 +12881,304 @@
           "diagnostics",
           "messages",
           "inscriptions"
+        ]
+      },
+      "EntreeMaquetteDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ajouteeLe": {
+            "type": "string",
+            "format": "date"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "maquette"
+            ]
+          },
+          "lien": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ajouteeLe",
+          "type",
+          "lien"
+        ]
+      },
+      "EntreeDecisionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ajouteeLe": {
+            "type": "string",
+            "format": "date"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "decision"
+            ]
+          },
+          "question": {
+            "type": "string"
+          },
+          "recommandation": {
+            "type": "string"
+          },
+          "valideeLe": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "aValider": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "ajouteeLe",
+          "type",
+          "question",
+          "recommandation",
+          "valideeLe",
+          "aValider"
+        ]
+      },
+      "EntreeBilanDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ajouteeLe": {
+            "type": "string",
+            "format": "date"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "bilan"
+            ]
+          },
+          "texte": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ajouteeLe",
+          "type",
+          "texte"
+        ]
+      },
+      "CarnetResponseDto": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "type": "string"
+          },
+          "miseEnLigneLe": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "clos": {
+            "type": "boolean"
+          },
+          "entrees": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/EntreeMaquetteDto"
+                },
+                {
+                  "$ref": "#/components/schemas/EntreeDecisionDto"
+                },
+                {
+                  "$ref": "#/components/schemas/EntreeBilanDto"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "client",
+          "miseEnLigneLe",
+          "clos",
+          "entrees"
+        ]
+      },
+      "EspaceResponseDto": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "type": "string"
+          },
+          "miseEnLigneLe": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "clos": {
+            "type": "boolean"
+          },
+          "entrees": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/EntreeMaquetteDto"
+                },
+                {
+                  "$ref": "#/components/schemas/EntreeDecisionDto"
+                },
+                {
+                  "$ref": "#/components/schemas/EntreeBilanDto"
+                }
+              ]
+            }
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "echeance": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "description": "Jour après lequel un espace clos est effacé"
+          }
+        },
+        "required": [
+          "client",
+          "miseEnLigneLe",
+          "clos",
+          "entrees",
+          "id",
+          "echeance"
+        ]
+      },
+      "OuvertureDEspaceRequestDto": {
+        "type": "object",
+        "properties": {
+          "client": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "example": "Boulangerie Exemple"
+          },
+          "miseEnLigneLe": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-02-12",
+            "nullable": true
+          }
+        },
+        "required": [
+          "client"
+        ]
+      },
+      "EspaceOuvertResponseDto": {
+        "type": "object",
+        "properties": {
+          "lien": {
+            "type": "string",
+            "example": "https://asilidesign.fr/fr/espace#4f7ab9f3…"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "lien",
+          "id"
+        ]
+      },
+      "LienDEspaceResponseDto": {
+        "type": "object",
+        "properties": {
+          "lien": {
+            "type": "string",
+            "example": "https://asilidesign.fr/fr/espace#4f7ab9f3…"
+          }
+        },
+        "required": [
+          "lien"
+        ]
+      },
+      "DateDeMiseEnLigneRequestDto": {
+        "type": "object",
+        "properties": {
+          "miseEnLigneLe": {
+            "type": "string",
+            "format": "date",
+            "example": "2027-02-12",
+            "nullable": true
+          }
+        },
+        "required": [
+          "miseEnLigneLe"
+        ]
+      },
+      "MaquetteRequestDto": {
+        "type": "object",
+        "properties": {
+          "lien": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "example": "https://exemple.fr/maquette"
+          }
+        },
+        "required": [
+          "lien"
+        ]
+      },
+      "DecisionRequestDto": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "example": "Photo ou dessin en haut de page ?"
+          },
+          "recommandation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "example": "La photo, elle montre la boutique."
+          }
+        },
+        "required": [
+          "question",
+          "recommandation"
+        ]
+      },
+      "BilanRequestDto": {
+        "type": "object",
+        "properties": {
+          "texte": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000,
+            "example": "Le site est en ligne depuis lundi."
+          }
+        },
+        "required": [
+          "texte"
         ]
       },
       "StatutDeSante": {
