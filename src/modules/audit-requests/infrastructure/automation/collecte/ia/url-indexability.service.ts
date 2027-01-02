@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { load } from 'cheerio';
+import type { CheerioAPI } from 'cheerio';
 import { compacterBlancs } from '../../../../../../common/domain/texte/nettoyage/compacter-blancs';
 import { compterMots } from '../../../../../../common/domain/texte/formats/compter-mots';
 import type { AiIndexabilitySignals } from '../../../../domain/score/AiIndexability';
@@ -17,6 +17,7 @@ import {
   lireReponseTechnique,
   lireSignauxDePage,
 } from '../../shared/page/html-signals.util';
+import { chargerHtml } from '../../shared/page/charger-html';
 import { traiterEnParallele } from '../../shared/page/traitement-concurrent.util';
 
 export interface UrlIndexabilityResult extends EnTetesTechniques {
@@ -102,7 +103,7 @@ export class UrlIndexabilityService {
     try {
       const response = await this.safeFetch.fetchText(url);
       const html = response.body ?? '';
-      const $ = load(html);
+      const $ = await chargerHtml(html);
       const signaux = lireSignauxDePage($, html, response.finalUrl);
       const xRobotsTag = response.headers['x-robots-tag'] ?? null;
       const indexable = ![signaux.robotsMeta, xRobotsTag].some(
@@ -116,7 +117,7 @@ export class UrlIndexabilityService {
           response.headers,
         ),
         citationWorthiness: this.citationWorthiness.analyze(
-          html,
+          $,
           response.finalUrl || url,
         ),
         structuredDataQuality: this.structuredDataQuality.analyze(
@@ -199,7 +200,7 @@ export class UrlIndexabilityService {
     return compacterBlancs(text).slice(0, 420);
   }
 
-  private extractCtaHints($: ReturnType<typeof load>): string[] {
+  private extractCtaHints($: CheerioAPI): string[] {
     const values = new Set<string>();
 
     for (const node of $(

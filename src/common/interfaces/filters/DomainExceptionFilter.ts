@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { DomainError } from '../../domain/errors/DomainError';
 import { DomainValidationError } from '../../domain/errors/DomainValidationError';
+import { CibleInjoignableError } from '../../domain/errors/CibleInjoignableError';
 import { InvalidCredentialsError } from '../../domain/errors/auth/InvalidCredentialsError';
 import { InsufficientPermissionsError } from '../../domain/errors/auth/InsufficientPermissionsError';
 import { InvalidInputError } from '../../domain/errors/InvalidInputError';
@@ -81,6 +82,10 @@ export class DomainExceptionFilter implements ExceptionFilter {
       exception instanceof DomainValidationError
     ) {
       return HttpStatus.BAD_REQUEST;
+    }
+
+    if (exception instanceof CibleInjoignableError) {
+      return HttpStatus.UNPROCESSABLE_ENTITY;
     }
 
     if (exception instanceof ResourceConflictError) {

@@ -1,5 +1,4 @@
 import { Inject, Injectable, type OnModuleDestroy } from '@nestjs/common';
-import { performance } from 'node:perf_hooks';
 import { Agent, fetch, type Headers, type Response } from 'undici';
 import { AUDIT_AUTOMATION_CONFIG } from '../../../../domain/token';
 import {
@@ -31,10 +30,24 @@ export interface SafeFetchResult {
   contentLength: number | null;
 }
 
+export interface Visite {
+  readonly poidsMax: number;
+  readonly signal: AbortSignal;
+  readonly verifierLeSaut: (url: URL) => void;
+}
+
+const CONNEXION_MAX_MS = 3000;
+
 @Injectable()
 export class SafeFetchService implements OnModuleDestroy {
   private readonly connexionsPubliques = new Agent({
     connect: { lookup: resoudreVersUneAdressePublique },
+  });
+  private readonly connexionsDeVisite = new Agent({
+    connect: {
+      lookup: resoudreVersUneAdressePublique,
+      timeout: CONNEXION_MAX_MS,
+    },
   });
 
   constructor(
@@ -43,19 +56,38 @@ export class SafeFetchService implements OnModuleDestroy {
   ) {}
 
   async onModuleDestroy(): Promise<void> {
-    await this.connexionsPubliques.close();
+    await Promise.all([
+      this.connexionsPubliques.close(),
+      this.connexionsDeVisite.close(),
+    ]);
   }
 
   async fetchText(
     url: string,
     maxBytes: number = this.config.textMaxBytes,
   ): Promise<SafeFetchResult> {
-    return this.fetchInternal(url, maxBytes);
+    return this.suivre(url, (saut) =>
+      withHardTimeout(`Fetch ${saut}`, this.config.fetchTimeoutMs, (signal) =>
+        this.fetchOnce(saut, maxBytes, signal, this.connexionsPubliques),
+      ),
+    );
   }
 
-  private async fetchInternal(
+  async visiter(
+    url: string,
+    { poidsMax, signal, verifierLeSaut }: Visite,
+  ): Promise<SafeFetchResult> {
+    return this.suivre(
+      url,
+      (saut) => this.fetchOnce(saut, poidsMax, signal, this.connexionsDeVisite),
+      verifierLeSaut,
+    );
+  }
+
+  private async suivre(
     targetUrl: string,
-    maxBytes: number,
+    lire: (url: string) => Promise<SautHttp>,
+    verifierLeSaut?: (url: URL) => void,
   ): Promise<SafeFetchResult> {
     const redirectChain: string[] = [];
     let currentUrl = new URL(targetUrl);
@@ -63,13 +95,10 @@ export class SafeFetchService implements OnModuleDestroy {
     const globalStart = performance.now();
 
     for (let hop = 0; hop <= this.config.maxRedirects; hop += 1) {
+      verifierLeSaut?.(currentUrl);
       await assertSafeHttpUrl(currentUrl);
       const url = currentUrl.toString();
-      const saut = await withHardTimeout(
-        `Fetch ${url}`,
-        this.config.fetchTimeoutMs,
-        (signal) => this.fetchOnce(url, maxBytes, signal),
-      );
+      const saut = await lire(url);
 
       if (saut.location !== null) {
         redirectChain.push(url);
@@ -104,13 +133,14 @@ export class SafeFetchService implements OnModuleDestroy {
     url: string,
     maxBytes: number,
     signal: AbortSignal,
+    connexions: Agent,
   ): Promise<SautHttp> {
     const debut = performance.now();
     const response = await fetch(url, {
       method: 'GET',
       redirect: 'manual',
       signal,
-      dispatcher: this.connexionsPubliques,
+      dispatcher: connexions,
       headers: {
         'user-agent':
           'AsiliAuditBot/1.0 (+https://asilidesign.fr; contact=admin@asilidesign.fr)',

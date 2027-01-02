@@ -763,6 +763,47 @@
         ]
       }
     },
+    "/api/v1/portfolio25/audits/constat": {
+      "post": {
+        "operationId": "ConstatController_recevoir",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConstatRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConstatResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Adresse refusée ; code « site_de_tim » pour ce site"
+          },
+          "422": {
+            "description": "Code « injoignable »"
+          },
+          "429": {
+            "description": "Trop de requetes"
+          }
+        },
+        "summary": "Mesurer trois constats sur la page d’un site, sans rien garder",
+        "tags": [
+          "audits"
+        ]
+      }
+    },
     "/api/v1/portfolio25/newsletter/subscribe": {
       "post": {
         "operationId": "NewsletterController_subscribe",
@@ -4985,6 +5026,82 @@
           "keyChecks",
           "quickWins",
           "pillarScores"
+        ]
+      },
+      "ConstatRequestDto": {
+        "type": "object",
+        "properties": {
+          "adresse": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "example": "boulangerie-exemple.fr"
+          }
+        },
+        "required": [
+          "adresse"
+        ]
+      },
+      "PointDuConstat": {
+        "type": "string",
+        "enum": [
+          "https",
+          "titre",
+          "telephone",
+          "mobile",
+          "description",
+          "vitesse",
+          "titre_principal"
+        ]
+      },
+      "VerdictDuConstat": {
+        "type": "string",
+        "enum": [
+          "defaut",
+          "a_garder"
+        ]
+      },
+      "PointDuConstatDto": {
+        "type": "object",
+        "properties": {
+          "point": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PointDuConstat"
+              }
+            ]
+          },
+          "verdict": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VerdictDuConstat"
+              }
+            ]
+          },
+          "millisecondes": {
+            "type": "integer",
+            "description": "Temps de réponse, pour la vitesse seulement"
+          }
+        },
+        "required": [
+          "point",
+          "verdict"
+        ]
+      },
+      "ConstatResponseDto": {
+        "type": "object",
+        "properties": {
+          "constats": {
+            "minItems": 3,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PointDuConstatDto"
+            }
+          }
+        },
+        "required": [
+          "constats"
         ]
       },
       "SubscribeNewsletterRequestDto": {
@@ -12091,7 +12208,6 @@
           },
           "origine": {
             "type": "string",
-            "minLength": 0,
             "maxLength": 8192,
             "example": "https://www.google.com/"
           }

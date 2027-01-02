@@ -2,6 +2,8 @@ import { DomainValidationError } from '../../../../common/domain/errors/DomainVa
 import { adresseDuSite } from './AdresseDuSite';
 
 export class SelfAuditForbiddenError extends DomainValidationError {
+  readonly code = 'site_de_tim';
+
   constructor(hostname: string) {
     super(`Self-audit is not allowed for domain "${hostname}".`);
   }

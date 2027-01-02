@@ -1,3 +1,4 @@
+import { load } from 'cheerio';
 import { CitationWorthinessService } from './citation-worthiness.service';
 
 describe('CitationWorthinessService', () => {
@@ -21,7 +22,7 @@ describe('CitationWorthinessService', () => {
         </article>
       </body>
     </html>`;
-    const result = service.analyze(html, 'https://example.com');
+    const result = service.analyze(load(html), 'https://example.com');
     expect(result.hasAuthor).toBe(true);
     expect(result.hasDates).toBe(true);
     expect(result.hasSources).toBe(true);
@@ -32,7 +33,7 @@ describe('CitationWorthinessService', () => {
 
   it('pénalise un contenu vide → score < 20', () => {
     const result = service.analyze(
-      '<html><body></body></html>',
+      load('<html><body></body></html>'),
       'https://x.test',
     );
     expect(result.score).toBeLessThan(20);
@@ -46,7 +47,7 @@ describe('CitationWorthinessService', () => {
   it('classifie la densité medium entre 200 et 400 mots', () => {
     const text = 'mot '.repeat(300);
     const html = `<html><body><article><p>${text}</p></article></body></html>`;
-    const result = service.analyze(html, 'https://example.com');
+    const result = service.analyze(load(html), 'https://example.com');
     expect(result.contentDensity).toBe('medium');
   });
 
@@ -115,12 +116,15 @@ describe('CitationWorthinessService', () => {
     ],
   ] as const)('%s', (_titre, corps, signal, attendu) => {
     const html = `<html><body>${corps}</body></html>`;
-    const result = service.analyze(html, 'https://example.com');
+    const result = service.analyze(load(html), 'https://example.com');
     expect(result[signal]).toBe(attendu);
   });
 
   it('gère une URL de page mal formée en retournant score bas', () => {
-    const result = service.analyze('<html><body></body></html>', 'not a url');
+    const result = service.analyze(
+      load('<html><body></body></html>'),
+      'not a url',
+    );
     expect(result.score).toBeLessThan(20);
   });
 
@@ -138,7 +142,7 @@ describe('CitationWorthinessService', () => {
         </article>
       </body>
     </html>`;
-    const result = service.analyze(html, 'https://example.com');
+    const result = service.analyze(load(html), 'https://example.com');
     expect(result.score).toBeLessThanOrEqual(100);
     expect(result.score).toBeGreaterThanOrEqual(0);
   });

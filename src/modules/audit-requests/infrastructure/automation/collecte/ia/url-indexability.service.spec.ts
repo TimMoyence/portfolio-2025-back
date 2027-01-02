@@ -1,3 +1,4 @@
+import * as cheerio from 'cheerio';
 import { buildAuditAutomationConfig } from '../../../../../../../test/factories/audits/audit-config.factory';
 import { AiHeadersAnalyzerService } from './ai-headers-analyzer.service';
 import { CitationWorthinessService } from './citation-worthiness.service';
@@ -6,6 +7,11 @@ import { HomepageAnalyzerService } from '../page/homepage-analyzer.service';
 import { SafeFetchService } from '../securite/safe-fetch.service';
 import { StructuredDataQualityService } from '../page/structured-data-quality.service';
 import { UrlIndexabilityService } from './url-indexability.service';
+
+jest.mock('cheerio', () => {
+  const reel = jest.requireActual<typeof cheerio>('cheerio');
+  return { ...reel, load: jest.fn(reel.load) };
+});
 
 describe('UrlIndexabilityService (Phase 3 — aiSignals)', () => {
   const config = buildAuditAutomationConfig({ urlAnalyzeConcurrency: 2 });
@@ -123,11 +129,18 @@ describe('UrlIndexabilityService (Phase 3 — aiSignals)', () => {
     const [page] = await buildService({ safeFetch }).analyzeUrls([
       'https://example.com/',
     ]);
-    const accueil = new HomepageAnalyzerService().analyze(
+    const accueil = await new HomepageAnalyzerService().analyze(
       await safeFetch.fetchText('https://example.com/'),
     );
     return { page, accueil };
   };
+
+  it('ne relit jamais une page d un seul tenant', async () => {
+    const { page } = await lirePageEtAccueil('<title>Pain</title>');
+
+    expect(page.title).toBe('Pain');
+    expect(cheerio.load).not.toHaveBeenCalled();
+  });
 
   it("lit les signaux d'une page comme l'analyse de l'accueil : textes trimés, vides à null", async () => {
     const { page, accueil } = await lirePageEtAccueil(

@@ -1,6 +1,9 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsOptional } from 'class-validator';
-import { TexteBorne } from '../../../../common/interfaces/dto/champs/longueur-de-texte.decorator';
+import { IsOptional, IsString } from 'class-validator';
+import {
+  AuPlusCaracteres,
+  TexteBorne,
+} from '../../../../common/interfaces/dto/champs/longueur-de-texte.decorator';
 import { PERIODES, type Periode } from '../../domain/periode';
 import type { BilanDAudience } from '../../domain/ports';
 
@@ -14,7 +17,8 @@ export class VueDePageRequestDto {
 
   @ApiProperty({ required: false, example: 'https://www.google.com/' })
   @IsOptional()
-  @TexteBorne(0, LONGUEUR_MAX_D_UN_REFERENT)
+  @IsString()
+  @AuPlusCaracteres(LONGUEUR_MAX_D_UN_REFERENT)
   origine?: string;
 }
 

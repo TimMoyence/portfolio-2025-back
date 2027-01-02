@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { load } from 'cheerio';
 import { SafeFetchResult } from '../securite/safe-fetch.service';
+import { chargerHtml } from '../../shared/page/charger-html';
 import {
   lireReponseTechnique,
   lireSignauxDePage,
@@ -12,11 +12,11 @@ export type HomepageAuditSnapshot = ReponseTechnique & SignauxDePage;
 
 @Injectable()
 export class HomepageAnalyzerService {
-  analyze(fetchResult: SafeFetchResult): HomepageAuditSnapshot {
+  async analyze(fetchResult: SafeFetchResult): Promise<HomepageAuditSnapshot> {
     const html = fetchResult.body ?? '';
     return {
       ...lireReponseTechnique(fetchResult),
-      ...lireSignauxDePage(load(html), html, fetchResult.finalUrl),
+      ...lireSignauxDePage(await chargerHtml(html), html, fetchResult.finalUrl),
     };
   }
 }

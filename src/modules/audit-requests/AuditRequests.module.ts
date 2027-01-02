@@ -2,10 +2,12 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { envListe } from '../../config/environnement/env-readers.util';
 import { ConfirmAuditRequestUseCase } from './application/ConfirmAuditRequest.useCase';
+import { ConstaterUnSiteUseCase } from './application/ConstaterUnSite.useCase';
 import { CreateAuditRequestsUseCase } from './application/CreateAuditRequests.useCase';
 import { GetAuditSummaryUseCase } from './application/GetAuditSummary.useCase';
 import { StreamAuditEventsUseCase } from './application/StreamAuditEvents.useCase';
 import { AUDIT_PDF_GENERATOR } from './domain/traitement/IAuditPdfGenerator';
+import { VISITE_DE_PAGE } from './domain/constat/IVisiteDePage.port';
 import { SelfAuditGuard } from './domain/demande/SelfAuditGuard';
 import {
   AUDIT_AUTOMATION_CONFIG,
@@ -57,6 +59,8 @@ import { StructuredDataQualityService } from './infrastructure/automation/collec
 import { UrlIndexabilityService } from './infrastructure/automation/collecte/ia/url-indexability.service';
 import { ReportQualityGateService } from './infrastructure/automation/redaction/rapport/report-quality-gate.service';
 import { AuditRequestEntity } from './infrastructure/entities/AuditRequest.entity';
+import { VisiteDePageService } from './infrastructure/automation/collecte/page/visite-de-page.service';
+import { ConstatController } from './interfaces/Constat.controller';
 import { AuditsController } from './interfaces/Audits.controller';
 
 const AUDIT_REQUESTS_USE_CASES = [
@@ -64,6 +68,7 @@ const AUDIT_REQUESTS_USE_CASES = [
   ConfirmAuditRequestUseCase,
   GetAuditSummaryUseCase,
   StreamAuditEventsUseCase,
+  ConstaterUnSiteUseCase,
 ];
 
 const AUDIT_CRAWL_SERVICES = [
@@ -123,7 +128,7 @@ const AUDIT_PDF_SERVICES = [
 
 @Module({
   imports: [TypeOrmModule.forFeature([AuditRequestEntity])],
-  controllers: [AuditsController],
+  controllers: [AuditsController, ConstatController],
   providers: [
     ...AUDIT_REQUESTS_USE_CASES,
     ...AUDIT_CRAWL_SERVICES,
@@ -145,6 +150,10 @@ const AUDIT_PDF_SERVICES = [
     {
       provide: AUDIT_REQUESTS_REPOSITORY,
       useClass: AuditRequestsRepositoryTypeORM,
+    },
+    {
+      provide: VISITE_DE_PAGE,
+      useClass: VisiteDePageService,
     },
     {
       provide: AUDIT_QUEUE,

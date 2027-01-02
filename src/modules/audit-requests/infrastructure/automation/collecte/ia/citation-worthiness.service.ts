@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { load } from 'cheerio';
+import type { CheerioAPI } from 'cheerio';
 import { compterMots } from '../../../../../../common/domain/texte/formats/compter-mots';
 import type { CitationWorthinessScore } from '../../../../domain/score/AiIndexability';
 import { scoreSur100 } from '../../../../domain/score/score-sur-100';
@@ -33,9 +33,7 @@ const FACT_PATTERN = /\d[%\d]/;
 
 @Injectable()
 export class CitationWorthinessService {
-  analyze(html: string, pageUrl: string): CitationWorthinessScore {
-    const $ = load(html);
-
+  analyze($: CheerioAPI, pageUrl: string): CitationWorthinessScore {
     const hasAuthor = this.detectAuthor($);
     const hasDates = $('time[datetime]').length > 0;
     const pageHost = this.safeHost(pageUrl);
@@ -65,17 +63,14 @@ export class CitationWorthinessService {
     };
   }
 
-  private detectAuthor($: ReturnType<typeof load>): boolean {
+  private detectAuthor($: CheerioAPI): boolean {
     if ($(BALISES.auteur).attr('content')) return true;
     if ($('[rel~="author" i]').length > 0) return true;
     if ($('[itemprop="author"]').length > 0) return true;
     return false;
   }
 
-  private detectSources(
-    $: ReturnType<typeof load>,
-    pageHost: string | null,
-  ): boolean {
+  private detectSources($: CheerioAPI, pageHost: string | null): boolean {
     let found = false;
     $('a[href]').each((_, el) => {
       if (found) return;
