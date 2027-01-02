@@ -20,6 +20,11 @@ export interface PointMesure {
   readonly millisecondes?: number;
 }
 
+export interface Constat {
+  readonly nom: string;
+  readonly constats: readonly PointMesure[];
+}
+
 export interface MesuresDePage {
   readonly https: boolean;
   readonly titre: string;

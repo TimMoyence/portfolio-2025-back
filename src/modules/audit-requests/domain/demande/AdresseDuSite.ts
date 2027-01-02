@@ -1,3 +1,4 @@
+import { domainToUnicode } from 'node:url';
 import { DomainValidationError } from '../../../../common/domain/errors/DomainValidationError';
 import { requireHttpUrl } from '../../../../common/domain/validation/domain-validators';
 
@@ -14,3 +15,9 @@ export function adresseDuSite(saisie: string): URL {
   adresse.hash = '';
   return adresse;
 }
+
+export const domaineSansWww = ({ hostname }: URL): string =>
+  hostname.replace(/^www\./, '').replace(/\.$/, '');
+
+export const nomLisible = (adresse: URL): string =>
+  domainToUnicode(domaineSansWww(adresse));

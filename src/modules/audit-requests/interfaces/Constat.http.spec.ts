@@ -84,6 +84,7 @@ describe('CST-3 · la route publique du constat', () => {
     }).expect(200);
 
     expect(reponse.body).toEqual({
+      nom: 'boulangerie-exemple.fr',
       constats: [
         { point: 'telephone', verdict: 'defaut' },
         { point: 'vitesse', verdict: 'a_garder', millisecondes: 420 },

@@ -4,6 +4,7 @@ import { ValeurDuContrat } from '../../../../common/interfaces/dto/valeur-du-con
 import {
   POINTS_DU_CONSTAT,
   VERDICTS_DU_CONSTAT,
+  type Constat,
   type PointDuConstat,
   type PointMesure,
 } from '../../domain/constat/constat';
@@ -28,7 +29,13 @@ export class PointDuConstatDto implements PointMesure {
   millisecondes?: number;
 }
 
-export class ConstatResponseDto {
+export class ConstatResponseDto implements Constat {
+  @ApiProperty({
+    example: 'boulangerie-exemple.fr',
+    description: 'Nom du site à afficher, accents compris',
+  })
+  nom: string;
+
   @ApiProperty({ type: [PointDuConstatDto], minItems: 3, maxItems: 3 })
   constats: readonly PointDuConstatDto[];
 }

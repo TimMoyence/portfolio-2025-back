@@ -5969,6 +5969,11 @@
       "ConstatResponseDto": {
         "type": "object",
         "properties": {
+          "nom": {
+            "type": "string",
+            "example": "boulangerie-exemple.fr",
+            "description": "Nom du site à afficher, accents compris"
+          },
           "constats": {
             "minItems": 3,
             "maxItems": 3,
@@ -5979,6 +5984,7 @@
           }
         },
         "required": [
+          "nom",
           "constats"
         ]
       },

@@ -28,7 +28,7 @@ export class ConstatController {
     description: 'Adresse refusée ; code « site_de_tim » pour ce site',
   })
   @ApiUnprocessableEntityResponse({ description: 'Code « injoignable »' })
-  async recevoir(@Body() dto: ConstatRequestDto): Promise<ConstatResponseDto> {
-    return { constats: await this.constaterUnSite.executer(dto.adresse) };
+  recevoir(@Body() dto: ConstatRequestDto): Promise<ConstatResponseDto> {
+    return this.constaterUnSite.executer(dto.adresse);
   }
 }

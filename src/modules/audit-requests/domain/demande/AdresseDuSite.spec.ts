@@ -1,5 +1,5 @@
 import { DomainValidationError } from '../../../../common/domain/errors/DomainValidationError';
-import { adresseDuSite } from './AdresseDuSite';
+import { adresseDuSite, nomLisible } from './AdresseDuSite';
 
 describe('adresseDuSite', () => {
   it.each([
@@ -30,5 +30,23 @@ describe('adresseDuSite', () => {
     expect(() => adresseDuSite(saisie)).toThrow(
       new DomainValidationError('Invalid audit website'),
     );
+  });
+});
+
+describe('nomLisible', () => {
+  it.each([
+    [
+      'HTTPS://www.Boulangerie-Exemple.fr/contact?x=1',
+      'boulangerie-exemple.fr',
+    ],
+    ['café-exemple.fr', 'café-exemple.fr'],
+    ['https://xn--caf-exemple-dbb.fr/contact', 'café-exemple.fr'],
+    ['  exemple.fr:8080#prix ', 'exemple.fr'],
+    ['exemple.fr\\contact', 'exemple.fr'],
+    ['exemple%2Efr', 'exemple.fr'],
+    ['exemple.fr.', 'exemple.fr'],
+    ['www.wwwagon.fr', 'wwwagon.fr'],
+  ])('%p se lit %p', (saisie, nom) => {
+    expect(nomLisible(adresseDuSite(saisie))).toBe(nom);
   });
 });

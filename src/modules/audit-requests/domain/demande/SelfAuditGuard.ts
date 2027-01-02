@@ -1,5 +1,5 @@
 import { DomainValidationError } from '../../../../common/domain/errors/DomainValidationError';
-import { adresseDuSite } from './AdresseDuSite';
+import { adresseDuSite, domaineSansWww } from './AdresseDuSite';
 
 export class SelfAuditForbiddenError extends DomainValidationError {
   readonly code = 'site_de_tim';
@@ -33,7 +33,5 @@ export class SelfAuditGuard {
 }
 
 function domaineDuSite(saisie: string): string {
-  return adresseDuSite(saisie)
-    .hostname.replace(/^www\./, '')
-    .replace(/\.$/, '');
+  return domaineSansWww(adresseDuSite(saisie));
 }

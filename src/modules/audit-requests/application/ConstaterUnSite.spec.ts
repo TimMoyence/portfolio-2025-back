@@ -99,7 +99,7 @@ describe('CST-2 · la page lue à l’adresse saisie, en huit secondes', () => {
 
   const visiter = (saisie: string) =>
     sut.executer(saisie).then(
-      (constats) => ({ constats }),
+      ({ constats }) => ({ constats }),
       (erreur: unknown) => ({ erreur }),
     );
 
