@@ -1,3 +1,4 @@
+import { FORME_D_UN_UUID } from '../../../src/common/domain/liens/lien-avec-jeton';
 import type {
   Contenu,
   Entree,
@@ -49,6 +50,7 @@ describeDb.each(['UTC', 'America/New_York'])(
         ...FICHE,
         id: espace.id,
         echeance: null,
+        codeDeRecommandation: espace.codeDeRecommandation,
       });
       const entrees = await depot().entreesDe(espace.id);
       expect(contenus(entrees)).toEqual([BILAN, DECISION]);
@@ -56,6 +58,19 @@ describeDb.each(['UTC', 'America/New_York'])(
 
       await depot().changerLEmpreinte(espace.id, 'b'.repeat(64));
       expect(await depot().parEmpreinte('a'.repeat(64))).toBeNull();
+    });
+
+    it('tire un code de recommandation propre à chaque espace', async () => {
+      const boulangerie = await depot().creer(FICHE, 'a'.repeat(64));
+      const garage = await depot().creer(FICHE, 'b'.repeat(64));
+
+      expect(boulangerie.codeDeRecommandation).toMatch(FORME_D_UN_UUID);
+      expect(garage.codeDeRecommandation).not.toBe(
+        boulangerie.codeDeRecommandation,
+      );
+      expect(
+        await depot().parCodeDeRecommandation(garage.codeDeRecommandation),
+      ).toEqual(garage);
     });
 
     it('ne valide qu’une fois, même en douze demandes croisées', async () => {

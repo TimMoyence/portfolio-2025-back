@@ -3,6 +3,7 @@ import { ApiNotFoundResponse } from '@nestjs/swagger';
 import { FORME_D_UN_JETON_EMIS } from '../../domain/crypto/TokenHash';
 import { MESSAGE_DE_LIEN_INVALIDE } from '../../domain/errors/auth/LienInvalideError';
 import {
+  FORME_D_UN_UUID,
   jetonDeLien,
   PARAMETRE_DU_JETON,
 } from '../../domain/liens/lien-avec-jeton';
@@ -13,11 +14,8 @@ export const DOCUMENTATION_D_UN_JETON_DE_LIEN = {
   pattern: FORME_D_UN_JETON_EMIS.source,
 };
 
-const UUID_V4 =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-
 export class JetonDeLienPipe implements PipeTransform<unknown, string> {
-  constructor(private readonly forme: RegExp = UUID_V4) {}
+  constructor(private readonly forme: RegExp = FORME_D_UN_UUID) {}
 
   transform(valeur: unknown): string {
     return jetonDeLien(valeur, this.forme);

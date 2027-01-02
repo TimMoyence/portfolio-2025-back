@@ -8,6 +8,7 @@ export interface IEspacesRepository {
   tous(): Promise<Espace[]>;
   parId(id: string): Promise<Espace | null>;
   parEmpreinte(empreinte: string): Promise<Espace | null>;
+  parCodeDeRecommandation(code: string): Promise<Espace | null>;
   entreesDe(espaceId: string): Promise<Entree[]>;
   changerLEmpreinte(id: string, empreinte: string): Promise<void>;
   changerLaDateSiOuvert(id: string, jour: string | null): Promise<boolean>;

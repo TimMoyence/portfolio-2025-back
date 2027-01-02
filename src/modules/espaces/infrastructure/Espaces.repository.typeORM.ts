@@ -22,7 +22,14 @@ const espaceDe = ({
   client,
   miseEnLigneLe,
   echeance,
-}: EspaceEntity): Espace => ({ id, client, miseEnLigneLe, echeance });
+  codeDeRecommandation,
+}: EspaceEntity): Espace => ({
+  id,
+  client,
+  miseEnLigneLe,
+  echeance,
+  codeDeRecommandation,
+});
 
 const entreeDe = ({
   id,
@@ -68,6 +75,10 @@ export class EspacesRepositoryTypeORM implements IEspacesRepository {
 
   parEmpreinte(empreinte: string): Promise<Espace | null> {
     return this.unSeul({ empreinte });
+  }
+
+  parCodeDeRecommandation(code: string): Promise<Espace | null> {
+    return this.unSeul({ codeDeRecommandation: code });
   }
 
   async entreesDe(espaceId: string): Promise<Entree[]> {

@@ -2,11 +2,13 @@
 import { CreateContactsUseCase } from './CreateContacts.useCase';
 import type { IContactsRepository } from '../domain/IContacts.repository';
 import type { IContactNotifier } from '../domain/IContactNotifier';
+import type { IRecommandeurs } from '../domain/IRecommandeurs';
 import { MessageContactResponse } from '../domain/MessageContactResponse';
 import { CreateContactCommand } from './dto/CreateContact.command';
 import {
   createMockContactsRepo,
   createMockContactNotifier,
+  createMockRecommandeurs,
 } from '../../../../test/factories/contacts.factory';
 import {
   attendreLAvertissement,
@@ -18,6 +20,7 @@ describe('CreateContactsUseCase', () => {
   let useCase: CreateContactsUseCase;
   let repo: jest.Mocked<IContactsRepository>;
   let notifier: jest.Mocked<IContactNotifier>;
+  let recommandeurs: jest.Mocked<IRecommandeurs>;
   const avertissements = espionnerLesAvertissements();
 
   const validCommand: CreateContactCommand = {
@@ -34,7 +37,8 @@ describe('CreateContactsUseCase', () => {
   beforeEach(() => {
     repo = createMockContactsRepo();
     notifier = createMockContactNotifier();
-    useCase = new CreateContactsUseCase(repo, notifier);
+    recommandeurs = createMockRecommandeurs();
+    useCase = new CreateContactsUseCase(repo, notifier, recommandeurs);
   });
 
   it.each([
@@ -73,5 +77,23 @@ describe('CreateContactsUseCase', () => {
       avertissements,
       'Contact notification failed: smtp down',
     );
+  });
+
+  it('répond sans attendre la recherche du code de recommandation', async () => {
+    repo.create.mockResolvedValue({ message: 'Contact cree' });
+    recommandeurs.nomDe.mockReturnValue(new Promise(() => undefined));
+
+    await expect(
+      useCase.execute({ ...validCommand, recommandation: 'code' }),
+    ).resolves.toEqual({ message: 'Contact cree' });
+  });
+
+  it('ne cherche pas le code d un message qui n est pas gardé', async () => {
+    repo.create.mockRejectedValue(new Error('base éteinte'));
+
+    await expect(
+      useCase.execute({ ...validCommand, recommandation: 'code' }),
+    ).rejects.toThrow('base éteinte');
+    expect(recommandeurs.nomDe).not.toHaveBeenCalled();
   });
 });

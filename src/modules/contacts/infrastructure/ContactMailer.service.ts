@@ -20,11 +20,16 @@ export class ContactMailerService
     super(ContactMailerService.name, 'Contact mailer');
   }
 
-  async sendContactNotification(contact: Contacts): Promise<void> {
+  async sendContactNotification(
+    contact: Contacts,
+    recommandePar: string | null,
+  ): Promise<void> {
     if (!this.to) return;
     const { firstName, lastName, email, phone, subject, message, role } =
       contact;
 
+    const recommandation =
+      recommandePar === null ? null : `Recommandé par ${recommandePar}`;
     const fullName = `${firstName} ${lastName}`;
 
     await this.envoyer({
@@ -38,7 +43,7 @@ Nom        : ${fullName}
 Email      : ${email}
 Téléphone  : ${phone ?? 'Non renseigné'}
 Rôle       : ${role ?? 'Non renseigné'}
-Sujet      : ${subject}
+Sujet      : ${subject}${recommandation === null ? '' : `\n${recommandation}`}
 
 Message :
 ${message}
@@ -72,6 +77,7 @@ ${message}
                 <td style="padding:6px 0;">${escapeHtml(subject)}</td>
               </tr>
             </table>
+            ${recommandation === null ? [] : safeHtml`<p style="font-weight:bold;">${escapeHtml(recommandation)}</p>`}
 
             <div style="margin-top:16px;">
               <p style="font-weight:bold; margin-bottom:8px;">Message :</p>

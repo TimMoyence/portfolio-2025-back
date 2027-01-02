@@ -12,6 +12,9 @@ import { prefixerLesRoutes } from '../../../src/common/interfaces/http/prefixer-
 import { optionsJournalHttp } from '../../../src/config/journal-http';
 import { cheminDeLApi } from '../../../src/config/prefixe-api';
 import { ESPACES_REPOSITORY } from '../../../src/modules/espaces/domain/ports';
+import { ContactsModule } from '../../../src/modules/contacts/Contacts.module';
+import { CONTACTS_REPOSITORY } from '../../../src/modules/contacts/domain/token';
+import { ContactMessagesEntity } from '../../../src/modules/contacts/infrastructure/entities/ContactMessage.entity';
 import { EspacesModule } from '../../../src/modules/espaces/Espaces.module';
 import { EffacementDesEspacesClos } from '../../../src/modules/espaces/infrastructure/EffacementDesEspacesClos.service';
 import { EntreeDEspaceEntity } from '../../../src/modules/espaces/infrastructure/entities/EntreeDEspace.entity';
@@ -21,6 +24,7 @@ import type {
   EspaceOuvertResponseDto,
   EspaceResponseDto,
 } from '../../../src/modules/espaces/interfaces/dto/espace.response.dto';
+import { createMockContactsRepo } from '../../factories/contacts.factory';
 import {
   EVENEMENT_LIGNE,
   fluxDeJournal,
@@ -51,6 +55,16 @@ export const DECISION = {
 };
 export const BILAN = { texte: 'Le site est en ligne.' };
 
+const MESSAGE = {
+  email: 'jean@example.com',
+  firstName: 'Jean',
+  lastName: 'Dupont',
+  subject: 'Demande de site',
+  message: 'Bonjour, je souhaite un site.',
+  role: 'Gérant',
+  terms: true,
+};
+
 type Methode = 'get' | 'post' | 'patch' | 'delete';
 type Sorte = 'maquettes' | 'decisions' | 'bilans';
 
@@ -66,6 +80,7 @@ export const le = (jour: string): void => figerLaDate(`${jour}T10:00:00+01:00`);
 
 export function monterLesEspaces() {
   const depot = new EspacesEnMemoire();
+  const contacts = createMockContactsRepo();
   const journal = fluxDeJournal();
   const lignes: string[] = [];
   journal.on(EVENEMENT_LIGNE, ({ brute }: LigneEcrite) => lignes.push(brute));
@@ -80,6 +95,7 @@ export function monterLesEspaces() {
             pinoHttp: [optionsJournalHttp({ NODE_ENV: 'production' }), journal],
           }),
           EspacesModule,
+          ContactsModule,
         ],
         providers: [
           ...authentificationTemoin({
@@ -94,6 +110,10 @@ export function monterLesEspaces() {
         .useValue({})
         .overrideProvider(ESPACES_REPOSITORY)
         .useValue(depot)
+        .overrideProvider(getRepositoryToken(ContactMessagesEntity))
+        .useValue({})
+        .overrideProvider(CONTACTS_REPOSITORY)
+        .useValue(contacts)
         .compile(),
       prefixerLesRoutes,
     );
@@ -101,6 +121,7 @@ export function monterLesEspaces() {
 
   beforeEach(() => {
     depot.gardes = [];
+    contacts.create.mockReset().mockResolvedValue({ message: 'Contact cree' });
     lignes.length = 0;
     envoiSmtpSimule.mockReset().mockResolvedValue({ messageId: 'temoin' });
   });
@@ -154,12 +175,18 @@ export function monterLesEspaces() {
 
   return {
     depot,
+    messagesGardes: () =>
+      contacts.create.mock.calls.map(([contact]) => contact),
     lignes,
     effacement: () => app().get(EffacementDesEspacesClos),
     enAdmin,
     enClient,
     ouvrir,
     ajouter,
+    ecrire: (corps: object) =>
+      request(serveurHttpDe(app()))
+        .post(cheminDeLApi('contacts'))
+        .send({ ...MESSAGE, ...corps }),
     lire: (jeton: unknown) => enClient('carnet', { jeton }),
     valider: (jeton: unknown, entreeId: string) =>
       enClient(`decisions/${entreeId}/validation`, { jeton }),

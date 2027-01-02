@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AdministrationDesEspaces } from './application/AdministrationDesEspaces.service';
 import { EspaceDuClient } from './application/EspaceDuClient.service';
+import { Recommandeurs } from './application/Recommandeurs.service';
 import { ESPACES_REPOSITORY, NOTIFICATEUR_DES_ESPACES } from './domain/ports';
 import { EffacementDesEspacesClos } from './infrastructure/EffacementDesEspacesClos.service';
 import { EntreeDEspaceEntity } from './infrastructure/entities/EntreeDEspace.entity';
@@ -18,8 +19,10 @@ import { EspaceDuClientController } from './interfaces/EspaceDuClient.controller
     EspaceDuClient,
     AdministrationDesEspaces,
     EffacementDesEspacesClos,
+    Recommandeurs,
     { provide: ESPACES_REPOSITORY, useClass: EspacesRepositoryTypeORM },
     { provide: NOTIFICATEUR_DES_ESPACES, useClass: EspacesMailer },
   ],
+  exports: [Recommandeurs],
 })
 export class EspacesModule {}

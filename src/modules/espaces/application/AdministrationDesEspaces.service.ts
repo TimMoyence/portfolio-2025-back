@@ -7,14 +7,14 @@ import {
 import { ResourceConflictError } from '../../../common/domain/errors/ResourceConflictError';
 import { ResourceNotFoundError } from '../../../common/domain/errors/ResourceNotFoundError';
 import { pageDuSite } from '../../../config/urls-publiques';
-import { type Carnet, carnetDe } from '../domain/carnet';
 import type { Contenu, Espace, FicheDEspace } from '../domain/espace';
 import { ESPACES_REPOSITORY, type IEspacesRepository } from '../domain/ports';
 import { jourPrevu, verifierLeLienDeMaquette } from '../domain/saisies';
+import { type CarnetServi, servirLeCarnet } from './carnet-servi';
 
 const MOIS_DE_LECTURE_APRES_CLOTURE = 12;
 
-export interface EspaceSuivi extends Carnet {
+export interface EspaceSuivi extends CarnetServi {
   readonly id: string;
   readonly echeance: string | null;
 }
@@ -111,7 +111,7 @@ export class AdministrationDesEspaces {
 
   private async suivi(espace: Espace): Promise<EspaceSuivi> {
     return {
-      ...carnetDe(espace, await this.depot.entreesDe(espace.id)),
+      ...(await servirLeCarnet(espace, this.depot)),
       id: espace.id,
       echeance: espace.echeance,
     };

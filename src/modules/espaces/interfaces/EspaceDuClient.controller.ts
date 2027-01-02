@@ -21,7 +21,7 @@ import {
   RefusDeLienDocumente,
 } from '../../../common/interfaces/security/jeton-de-lien.pipe';
 import { EspaceDuClient } from '../application/EspaceDuClient.service';
-import type { Carnet } from '../domain/carnet';
+import type { CarnetServi } from '../application/carnet-servi';
 import { CarnetResponseDto } from './dto/espace.response.dto';
 
 const JetonDuCorps = (): ParameterDecorator =>
@@ -50,7 +50,7 @@ export class EspaceDuClientController {
   @CorpsAvecJeton()
   @ApiOkResponse({ type: CarnetResponseDto })
   @RefusDeLienDocumente()
-  lire(@JetonDuCorps() jeton: string): Promise<Carnet> {
+  lire(@JetonDuCorps() jeton: string): Promise<CarnetServi> {
     return this.espace.lire(jeton);
   }
 
@@ -63,7 +63,7 @@ export class EspaceDuClientController {
   valider(
     @JetonDuCorps() jeton: string,
     @Param('entreeId') entreeId: string,
-  ): Promise<Carnet> {
+  ): Promise<CarnetServi> {
     return this.espace.valider(jeton, entreeId);
   }
 }

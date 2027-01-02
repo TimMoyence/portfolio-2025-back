@@ -1,6 +1,6 @@
 import { ApiExtraModels, ApiProperty, getSchemaPath } from '@nestjs/swagger';
 import type { EspaceSuivi } from '../../application/AdministrationDesEspaces.service';
-import type { Carnet } from '../../domain/carnet';
+import type { CarnetServi } from '../../application/carnet-servi';
 
 const JOUR = { type: String, format: 'date' } as const;
 const JOUR_OU_NUL = { ...JOUR, nullable: true } as const;
@@ -49,7 +49,7 @@ export class EntreeBilanDto extends EntreeDto {
 const ENTREES = [EntreeMaquetteDto, EntreeDecisionDto, EntreeBilanDto];
 
 @ApiExtraModels(...ENTREES)
-export class CarnetResponseDto implements Carnet {
+export class CarnetResponseDto implements CarnetServi {
   @ApiProperty()
   client: string;
 
@@ -58,6 +58,9 @@ export class CarnetResponseDto implements Carnet {
 
   @ApiProperty()
   clos: boolean;
+
+  @ApiProperty({ format: 'uri' })
+  lienDeRecommandation: string;
 
   @ApiProperty({
     type: 'array',

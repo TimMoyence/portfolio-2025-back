@@ -9,6 +9,10 @@ import { empreinteSha256 } from '../../../common/domain/crypto/empreintes';
 const LIEN_INVALIDE = { status: 404, detail: 'Lien invalide ou expiré.' };
 const INCONNU = '0'.repeat(64);
 
+const LIEN_DE_RECOMMANDATION = expect.stringMatching(
+  /^https:\/\/asilidesign\.fr\/fr\/contact\?recommandation=[0-9a-f-]{36}$/,
+) as string;
+
 describe('ESP-1 · un espace s’ouvre par un lien secret', () => {
   const montage = monterLesEspaces();
 
@@ -28,6 +32,7 @@ describe('ESP-1 · un espace s’ouvre par un lien secret', () => {
         client: BOULANGERIE,
         miseEnLigneLe: null,
         clos: false,
+        lienDeRecommandation: LIEN_DE_RECOMMANDATION,
         echeance: null,
         entrees: [],
       },
@@ -41,6 +46,7 @@ describe('ESP-1 · un espace s’ouvre par un lien secret', () => {
       client: BOULANGERIE,
       miseEnLigneLe: '2026-02-12',
       clos: false,
+      lienDeRecommandation: LIEN_DE_RECOMMANDATION,
       entrees: [],
     });
     expect(montage.lignes.join('')).toContain('espaces/carnet');

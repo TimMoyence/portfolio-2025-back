@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, Generated, PrimaryGeneratedColumn } from 'typeorm';
 import { ColonneDeCreation } from '../../../../common/infrastructure/typeorm/colonnes/ColonnesDeTrace';
 
 @Entity({ name: 'espaces' })
@@ -17,6 +17,10 @@ export class EspaceEntity {
 
   @Column({ type: 'varchar', length: 64, unique: true })
   empreinte: string;
+
+  @Column({ name: 'code_de_recommandation', type: 'uuid', unique: true })
+  @Generated('uuid')
+  codeDeRecommandation: string;
 
   @ColonneDeCreation()
   createdAt: Date;

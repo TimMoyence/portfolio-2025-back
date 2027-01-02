@@ -24,4 +24,5 @@ export interface FicheDEspace {
 export interface Espace extends FicheDEspace {
   readonly id: string;
   readonly echeance: string | null;
+  readonly codeDeRecommandation: string;
 }

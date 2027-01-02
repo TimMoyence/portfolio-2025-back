@@ -5,7 +5,6 @@ import { jourAParis } from '../../../common/domain/dates/jour-a-paris';
 import { LienInvalideError } from '../../../common/domain/errors/auth/LienInvalideError';
 import { ResourceConflictError } from '../../../common/domain/errors/ResourceConflictError';
 import { ResourceNotFoundError } from '../../../common/domain/errors/ResourceNotFoundError';
-import { type Carnet, carnetDe } from '../domain/carnet';
 import type { Espace } from '../domain/espace';
 import {
   ESPACES_REPOSITORY,
@@ -13,6 +12,7 @@ import {
   type INotificateurDesEspaces,
   NOTIFICATEUR_DES_ESPACES,
 } from '../domain/ports';
+import { type CarnetServi, servirLeCarnet } from './carnet-servi';
 
 @Injectable()
 export class EspaceDuClient {
@@ -24,12 +24,11 @@ export class EspaceDuClient {
     private readonly notificateur: INotificateurDesEspaces,
   ) {}
 
-  async lire(jeton: string): Promise<Carnet> {
-    const espace = await this.espaceDuLien(jeton);
-    return carnetDe(espace, await this.depot.entreesDe(espace.id));
+  async lire(jeton: string): Promise<CarnetServi> {
+    return servirLeCarnet(await this.espaceDuLien(jeton), this.depot);
   }
 
-  async valider(jeton: string, entreeId: string): Promise<Carnet> {
+  async valider(jeton: string, entreeId: string): Promise<CarnetServi> {
     const espace = await this.espaceDuLien(jeton);
     const entree = (await this.depot.entreesDe(espace.id)).find(
       ({ id }) => id === entreeId,

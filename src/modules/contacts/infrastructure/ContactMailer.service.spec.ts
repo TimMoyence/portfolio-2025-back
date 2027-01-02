@@ -26,7 +26,10 @@ describe('ContactMailerService', () => {
   afterEach(() => restaurerEnv());
 
   it('notifie le destinataire des notifications', async () => {
-    await new ContactMailerService().sendContactNotification(buildContact());
+    await new ContactMailerService().sendContactNotification(
+      buildContact(),
+      null,
+    );
 
     expect(mailSimule().to).toBe(DEFAULT_AUDIT_ENV.CONTACT_NOTIFICATION_TO);
   });
@@ -34,7 +37,10 @@ describe('ContactMailerService', () => {
   it('n envoie rien sans destinataire des notifications', async () => {
     appliquer({ CONTACT_NOTIFICATION_TO: undefined });
 
-    await new ContactMailerService().sendContactNotification(buildContact());
+    await new ContactMailerService().sendContactNotification(
+      buildContact(),
+      null,
+    );
 
     expect(envoiSmtpSimule).not.toHaveBeenCalled();
   });
@@ -45,6 +51,7 @@ describe('ContactMailerService', () => {
         message: '<script>alert("xss")</script>',
         subject: "Tom & Jerry's <adventure>",
       }),
+      null,
     );
 
     const { html } = mailSimule();
@@ -55,6 +62,7 @@ describe('ContactMailerService', () => {
   it('lie l email du contact par un mailto passe par escapeUrl', async () => {
     await new ContactMailerService().sendContactNotification(
       buildContact({ email: 'jean@example.com' }),
+      null,
     );
 
     expect(mailSimule().html).toContain(

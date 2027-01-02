@@ -6,6 +6,7 @@ const ESPACE: Espace = {
   client: 'Boulangerie',
   miseEnLigneLe: null,
   echeance: null,
+  codeDeRecommandation: 'code',
 };
 const decision = (id: string, valideeLe: string | null): Entree => ({
   id,

@@ -17,7 +17,12 @@ export class EspacesEnMemoire implements IEspacesRepository {
   gardes: EspaceGarde[] = [];
 
   creer(fiche: FicheDEspace, empreinte: string): Promise<Espace> {
-    const espace: Espace = { ...fiche, id: randomUUID(), echeance: null };
+    const espace: Espace = {
+      ...fiche,
+      id: randomUUID(),
+      echeance: null,
+      codeDeRecommandation: randomUUID(),
+    };
     this.gardes.push({ espace, empreinte, entrees: [] });
     return Promise.resolve(espace);
   }
@@ -34,6 +39,13 @@ export class EspacesEnMemoire implements IEspacesRepository {
     return Promise.resolve(
       this.gardes.find((garde) => garde.empreinte === empreinte)?.espace ??
         null,
+    );
+  }
+
+  parCodeDeRecommandation(code: string): Promise<Espace | null> {
+    return Promise.resolve(
+      this.gardes.find(({ espace }) => espace.codeDeRecommandation === code)
+        ?.espace ?? null,
     );
   }
 

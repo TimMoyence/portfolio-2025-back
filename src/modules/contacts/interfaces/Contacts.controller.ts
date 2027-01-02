@@ -39,6 +39,7 @@ export class ContactsController {
       termsLocale: dto.termsLocale ?? undefined,
       termsAcceptedAt: dto.termsAcceptedAt ?? undefined,
       termsMethod: dto.termsMethod ?? undefined,
+      recommandation: dto.recommandation,
       ...provenanceDeLaRequete(req),
     };
 
